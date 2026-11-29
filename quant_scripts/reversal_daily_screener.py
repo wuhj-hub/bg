@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""反转数值 · 日线/周线/月线信号跟踪轮动器（reversal_daily_screener.py · v8.9）
+"""反转数值 · 日线/周线/月线信号跟踪轮动器（reversal_daily_screener.py · v8.10）
 =====================================================================
 口径（《反转数值MACD指标_优化版_代码》改①）：
   反转数值 = 0.618 × |MACD|
@@ -16,6 +16,14 @@
   【2026-10-17 新增】突破段中大阳线：突破日所属「金叉」→「突破日」整段内，须出现至少一根
      涨幅 ≥ --big-yang-pct（默认5%）的阳线（涨停板自然满足）；
      2026-10-18 起三周期（日/周/月）均要求该条件
+
+  【v8.10·2026-11-29｜反抽细分（用户口径，独立观察区，不影响入池/移除）】
+     以「最近一次金叉」为起点，以「金叉前最后一个死叉段的最深绿柱」为 1 倍反转数值 BL_REF：
+       反抽① = 金叉后 MACD 最高值 < BL_REF          （量能始终没到 1 倍，反弹力度不足）
+       反抽② = 突破 BL_REF 后，以首次突破那根 K 线的「价柱顶」画水平线，
+               死叉之前（未死叉则至最新一根）没有「阳线且收盘站上该线」（价格没跟上，假突破）
+     两者都是「反弹失败」形态，只做观察区展示：不进池、不计胜率。
+     开关：--fc-top N（默认0=关闭）｜--fc-mode high|close（价柱顶口径，默认 high=最高价）｜--fc-jc-max
 
 跟踪轮动（v2 新增）：
   · 每次运行把命中标的并入**跟踪池**（data/reversal_pool_{tf}.json），跨日/跨周保留
@@ -301,6 +309,79 @@ def eval_state(rows, lookback_tp=120, big_yang_pct=BIG_YANG_PCT, min_bars=80, bi
             "gap": i - tp_bar, "last_date": rows[-1][0], "last_close": round(closes[-1], 2)}
 
 
+def classify_fanchou(rows, level_mode="high", tol=0.002, min_bars=80):
+    """反抽细分（2026-11-29 用户口径，独立于 eval_state 的池判定，不影响原信号）
+
+    以「最近一次金叉」为起点，以「金叉前最后一个死叉段的最深绿柱」为 1 倍反转数值 BL_REF：
+      ① 金叉后 MACD 最高值 < BL_REF（量能始终没到 1 倍）→ 反抽①
+      ② 突破 BL_REF 后，以首次突破那根 K 线的「价柱顶」画水平线；
+         若到段末（已死叉 → 死叉前一日；未死叉 → 最新一根）都没有
+         「阳线且收盘站上该线」→ 反抽②
+      否则 = 价柱站稳的有效突破（type 为空，不算反抽）
+
+    rows 元组顺序 = (date, open, close, high, low, volume)
+    返回 dict(type, bl_ref, seg_hi, ratio, level, level_date, stand, stand_date,
+              jc_date, jc_gap, died, last_close, last_date) 或 None
+    """
+    if len(rows) < min_bars:
+        return None
+    closes = [r[2] for r in rows]
+    dif, dea, macd = calc_dif_dea(closes)
+    n = len(macd)
+    i = n - 1
+    jc = None
+    for k in range(i, 0, -1):
+        if dif[k] > dea[k] and dif[k - 1] <= dea[k - 1]:
+            jc = k
+            break
+    if jc is None or i - jc < 2:
+        return None
+    prev_sc = None
+    for k in range(jc, 0, -1):
+        if dif[k] < dea[k] and dif[k - 1] >= dea[k - 1]:
+            prev_sc = k
+            break
+    # 死叉段过短（金叉死叉一日游）→ BL_REF 会塌缩成 0.0x，达成率虚高几千%，
+    # 沿用 v8.4 的「阈值塌缩保护」：改用最近 60 根内最深绿柱
+    _seglen = (jc - prev_sc) if prev_sc is not None else 0
+    st = prev_sc if _seglen >= 3 else max(0, jc - 60)
+    bl_ref = abs(min(macd[st:jc + 1]))
+    if bl_ref <= 1e-9:
+        return None
+    died, seg_end = False, i
+    for k in range(jc + 1, n):
+        if dif[k] < dea[k] and dif[k - 1] >= dea[k - 1]:
+            died, seg_end = True, k - 1
+            break
+    if seg_end <= jc:
+        return None
+    seg_hi = max(macd[jc:seg_end + 1])
+    ratio = seg_hi / bl_ref
+    out = dict(type="①", bl_ref=round(bl_ref, 2), seg_hi=round(seg_hi, 2),
+               ratio=round(ratio, 3), level=None, level_date="", stand=False, stand_date="",
+               jc_date=rows[jc][0], jc_gap=i - jc, died=died,
+               last_close=round(closes[-1], 2), last_date=rows[-1][0])
+    if ratio >= 1.0:
+        t1 = None
+        for k in range(jc + 1, seg_end + 1):
+            if macd[k] >= bl_ref:
+                t1 = k
+                break
+        if t1 is not None:
+            lvl = rows[t1][3] if level_mode == "high" else rows[t1][2]
+            out["level"] = round(lvl, 2)
+            out["level_date"] = rows[t1][0]
+            for k in range(t1 + 1, seg_end + 1):
+                if rows[k][2] > rows[k][1] and rows[k][2] > lvl * (1 + tol):
+                    out["stand"] = True
+                    out["stand_date"] = rows[k][0]
+                    break
+            out["pending"] = (t1 >= seg_end)     # 突破即段末 → 还没机会站稳，不判反抽②
+            out["type"] = "" if (out["stand"] or out["pending"]) else "②"
+    out.setdefault("pending", False)
+    return out
+
+
 def load_pool(pool_arg="", pool_file=""):
     """读股票池；--pool-file 支持逗号分隔多文件（2026-10-23 起：all_mainboard.csv,all_chinext.csv）"""
     if pool_arg:
@@ -366,6 +447,12 @@ def main():
                     help="恢复「新信号窗口」过滤（2026-10-23 起日/周/月线默认全部取消窗口）")
     ap.add_argument("--no-window", action="store_true",
                     help="（保留兼容，已默认生效）取消「新信号窗口」过滤")
+    ap.add_argument("--fc-top", type=int, default=0,
+                    help="反抽观察区最多列出只数（①未达1倍 / ②价柱未站稳）；0=关闭（默认）")
+    ap.add_argument("--fc-mode", default="high", choices=["high", "close"],
+                    help="「价柱顶」口径：high=最高价(默认) / close=收盘价")
+    ap.add_argument("--fc-jc-max", type=int, default=25,
+                    help="只统计金叉后 N 根以内的反抽（默认25根）")
     ap.add_argument("--push", action="store_true")
     a = ap.parse_args()
     tf = a.tf
@@ -431,6 +518,7 @@ def main():
                  "angle", "sub", "dif_now", "dea_now", "jc_gap", "jc_date", "dif_above", "gc_up",
                  "big_yang", "by_date", "by_gain", "gap", "last_close", "last_date")
     added, removed, kept, watch = [], [], [], []
+    fc_rows = []          # 2026-11-29：反抽观察（①未达1倍 / ②价柱未站稳）
     upgraded = []          # v8.2：改2 结束的第二种方式——金叉+MACD 转正（转强标注）
 
     def _mv(cur, st, code, name, reason):
@@ -448,6 +536,17 @@ def main():
         st = eval_state(rows, big_yang_pct=(a.big_yang_pct / 100.0 if req_bigyang else 0.0),
                         min_bars=MIN_BARS[tf], bigyang_lookback=bylb,
                         bl_min_scb=BLMIN, bl_lookback=BLLOOK, line_tol=a.line_tol)
+        # 2026-11-29：反抽细分（独立判定，不影响入池/移除）
+        if a.fc_top > 0 and rows:
+            _fc = classify_fanchou(rows, level_mode=a.fc_mode, min_bars=MIN_BARS[tf])
+            _fresh = True
+            try:
+                _fresh = (datetime.now() - datetime.strptime(_fc["last_date"], "%Y-%m-%d")).days <= 15
+            except Exception:
+                pass
+            if (_fc and _fc["type"] and _fresh and _fc["jc_gap"] <= max(1, a.fc_jc_max)
+                    and _fc["last_close"] < a.max_price):
+                fc_rows.append({**_fc, "code": code, "name": name})
         cur = tracked.get(code)
         # 数据时效（>15天视为停牌/退市）
         if st:
@@ -689,6 +788,10 @@ def main():
             L.append("")
             tbl(other, with_reason=with_reason, with_first=with_first, reason_label=reason_label)
 
+    if fc_rows:
+        fc_rows.sort(key=lambda x: (0 if x["type"] == "②" else 1, -x["ratio"], x["jc_gap"]))
+        fc_rows = fc_rows[:max(1, a.fc_top)]
+
     _all = added + kept + watch        # 全表口径（新增 + 在池 + 存量观察；移除的不计）
     _a1 = sum(1 for s in _all if _sub(s) == "改1")
     _u2 = sum(1 for s in _all if _sub(s) == "改2·水上")
@@ -754,6 +857,30 @@ def main():
                  f"仅因**超出新信号窗口**未入池——不作为新信号、不计胜率，仅作形态跟踪（限「距突破≤{wmax}根」）。")
         L.append("")
         tbl_group(sorted(watch, key=lambda x: x["gap"]), with_reason=True, reason_label="未入池原因")
+    if fc_rows:
+        L.append(f"## ↩️ 反抽观察（{len(fc_rows)}）")
+        L.append("")
+        L.append("> **反抽①** = 金叉后 MACD 始终没突破「1 倍反转数值」（量能不到位）；"
+                 "**反抽②** = 突破 1 倍后，以突破那根 K 线的价柱顶画水平线，死叉前没有阳线收盘站稳该线（价格不到位）。"
+                 "两类都是**反弹失败**形态 → 仅观察，不入池、不计胜率。"
+                 f"（金叉后≤{a.fc_jc_max}根 · 价柱顶={('最高价' if a.fc_mode=='high' else '收盘价')} · 现价<{a.max_price:g}元）")
+        L.append("")
+        for _tag, _lab in (("②", "反抽② · 突破1倍但价柱未站稳（假突破）"),
+                           ("①", "反抽① · 金叉后未突破1倍反转数值（量能不足）")):
+            _grp = [s for s in fc_rows if s["type"] == _tag]
+            if not _grp:
+                continue
+            L.append(f"### {_lab} · {len(_grp)} 只")
+            L.append("")
+            L.append("| 代码 | 名称 | 金叉日 | 距金叉 | 1倍反转数值 | 金叉后MACD最高 | 达成率 | 突破日 / 价柱线 | 阳线站稳 | 最新价 | 段状态 |")
+            L.append("|---|---|---|--:|--:|--:|--:|---|:--:|--:|---|")
+            for x in _grp:
+                _lv = (f"{x['level_date'][5:]} / {x['level']:.2f}" if x.get("level") else "—")
+                L.append(f"| {x['code']} | {x['name']} | {x['jc_date']} | {x['jc_gap']} | {x['bl_ref']:.2f} | "
+                         f"{x['seg_hi']:.2f} | {x['ratio']*100:.0f}% | {_lv} | "
+                         f"{('✅ ' + x['stand_date'][5:]) if x.get('stand') else '❌'} | {x['last_close']} | "
+                         f"{'已死叉' if x['died'] else '金叉中'} |")
+            L.append("")
     L.append("---")
     L.append("> ⚠️ 量化规律统计，不构成投资建议。改1 跌破突破2倍值、改2 跌破1倍反转数值即出池。")
 
@@ -779,6 +906,10 @@ def main():
             P.append(f"- 🧭 角度：改1 **{_a1}** ｜ 改2·水上 **{_u2}** ｜ 改2·水下 **{_d2}**（新增+在池+观察）")
             if watch:
                 P.append(f"- 📎 存量结构观察：**{len(watch)}** 只（超窗口/超价，未入池）")
+            if fc_rows:
+                _f1 = sum(1 for x in fc_rows if x["type"] == "①")
+                _f2 = sum(1 for x in fc_rows if x["type"] == "②")
+                P.append(f"- ↩️ 反抽观察：**{len(fc_rows)}** 只（①未达1倍 {_f1} ｜ ②价柱未站稳 {_f2}）")
             if _gc_rows:
                 if _hot:
                     P += ["", f"### 🔥🔥 重点：改2·水上 转正（{len(_hot)}）"]
