@@ -1,12 +1,12 @@
-# 🔍 体系自检元审计 · 2026-11-27
+# 🔍 体系自检元审计 · 2026-11-30
 
-> 扫描 26 个 workflow ｜ 风险项 **94** ｜ 🔴高危 **0** ｜ 🟢受控捕获 **50**（已有告警通道，不计入风险项）
+> 扫描 26 个 workflow ｜ 风险项 **95** ｜ 🔴高危 **0** ｜ 🟢受控捕获 **50**（已有告警通道，不计入风险项）
 
 > 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。
 > 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）
 > / `kb_health_check`（KB 反查）+ 各 workflow 产物契约自检四道**事后**校验兜底。
 
-## 🟡中危·吞错误（80）
+## 🟡中危·吞错误（81）
 
 - artifact_audit.yml :: 提交审计报告 (L84) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true
 - beast_pool.yml :: 准备候选池 (L71) — 命中 2>/dev/null（屏蔽 stderr）, || true
@@ -50,6 +50,7 @@
 - quant_report.yml :: env 对照三系统温度（观察期） (L647) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_report.yml :: 资金四态胜率（抢筹/进场/控盘/观望） (L661) — 命中 continue-on-error: true, || echo（吞错误）, || true
 - quant_report.yml :: 反转数值周线信号上传推送 (L719) — 命中 continue-on-error: true, || true
+- quant_report.yml :: 涨停复盘上传 (L745) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: 生成沪深主板清单（失败回退缓存 all_mainboard.csv，不阻断） (L78) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: IMA 凭证早期预检（失效立即微信告警，不阻断扫描） (L86) — 命中 continue-on-error: true, || true
 - quant_scan.yml :: 全量量化扫描（盘后量化） (L147) — 命中 || echo（吞错误）
@@ -129,9 +130,9 @@
 - quant_report.yml :: 盘后数据健康审计（产物可信度） (L494) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_report.yml :: 提交报告产物到仓库（供盘前报告引用） (L534) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_report.yml :: 股池入池快照（OOS 数据维护） (L682) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 体系自检 — 健康评分 / 市场状态 / 异常检测 (L794) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 推送自检报告到微信 (L812) — 命中 continue-on-error: true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L837) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 体系自检 — 健康评分 / 市场状态 / 异常检测 (L812) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 推送自检报告到微信 (L830) — 命中 continue-on-error: true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L855) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 板块成分映射（东财·runner 可达） (L126) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 热点情绪扫描（hot_emotion 连板梯队+情绪温度） (L169) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 上传三系统原始数据（鱼身/双弦/猛兽，盘前引用数据源） (L357) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
@@ -139,8 +140,8 @@
 - quant_scan.yml :: 扫描产物可信度审计 (L423) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 环境唯一化引擎（env 温度 → 仓位总闸） (L439) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 提交扫描产物到仓库（供盘前引用/报告workflow读取） (L467) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L524) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L551) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L525) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L552) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - reversal_rescan.yml :: 产物校验 (L61) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
 - selfcheck_daily.yml :: 异常告警到微信 (L168) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
@@ -184,7 +185,7 @@
 | probe_em.yml | 5 | — | — |
 | probe_kpl.yml | 0 | — | — |
 | probe_search.yml | 0 | — | — |
-| quant_report.yml | 20 | — | 11 |
+| quant_report.yml | 21 | — | 11 |
 | quant_scan.yml | 17 | — | 10 |
 | reversal_rescan.yml | 2 | — | 2 |
 | selfcheck_daily.yml | 9 | — | 2 |
