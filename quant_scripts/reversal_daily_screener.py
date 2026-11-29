@@ -221,7 +221,7 @@ def fetch_batch(codes, period="day", limit=250):
 
 
 def eval_state(rows, lookback_tp=120, big_yang_pct=BIG_YANG_PCT, min_bars=80, bigyang_lookback=0,
-               bl_min_scb=3, bl_lookback=0, line_tol=0.0005):
+               bl_min_scb=3, bl_lookback=0, line_tol=0.0005, entry_mode="rev"):
     """对一只股票评估当前状态: 是否'突破2倍后回调不破1倍'，且突破段含中大阳线
     返回 dict(tp_date,tp_val,red_high,pullback,line,valid,big_yang,by_date,by_gain,gap,last_date,last_close) 或 None"""
     if len(rows) < min_bars:
@@ -281,6 +281,29 @@ def eval_state(rows, lookback_tp=120, big_yang_pct=BIG_YANG_PCT, min_bars=80, bi
             if g >= big_yang_pct and g > by_gain:
                 by_idx, by_gain = j, g
     big_yang = by_idx is not None
+    # ── 2026-11-30 用户口径：反转 = 突破二倍 + 死叉前有阳线收盘站上「首次突破二倍那根」的价柱顶 ──
+    #    改1 入池改以此为准（--entry rev，默认）；--entry old 回退「突破+MACD上升」
+    _lv2 = 2 * K * bl
+    _t2 = None
+    for k in range((lj if lj is not None else 0) + 1, i + 1):
+        if macd[k] >= _lv2:
+            _t2 = k
+            break
+    _seg_end = i
+    if ls is not None and lj is not None and ls > lj:
+        _seg_end = min(i, ls)          # 已死叉 → 只统计到死叉前
+    _rev_lvl, _rev_stand = None, False
+    if _t2 is not None and _t2 < i:
+        _rev_lvl = rows[_t2][3]        # 价柱顶（最高价）
+        for k in range(_t2 + 1, _seg_end + 1):
+            if rows[k][2] > rows[k][1] and rows[k][2] > _rev_lvl:
+                _rev_stand = True
+                break
+    is_rev = (_t2 is not None) and _rev_stand
+    # 入池时仍须站在突破二倍值之上（否则与「存续」条件矛盾，入池次日即被移出）
+    _star_rev = is_rev and macd[i] > 0 and macd[i] > _lv2
+    _star_old = macd[i] > 0 and macd[i] > 2 * K * bl and macd[i] > macd[i - 1]
+
     return {"tp_date": rows[tp_bar][0], "tp_val": round(2 * K * bl, 2),
             "red_high": round(red_high, 2), "pullback": round(deep, 2),
             "line": round(line, 2), "m_low": round(m_low, 2),
@@ -294,7 +317,11 @@ def eval_state(rows, lookback_tp=120, big_yang_pct=BIG_YANG_PCT, min_bars=80, bi
             #   改1 入池（star）需 ★：AA 且 MACD>REF(MACD,1)
             "valid": ((macd[i] > 0 and macd[i] > 2 * K * bl) if m_low > 0
                       else (deep <= line * (1 + max(0.0, line_tol)))),
-            "star": ((macd[i] > 0 and macd[i] > 2 * K * bl and macd[i] > macd[i - 1]) if m_low > 0 else None),
+            "star": ((_star_rev if entry_mode == "rev" else _star_old) if m_low > 0 else None),
+            "rev": bool(is_rev), "rev_stand": bool(_rev_stand),
+            "rev_date": (rows[_t2][0] if _t2 is not None else ""),
+            "rev_lvl": (round(_rev_lvl, 2) if _rev_lvl is not None else None),
+            "rev_l2": round(_lv2, 2),
             "macd_now": round(macd[i], 2),
             # 2026-10-29 v7.8：改2 再按「DIF/DEA 是否在水上」细分（最新 K 线口径，仅分类不改判定）
             "dif_now": round(dif[i], 2), "dea_now": round(dea[i], 2),
@@ -459,6 +486,8 @@ def main():
                     help="「价柱顶」口径：high=最高价(默认) / close=收盘价")
     ap.add_argument("--fc-jc-max", type=int, default=25,
                     help="只统计金叉后 N 根以内的反抽（默认25根）")
+    ap.add_argument("--entry", default="rev", choices=["rev", "old"],
+                    help="改1 入池条件：rev=反转（突破二倍+阳线站稳价柱顶，默认）/ old=原口径（突破+MACD上升）")
     ap.add_argument("--push", action="store_true")
     a = ap.parse_args()
     tf = a.tf
@@ -541,7 +570,8 @@ def main():
             continue
         st = eval_state(rows, big_yang_pct=(a.big_yang_pct / 100.0 if req_bigyang else 0.0),
                         min_bars=MIN_BARS[tf], bigyang_lookback=bylb,
-                        bl_min_scb=BLMIN, bl_lookback=BLLOOK, line_tol=a.line_tol)
+                        bl_min_scb=BLMIN, bl_lookback=BLLOOK, line_tol=a.line_tol,
+                        entry_mode=a.entry)
         # 2026-11-29：反抽细分（独立判定，不影响入池/移除）
         if a.fc_top > 0 and rows:
             _fc = classify_fanchou(rows, level_mode=a.fc_mode, min_bars=MIN_BARS[tf])
@@ -708,6 +738,11 @@ def main():
            f"**本期：新增 {len(added)} ｜ 在池 {len(kept)} ｜ 移除 {len(removed)} ｜ 池内合计 {len(tracked)}**")
           + (f" ｜ 🚀改2转强 {len(upgraded)}" if upgraded else "")),
          f"> 📊 入池后历史胜率：{perf_line} ｜ 出池结算（跌破等）：{_agg(10, True)[0]} / 均值 {_agg(10, True)[1]}（n={_agg(10, True)[2]}）", ""]
+
+    if a.entry == "rev":
+        L.append("> 🔄 **改1 入池口径 = 反转**：突破2倍反转数值 + 死叉前有阳线收盘站上「首次突破二倍那根 K 线的价柱顶」，"
+                 "且入池当日仍站在突破2倍值上方。比原口径（突破 + MACD 上升）晚 1~3 根，专门过滤「MACD 冲高、价格没跟上」的假突破。")
+        L.append("")
 
     def tbl(rows, with_reason=False, with_first=False, reason_label="移除原因", with_angle=True):
         if not rows:
