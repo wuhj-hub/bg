@@ -17,12 +17,14 @@
      涨幅 ≥ --big-yang-pct（默认5%）的阳线（涨停板自然满足）；
      2026-10-18 起三周期（日/周/月）均要求该条件
 
-  【v8.10·2026-11-29｜反抽细分（用户口径，独立观察区，不影响入池/移除）】
+  【v8.10·2026-11-29｜反弹·反转分类（用户口径，独立观察区，不影响入池/移除）】
      以「最近一次金叉」为起点，以「金叉前最后一个死叉段的最深绿柱」为 1 倍反转数值 BL_REF：
-       反抽① = 金叉后 MACD 最高值 < BL_REF          （量能始终没到 1 倍，反弹力度不足）
-       反抽② = 突破 BL_REF 后，以首次突破那根 K 线的「价柱顶」画水平线，
-               死叉之前（未死叉则至最新一根）没有「阳线且收盘站上该线」（价格没跟上，假突破）
-     两者都是「反弹失败」形态，只做观察区展示：不进池、不计胜率。
+       一倍反转数值 = 0.618×BL_REF ｜ 二倍反转数值 = 2×0.618×BL_REF（= 原「突破2倍」门槛）
+       反弹① = 金叉后 MACD 最高 ≥ 一倍，但 < 二倍            （力道不够）
+       反弹② = MACD 突破二倍后，以「首次突破二倍那根 K 线」的价柱顶画水平线，
+               死叉之前（未死叉则至最新一根）没有「阳线且收盘站上该线」→ 价格没跟上
+       反  转 = MACD 突破二倍，且死叉之前有阳线收盘站上该水平线 → 量价双确认
+     未达一倍（type=0）不列。仅做观察区展示：不进池、不计胜率。
      开关：--fc-top N（默认0=关闭）｜--fc-mode high|close（价柱顶口径，默认 high=最高价）｜--fc-jc-max
 
 跟踪轮动（v2 新增）：
@@ -356,29 +358,33 @@ def classify_fanchou(rows, level_mode="high", tol=0.002, min_bars=80):
     if seg_end <= jc:
         return None
     seg_hi = max(macd[jc:seg_end + 1])
-    ratio = seg_hi / bl_ref
-    out = dict(type="①", bl_ref=round(bl_ref, 2), seg_hi=round(seg_hi, 2),
-               ratio=round(ratio, 3), level=None, level_date="", stand=False, stand_date="",
+    lv1, lv2 = K * bl_ref, 2 * K * bl_ref          # 一倍 / 二倍 反转数值
+    ratio = seg_hi / lv2 if lv2 > 0 else 0.0       # 达成率（相对二倍）
+    out = dict(type="0", bl_ref=round(bl_ref, 2), lv1=round(lv1, 2), lv2=round(lv2, 2),
+               seg_hi=round(seg_hi, 2), ratio=round(ratio, 3),
+               level=None, level_date="", stand=False, stand_date="",
                jc_date=rows[jc][0], jc_gap=i - jc, died=died,
-               last_close=round(closes[-1], 2), last_date=rows[-1][0])
-    if ratio >= 1.0:
-        t1 = None
+               last_close=round(closes[-1], 2), last_date=rows[-1][0], pending=False)
+    if seg_hi >= lv1:
+        out["type"] = "①"                          # 反弹①：过一倍、未过二倍
+    if seg_hi >= lv2:
+        t2 = None
         for k in range(jc + 1, seg_end + 1):
-            if macd[k] >= bl_ref:
-                t1 = k
+            if macd[k] >= lv2:
+                t2 = k
                 break
-        if t1 is not None:
-            lvl = rows[t1][3] if level_mode == "high" else rows[t1][2]
+        if t2 is not None:
+            lvl = rows[t2][3] if level_mode == "high" else rows[t2][2]
             out["level"] = round(lvl, 2)
-            out["level_date"] = rows[t1][0]
-            for k in range(t1 + 1, seg_end + 1):
+            out["level_date"] = rows[t2][0]
+            for k in range(t2 + 1, seg_end + 1):
                 if rows[k][2] > rows[k][1] and rows[k][2] > lvl * (1 + tol):
                     out["stand"] = True
                     out["stand_date"] = rows[k][0]
                     break
-            out["pending"] = (t1 >= seg_end)     # 突破即段末 → 还没机会站稳，不判反抽②
+            out["pending"] = (t2 >= seg_end)     # 突破即段末 → 还没机会站稳，不判反弹②
+            # "" = 反转（价柱站稳）｜"②" = 反弹②（到二倍但价柱未站稳）
             out["type"] = "" if (out["stand"] or out["pending"]) else "②"
-    out.setdefault("pending", False)
     return out
 
 
@@ -448,7 +454,7 @@ def main():
     ap.add_argument("--no-window", action="store_true",
                     help="（保留兼容，已默认生效）取消「新信号窗口」过滤")
     ap.add_argument("--fc-top", type=int, default=0,
-                    help="反抽观察区最多列出只数（①未达1倍 / ②价柱未站稳）；0=关闭（默认）")
+                    help="反转/反弹分类区最多列出只数（反转 / 反弹② / 反弹①）；0=关闭（默认）")
     ap.add_argument("--fc-mode", default="high", choices=["high", "close"],
                     help="「价柱顶」口径：high=最高价(默认) / close=收盘价")
     ap.add_argument("--fc-jc-max", type=int, default=25,
@@ -518,7 +524,7 @@ def main():
                  "angle", "sub", "dif_now", "dea_now", "jc_gap", "jc_date", "dif_above", "gc_up",
                  "big_yang", "by_date", "by_gain", "gap", "last_close", "last_date")
     added, removed, kept, watch = [], [], [], []
-    fc_rows = []          # 2026-11-29：反抽观察（①未达1倍 / ②价柱未站稳）
+    fc_rows = []          # 2026-11-29：反转/反弹分类（反转 / 反弹② 到二倍未站稳 / 反弹① 仅一倍）
     upgraded = []          # v8.2：改2 结束的第二种方式——金叉+MACD 转正（转强标注）
 
     def _mv(cur, st, code, name, reason):
@@ -544,7 +550,7 @@ def main():
                 _fresh = (datetime.now() - datetime.strptime(_fc["last_date"], "%Y-%m-%d")).days <= 15
             except Exception:
                 pass
-            if (_fc and _fc["type"] and _fresh and _fc["jc_gap"] <= max(1, a.fc_jc_max)
+            if (_fc and _fc["type"] in ("", "①", "②") and _fresh and _fc["jc_gap"] <= max(1, a.fc_jc_max)
                     and _fc["last_close"] < a.max_price):
                 fc_rows.append({**_fc, "code": code, "name": name})
         cur = tracked.get(code)
@@ -789,7 +795,8 @@ def main():
             tbl(other, with_reason=with_reason, with_first=with_first, reason_label=reason_label)
 
     if fc_rows:
-        fc_rows.sort(key=lambda x: (0 if x["type"] == "②" else 1, -x["ratio"], x["jc_gap"]))
+        _pri = {"": 0, "②": 1, "①": 2}
+        fc_rows.sort(key=lambda x: (_pri.get(x["type"], 9), x["pending"], -x["ratio"], x["jc_gap"]))
         fc_rows = fc_rows[:max(1, a.fc_top)]
 
     _all = added + kept + watch        # 全表口径（新增 + 在池 + 存量观察；移除的不计）
@@ -858,25 +865,33 @@ def main():
         L.append("")
         tbl_group(sorted(watch, key=lambda x: x["gap"]), with_reason=True, reason_label="未入池原因")
     if fc_rows:
-        L.append(f"## ↩️ 反抽观察（{len(fc_rows)}）")
+        _rev = [x for x in fc_rows if x["type"] == "" and not x["pending"]]
+        _b2 = [x for x in fc_rows if x["type"] == "②"]
+        _b1 = [x for x in fc_rows if x["type"] == "①"]
+        _pd = [x for x in fc_rows if x["pending"]]
+        L.append(f"## 🔄 反转 / 反弹 分类（{len(fc_rows)}）")
         L.append("")
-        L.append("> **反抽①** = 金叉后 MACD 始终没突破「1 倍反转数值」（量能不到位）；"
-                 "**反抽②** = 突破 1 倍后，以突破那根 K 线的价柱顶画水平线，死叉前没有阳线收盘站稳该线（价格不到位）。"
-                 "两类都是**反弹失败**形态 → 仅观察，不入池、不计胜率。"
-                 f"（金叉后≤{a.fc_jc_max}根 · 价柱顶={('最高价' if a.fc_mode=='high' else '收盘价')} · 现价<{a.max_price:g}元）")
+        L.append("> **一倍反转数值** = 0.618×BL_REF　**二倍反转数值** = 2×0.618×BL_REF（即原「突破2倍」门槛）")
+        L.append("> ")
+        L.append("> 🔄 **反转** = 突破二倍 + 死叉前有**阳线收盘站上**「首次突破二倍那根 K 线的价柱顶」（量价双确认）")
+        L.append("> ↪️ **反弹②** = 突破二倍，但死叉前**没有**阳线站稳该水平线（价柱没跟上，假突破）")
+        L.append("> ↪️ **反弹①** = 只突破一倍、没到二倍（力度不够）")
+        L.append("> ")
+        L.append(f"> 仅观察，不入池、不计胜率。（金叉后≤{a.fc_jc_max}根 · 价柱顶={('最高价' if a.fc_mode=='high' else '收盘价')} · 现价<{a.max_price:g}元）")
         L.append("")
-        for _tag, _lab in (("②", "反抽② · 突破1倍但价柱未站稳（假突破）"),
-                           ("①", "反抽① · 金叉后未突破1倍反转数值（量能不足）")):
-            _grp = [s for s in fc_rows if s["type"] == _tag]
+        for _grp, _lab in ((_rev, "🔄 反转 · 突破二倍且阳线站稳价柱线"),
+                           (_b2, "↪️ 反弹② · 突破二倍但价柱未站稳"),
+                           (_b1, "↪️ 反弹① · 仅突破一倍、未到二倍"),
+                           (_pd, "⏳ 待确认 · 刚突破二倍，尚无站稳机会")):
             if not _grp:
                 continue
             L.append(f"### {_lab} · {len(_grp)} 只")
             L.append("")
-            L.append("| 代码 | 名称 | 金叉日 | 距金叉 | 1倍反转数值 | 金叉后MACD最高 | 达成率 | 突破日 / 价柱线 | 阳线站稳 | 最新价 | 段状态 |")
+            L.append("| 代码 | 名称 | 金叉日 | 距金叉 | 二倍反转数值 | 金叉后MACD最高 | 达成率 | 突破二倍日 / 价柱线 | 阳线站稳 | 最新价 | 段状态 |")
             L.append("|---|---|---|--:|--:|--:|--:|---|:--:|--:|---|")
             for x in _grp:
                 _lv = (f"{x['level_date'][5:]} / {x['level']:.2f}" if x.get("level") else "—")
-                L.append(f"| {x['code']} | {x['name']} | {x['jc_date']} | {x['jc_gap']} | {x['bl_ref']:.2f} | "
+                L.append(f"| {x['code']} | {x['name']} | {x['jc_date']} | {x['jc_gap']} | {x['lv2']:.2f} | "
                          f"{x['seg_hi']:.2f} | {x['ratio']*100:.0f}% | {_lv} | "
                          f"{('✅ ' + x['stand_date'][5:]) if x.get('stand') else '❌'} | {x['last_close']} | "
                          f"{'已死叉' if x['died'] else '金叉中'} |")
@@ -909,7 +924,7 @@ def main():
             if fc_rows:
                 _f1 = sum(1 for x in fc_rows if x["type"] == "①")
                 _f2 = sum(1 for x in fc_rows if x["type"] == "②")
-                P.append(f"- ↩️ 反抽观察：**{len(fc_rows)}** 只（①未达1倍 {_f1} ｜ ②价柱未站稳 {_f2}）")
+                P.append(f"- 🔄 反转/反弹：**{len(fc_rows)}** 只（反转 {sum(1 for x in fc_rows if x['type']=='' and not x['pending'])} ｜ 反弹② {_f2} ｜ 反弹① {_f1}）")
             if _gc_rows:
                 if _hot:
                     P += ["", f"### 🔥🔥 重点：改2·水上 转正（{len(_hot)}）"]
