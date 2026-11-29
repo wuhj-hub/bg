@@ -1,8 +1,8 @@
 {
- "date": "2026-11-27",
+ "date": "2026-11-30",
  "workflows": 26,
  "high_risk": 0,
- "risk_total": 94,
+ "risk_total": 95,
  "info_controlled": 50,
  "issues": {
   "🟢信息·受控捕获": [
@@ -27,9 +27,9 @@
    "quant_report.yml :: 盘后数据健康审计（产物可信度） (L494) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_report.yml :: 提交报告产物到仓库（供盘前报告引用） (L534) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_report.yml :: 股池入池快照（OOS 数据维护） (L682) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "quant_report.yml :: 体系自检 — 健康评分 / 市场状态 / 异常检测 (L794) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "quant_report.yml :: 推送自检报告到微信 (L812) — 命中 continue-on-error: true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "quant_report.yml :: 🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L837) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "quant_report.yml :: 体系自检 — 健康评分 / 市场状态 / 异常检测 (L812) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "quant_report.yml :: 推送自检报告到微信 (L830) — 命中 continue-on-error: true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "quant_report.yml :: 🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L855) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_scan.yml :: 板块成分映射（东财·runner 可达） (L126) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_scan.yml :: 热点情绪扫描（hot_emotion 连板梯队+情绪温度） (L169) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_scan.yml :: 上传三系统原始数据（鱼身/双弦/猛兽，盘前引用数据源） (L357) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
@@ -37,8 +37,8 @@
    "quant_scan.yml :: 扫描产物可信度审计 (L423) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_scan.yml :: 环境唯一化引擎（env 温度 → 仓位总闸） (L439) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_scan.yml :: 提交扫描产物到仓库（供盘前引用/报告workflow读取） (L467) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L524) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L551) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L525) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L552) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "reversal_rescan.yml :: 产物校验 (L61) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
    "selfcheck_daily.yml :: 异常告警到微信 (L168) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
@@ -87,6 +87,7 @@
    "quant_report.yml :: env 对照三系统温度（观察期） (L647) — 命中 continue-on-error: true, || echo（吞错误）",
    "quant_report.yml :: 资金四态胜率（抢筹/进场/控盘/观望） (L661) — 命中 continue-on-error: true, || echo（吞错误）, || true",
    "quant_report.yml :: 反转数值周线信号上传推送 (L719) — 命中 continue-on-error: true, || true",
+   "quant_report.yml :: 涨停复盘上传 (L745) — 命中 continue-on-error: true, || echo（吞错误）",
    "quant_scan.yml :: 生成沪深主板清单（失败回退缓存 all_mainboard.csv，不阻断） (L78) — 命中 continue-on-error: true, || echo（吞错误）",
    "quant_scan.yml :: IMA 凭证早期预检（失效立即微信告警，不阻断扫描） (L86) — 命中 continue-on-error: true, || true",
    "quant_scan.yml :: 全量量化扫描（盘后量化） (L147) — 命中 || echo（吞错误）",
@@ -585,18 +586,23 @@
     "detail": "命中 continue-on-error: true, || true"
    },
    {
+    "level": "🟡中危·吞错误",
+    "step": "涨停复盘上传 (L745)",
+    "detail": "命中 continue-on-error: true, || echo（吞错误）"
+   },
+   {
     "level": "🟢信息·受控捕获",
-    "step": "体系自检 — 健康评分 / 市场状态 / 异常检测 (L794)",
+    "step": "体系自检 — 健康评分 / 市场状态 / 异常检测 (L812)",
     "detail": "命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "推送自检报告到微信 (L812)",
+    "step": "推送自检报告到微信 (L830)",
     "detail": "命中 continue-on-error: true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L837)",
+    "step": "🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L855)",
     "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    }
   ],
@@ -728,12 +734,12 @@
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "关键扫描产物检查（缺失即告警） (L524)",
+    "step": "关键扫描产物检查（缺失即告警） (L525)",
     "detail": "命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "扫描链路失败告警（job 级兜底） (L551)",
+    "step": "扫描链路失败告警（job 级兜底） (L552)",
     "detail": "命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    }
   ],
