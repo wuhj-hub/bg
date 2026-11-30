@@ -1,15 +1,6 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "writes": {
-  "panhou_lianghua.csv": [
-   "full_market_dualdim.py"
-  ],
-  "qiankun_a_latest.json": [
-   "full_market_dualdim.py"
-  ],
-  "changelog.md": [
-   "update_changelog.py"
-  ],
   "market_width_latest.json": [
    "market_width.py",
    "quant_scripts/market_regime.py"
@@ -18,12 +9,21 @@
    ".github/workflows/quant_scan.yml",
    "sector_resonance_local.py"
   ],
+  "changelog.md": [
+   "update_changelog.py"
+  ],
   "{var}_latest.json": [
    "quad_resonance.py"
   ],
   "{var}_{var}.md": [
    "quad_resonance.py",
    "quant_scripts/caige_track.py"
+  ],
+  "panhou_lianghua.csv": [
+   "full_market_dualdim.py"
+  ],
+  "qiankun_a_latest.json": [
+   "full_market_dualdim.py"
   ],
   "信号仲裁_latest.json": [
    ".github/workflows/quant_report.yml",
@@ -34,9 +34,39 @@
    "quant_scripts/trade_journal.py",
    "signal_arbiter.py"
   ],
-  "liangxue_month_join_latest.json": [
+  "pool_{var}.json": [
+   "premarket_scripts/premarket_pool.py",
+   "quant_scripts/monthly_pool.py",
+   "quant_scripts/monthly_review.py",
+   "skills_backup/双弦投资系统/scripts/monthly_pool.py",
+   "skills_backup/双弦投资系统/scripts/monthly_review.py",
+   "skills_backup/盘前市场报告/scripts/premarket_pool.py"
+  ],
+  "{var}_{var}.json": [
+   "skills_backup/强势体系/wuwei_verify.py"
+  ],
+  "{var}.json": [
+   "skills_backup/强势体系/backtest.py"
+  ],
+  "longtou_pool.txt": [
+   "quant_scripts/top_signal.py",
+   "skills_backup/盘前市场报告/scripts/longtou.py"
+  ],
+  "hot_emotion_history.json": [
    ".github/workflows/quant_scan.yml",
-   "quant_scripts/liangxue_month_join.py"
+   "quant_scripts/hot_emotion.py",
+   "skills_backup/盘前市场报告/scripts/hot_emotion.py",
+   "skills_backup/盘前市场报告/scripts/market_charts.py"
+  ],
+  "system_temp_history.json": [
+   "skills_backup/盘前市场报告/scripts/market_charts.py"
+  ],
+  "quant_results_{var}.json": [
+   "skills_backup/盘前市场报告/scripts/market_charts.py"
+  ],
+  "premarket_judgment_{var}.json": [
+   "quant_scripts/gen_judgment.py",
+   "skills_backup/盘前市场报告/scripts/gen_judgment.py"
   ],
   "data_guard_{var}.md": [
    "quant_scripts/data_guard.py",
@@ -46,63 +76,16 @@
    "quant_scripts/data_guard.py",
    "skills_backup/盘前市场报告/scripts/data_guard.py"
   ],
-  "竞价统计_{var}.md": [
-   "quant_scripts/jingjia_stats.py",
-   "quant_scripts/jingjia_track.py"
-  ],
-  "liangxue_latest.json": [
+  "hot_emotion_latest.json": [
    ".github/workflows/quant_scan.yml",
-   "quant_scripts/liangxue_screener.py"
+   "quant_scripts/hot_emotion.py",
+   "quant_scripts/sync_hot_emotion.py",
+   "skills_backup/盘前市场报告/scripts/hot_emotion.py",
+   "skills_backup/盘前市场报告/scripts/sync_hot_emotion.py"
   ],
-  "双弦观察池_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/run_shuangxian.py"
-  ],
-  "reversal_pool_{var}.json": [
-   "quant_scripts/reversal_daily_screener.py"
-  ],
-  "reversal_perf_{var}.csv": [
-   "quant_scripts/reversal_daily_screener.py"
-  ],
-  "quant_results_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/env_engine.py",
-   "quant_scripts/metrics.py"
-  ],
-  "quant_results_2.json": [
-   "quant_scripts/env_engine.py",
-   "quant_scripts/metrics.py"
-  ],
-  "premarket_judgment_.json": [
-   "quant_scripts/env_compare.py",
-   "quant_scripts/env_engine.py",
-   "quant_scripts/metrics.py"
-  ],
-  "env_latest.json": [
-   "quant_scripts/env_engine.py"
-  ],
-  "env_history.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/env_engine.py"
-  ],
-  "断档分歧_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/sector_divergence.py"
-  ],
-  "pipeline_audit.json": [
-   "quant_scripts/attrib.py"
-  ],
-  "param_contract_latest.json": [
-   "quant_scripts/attrib.py"
-  ],
-  "归因_latest.md": [
-   "quant_scripts/attrib.py"
-  ],
-  "attrib_latest.json": [
-   "quant_scripts/attrib.py"
-  ],
-  "em_concept_map.json": [
-   "quant_scripts/fetch_concepts.py"
+  "hot_emotion_{var}.md": [
+   "quant_scripts/hot_emotion.py",
+   "skills_backup/盘前市场报告/scripts/hot_emotion.py"
   ],
   "all_mainboard.csv": [
    ".github/workflows/duowei_fish.yml",
@@ -122,33 +105,51 @@
    "quant_scripts/yitong_guaili_screener.py",
    "skills_backup/板块个股入牛时点/scripts/scan_inbull.py"
   ],
-  "em_industry.json": [
-   "quant_scripts/inbull_scan.py"
-  ],
-  "sw_l1_industry.json": [
-   "quant_scripts/inbull_scan.py"
-  ],
-  "入牛时点_latest.json": [
-   ".github/workflows/inbull_scan.yml",
-   ".github/workflows/quant_report.yml",
-   "quant_scripts/inbull_scan.py"
-  ],
-  "拥挤度监控_{var}.md": [
-   "quant_scripts/crowding_watch.py"
-  ],
-  "拥挤度监控_{var}.json": [
-   "quant_scripts/crowding_watch.py"
-  ],
-  "monthly_macd_latest.json": [
+  "mode_aggregate_latest.json": [
    ".github/workflows/quant_scan.yml",
-   "quant_scripts/monthly_macd_monitor.py"
+   "quant_scripts/beast_screener.py",
+   "skills_backup/猛兽体系/scripts/beast_screener.py"
   ],
-  "yearline_breadth_latest.json": [
+  "{var}_{var}.csv": [
+   "docs/backtests_archive/backtest_2b_mainboard_m30.py",
+   "docs/backtests_archive/backtest_2b_strategy.py",
+   "docs/backtests_archive/backtest_30m_divergence_opt.py",
+   "docs/backtests_archive/backtest_reversal_2b.py",
+   "docs/backtests_archive/backtest_reversal_2b_combo.py",
+   "docs/backtests_archive/backtest_reversal_combo.py",
+   "docs/backtests_archive/backtest_reversal_divergence.py",
+   "docs/backtests_archive/backtest_reversal_funnel.py",
+   "docs/backtests_archive/backtest_reversal_levels.py",
+   "quant_scripts/backtest_reversal_combo.py",
+   "quant_scripts/backtest_reversal_levels.py"
+  ],
+  "caige_track.json": [
+   "quant_scripts/caige_track.py"
+  ],
+  "_latest.md": [
+   "quant_scripts/param_contract_audit.py"
+  ],
+  "_latest.json": [
+   "quant_scripts/param_contract_audit.py"
+  ],
+  "wangzhe_breakout_pool.json": [
+   "quant_scripts/wangzhe_breakout.py"
+  ],
+  "wangzhe_breakout_latest.json": [
+   "quant_scripts/wangzhe_breakout.py"
+  ],
+  "王者突破_{var}.md": [
+   "quant_scripts/wangzhe_breakout.py"
+  ],
+  "入牛阈值漂移_latest.json": [
+   "quant_scripts/inbull_threshold_monitor.py"
+  ],
+  "入牛阈值漂移_{var}.md": [
+   "quant_scripts/inbull_threshold_monitor.py"
+  ],
+  "liangxue_minute_check_latest.json": [
    ".github/workflows/quant_scan.yml",
-   "quant_scripts/yearline_breadth.py"
-  ],
-  "yearline_breadth_history.json": [
-   "quant_scripts/yearline_breadth.py"
+   "quant_scripts/liangxue_minute_check.py"
   ],
   "jingjia_auction.csv": [
    "quant_scripts/jingjia_track.py"
@@ -159,25 +160,136 @@
   "竞价快报_{var}.md": [
    "quant_scripts/jingjia_track.py"
   ],
-  "premarket_judgment_{var}.json": [
-   "quant_scripts/gen_judgment.py",
-   "skills_backup/盘前市场报告/scripts/gen_judgment.py"
+  "竞价统计_{var}.md": [
+   "quant_scripts/jingjia_stats.py",
+   "quant_scripts/jingjia_track.py"
+  ],
+  "reversal_pool_{var}.json": [
+   "quant_scripts/reversal_daily_screener.py"
+  ],
+  "reversal_perf_{var}.csv": [
+   "quant_scripts/reversal_daily_screener.py"
+  ],
+  "衔接_{var}.md": [
+   "quant_scripts/month_screen.py",
+   "quant_scripts/month_screen_period.py"
+  ],
+  "month_screen_latest.json": [
+   "quant_scripts/month_screen.py"
+  ],
+  "xihu_turns_latest.json": [
+   "quant_scripts/xihu_turns_check.py"
+  ],
+  "em_concept_map.json": [
+   "quant_scripts/fetch_concepts.py"
+  ],
+  "premarket_judgment_latest.json": [
+   "quant_scripts/gen_premarket_report.py"
+  ],
+  "yearline_breadth_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/yearline_breadth.py"
+  ],
+  "yearline_breadth_history.json": [
+   "quant_scripts/yearline_breadth.py"
+  ],
+  "yao_pool.txt": [
+   "quant_scripts/yao_gu_pool.py"
+  ],
+  "monthly_macd_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/monthly_macd_monitor.py"
+  ],
+  "乖离低买_latest.json": [
+   ".github/workflows/quant_report.yml",
+   "quant_scripts/yitong_guaili_screener.py"
+  ],
+  "组合风控_latest.json": [
+   ".github/workflows/quant_report.yml",
+   "quant_scripts/portfolio_risk.py"
+  ],
+  "权重提案_{var}.json": [
+   "quant_scripts/learn_weights.py"
+  ],
+  "premarket_judgment_.json": [
+   "quant_scripts/env_compare.py",
+   "quant_scripts/env_engine.py",
+   "quant_scripts/metrics.py"
+  ],
+  "env_对照_latest.md": [
+   "quant_scripts/env_compare.py"
+  ],
+  "yitong_pool.txt": [
+   "quant_scripts/yitong_screener.py"
+  ],
+  "pipeline_audit.json": [
+   "quant_scripts/attrib.py"
+  ],
+  "param_contract_latest.json": [
+   "quant_scripts/attrib.py"
+  ],
+  "归因_latest.md": [
+   "quant_scripts/attrib.py"
+  ],
+  "attrib_latest.json": [
+   "quant_scripts/attrib.py"
+  ],
+  "拥挤度监控_{var}.md": [
+   "quant_scripts/crowding_watch.py"
+  ],
+  "拥挤度监控_{var}.json": [
+   "quant_scripts/crowding_watch.py"
+  ],
+  "ai_chokepoint_watch_{var}.json": [
+   "quant_scripts/ai_chokepoint_guard.py"
+  ],
+  "kb_health_{var}.md": [
+   "quant_scripts/kb_health_check.py"
+  ],
+  "kb_health_latest.md": [
+   "quant_scripts/kb_health_check.py"
+  ],
+  "kb_health_latest.json": [
+   "quant_scripts/kb_health_check.py"
+  ],
+  "liangxue_month_join_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/liangxue_month_join.py"
+  ],
+  "quant_results_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/env_engine.py",
+   "quant_scripts/metrics.py"
+  ],
+  "quant_results_2.json": [
+   "quant_scripts/env_engine.py",
+   "quant_scripts/metrics.py"
+  ],
+  "xihu_breadth_history.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/xihu_breadth.py"
+  ],
+  "xihu_breadth_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/xihu_breadth.py"
   ],
   "123_2b_latest.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/scan_123_2b.py"
   ],
-  "pool_{var}.json": [
-   "premarket_scripts/premarket_pool.py",
-   "quant_scripts/monthly_pool.py",
-   "quant_scripts/monthly_review.py",
-   "skills_backup/双弦投资系统/scripts/monthly_pool.py",
-   "skills_backup/双弦投资系统/scripts/monthly_review.py",
-   "skills_backup/盘前市场报告/scripts/premarket_pool.py"
+  "ww_period_{var}_full.csv": [
+   "quant_scripts/wuwei_scan_month.py",
+   "quant_scripts/wuwei_v21_filter.py"
   ],
-  "执行纪律_latest.json": [
-   ".github/workflows/quant_report.yml",
-   "quant_scripts/trade_journal.py"
+  "ww_period_{var}_v21.csv": [
+   "quant_scripts/wuwei_v21_filter.py"
+  ],
+  "ww_period_{var}_v21.md": [
+   "quant_scripts/wuwei_v21_filter.py"
+  ],
+  "情绪预判_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/emotion_forecast.py"
   ],
   "sector_component_em.json": [
    ".github/workflows/probe_em.yml",
@@ -198,86 +310,24 @@
    ".github/workflows/quant_scan.yml",
    "quant_scripts/limitup_concept_rank.py"
   ],
-  "hot_emotion_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/hot_emotion.py",
-   "quant_scripts/sync_hot_emotion.py",
-   "skills_backup/盘前市场报告/scripts/hot_emotion.py",
-   "skills_backup/盘前市场报告/scripts/sync_hot_emotion.py"
-  ],
-  "rsv_strength_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/rsv_strength.py"
-  ],
-  "权重提案_{var}.json": [
-   "quant_scripts/learn_weights.py"
-  ],
-  "{var}_{var}.csv": [
-   "docs/backtests_archive/backtest_2b_mainboard_m30.py",
-   "docs/backtests_archive/backtest_2b_strategy.py",
-   "docs/backtests_archive/backtest_30m_divergence_opt.py",
-   "docs/backtests_archive/backtest_reversal_2b.py",
-   "docs/backtests_archive/backtest_reversal_2b_combo.py",
-   "docs/backtests_archive/backtest_reversal_combo.py",
-   "docs/backtests_archive/backtest_reversal_divergence.py",
-   "docs/backtests_archive/backtest_reversal_funnel.py",
-   "docs/backtests_archive/backtest_reversal_levels.py",
-   "quant_scripts/backtest_reversal_combo.py",
-   "quant_scripts/backtest_reversal_levels.py"
-  ],
-  "caige_track.json": [
-   "quant_scripts/caige_track.py"
-  ],
-  "乖离低买_latest.json": [
-   ".github/workflows/quant_report.yml",
-   "quant_scripts/yitong_guaili_screener.py"
-  ],
-  "kline_{var}_{var}_{var}.json": [
-   "quant_scripts/fetch.py"
-  ],
-  "xihu_turns_latest.json": [
-   "quant_scripts/xihu_turns_check.py"
-  ],
-  "liangxue_minute_check_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/liangxue_minute_check.py"
-  ],
-  "衔接_{var}.md": [
-   "quant_scripts/month_screen.py",
-   "quant_scripts/month_screen_period.py"
-  ],
-  "month_screen_latest.json": [
-   "quant_scripts/month_screen.py"
-  ],
-  "yitong_pool.txt": [
-   "quant_scripts/yitong_screener.py"
+  "pool_entries.csv": [
+   "quant_scripts/perf_schema.py"
   ],
   "wangzhe_signals.csv": [
    "quant_scripts/perf_schema.py",
    "quant_scripts/wangzhe_funnel.py",
    "quant_scripts/wangzhe_track.py"
   ],
-  "wangzhe_stats.json": [
-   "quant_scripts/wangzhe_track.py"
+  "board_top_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/top_signal.py"
   ],
-  "入牛阈值漂移_latest.json": [
-   "quant_scripts/inbull_threshold_monitor.py"
+  "top_signal_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/top_signal.py"
   ],
-  "入牛阈值漂移_{var}.md": [
-   "quant_scripts/inbull_threshold_monitor.py"
-  ],
-  "env_对照_latest.md": [
-   "quant_scripts/env_compare.py"
-  ],
-  "ww_period_{var}_full.csv": [
-   "quant_scripts/wuwei_scan_month.py",
-   "quant_scripts/wuwei_v21_filter.py"
-  ],
-  "ww_period_{var}_v21.csv": [
-   "quant_scripts/wuwei_v21_filter.py"
-  ],
-  "ww_period_{var}_v21.md": [
-   "quant_scripts/wuwei_v21_filter.py"
+  "kline_{var}_{var}_{var}.json": [
+   "quant_scripts/fetch.py"
   ],
   "market_regime_latest.json": [
    "quant_scripts/market_regime.py"
@@ -288,102 +338,49 @@
   "market_regime_latest.md": [
    "quant_scripts/market_regime.py"
   ],
-  "ai_chokepoint_watch_{var}.json": [
-   "quant_scripts/ai_chokepoint_guard.py"
+  "wangzhe_stats.json": [
+   "quant_scripts/wangzhe_track.py"
   ],
-  "wangzhe_breakout_pool.json": [
-   "quant_scripts/wangzhe_breakout.py"
-  ],
-  "wangzhe_breakout_latest.json": [
-   "quant_scripts/wangzhe_breakout.py"
-  ],
-  "王者突破_{var}.md": [
-   "quant_scripts/wangzhe_breakout.py"
-  ],
-  "组合风控_latest.json": [
+  "执行纪律_latest.json": [
    ".github/workflows/quant_report.yml",
-   "quant_scripts/portfolio_risk.py"
+   "quant_scripts/trade_journal.py"
   ],
-  "kb_health_{var}.md": [
-   "quant_scripts/kb_health_check.py"
+  "rsv_strength_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/rsv_strength.py"
   ],
-  "kb_health_latest.md": [
-   "quant_scripts/kb_health_check.py"
+  "liangxue_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/liangxue_screener.py"
   ],
-  "kb_health_latest.json": [
-   "quant_scripts/kb_health_check.py"
+  "env_latest.json": [
+   "quant_scripts/env_engine.py"
+  ],
+  "env_history.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/env_engine.py"
+  ],
+  "双弦观察池_latest.json": [
+   ".github/workflows/quant_scan.yml",
+   "quant_scripts/run_shuangxian.py"
   ],
   "ww_period_{var}_auto.csv": [
    "quant_scripts/wuwei_scan_month.py"
   ],
-  "xihu_breadth_history.json": [
+  "em_industry.json": [
+   "quant_scripts/inbull_scan.py"
+  ],
+  "sw_l1_industry.json": [
+   "quant_scripts/inbull_scan.py"
+  ],
+  "入牛时点_latest.json": [
+   ".github/workflows/inbull_scan.yml",
+   ".github/workflows/quant_report.yml",
+   "quant_scripts/inbull_scan.py"
+  ],
+  "断档分歧_latest.json": [
    ".github/workflows/quant_scan.yml",
-   "quant_scripts/xihu_breadth.py"
-  ],
-  "xihu_breadth_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/xihu_breadth.py"
-  ],
-  "premarket_judgment_latest.json": [
-   "quant_scripts/gen_premarket_report.py"
-  ],
-  "情绪预判_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/emotion_forecast.py"
-  ],
-  "mode_aggregate_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/beast_screener.py",
-   "skills_backup/猛兽体系/scripts/beast_screener.py"
-  ],
-  "_latest.md": [
-   "quant_scripts/param_contract_audit.py"
-  ],
-  "_latest.json": [
-   "quant_scripts/param_contract_audit.py"
-  ],
-  "pool_entries.csv": [
-   "quant_scripts/perf_schema.py"
-  ],
-  "hot_emotion_history.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/hot_emotion.py",
-   "skills_backup/盘前市场报告/scripts/hot_emotion.py",
-   "skills_backup/盘前市场报告/scripts/market_charts.py"
-  ],
-  "hot_emotion_{var}.md": [
-   "quant_scripts/hot_emotion.py",
-   "skills_backup/盘前市场报告/scripts/hot_emotion.py"
-  ],
-  "longtou_pool.txt": [
-   "quant_scripts/top_signal.py",
-   "skills_backup/盘前市场报告/scripts/longtou.py"
-  ],
-  "board_top_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/top_signal.py"
-  ],
-  "top_signal_latest.json": [
-   ".github/workflows/quant_scan.yml",
-   "quant_scripts/top_signal.py"
-  ],
-  "yao_pool.txt": [
-   "quant_scripts/yao_gu_pool.py"
-  ],
-  "{var}.json": [
-   "skills_backup/强势体系/backtest.py"
-  ],
-  "{var}_{var}.json": [
-   "skills_backup/强势体系/wuwei_verify.py"
-  ],
-  "system_temp_history.json": [
-   "skills_backup/盘前市场报告/scripts/market_charts.py"
-  ],
-  "quant_results_{var}.json": [
-   "skills_backup/盘前市场报告/scripts/market_charts.py"
-  ],
-  "四维共振_chinext_kcb_latest.json": [
-   ".github/workflows/quant_report.yml"
+   "quant_scripts/sector_divergence.py"
   ],
   "xihu_rsv_latest.json": [
    ".github/workflows/quant_scan.yml"
@@ -395,9 +392,18 @@
   "鱼身报告_latest.md": [
    ".github/workflows/duowei_fish.yml",
    ".github/workflows/quant_scan.yml"
+  ],
+  "四维共振_chinext_kcb_latest.json": [
+   ".github/workflows/quant_report.yml"
   ]
  },
  "committed": {
+  "beast_pool_latest.json": [
+   "beast_pool.yml"
+  ],
+  "猛兽突破池_{var}.md": [
+   "beast_pool.yml"
+  ],
   "入牛时点_latest.json": [
    "inbull_scan.yml",
    "quant_report.yml"
@@ -406,187 +412,28 @@
    "inbull_scan.yml",
    "quant_report.yml"
   ],
-  "market_regime_latest.json": [
-   "market_regime.yml",
-   "quant_report.yml"
-  ],
-  "market_regime_latest.md": [
-   "market_regime.yml",
-   "quant_report.yml"
-  ],
-  "市场状态判定_{var}.md": [
-   "market_regime.yml",
-   "quant_report.yml"
-  ],
-  "env_latest.json": [
-   "quant_report.yml",
+  "sector_component_em.json": [
+   "probe_em.yml",
    "quant_scan.yml"
   ],
-  "env_history.json": [
-   "quant_report.yml",
-   "quant_scan.yml"
+  "month_screen_latest.json": [
+   "month_screen.yml"
   ],
-  "market_style_latest.json": [
-   "quant_report.yml"
+  "入牛阈值漂移_latest.json": [
+   "inbull_threshold_monitor.yml"
   ],
-  "信号仲裁_latest.json": [
-   "quant_report.yml"
+  "artifact_audit_{var}.md": [
+   "artifact_audit.yml"
   ],
-  "qiankun_a_latest.json": [
-   "quant_report.yml",
-   "quant_scan.yml"
+  "artifact_audit_latest.md": [
+   "artifact_audit.yml"
   ],
-  "四维共振_latest.json": [
-   "quant_report.yml",
-   "quant_scan.yml"
-  ],
-  "ai_chokepoint_watch_latest.json": [
-   "quant_report.yml"
-  ],
-  "四维共振_chinext_kcb_latest.json": [
-   "quant_report.yml"
-  ],
-  "组合风控_latest.json": [
-   "quant_report.yml"
-  ],
-  "执行纪律_latest.json": [
-   "quant_report.yml"
-  ],
-  "execution_cards_latest.json": [
-   "quant_report.yml"
-  ],
-  "一统天下建仓区股池_latest.json": [
-   "quant_report.yml",
-   "quant_scan.yml"
-  ],
-  "乖离低买_latest.json": [
-   "quant_report.yml"
-  ],
-  "caige_pool.txt": [
-   "quant_report.yml"
-  ],
-  "yitong_pool.txt": [
-   "quant_report.yml",
-   "quant_scan.yml"
-  ],
-  "yao_pool.txt": [
-   "quant_report.yml",
-   "yao_gu_pool.yml"
-  ],
-  "longtou_pool.txt": [
-   "quant_report.yml"
-  ],
-  "dragon_pool.txt": [
-   "quant_report.yml"
-  ],
-  "四态胜率_{var}.md": [
-   "quant_report.yml"
-  ],
-  "仲裁信号日志.csv": [
-   "quant_report.yml"
-  ],
-  "data_guard_audit_{var}.md": [
-   "quant_report.yml",
-   "quant_scan.yml"
-  ],
-  "复盘报告_{var}.md": [
-   "quant_report.yml"
-  ],
-  "glm_brief_review_{var}.md": [
-   "quant_report.yml"
-  ],
-  "pool_{var}.json": [
-   "quant_report.yml",
-   "quant_scan.yml"
-  ],
-  "reversal_pool_day.json": [
-   "quant_report.yml",
-   "reversal_rescan.yml"
-  ],
-  "reversal_pool_week.json": [
-   "quant_report.yml",
-   "reversal_rescan.yml"
-  ],
-  "reversal_perf_day.csv": [
-   "quant_report.yml",
-   "reversal_rescan.yml"
-  ],
-  "reversal_perf_week.csv": [
-   "quant_report.yml",
-   "reversal_rescan.yml"
-  ],
-  "xihu_turns_latest.json": [
-   "quant_report.yml"
-  ],
-  "quant_results_{var}.json": [
-   "quant_report.yml"
+  "artifact_audit.json": [
+   "artifact_audit.yml"
   ],
   "quant_results_latest.json": [
    "quant_report.yml",
    "quant_scan.yml"
-  ],
-  "hot_emotion_history.json": [
-   "quant_report.yml",
-   "quant_scan.yml"
-  ],
-  "system_temp_history.json": [
-   "quant_report.yml"
-  ],
-  "env_对照_latest.md": [
-   "quant_report.yml"
-  ],
-  "paper_portfolio.json": [
-   "quant_report.yml"
-  ],
-  "pool_entries.csv": [
-   "quant_report.yml"
-  ],
-  "pool_quality.json": [
-   "quant_report.yml"
-  ],
-  "wangzhe_breakout_pool.json": [
-   "quant_report.yml"
-  ],
-  "wangzhe_breakout_latest.json": [
-   "quant_report.yml"
-  ],
-  "王者突破_{var}.md": [
-   "quant_report.yml"
-  ],
-  "kb_health_latest.md": [
-   "quant_report.yml",
-   "selfcheck_daily.yml"
-  ],
-  "kb_health_latest.json": [
-   "quant_report.yml",
-   "selfcheck_daily.yml"
-  ],
-  "wangzhe_signals.csv": [
-   "wangzhe_track.yml(via wangzhe_commit.py)"
-  ],
-  "wangzhe_stats.json": [
-   "wangzhe_track.yml(via wangzhe_commit.py)"
-  ],
-  "涨停型王者_成功率报告": [
-   "wangzhe_track.yml(via wangzhe_commit.py)"
-  ],
-  "caige_track.json": [
-   "wangzhe_track.yml(via wangzhe_commit.py)"
-  ],
-  "caige_articles": [
-   "wangzhe_track.yml(via wangzhe_commit.py)"
-  ],
-  "jingjia_auction.csv": [
-   "jingjia_track.yml"
-  ],
-  "jingjia_signals.csv": [
-   "jingjia_track.yml"
-  ],
-  "竞价统计_{var}.md": [
-   "jingjia_track.yml"
-  ],
-  "竞价快报_{var}.md": [
-   "jingjia_track.yml"
   ],
   "fish_body_latest.json": [
    "duowei_fish.yml",
@@ -596,14 +443,18 @@
    "duowei_fish.yml",
    "quant_scan.yml"
   ],
+  "data_guard_audit_{var}.md": [
+   "quant_report.yml",
+   "quant_scan.yml"
+  ],
   "西湖rsv全市场_{var}.md": [
    "quant_scan.yml"
   ],
-  "sector_component_em.json": [
-   "probe_em.yml",
+  "market_width_latest.json": [
    "quant_scan.yml"
   ],
-  "market_width_latest.json": [
+  "qiankun_a_latest.json": [
+   "quant_report.yml",
    "quant_scan.yml"
   ],
   "资金快照_{var}.csv": [
@@ -675,10 +526,26 @@
   "hot_emotion_latest.json": [
    "quant_scan.yml"
   ],
+  "hot_emotion_history.json": [
+   "quant_report.yml",
+   "quant_scan.yml"
+  ],
   "hot_emotion_latest.md": [
    "quant_scan.yml"
   ],
+  "pool_{var}.json": [
+   "quant_report.yml",
+   "quant_scan.yml"
+  ],
+  "一统天下建仓区股池_latest.json": [
+   "quant_report.yml",
+   "quant_scan.yml"
+  ],
   "一统天下建仓区股池_latest.md": [
+   "quant_scan.yml"
+  ],
+  "yitong_pool.txt": [
+   "quant_report.yml",
    "quant_scan.yml"
   ],
   "涨停概念排行_latest.json": [
@@ -690,41 +557,144 @@
   "limitup_history.json": [
    "quant_scan.yml"
   ],
-  "premarket_judgment_latest.json": [
-   "premarket_report.yml"
+  "env_latest.json": [
+   "quant_report.yml",
+   "quant_scan.yml"
   ],
-  "premarket_judgment_{var}.json": [
-   "premarket_report.yml"
+  "env_history.json": [
+   "quant_report.yml",
+   "quant_scan.yml"
   ],
-  "盘前市场报告_{var}.md": [
-   "premarket_report.yml"
+  "四维共振_latest.json": [
+   "quant_report.yml",
+   "quant_scan.yml"
   ],
-  "glm_brief_{var}.md": [
-   "premarket_report.yml"
+  "jingjia_auction.csv": [
+   "jingjia_track.yml"
   ],
-  "artifact_audit_{var}.md": [
-   "artifact_audit.yml"
+  "jingjia_signals.csv": [
+   "jingjia_track.yml"
   ],
-  "artifact_audit_latest.md": [
-   "artifact_audit.yml"
+  "竞价统计_{var}.md": [
+   "jingjia_track.yml"
   ],
-  "artifact_audit.json": [
-   "artifact_audit.yml"
+  "竞价快报_{var}.md": [
+   "jingjia_track.yml"
   ],
-  "reversal_pool_month.json": [
+  "market_regime_latest.json": [
+   "market_regime.yml",
+   "quant_report.yml"
+  ],
+  "market_regime_latest.md": [
+   "market_regime.yml",
+   "quant_report.yml"
+  ],
+  "市场状态判定_{var}.md": [
+   "market_regime.yml",
+   "quant_report.yml"
+  ],
+  "market_style_latest.json": [
+   "quant_report.yml"
+  ],
+  "信号仲裁_latest.json": [
+   "quant_report.yml"
+  ],
+  "ai_chokepoint_watch_latest.json": [
+   "quant_report.yml"
+  ],
+  "四维共振_chinext_kcb_latest.json": [
+   "quant_report.yml"
+  ],
+  "组合风控_latest.json": [
+   "quant_report.yml"
+  ],
+  "执行纪律_latest.json": [
+   "quant_report.yml"
+  ],
+  "execution_cards_latest.json": [
+   "quant_report.yml"
+  ],
+  "乖离低买_latest.json": [
+   "quant_report.yml"
+  ],
+  "caige_pool.txt": [
+   "quant_report.yml"
+  ],
+  "yao_pool.txt": [
+   "quant_report.yml",
+   "yao_gu_pool.yml"
+  ],
+  "longtou_pool.txt": [
+   "quant_report.yml"
+  ],
+  "dragon_pool.txt": [
+   "quant_report.yml"
+  ],
+  "四态胜率_{var}.md": [
+   "quant_report.yml"
+  ],
+  "仲裁信号日志.csv": [
+   "quant_report.yml"
+  ],
+  "复盘报告_{var}.md": [
+   "quant_report.yml"
+  ],
+  "glm_brief_review_{var}.md": [
+   "quant_report.yml"
+  ],
+  "reversal_pool_day.json": [
+   "quant_report.yml",
    "reversal_rescan.yml"
   ],
-  "reversal_perf_month.csv": [
+  "reversal_pool_week.json": [
+   "quant_report.yml",
    "reversal_rescan.yml"
   ],
-  "反转数值日线信号_$d.md": [
+  "reversal_perf_day.csv": [
+   "quant_report.yml",
    "reversal_rescan.yml"
   ],
-  "反转数值周线跟踪_$d.md": [
+  "reversal_perf_week.csv": [
+   "quant_report.yml",
    "reversal_rescan.yml"
   ],
-  "反转数值月线跟踪_$d.md": [
-   "reversal_rescan.yml"
+  "xihu_turns_latest.json": [
+   "quant_report.yml"
+  ],
+  "quant_results_{var}.json": [
+   "quant_report.yml"
+  ],
+  "system_temp_history.json": [
+   "quant_report.yml"
+  ],
+  "env_对照_latest.md": [
+   "quant_report.yml"
+  ],
+  "paper_portfolio.json": [
+   "quant_report.yml"
+  ],
+  "pool_entries.csv": [
+   "quant_report.yml"
+  ],
+  "pool_quality.json": [
+   "quant_report.yml"
+  ],
+  "wangzhe_breakout_pool.json": [
+   "quant_report.yml"
+  ],
+  "wangzhe_breakout_latest.json": [
+   "quant_report.yml"
+  ],
+  "王者突破_{var}.md": [
+   "quant_report.yml"
+  ],
+  "kb_health_latest.md": [
+   "quant_report.yml",
+   "selfcheck_daily.yml"
+  ],
+  "kb_health_latest.json": [
+   "quant_report.yml",
+   "selfcheck_daily.yml"
   ],
   "cross_source_latest.md": [
    "selfcheck_daily.yml"
@@ -756,26 +726,56 @@
   "attrib_latest.json": [
    "selfcheck_daily.yml"
   ],
-  "month_screen_latest.json": [
-   "month_screen.yml"
-  ],
-  "beast_pool_latest.json": [
-   "beast_pool.yml"
-  ],
-  "猛兽突破池_{var}.md": [
-   "beast_pool.yml"
-  ],
   "regime_history.csv": [
    "pool_winrate_biweekly.yml"
   ],
-  "入牛阈值漂移_latest.json": [
-   "inbull_threshold_monitor.yml"
+  "premarket_judgment_latest.json": [
+   "premarket_report.yml"
+  ],
+  "premarket_judgment_{var}.json": [
+   "premarket_report.yml"
+  ],
+  "盘前市场报告_{var}.md": [
+   "premarket_report.yml"
+  ],
+  "glm_brief_{var}.md": [
+   "premarket_report.yml"
   ],
   "妖股池_{var}.md": [
    "yao_gu_pool.yml"
   ],
   "妖股池_{var}.json": [
    "yao_gu_pool.yml"
+  ],
+  "wangzhe_signals.csv": [
+   "wangzhe_track.yml(via wangzhe_commit.py)"
+  ],
+  "wangzhe_stats.json": [
+   "wangzhe_track.yml(via wangzhe_commit.py)"
+  ],
+  "涨停型王者_成功率报告": [
+   "wangzhe_track.yml(via wangzhe_commit.py)"
+  ],
+  "caige_track.json": [
+   "wangzhe_track.yml(via wangzhe_commit.py)"
+  ],
+  "caige_articles": [
+   "wangzhe_track.yml(via wangzhe_commit.py)"
+  ],
+  "reversal_pool_month.json": [
+   "reversal_rescan.yml"
+  ],
+  "reversal_perf_month.csv": [
+   "reversal_rescan.yml"
+  ],
+  "反转数值日线信号_$d.md": [
+   "reversal_rescan.yml"
+  ],
+  "反转数值周线跟踪_$d.md": [
+   "reversal_rescan.yml"
+  ],
+  "反转数值月线跟踪_$d.md": [
+   "reversal_rescan.yml"
   ]
  },
  "reads": {
@@ -1051,9 +1051,15 @@
  ],
  "dup_freshness": [
   {
+   "name": "limitup_history.json",
+   "root": "2026-11-30",
+   "outputs": "2026-11-30",
+   "status": "同步"
+  },
+  {
    "name": "sector_component_em.json",
-   "root": "2026-11-27",
-   "outputs": "2026-11-27",
+   "root": "2026-11-30",
+   "outputs": "2026-11-30",
    "status": "同步"
   },
   {
