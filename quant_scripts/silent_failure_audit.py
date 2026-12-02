@@ -56,8 +56,23 @@ CORE_HINTS = ["data_guard", "self_check", "market_width", "run_shuangxian", "bea
 #   （run_and_verify.py：失败会自己输出 ::error:: 并写 silent_failures 日志），
 #   continue-on-error 是有意设计（自检失败不该拖红主链），不算静默失败。
 #   此前它把 15 个 workflow 的契约自检步全判为高危/中危，掩盖了真实问题。
-SAFE_STEP_HINTS = ["判断是否交易日", "产物契约自检"]
-SAFE_BODY_HINTS = ["trade_day_check.py", "run_and_verify.py"]
+# 2026-12-02：设计性豁免（探针/自检类）——
+#   这些步骤的 continue-on-error / || true 是设计意图，且失败有**独立可见通道**：
+#   · 探针类(probe_*) 是手动调试工具，不进任何产物链路；
+#   · selfcheck_daily 的 ①~⑥ 自检步骤各自把 rc 写进 $GITHUB_OUTPUT，
+#     由末尾「异常告警到微信」统一汇总推送（漏的是自检可见性，不是交易数据）。
+#   ⚠️ 有意**不**豁免「上传/推送」与「提交产物」类业务步骤——那类被吞＝数据静默丢失。
+#   ⚠️ 豁免不再静默 continue，而是单列「🟢信息·设计性豁免」，保证降噪可审计（不被用来掩盖）。
+SAFE_WORKFLOWS = {"probe_em.yml", "probe_kpl.yml", "probe_search.yml", "probe_em_params.yml"}
+SAFE_STEP_HINTS = ["判断是否交易日", "产物契约自检",
+                   "数据源交叉验证", "静默失败元审计", "流水线自愈巡检", "参数契约审计",
+                   "归因分析", "⑥ 知识库上传健康检查", "提交自检产物", "上传自检报告",
+                   "IMA 凭证预检"]
+# ⚠️ 2026-12-02：把 run_and_verify.py 从这里移除 —— 业务步骤普遍内嵌
+#   `run_and_verify ... --push || true`（20+ 步），按 body 子串命中会把
+#   「市场宽度扫描/一船天下/王者突破」等**业务步骤整步误豁免**（旧版是静默跳过，属漏检）。
+#   这类改为在 alerted 判定里认「run_and_verify + --push」= 受控捕获。
+SAFE_BODY_HINTS = ["trade_day_check.py"]
 
 
 def parse_workflow(path):
@@ -105,11 +120,20 @@ def audit_workflow(path):
     # ② 静默失败热点
     for st in steps:
         body = "\n".join(st["body"])
-        # 白名单：刻意吞错误的守卫步骤（trade_gate），跳过不计风险
-        if any(h in st["name"] for h in SAFE_STEP_HINTS) or any(h in body for h in SAFE_BODY_HINTS):
-            continue
         hits = [label for pat, label in SWALLOW_PATTERNS if re.search(pat, body)]
         if not hits:
+            continue
+        # 白名单：刻意吞错误的守卫/自检/探针步骤 → 单列「设计性豁免」（可见，不静默丢弃）
+        _safe_wf = name in SAFE_WORKFLOWS
+        if _safe_wf or any(h in st["name"] for h in SAFE_STEP_HINTS) \
+                or any(h in body for h in SAFE_BODY_HINTS):
+            issues.append({
+                "level": "🟢信息·设计性豁免",
+                "step": f"{st['name']} (L{st['line']})",
+                "detail": f"命中 {', '.join(sorted(set(hits)))}；"
+                          + ("探针/手动工具，不进产物链路" if _safe_wf
+                             else "自检类步骤，rc 由「异常告警到微信」汇总推送"),
+            })
             continue
         # 高危判据：吞错误 + 该步骤涉及「提交入库」或「关键产物生成」
         # （提交失败 = 数据静默丢失；产物失败 = 消费方读到陈旧/空数据）
@@ -120,6 +144,10 @@ def audit_workflow(path):
         # 受控捕获识别（2026-09-18）：步骤内已含「失败→推送告警」链路（pushplus / --alert）
         # → 吞错误是设计意图（防阻断+主动告警），不算高危静默失败
         alerted = bool(re.search(r"pushplus\.plus/send|--alert", body))
+        # 2026-12-02：业务步骤内嵌 `run_and_verify ... --push` → 产物缺失时脚本自己推微信 + ::error::，
+        #   等价「受控捕获」，不应计中危、也不应整步豁免（两者都会掩盖问题）。
+        if not alerted and "run_and_verify" in body and "--push" in body:
+            alerted = True
         # 2026-10-27 降噪：受控捕获再降一档 → 🟢信息级（不计入风险项）
         #   判据=步骤内已有「失败对人可见」的通道：
         #     · pushplus.plus/send / --alert：失败直接推微信
@@ -203,12 +231,14 @@ def main():
 
     high = sum(len(v) for k, v in all_issues.items() if "高危" in k)
     info = sum(len(v) for k, v in all_issues.items() if "信息" in k)
+    info_ctrl = len(all_issues.get("🟢信息·受控捕获", []))
+    info_safe = len(all_issues.get("🟢信息·设计性豁免", []))
     total = sum(len(v) for v in all_issues.values())
     risk = total - info
 
     L = [f"# 🔍 体系自检元审计 · {date}", "",
-         f"> 扫描 {len(files)} 个 workflow ｜ 风险项 **{risk}** ｜ 🔴高危 **{high}** ｜ "
-         f"🟢受控捕获 **{info}**（已有告警通道，不计入风险项）", "",
+         f"> 扫描 {len(files)} 个 workflow ｜ 待审风险项 **{risk}** ｜ 🔴高危 **{high}** ｜ "
+         f"🟢受控捕获 **{info_ctrl}** ｜ 🟢设计性豁免 **{info_safe}**（以上 🟢 不计入风险项）", "",
          "> 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。",
          "> 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）",
          "> / `kb_health_check`（KB 反查）+ 各 workflow 产物契约自检四道**事后**校验兜底。", ""]
@@ -218,7 +248,7 @@ def main():
         L += ["## ✅ 未发现静默失败与调度死链", ""]
 
     # 明细表
-    L += ["## 各 workflow 静默失败热点", "", "| workflow | 风险数 | 高危 | 受控捕获 |", "|---|---|---|---|"]
+    L += ["## 各 workflow 静默失败热点", "", "| workflow | 待审风险 | 高危 | 🟢信息 |", "|---|---|---|---|"]
     for name in sorted(per_wf, key=lambda n: -len([i for i in per_wf[n] if "高危" in i["level"]])):
         hi = len([i for i in per_wf[name] if "高危" in i["level"]])
         inf = len([i for i in per_wf[name] if "信息" in i["level"]])
@@ -231,6 +261,7 @@ def main():
     open(os.path.join(a.out, f"静默失败审计_{date}.md"), "w", encoding="utf-8").write(md)
     json.dump({"date": date, "workflows": len(files), "high_risk": high,
                "risk_total": risk, "info_controlled": info,
+               "info_exempt_design": info_safe,
                "issues": all_issues, "per_workflow": per_wf},
               open(os.path.join(a.out, "silent_failure_audit.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
