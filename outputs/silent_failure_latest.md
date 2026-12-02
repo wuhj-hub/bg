@@ -1,6 +1,6 @@
 # 🔍 体系自检元审计 · 2026-12-02
 
-> 扫描 26 个 workflow ｜ 风险项 **95** ｜ 🔴高危 **0** ｜ 🟢受控捕获 **50**（已有告警通道，不计入风险项）
+> 扫描 26 个 workflow ｜ 风险项 **95** ｜ 🔴高危 **0** ｜ 🟢受控捕获 **51**（已有告警通道，不计入风险项）
 
 > 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。
 > 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）
@@ -22,7 +22,7 @@
 - guard_selfcheck.yml :: 上传自检报告到盘后量化文件夹（供查阅） (L62) — 命中 continue-on-error: true, || echo（吞错误）
 - inbull_scan.yml :: 入牛时点扫描 + 上传知识库 + 推送 + 提交 (L47) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
 - inbull_threshold_monitor.yml :: 季度复算 + 漂移对比 + 上传知识库 + 推送 + 提交 (L35) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
-- jingjia_track.yml :: 上传竞价报告/快报到知识库「报告/竞价」 (L115) — 命中 continue-on-error: true, || echo（吞错误）
+- jingjia_track.yml :: 上传竞价报告/快报到知识库「报告/竞价」 (L142) — 命中 continue-on-error: true, || echo（吞错误）
 - pool_winrate_biweekly.yml :: 提交总览到仓库 (L79) — 命中 continue-on-error: true, || echo（吞错误）
 - pool_winrate_biweekly.yml :: 上传知识库「报告 / 全盘量化」 (L94) — 命中 continue-on-error: true, || echo（吞错误）
 - probe_em.yml :: 东财板块接口参数探测（找可用 fs/ 端点） (L21) — 命中 continue-on-error: true
@@ -76,7 +76,7 @@
 - selfcheck_daily.yml :: ⑤ 归因分析（只建议·不自动改） (L117) — 命中 continue-on-error: true, set +e
 - selfcheck_daily.yml :: ⑥ 知识库上传健康检查（复盘/盘前/全盘量化是否真的进了 KB） (L130) — 命中 continue-on-error: true, set +e
 - selfcheck_daily.yml :: 提交自检产物到仓库 (L146) — 命中 2>/dev/null（屏蔽 stderr）, set +e
-- selfcheck_daily.yml :: 上传自检报告到盘后量化文件夹 (L190) — 命中 continue-on-error: true, || echo（吞错误）
+- selfcheck_daily.yml :: 上传自检报告到盘后量化文件夹 (L191) — 命中 continue-on-error: true, || echo（吞错误）
 - wangzhe_track.yml :: 涨停王者·合格标的漏斗 (L87) — 命中 continue-on-error: true
 - wangzhe_track.yml :: 合格标的上传知识库 + 推送 (L92) — 命中 continue-on-error: true, || echo（吞错误）
 - wangzhe_track.yml :: 才哥公众号文章跟踪 (L111) — 命中 continue-on-error: true
@@ -107,7 +107,7 @@
 - weight_learn.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - yao_gu_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 
-## 🟢信息·受控捕获（37）
+## 🟢信息·受控捕获（38）
 
 - artifact_audit.yml :: 运行产物入库审计 (L62) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - beast_pool.yml :: 提交产物 (L87) — 命中 set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
@@ -117,6 +117,7 @@
 - emotion_backtest_monthly.yml :: 提交报告 (L63) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - evidence_review.yml :: PushPlus 推送复核提醒（含待复核/过期统计） (L90) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - evidence_review.yml :: 触发月度回测周期（bt_cycle） (L114) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（::error::），失败对人可见
+- jingjia_track.yml :: ✅ 校验完整统计产物（full 模式必须有当日报告） (L123) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - market_regime.yml :: 提交判定结果到仓库 (L68) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - month_screen.yml :: 衔接月线扫描 + 上传知识库 + 提交产物 (L77) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（::error::），失败对人可见
 - month_screen.yml :: 产物校验 (L103) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
@@ -143,7 +144,7 @@
 - quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L525) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L552) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - reversal_rescan.yml :: 产物校验 (L61) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
-- selfcheck_daily.yml :: 异常告警到微信 (L168) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- selfcheck_daily.yml :: 异常告警到微信 (L169) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
 - yao_gu_pool.yml :: 提交产物 (L105) — 命中 set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 
@@ -177,7 +178,7 @@
 | inbull_scan.yml | 2 | — | 1 |
 | inbull_threshold_monitor.yml | 1 | — | 1 |
 | intraday_monitor.yml | 1 | — | — |
-| jingjia_track.yml | 1 | — | — |
+| jingjia_track.yml | 1 | — | 1 |
 | market_regime.yml | 1 | — | 1 |
 | month_screen.yml | 0 | — | 2 |
 | pool_winrate_biweekly.yml | 2 | — | 1 |
