@@ -1,7 +1,7 @@
-# 🔍 产物入库审计 · 2026-12-02
+# 🔍 产物入库审计 · 2026-12-03
 
-> 扫描 103 个产出路径 / 118 个提交路径 / 31 个消费读取路径
-> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **17** ｜ ✅ 已提交 **86** ｜ ❔ 提交但未见生成 45 ｜ 🧬 陈旧副本 **0**
+> 扫描 103 个产出路径 / 119 个提交路径 / 31 个消费读取路径
+> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **17** ｜ ✅ 已提交 **86** ｜ ❔ 提交但未见生成 46 ｜ 🧬 陈旧副本 **0**
 
 ## 🟡 写而未提交（其余，多为研究/一次性产物）
 
@@ -62,6 +62,7 @@
 | `reversal_pool_week.json` | quant_report.yml, reversal_rescan.yml |
 | `silent_failure_audit.json` | selfcheck_daily.yml |
 | `silent_failure_latest.md` | selfcheck_daily.yml |
+| `step_timing_baseline.json` | selfcheck_daily.yml |
 | `一统天下建仓区股池_latest.json` | quant_report.yml, quant_scan.yml |
 | `一统天下建仓区股池_latest.md` | quant_scan.yml |
 | `入牛时点扫描_{var}.md` | inbull_scan.yml, quant_report.yml |
@@ -84,5 +85,5 @@
 | 产物 | 根日期 | outputs日期 | 判定 |
 |---|---|---|---|
 | `limitup_history.json` | 2026-11-30 | 2026-11-30 | 同步 |
-| `sector_component_em.json` | 2026-12-01 | 2026-12-01 | 同步 |
+| `sector_component_em.json` | 2026-12-02 | 2026-12-02 | 同步 |
 | `xihu_breadth_history.json` | 2024-06-11 | 2024-06-11 | 同步 |
