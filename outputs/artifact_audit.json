@@ -1,5 +1,5 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -714,6 +714,9 @@
   "pipeline_audit_latest.json": [
    "selfcheck_daily.yml"
   ],
+  "step_timing_baseline.json": [
+   "selfcheck_daily.yml"
+  ],
   "param_contract_latest.md": [
    "selfcheck_daily.yml"
   ],
@@ -1032,6 +1035,7 @@
   "reversal_pool_week.json",
   "silent_failure_audit.json",
   "silent_failure_latest.md",
+  "step_timing_baseline.json",
   "一统天下建仓区股池_latest.json",
   "一统天下建仓区股池_latest.md",
   "入牛时点扫描_{var}.md",
@@ -1058,8 +1062,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-01",
-   "outputs": "2026-12-01",
+   "root": "2026-12-02",
+   "outputs": "2026-12-02",
    "status": "同步"
   },
   {
