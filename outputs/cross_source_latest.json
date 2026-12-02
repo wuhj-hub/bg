@@ -4,7 +4,7 @@
  "total": 9,
  "ok": 9,
  "alerts": [],
- "em_online": false,
+ "em_online": true,
  "results": [
   {
    "code": "sh000001",
@@ -24,7 +24,11 @@
     "close": 3667.76,
     "pct": 0.4
    },
-   "em": null,
+   "em": {
+    "name": "上证指数",
+    "close": 3667.76,
+    "pct": 0.4
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -46,7 +50,11 @@
     "close": 11062.43,
     "pct": 0.55
    },
-   "em": null,
+   "em": {
+    "name": "深证成指",
+    "close": 11062.43,
+    "pct": 0.55
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -68,7 +76,11 @@
     "close": 2484.3,
     "pct": 0.62
    },
-   "em": null,
+   "em": {
+    "name": "创业板指",
+    "close": 2484.3,
+    "pct": 0.62
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -90,7 +102,11 @@
     "close": 1481.78,
     "pct": 0.05
    },
-   "em": null,
+   "em": {
+    "name": "贵州茅台",
+    "close": 1481.78,
+    "pct": 0.05
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -112,7 +128,11 @@
     "close": 12.11,
     "pct": -0.41
    },
-   "em": null,
+   "em": {
+    "name": "平安银行",
+    "close": 12.11,
+    "pct": -0.41
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -134,7 +154,11 @@
     "close": 55.56,
     "pct": -1.14
    },
-   "em": null,
+   "em": {
+    "name": "中国平安",
+    "close": 55.56,
+    "pct": -1.14
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -156,7 +180,11 @@
     "close": 6.78,
     "pct": 5.61
    },
-   "em": null,
+   "em": {
+    "name": "浙大网新",
+    "close": 6.78,
+    "pct": 5.61
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -178,7 +206,11 @@
     "close": 2.46,
     "pct": 2.93
    },
-   "em": null,
+   "em": {
+    "name": "国安股份",
+    "close": 2.46,
+    "pct": 2.93
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   },
@@ -200,7 +232,11 @@
     "close": 5.48,
     "pct": 0.74
    },
-   "em": null,
+   "em": {
+    "name": "华能蒙电",
+    "close": 5.48,
+    "pct": 0.74
+   },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
   }
