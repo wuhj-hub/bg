@@ -156,6 +156,7 @@ jobs:
             outputs/cross_source_latest.md outputs/cross_source_latest.json \
             outputs/silent_failure_latest.md outputs/silent_failure_audit.json \
             outputs/pipeline_audit.json outputs/pipeline_audit_latest.json \
+            outputs/step_timing_baseline.json \
             outputs/param_contract_latest.md outputs/param_contract_latest.json \
             outputs/归因_latest.md outputs/attrib_latest.json \
             outputs/kb_health_latest.md outputs/kb_health_latest.json

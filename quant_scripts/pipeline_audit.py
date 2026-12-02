@@ -35,6 +35,15 @@ FRESH = {
 }
 
 
+# ── 超时识别 + 步骤耗时基线（2026-12-02 新增）────────────────────
+# 背景：jingjia_track 的 job timeout=60min，「完整统计」连续 3 个交易日跑到 59.8~59.9min
+#   被杀，而原逻辑把 cancelled 一律按「并发/重复触发」降噪 → 自检每天 PASS，竞价数据断档 3 天。
+WF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows")
+STEP_BASELINE = "outputs/step_timing_baseline.json"
+STEP_SLOW_FACTOR = 1.5   # 单步耗时 ≥ 自身历史 P90 × 1.5 且 ≥3min → 变慢预警
+STEP_MIN_ALERT = 3.0
+STEP_HIST_KEEP = 15      # 每个键保留最近 15 次耗时
+
 # ── 期望运行清单（2026-10-27 新增：应跑未跑检测）─────────────────────
 # 背景：多数 workflow 的原生 cron 已停用，唯一触发源是外部 cron-job.org 的
 #   repository_dispatch。外部配置一丢就「静默停摆」，而且**不会有任何告警**
@@ -73,7 +82,9 @@ def api(path):
         "Authorization": f"token {TOK}", "Accept": "application/vnd.github+json", "User-Agent": "x"})
     for _ in range(3):
         try:
-            return json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+            # 2026-12-02：60s→20s。沙箱/慢网下 3 次重试 ×60s 会让自检本身跑 10min+，
+            #   GitHub API 正常响应为毫秒级，20s 足够且能把重试成本压到 ≤60s。
+            return json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
         except Exception:
             time.sleep(2)
     return None
@@ -82,6 +93,47 @@ def api(path):
 def api_commits(path, n=1):
     """某文件的最近提交（判断产物何时更新）"""
     return api(f"commits?path={urllib.parse.quote(path)}&per_page={n}")
+
+
+def _wf_job_timeout(wf_file):
+    """读 workflow yaml 取「最大 job timeout-minutes」（缺省 360）。"""
+    try:
+        txt = open(os.path.join(WF_DIR, wf_file), encoding="utf-8", errors="replace").read()
+    except Exception:
+        return 360
+    # ⚠️ 只取 job 级（缩进 2~4 空格）；step 级 timeout 缩进 8 空格，不能取 max
+    #   否则 job=60/step=140 会被误读成 140 → 超时识别失效（本地实测踩到）。
+    vals = [int(m) for m in re.findall(r"^[ ]{2,4}timeout-minutes:\s*(\d+)", txt, re.M)]
+    return max(vals) if vals else 360
+
+
+def _job_span_min(run_id):
+    """该 run 内最长 job 的实际耗时（分钟）。cancelled 的 job 也有 completed_at。"""
+    j = api(f"actions/runs/{run_id}/jobs")
+    best = 0.0
+    for job in (j or {}).get("jobs", []):
+        a, b = job.get("started_at"), job.get("completed_at")
+        if not a or not b:
+            continue
+        try:
+            t0 = datetime.fromisoformat(a.replace("Z", "+00:00"))
+            t1 = datetime.fromisoformat(b.replace("Z", "+00:00"))
+            best = max(best, (t1 - t0).total_seconds() / 60)
+        except Exception:
+            pass
+    return best
+
+
+def _timeout_evidence(w):
+    """cancelled 是否由「撞 job timeout」引起 → (is_timeout, 最长job分钟, 该workflow超时上限)。"""
+    wf = (w.get("path") or "").split("/")[-1]
+    if not wf:
+        return False, None, None
+    tol = _wf_job_timeout(wf)
+    mins = _job_span_min(w["id"])
+    if mins and mins >= tol * 0.95:
+        return True, round(mins, 1), tol
+    return False, (round(mins, 1) if mins else None), tol
 
 
 # ── A. run 状态 ───────────────────────────────────────────────
@@ -123,6 +175,7 @@ def check_runs(days=3):
         return cs >= 3 and cs / max(cs + ok, 1) > 0.5
 
     _mass_done = set()
+    _to_checks = {"n": 0}   # 超时取证调用上限（每个 cancelled run 需 1 次 jobs API）
 
     def _near(w):
         try:
@@ -147,6 +200,17 @@ def check_runs(days=3):
         item = {"name": w["name"], "conclusion": c, "created": (w.get("created_at") or "")[:16],
                 "id": w["id"], "event": w.get("event")}
         if c == "cancelled":
+            # ⭐2026-12-02：先判「撞 job timeout」再判并发降噪。
+            #   原逻辑「同 workflow 当天有 success 即判噪音」会漏掉「某个 job 每天撞时限被杀」，
+            #   因为同日盘前 brief 的 success 把这一天的完整统计失败盖掉了。
+            if _to_checks["n"] < 12:
+                _to_checks["n"] += 1
+                _is_to, _mins, _tol = _timeout_evidence(w)
+                if _is_to:
+                    item["reason"] = f"⏱️ 撞超时被杀（最长 job {_mins}min ≥ {_tol}min×95%）"
+                    item["timeout"] = True
+                    bad.append(item)
+                    continue
             day = (w.get("created_at") or "")[:10]
             if _mass_cancel(w):
                 cs, ok = _stat.get((w.get("name"), day), (0, 0))
@@ -166,14 +230,32 @@ def check_runs(days=3):
 
 
 # ── B. 步骤耗时 ───────────────────────────────────────────────
-def check_steps(step_min=25, sample=30):
-    """扫描「每个 workflow 最近一次 run」（含 cancelled/timed_out），找慢步骤。
+def _p90(vals):
+    if not vals:
+        return None
+    v = sorted(vals)
+    return v[min(len(v) - 1, int(round(0.9 * (len(v) - 1))))]
+
+
+def _load_baseline(path=STEP_BASELINE):
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def check_steps(step_min=25, sample=30, baseline_path=STEP_BASELINE):
+    """扫描「每个 workflow 最近一次 run」（含 cancelled/timed_out）：
+      · heavy：单步 ≥ step_min → 性能提示（不参与 status）
+      · slow ：单步 ≥ 自身历史 P90×1.5 且 ≥3min → 变慢预警（2026-12-02 新增，抓「渐进劣化」）
+      · 同时把每步耗时累积进 baseline（跨日保留最近 15 次，文件需随 workflow 提交）
     ⚠️2026-09-25 修正：原 sample=4 只取最近 4 个不同 workflow，被高频的盘中监控挤掉，
     导致漏检全盘量化扫描的 55min 单步。改为覆盖全部 workflow（至多 sample 个）。"""
     d = api("actions/runs?per_page=100")
-    heavy = []
+    heavy, slow = [], []
     if not d:
-        return heavy
+        return heavy, slow
+    base = _load_baseline(baseline_path)
     seen = set()
     for w in d.get("workflow_runs", []):
         if w["name"] in seen:
@@ -195,9 +277,22 @@ def check_steps(step_min=25, sample=30):
                     mins = (t1 - t0).total_seconds() / 60
                 except Exception:
                     continue
+                key = f"{w['name']}::{s['name']}"
+                hist = base.get(key) or []
+                p90 = _p90(hist)
                 if mins >= step_min:
                     heavy.append({"workflow": w["name"], "step": s["name"], "minutes": round(mins, 1)})
-    return heavy
+                if p90 and len(hist) >= 3 and mins >= max(STEP_MIN_ALERT, p90 * STEP_SLOW_FACTOR):
+                    slow.append({"workflow": w["name"], "step": s["name"], "minutes": round(mins, 1),
+                                 "p90": round(p90, 1), "factor": round(mins / p90, 1)})
+                hist.append(round(mins, 2))
+                base[key] = hist[-STEP_HIST_KEEP:]
+    try:
+        os.makedirs(os.path.dirname(baseline_path) or ".", exist_ok=True)
+        json.dump(base, open(baseline_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    return heavy, slow
 
 
 # ── C. 产物新鲜度 ─────────────────────────────────────────────
@@ -334,7 +429,8 @@ def main():
     a = ap.parse_args()
 
     runs = check_runs(a.days)
-    heavy = check_steps(a.step_min)
+    heavy, slow_steps = check_steps(a.step_min)
+    timeouts = [b for b in runs["bad"] if b.get("timeout")]
     stale_raw = check_freshness()
     freshness_skipped = stale_raw is None
     stale = stale_raw or []
@@ -347,6 +443,12 @@ def main():
                       "、".join(f"{b['name']}:{b['conclusion']}" for b in runs["bad"][:5]) + "）")
     if runs.get("noise"):
         issues.append(f"⏹️ 并发/重复触发取消 {len(runs['noise'])} 个（已忽略，不计入异常）")
+    if timeouts:
+        issues.append("⏱️ 撞超时被杀（已计入 run 异常）：" + "、".join(
+            f"{b['name']} {b['created']} {b.get('reason', '')}" for b in timeouts[:4]))
+    if slow_steps:
+        issues.append("🐢 较自身基线变慢：" + "、".join(
+            f"{s['workflow']}/{s['step']} {s['minutes']}min(基线P90 {s['p90']}min)" for s in slow_steps[:5]))
     if heavy:
         # 2026-10-26：重步骤只作性能提示，不参与 status/退出码 ——
         #   此前 heavy 也算 WARN → 只要有 >25min 的步骤（竞价统计 40.9min 每天都有）
@@ -360,7 +462,8 @@ def main():
         issues.append(f"🚨 应跑未跑 {len(expected)} 项：" + "；".join(x[:90] for x in expected[:4]))
 
     rep = {"date": datetime.now(BJT).strftime("%Y-%m-%d %H:%M"),
-           "runs": runs, "heavy_steps": heavy, "stale_products": stale,
+           "runs": runs, "heavy_steps": heavy, "slow_steps": slow_steps,
+           "timeouts": timeouts, "stale_products": stale,
            "freshness_skipped": freshness_skipped,
            "script_errors": scripterr, "expected_runs": expected_detail, "issues": issues,
            "status": "FAIL" if (runs["bad"] or scripterr or expected) else ("WARN" if stale else "PASS")}
@@ -374,6 +477,12 @@ def main():
         print(f"   ❌ {b['created']} {b['name']} → {b['conclusion']}")
     for b in runs.get("noise", []):
         print(f"   ⏹️ {b['created']} {b['name']} → cancelled（{b.get('reason','并发取消')}，已忽略）")
+    print(f"超时被杀: {len(timeouts)}")
+    for b in timeouts:
+        print(f"   ⏱️ {b['created']} {b['name']} → {b.get('reason', '')}")
+    print(f"较基线变慢: {len(slow_steps)}")
+    for s in slow_steps[:8]:
+        print(f"   🐢 {s['workflow']} / {s['step']} = {s['minutes']}min (基线P90 {s['p90']}min)")
     print(f"重步骤(≥{a.step_min}min): {len(heavy)}")
     for h in heavy[:8]:
         print(f"   ⚠️ {h['workflow']} / {h['step']} = {h['minutes']}min")

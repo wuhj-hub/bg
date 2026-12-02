@@ -43,7 +43,10 @@ jobs:
     needs: trade_gate
     if: needs.trade_gate.outputs.ok == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # 2026-12-02：原 60min，实测「完整统计」连续 3 个交易日跑到 59.8~59.9min 被 cancel
+    #   （11-30 / 12-01 / 12-02），导致 jingjia_signals.csv 停在 11-27、竞价统计报告连续缺失。
+    #   → 放宽到 150min（完整统计实测约 60~70min，正常态留 2 倍余量）。
+    timeout-minutes: 150
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -98,6 +101,7 @@ jobs:
       # 说明：--backfill 2 顺手补齐近 2 个交易日缺口（如上次运行失败），保证连续
       - name: 完整统计（采集竞价 + 逐日跟踪 + 收益回填 + 报告）
         if: ${{ (steps.slot.outputs.full == '1' && steps.slot.outputs.done == '0') || github.event_name == 'workflow_dispatch' }}
+        timeout-minutes: 140   # step 级兜底：早于 job(150) 触发，避免整 job 被杀丢失已采集数据
         run: |
           python3 quant_scripts/jingjia_track.py \
             --universe all_mainboard.csv --fetch --backfill 2 --report
@@ -111,6 +115,29 @@ jobs:
           python3 git_api_commit.py --msg "chore: 竞价统计逐日更新 ${D}" \
             data/jingjia_auction.csv data/jingjia_signals.csv \
             "outputs/竞价统计_${D}.md" "outputs/竞价快报_${D}.md"
+
+      # 2026-12-02 新增：修「跑绿但无产物」的盲区。
+      #   背景：11-30/12-01/12-02 连续 3 天完整统计撞 60min 超时被 cancel，
+      #   而 契约自检(continue-on-error) + pipeline_audit(把 cancelled 判并发噪音) 都没拦住，
+      #   外部表现为 run 全绿、竞价统计报告连续缺失。此处对 full 模式做硬校验。
+      - name: ✅ 校验完整统计产物（full 模式必须有当日报告）
+        if: ${{ always() && (steps.slot.outputs.full == '1' || github.event_name == 'workflow_dispatch') }}
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          D=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          F="outputs/竞价统计_${D}.md"
+          if [ -s "$F" ]; then
+            echo "✅ 完整统计产物就绪：$F ($(wc -c < "$F") bytes)"
+            exit 0
+          fi
+          echo "::error::完整统计未产出 $F（full 模式）→ 竞价数据可能断档"
+          if [ -n "$PUSH_TOKEN" ]; then
+            curl -s -m 15 -X POST https://pushplus.plus/send \
+              -H "Content-Type: application/json" \
+              -d "{\"token\":\"${PUSH_TOKEN}\",\"title\":\"❌ 竞价完整统计无产物\",\"content\":\"${D} full 模式跑完但 ${F} 缺失，请查 jingjia_track run 日志\",\"template\":\"txt\"}" >/dev/null || true
+          fi
+          exit 1
  
       - name: 上传竞价报告/快报到知识库「报告/竞价」
         if: always()
