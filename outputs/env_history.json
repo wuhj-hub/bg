@@ -708,7 +708,7 @@
   "degraded": false
  },
  "2026-12-02": {
-  "temp": 62.0,
+  "temp": 62.1,
   "level": "偏暖",
   "position_cap": 30,
   "subs": {
@@ -717,12 +717,12 @@
    "width": 88.9,
    "breadth": 23.5,
    "structure": 9.7,
-   "inbull": 18.4
+   "inbull": 19.5
   },
   "divergence": {
    "index_vs_emotion": 18.3,
    "breadth_vs_width": -65.4,
-   "structure_vs_inbull": -8.7
+   "structure_vs_inbull": -9.8
   },
   "degraded": false
  }
