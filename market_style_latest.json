@@ -1,95 +1,82 @@
 {
- "date": "2026-12-01",
- "data_date": "2026-12-01",
+ "date": "2026-12-02",
+ "data_date": "2026-12-02",
  "style": "情绪市",
  "icon": "🔥",
- "score": 35,
+ "score": 31,
  "score_detail": {
-  "size_style": 12,
-  "limitup_structure": 16,
+  "size_style": 7,
+  "limitup_structure": 25,
   "volume_structure": 8,
-  "sector_fund": -1
+  "sector_fund": -9
  },
  "size_style": {
-  "hs300_5d": 2.99,
-  "hs300_10d": 2.66,
-  "zz1000_5d": 6.84,
-  "zz1000_10d": 1.69,
-  "rel_5d": 3.85,
-  "rel_10d": -0.97,
-  "rel_20d": -2.25,
-  "zz500_5d": 6.28
+  "hs300_5d": 4.56,
+  "hs300_10d": 2.32,
+  "zz1000_5d": 13.36,
+  "zz1000_10d": 3.78,
+  "rel_5d": 8.79,
+  "rel_10d": 1.46,
+  "rel_20d": -2.92,
+  "hs300_ma_trend": "多头排列",
+  "zz500_5d": 11.59
  },
  "limitup_structure": {
-  "limitup": 60,
-  "strong": 99,
-  "width_score": 63.1,
-  "level": "结构性偏强（涨停潮·涨少跌多分化）",
+  "limitup": 73,
+  "strong": 153,
+  "width_score": 88.9,
+  "level": "🔥 结构性偏强（涨多跌少·赚钱效应强）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 3.2,
-  "zhaban_rate": 49.6,
-  "lianban": 20
+  "strong_ratio": 5.0,
+  "zhaban_rate": 41.1,
+  "lianban": 12
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.745,
-  "small_big_ratio_5d": 0.61,
+  "small_big_ratio_now": 0.75,
+  "small_big_ratio_5d": 0.64,
   "vol_shift": "资金流向中小盘"
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "稀土永磁",
-    "zdf": "4.78",
-    "main_net5d": 4.0,
-    "retail_net": -21.6,
+    "name": "IT服务Ⅱ",
+    "zdf": "5.51",
+    "main_net5d": 31.0,
+    "retail_net": -33.2,
     "tag": "机构型"
-   },
-   {
-    "name": "小金属",
-    "zdf": "4.32",
-    "main_net5d": 0.7,
-    "retail_net": -12.9,
-    "tag": "机构型"
-   },
-   {
-    "name": "昨日连板",
-    "zdf": "1.27",
-    "main_net5d": -51.1,
-    "retail_net": 109.2,
-    "tag": "游资型"
-   },
-   {
-    "name": "半导体",
-    "zdf": "-2.73",
-    "main_net5d": 220.3,
-    "retail_net": 101.5,
-    "tag": "混合"
    },
    {
     "name": "元件",
-    "zdf": "-0.97",
-    "main_net5d": 179.6,
-    "retail_net": 23.5,
-    "tag": "混合"
+    "zdf": "3.53",
+    "main_net5d": 125.0,
+    "retail_net": -12.2,
+    "tag": "机构型"
+   },
+   {
+    "name": "半导体",
+    "zdf": "2.26",
+    "main_net5d": 105.7,
+    "retail_net": -18.0,
+    "tag": "机构型"
    }
   ]
  },
  "mode_cross": {
   "dominant": "堆量模式",
   "all": {
-   "堆量模式": 13,
-   "欧马模式": 2
+   "堆量模式": 14,
+   "欧马模式": 1
   },
   "leaders": {
-   "堆量模式": 3
+   "堆量模式": 9,
+   "欧马模式": 1
   },
   "pullbacks": {
    "堆量模式": 2
   },
   "gpoints": {
-   "堆量模式": 2,
-   "欧马模式": 1
+   "堆量模式": 3
   },
   "verdict": "✅ 强共振（风格轴与猛兽双模式一致）",
   "total_scored": 15
