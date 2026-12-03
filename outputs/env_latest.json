@@ -1,7 +1,7 @@
 {
  "data_date": "2026-12-03",
  "run_date": "2026-12-03",
- "temp": 63.4,
+ "temp": 63.3,
  "level": "偏暖",
  "position_cap": 30,
  "subs": {
@@ -41,11 +41,11 @@
    "date": "2026-12-03"
   },
   "inbull": {
-   "raw": 5.85,
-   "score": 19.5,
+   "raw": 5.78,
+   "score": 19.3,
    "w": 0.09,
    "src": "inbull_scan",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "style": {
@@ -61,7 +61,7 @@
  "divergence": {
   "index_vs_emotion": 16.5,
   "breadth_vs_width": -68.2,
-  "structure_vs_inbull": -9.9
+  "structure_vs_inbull": -9.7
  },
  "degraded": false,
  "missing": [],
