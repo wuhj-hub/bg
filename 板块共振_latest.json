@@ -1,161 +1,15 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "source": "local(westock独立口径·无外部依赖)",
- "pool_size": 43,
+ "pool_size": 51,
  "resonance_boards": [
   {
-   "name": "IT服务Ⅱ",
-   "code": "pt01801103",
-   "zdf": 5.51,
+   "name": "化学制品",
+   "code": "pt01801034",
+   "zdf": 2.62,
    "strength": 7,
    "factors": [
     "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "军工电子Ⅱ",
-   "code": "pt01801745",
-   "zdf": 3.82,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "软件开发",
-   "code": "pt01801104",
-   "zdf": 3.12,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "zdf": 1.01,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "华为概念",
-   "code": "pt02021291",
-   "zdf": 2.79,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "一般零售",
-   "code": "pt01801203",
-   "zdf": 1.27,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "计算机",
-   "code": "pt01801750",
-   "zdf": 3.83,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "元件",
-   "code": "pt01801083",
-   "zdf": 3.53,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "半导体",
-   "code": "pt01801081",
-   "zdf": 2.26,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "通信设备",
-   "code": "pt01801102",
-   "zdf": 2.27,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "PCB概念",
-   "code": "pt02101284",
-   "zdf": 2.66,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "小金属",
-   "code": "pt01801054",
-   "zdf": 0.15,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "通信",
-   "code": "pt01801770",
-   "zdf": 2.13,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "食品饮料",
-   "code": "pt01801120",
-   "zdf": 0.87,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "通用设备",
-   "code": "pt01801072",
-   "zdf": 2.25,
-   "strength": 5,
-   "factors": [
     "进场",
     "吸筹"
    ]
@@ -163,17 +17,72 @@
   {
    "name": "电子化学品Ⅱ",
    "code": "pt01801086",
-   "zdf": 1.72,
-   "strength": 5,
+   "zdf": 2.34,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "贵金属",
+   "code": "pt01801053",
+   "zdf": 2.23,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "基础化工",
+   "code": "pt01801030",
+   "zdf": 1.48,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "碳基半导体",
+   "code": "pt02101379",
+   "zdf": 1.82,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "化学原料",
+   "code": "pt01801033",
+   "zdf": 1.57,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "量子通信",
+   "code": "pt02003710",
+   "zdf": 4.68,
+   "strength": 6,
    "factors": [
     "进场",
     "吸筹"
    ]
   },
   {
-   "name": "玻璃玻纤",
-   "code": "pt01801712",
-   "zdf": 2.49,
+   "name": "工业金属",
+   "code": "pt01801055",
+   "zdf": 1.32,
    "strength": 5,
    "factors": [
     "进场",
@@ -183,7 +92,27 @@
   {
    "name": "房地产开发",
    "code": "pt01801181",
-   "zdf": 0.3,
+   "zdf": 0.32,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "通用设备",
+   "code": "pt01801072",
+   "zdf": 0.5,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "zdf": 0.92,
    "strength": 5,
    "factors": [
     "进场",
@@ -193,143 +122,138 @@
  ],
  "grab_top": [
   {
-   "name": "IT服务Ⅱ",
-   "code": "pt01801103",
+   "name": "化学制品",
+   "code": "pt01801034",
    "value": 7
   },
   {
-   "name": "军工电子Ⅱ",
-   "code": "pt01801745",
+   "name": "电子化学品Ⅱ",
+   "code": "pt01801086",
    "value": 7
   },
   {
-   "name": "软件开发",
-   "code": "pt01801104",
+   "name": "贵金属",
+   "code": "pt01801053",
    "value": 7
   },
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
+   "name": "基础化工",
+   "code": "pt01801030",
    "value": 7
   },
   {
-   "name": "华为概念",
-   "code": "pt02021291",
+   "name": "碳基半导体",
+   "code": "pt02101379",
    "value": 7
   },
   {
-   "name": "一般零售",
-   "code": "pt01801203",
-   "value": 7
-  },
-  {
-   "name": "计算机",
-   "code": "pt01801750",
+   "name": "化学原料",
+   "code": "pt01801033",
    "value": 7
   }
  ],
  "entry_top": [
   {
-   "name": "华为概念",
-   "code": "pt02021291",
-   "value": 285.6
-  },
-  {
-   "name": "半导体",
-   "code": "pt01801081",
-   "value": 248.6
-  },
-  {
-   "name": "PCB概念",
-   "code": "pt02101284",
-   "value": 160.2
-  },
-  {
-   "name": "元件",
-   "code": "pt01801083",
-   "value": 125.0
-  },
-  {
-   "name": "通信设备",
-   "code": "pt01801102",
-   "value": 104.4
-  },
-  {
-   "name": "通信",
-   "code": "pt01801770",
-   "value": 94.7
-  },
-  {
-   "name": "IT服务Ⅱ",
-   "code": "pt01801103",
-   "value": 75.9
-  },
-  {
-   "name": "计算机",
-   "code": "pt01801750",
-   "value": 44.6
+   "name": "量子通信",
+   "code": "pt02003710",
+   "value": 143.6
   },
   {
    "name": "通用设备",
    "code": "pt01801072",
-   "value": 44.5
+   "value": 68.3
   },
   {
-   "name": "软件开发",
-   "code": "pt01801104",
-   "value": 35.7
-  }
- ],
- "absorption_top": [
-  {
-   "name": "IT服务Ⅱ",
-   "code": "pt01801103",
-   "value": 2.34
+   "name": "碳基半导体",
+   "code": "pt02101379",
+   "value": 45.4
   },
   {
-   "name": "元件",
-   "code": "pt01801083",
-   "value": 1.97
+   "name": "基础化工",
+   "code": "pt01801030",
+   "value": 38.4
   },
   {
-   "name": "小金属",
-   "code": "pt01801054",
-   "value": 1.77
+   "name": "电子化学品Ⅱ",
+   "code": "pt01801086",
+   "value": 35.8
   },
   {
-   "name": "半导体",
-   "code": "pt01801081",
-   "value": 1.6
+   "name": "工业金属",
+   "code": "pt01801055",
+   "value": 34.4
+  },
+  {
+   "name": "化学制品",
+   "code": "pt01801034",
+   "value": 32.1
   },
   {
    "name": "房地产开发",
    "code": "pt01801181",
-   "value": 1.46
+   "value": 13.0
   },
   {
-   "name": "PCB概念",
-   "code": "pt02101284",
-   "value": 1.45
+   "name": "贵金属",
+   "code": "pt01801053",
+   "value": 10.6
   },
   {
-   "name": "通信设备",
-   "code": "pt01801102",
-   "value": 1.43
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "value": 9.5
+  }
+ ],
+ "absorption_top": [
+  {
+   "name": "量子通信",
+   "code": "pt02003710",
+   "value": 3.22
   },
   {
-   "name": "软件开发",
-   "code": "pt01801104",
-   "value": 1.35
+   "name": "工业金属",
+   "code": "pt01801055",
+   "value": 2.07
   },
   {
-   "name": "玻璃玻纤",
-   "code": "pt01801712",
-   "value": 1.3
+   "name": "电子化学品Ⅱ",
+   "code": "pt01801086",
+   "value": 2.06
+  },
+  {
+   "name": "房地产开发",
+   "code": "pt01801181",
+   "value": 2.05
   },
   {
    "name": "通用设备",
    "code": "pt01801072",
-   "value": 1.2
+   "value": 1.78
+  },
+  {
+   "name": "化学制品",
+   "code": "pt01801034",
+   "value": 1.72
+  },
+  {
+   "name": "贵金属",
+   "code": "pt01801053",
+   "value": 1.72
+  },
+  {
+   "name": "基础化工",
+   "code": "pt01801030",
+   "value": 0.76
+  },
+  {
+   "name": "碳基半导体",
+   "code": "pt02101379",
+   "value": 0.72
+  },
+  {
+   "name": "证券Ⅱ",
+   "code": "pt01801193",
+   "value": 0.65
   }
  ],
  "control_top": [],
