@@ -1,83 +1,85 @@
 {
- "date": "2026-12-02",
- "data_date": "2026-12-02",
+ "date": "2026-12-03",
+ "data_date": "2026-12-03",
  "style": "情绪市",
  "icon": "🔥",
- "score": 31,
+ "score": 52,
  "score_detail": {
-  "size_style": 7,
-  "limitup_structure": 25,
+  "size_style": 27,
+  "limitup_structure": 21,
   "volume_structure": 8,
-  "sector_fund": -9
+  "sector_fund": -4
  },
  "size_style": {
-  "hs300_5d": 4.56,
-  "hs300_10d": 2.32,
-  "zz1000_5d": 13.36,
-  "zz1000_10d": 3.78,
-  "rel_5d": 8.79,
-  "rel_10d": 1.46,
-  "rel_20d": -2.92,
-  "hs300_ma_trend": "多头排列",
-  "zz500_5d": 11.59
+  "hs300_5d": 4.09,
+  "hs300_10d": 1.88,
+  "zz1000_5d": 14.17,
+  "zz1000_10d": 6.35,
+  "rel_5d": 10.09,
+  "rel_10d": 4.46,
+  "rel_20d": -3.73,
+  "zz500_5d": 12.47
  },
  "limitup_structure": {
-  "limitup": 73,
-  "strong": 153,
-  "width_score": 88.9,
-  "level": "🔥 结构性偏强（涨多跌少·赚钱效应强）",
+  "limitup": 74,
+  "strong": 128,
+  "width_score": 95.5,
+  "level": "🔥 强势（普涨格局）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 5.0,
-  "zhaban_rate": 41.1,
-  "lianban": 12
+  "strong_ratio": 4.2,
+  "zhaban_rate": 43.5,
+  "lianban": 13
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.75,
-  "small_big_ratio_5d": 0.64,
+  "small_big_ratio_now": 0.876,
+  "small_big_ratio_5d": 0.666,
   "vol_shift": "资金流向中小盘"
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "IT服务Ⅱ",
-    "zdf": "5.51",
-    "main_net5d": 31.0,
-    "retail_net": -33.2,
+    "name": "化学制品",
+    "zdf": "2.62",
+    "main_net5d": 14.6,
+    "retail_net": -17.1,
     "tag": "机构型"
    },
    {
-    "name": "元件",
-    "zdf": "3.53",
-    "main_net5d": 125.0,
-    "retail_net": -12.2,
+    "name": "基础化工",
+    "zdf": "1.48",
+    "main_net5d": 38.4,
+    "retail_net": -19.3,
     "tag": "机构型"
    },
    {
-    "name": "半导体",
-    "zdf": "2.26",
-    "main_net5d": 105.7,
-    "retail_net": -18.0,
-    "tag": "机构型"
+    "name": "网络安全",
+    "zdf": "2.97",
+    "main_net5d": 148.6,
+    "retail_net": 5.4,
+    "tag": "混合"
+   },
+   {
+    "name": "软件开发",
+    "zdf": "1.72",
+    "main_net5d": 35.7,
+    "retail_net": 2.3,
+    "tag": "混合"
    }
   ]
  },
  "mode_cross": {
   "dominant": "堆量模式",
   "all": {
-   "堆量模式": 14,
-   "欧马模式": 1
+   "堆量模式": 15
   },
   "leaders": {
-   "堆量模式": 9,
-   "欧马模式": 1
+   "堆量模式": 7
   },
   "pullbacks": {
-   "堆量模式": 2
-  },
-  "gpoints": {
    "堆量模式": 3
   },
+  "gpoints": {},
   "verdict": "✅ 强共振（风格轴与猛兽双模式一致）",
   "total_scored": 15
  },
