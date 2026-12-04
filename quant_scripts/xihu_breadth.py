@@ -177,11 +177,17 @@ def eval_signals(kl, p):
             near_ok = (c_last / c200_h) > p["stage2_t"] if c200_h else False
             stage2 = trend and rising and gain_ok and near_ok
 
+    # 均线占比族（吸收自「西湖区的孩纸·几个数据对照」）：close 是否站上 MA5/20/50/120/250
+    ma_flags = {}
+    for _k in (5, 20, 50, 120, 250):
+        _m = _ma(closes, n - 1, _k)
+        ma_flags[_k] = (c_last > _m) if _m else None
+
     return {
         "close": round(c_last, 3),
         "pct_to_high": round(c_last / hhv_h * 100, 1) if hhv_h else None,
         "strong": strong, "stage2": stage2,
-        "new_high": new_high, "new_low": new_low, "bars": n,
+        "new_high": new_high, "new_low": new_low, "bars": n, "ma": ma_flags,
         "bar_date": kl[-1][0],   # ⭐2026-10-02: 该股最新K线日期（供 bar_date 绑定，防非交易日灌假数据）
     }
 
@@ -271,9 +277,21 @@ def aggregate(result):
     stage2 = sum(1 for v in valid.values() if v["stage2"])
     new_high = sum(1 for v in valid.values() if v["new_high"])
     new_low = sum(1 for v in valid.values() if v["new_low"])
+    ma_pct = {}
+    for k in (5, 20, 50, 120, 250):
+        vals = [v["ma"].get(k) for v in valid.values() if v.get("ma")]
+        cnt = sum(1 for x in vals if x is not None)
+        up = sum(1 for x in vals if x)
+        ma_pct[k] = round(up / cnt * 100, 2) if cnt else None
+    # 广度推力 BTI（自建近似原文口径）= 50 + (MA5占比 − MA50占比)/2，值域 0~100，高位>60 / 低位<40
+    bti = None
+    if ma_pct.get(5) is not None and ma_pct.get(50) is not None:
+        bti = round(50 + (ma_pct[5] - ma_pct[50]) / 2, 1)
     return {
         "total": n, "strong": strong, "stage2": stage2,
         "new_high": new_high, "new_low": new_low,
+        "ma5_pct": ma_pct[5], "ma20_pct": ma_pct[20], "ma50_pct": ma_pct[50],
+        "ma120_pct": ma_pct[120], "ma250_pct": ma_pct[250], "bti": bti,
         "qsg_pct": round(strong / n * 100, 2) if n else 0.0,
         "ejd_pct": round(stage2 / n * 100, 2) if n else 0.0,
         "net_high": new_high - new_low,
@@ -346,7 +364,7 @@ def build_history(cache, p, days, existing=None):
     return {k: hist[k] for k in sorted(hist.keys())}
 
 
-def make_chart(history, out_png, title="西湖广度温度计", turn_run=3):
+def make_chart(history, out_png, title="西湖广度温度计", turn_run=3, long_hist=None):
     """把历史序列画成净值曲线图（下雨图净值柱 + 强势股/第二阶段占比线）。
     拐点：净值由负转正=▲（转正后连续 ≥turn_run 日为正记"确认"，实心大红▲；否则空心△）；由正转负=▽。"""
     import matplotlib
@@ -410,6 +428,13 @@ def make_chart(history, out_png, title="西湖广度温度计", turn_run=3):
     print(f"[拐点] 净值转负{len(dn_idx)}次: " + "、".join(ks[i] for i in dn_idx))
     ax2.plot(range(len(qsg)), qsg, color="#d62728", marker="o", ms=2, lw=1.2, label="强势股占比 QSG%")
     ax2.plot(range(len(ejd)), ejd, color="#1f77b4", marker="o", ms=2, lw=1.2, label="第二阶段占比 EJD%")
+    if long_hist:
+        _m250 = [long_hist.get(k, {}).get("ma250") for k in ks]
+        if any(v is not None for v in _m250):
+            ax2.plot(range(len(_m250)), _m250, color="#8d6e63", ls="-", lw=1.4,
+                     label="站上MA250占比（年线）")
+            ax2.axhline(10, color="#8d6e63", ls=":", lw=0.8, alpha=0.7)
+            ax2.axhline(25, color="#8d6e63", ls=":", lw=0.8, alpha=0.7)
     ax2.axhline(6, color="#999", ls="--", lw=0.8)
     ax2.axhline(20, color="#999", ls="--", lw=0.8)
     ax2.set_ylabel("占比 %")
@@ -445,7 +470,86 @@ def judge(agg):
     return {"qsg_level": q_level, "rain": rain}
 
 
-def build_report(agg, result, jd, date_str, p):
+def ma_level(pct):
+    """原文四道警戒线：≥90 强警戒 / 75~90 高位 / 25~75 中性 / 10~25 低位 / <10 极低。"""
+    if pct is None:
+        return "—"
+    if pct >= 90:
+        return "🔥 强警戒(≥90%)"
+    if pct >= 75:
+        return "🟠 高位(≥75%)"
+    if pct >= 25:
+        return "⚪ 中性(25~75%)"
+    if pct >= 10:
+        return "🟢 低位(<25%)"
+    return "❄️ 极低警戒(<10%)"
+
+
+def bti_level(v):
+    if v is None:
+        return "—"
+    if v >= 60:
+        return "🔥 BTI高位(>60)"
+    if v <= 40:
+        return "❄️ BTI低位(<40)"
+    return "⚪ 中性(40~60)"
+
+
+def load_long_history(paths=None):
+    """读广度长历史（广度长历史回补产出；缺失则分位退化为本 history 窗口）。"""
+    paths = paths or (os.path.join("outputs", "breadth_long_history.json"),
+                      "breadth_long_history.json",
+                      os.path.join("..", "outputs", "breadth_long_history.json"))
+    for hp in paths:
+        if os.path.exists(hp):
+            try:
+                d = json.load(open(hp, encoding="utf-8"))
+                if isinstance(d, dict) and len(d) > 60:
+                    return d
+            except Exception:
+                pass
+    return {}
+
+
+def _peek_history(outdir):
+    for hp in (os.path.join(outdir, "xihu_breadth_history.json"), "xihu_breadth_history.json"):
+        if os.path.exists(hp):
+            try:
+                return json.load(open(hp, encoding="utf-8"))
+            except Exception:
+                pass
+    return {}
+
+
+def build_panel(agg, long_hist, hist=None):
+    """广度面板：均线占比族(5/20/50/120/250) + 广度推力 BTI + 历史分位。
+    分位优先用长历史（11年，同花顺前复权全历史回补）；缺失时退化为 xihu history 窗口并标注。"""
+    base = long_hist if long_hist else (hist or {})
+    ks = sorted(base.keys())
+    src = "长历史" if long_hist else "西湖history窗口"
+    rows = []
+    spec = [("ma5", "站上MA5占比", agg.get("ma5_pct")),
+            ("ma20", "站上MA20占比", agg.get("ma20_pct")),
+            ("ma50", "站上MA50占比", agg.get("ma50_pct")),
+            ("ma120", "站上MA120占比", agg.get("ma120_pct")),
+            ("ma250", "站上MA250占比（年线）", agg.get("ma250_pct")),
+            ("net", "新高−新低差", agg.get("net_high"))]
+    for key, label, val in spec:
+        vals = [base[d].get(key) for d in ks if base[d].get(key) is not None]
+        pr = None
+        if vals:
+            cur = val if val is not None else vals[-1]
+            pr = round(sum(1 for x in vals if x <= cur) / len(vals) * 100, 1)
+        rows.append({"key": key, "label": label, "val": val, "pct_rank": pr,
+                     "level": (ma_level(val) if key != "net" else
+                               ("☀️ 多头扩散(>0)" if (val or 0) > 0 else "🌧️ 空头扩散(<0)"))})
+    bti = agg.get("bti")
+    return {"rows": rows, "bti": bti, "bti_level": bti_level(bti),
+            "src": src, "n": len(ks), "span": (f"{ks[0]}~{ks[-1]}" if ks else ""),
+            "last": (ks[-1] if ks else "")}
+
+
+def build_report(agg, result, jd, date_str, p, panel=None):
     top_high = sorted([(c, v) for c, v in result.items() if v.get("new_high")],
                       key=lambda x: -(x[1].get("pct_to_high") or 0))[:20]
     stage2_list = sorted([(c, v) for c, v in result.items() if v.get("stage2")],
@@ -469,6 +573,23 @@ def build_report(agg, result, jd, date_str, p):
     L.append(f"- 下雨图天气：{jd['rain']}")
     L.append("")
 
+    if panel and panel.get("rows"):
+        L.append("## 广度面板（均线占比族 · 广度推力 · 历史分位）\n")
+        L.append(f"> 吸收自「西湖区的孩纸·几个数据对照」(2026-11-26) 的图表口径，改为本体系自算；"
+                 f"分位基数={panel['src']} {panel['n']}个交易日（{panel['span']}）\n")
+        L.append("| 指标 | 当日 | 历史分位 | 档位（原文四道警戒 90/75/25/10） |")
+        L.append("|---|---|---|---|")
+        for r in panel["rows"]:
+            v = "—" if r["val"] is None else (f"{r['val']}%" if r["key"] != "net" else f"{r['val']:+d}")
+            pr = "—" if r["pct_rank"] is None else f"{r['pct_rank']}%"
+            L.append(f"| {r['label']} | **{v}** | {pr} | {r['level']} |")
+        bti = panel.get("bti")
+        L.append(f"| 广度推力 BTI（0~100） | **{bti if bti is not None else '—'}** | — | {panel['bti_level']} |")
+        L.append("")
+        L.append("**读法**：均线占比 = 全市场个股中收盘站上该均线的比例，属「广度位置」而非价格；"
+                 "占比极低（<10%）且分位处历史低位 = 超跌区，需等 BTI 回到 40 上方与新高-新低差转正确认；"
+                 "占比极高（≥90%）且分位高位 = 过热区。BTI 为 5日占比与 50日占比之差的自建近似（原文口径未公开），"
+                 ">60 记高位、<40 记低位。\n")
     L.append(f"## 创新高个股（{len(top_high)}只，展示前20）\n")
     L.append("| 代码 | 名称 | 收盘 | 距250日高点 |")
     L.append("|---|---|---|---|")
@@ -535,7 +656,7 @@ def main():
         if args.chart_days > 0:
             hist = {k: hist[k] for k in sorted(hist.keys())[-args.chart_days:]}
         chart_path = os.path.join(args.outdir, "xihu_breadth_chart.png")
-        ok = make_chart(hist, chart_path, turn_run=args.turn_run)
+        ok = make_chart(hist, chart_path, turn_run=args.turn_run, long_hist=load_long_history())
         print(f"[{'OK' if ok else 'WARN'}] {chart_path}")
         return
 
@@ -575,7 +696,14 @@ def main():
     elif _bd:
         print(f"[INFO] 数据日 {bar_str}（{sum(_bd.values())} 只样本一致）", flush=True)
 
-    md = build_report(agg, result, jd, bar_str, p)
+    long_hist = load_long_history()
+    if long_hist:
+        print(f"[INFO] 长历史 {len(long_hist)} 个交易日（{min(long_hist)}~{max(long_hist)}）用于历史分位", flush=True)
+    else:
+        print("[WARN] 未找到 breadth_long_history.json → 历史分位退化为西湖history窗口", flush=True)
+    panel = build_panel(agg, long_hist, hist=_peek_history(args.outdir))
+
+    md = build_report(agg, result, jd, bar_str, p, panel=panel)
     md_path = os.path.join(args.outdir, f"xihu_breadth_{bar_str}.md")
     open(md_path, "w", encoding="utf-8").write(md)
 
@@ -587,6 +715,13 @@ def main():
         "stage2": agg["stage2"], "ejd_pct": agg["ejd_pct"],
         "new_high": agg["new_high"], "new_low": agg["new_low"], "net_high": agg["net_high"],
         "qsg_level": jd["qsg_level"], "rain": jd["rain"],
+        "ma5_pct": agg.get("ma5_pct"), "ma20_pct": agg.get("ma20_pct"),
+        "ma50_pct": agg.get("ma50_pct"), "ma120_pct": agg.get("ma120_pct"),
+        "ma250_pct": agg.get("ma250_pct"), "bti": agg.get("bti"),
+        "panel": {"src": panel["src"], "n": panel["n"], "span": panel["span"],
+                  "pct_rank": {r["key"]: r["pct_rank"] for r in panel["rows"]},
+                  "level": {r["key"]: r["level"] for r in panel["rows"]},
+                  "bti_level": panel["bti_level"]},
         "params": {"window": p["window"], "strong_thr": p["strong_thr"],
                    "stage2_n": p["stage2_n"], "stage2_t": p["stage2_t"]},
         "new_high_list": [{"code": c, "name": v["name"], "close": v["close"]}
@@ -612,7 +747,9 @@ def main():
         print(f"[WARN] history 已存在 {bar_str}（同一交易日重复运行），以本次扫描结果覆盖", flush=True)
     hist[bar_str] = {"qsg_pct": agg["qsg_pct"], "ejd_pct": agg["ejd_pct"],
                      "new_high": agg["new_high"], "new_low": agg["new_low"],
-                     "net_high": agg["net_high"], "total": agg["total"]}
+                     "net_high": agg["net_high"], "total": agg["total"],
+                     "ma5_pct": agg.get("ma5_pct"), "ma50_pct": agg.get("ma50_pct"),
+                     "ma250_pct": agg.get("ma250_pct"), "bti": agg.get("bti")}
     hist = {k: hist[k] for k in sorted(hist.keys())}
     open(hist_path, "w", encoding="utf-8").write(json.dumps(hist, ensure_ascii=False, indent=1))
 
@@ -622,7 +759,7 @@ def main():
         try:
             if args.chart_days > 0:
                 hist = {k: hist[k] for k in sorted(hist.keys())[-args.chart_days:]}
-            ok = make_chart(hist, chart_path, turn_run=args.turn_run)
+            ok = make_chart(hist, chart_path, turn_run=args.turn_run, long_hist=load_long_history())
             print(f"[{'OK' if ok else 'WARN'}] {chart_path}" if ok else "[WARN] 数据点不足(<2)，未生成图")
         except Exception as e:
             print(f"[WARN] 绘图失败: {e}")

@@ -1,0 +1,91 @@
+name: 广度长历史刷新（均线占比族·11年分位）
+
+# 为「西湖广度」报告的历史分位提供 ~11 年基数；吸收自西湖区的孩纸《几个数据对照》(2026-11-26) 的图表口径，口径自算。
+# 成本：全主板 3129 只同花顺前复权全历史，12 并发约 30 分钟；月度刷新一次足够（分布是慢变量）。
+
+on:
+  workflow_dispatch: {}
+  repository_dispatch:
+    types: [breadth-long-run]
+  schedule:
+    - cron: '30 8 * * 1-5'      # 北京时间 16:30，由 gate 判定「本月是否已刷新」
+
+permissions:
+  contents: write
+
+concurrency:
+  group: breadth-long
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判定交易日 + 本月是否已刷新（手动/补跑放行）
+        id: g
+        env:
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, sys, json, glob
+          from datetime import date
+          sys.path.insert(0, 'quant_scripts')
+          from trade_day_check import judge
+          today = date.today()
+          run = 0
+          if judge(today)[0]:
+              run = 1
+              p = 'outputs/breadth_long_latest.json'
+              if os.path.exists(p):
+                  try:
+                      last = str(json.load(open(p, encoding='utf-8')).get('date', ''))[:7]
+                      if last == today.strftime('%Y-%m'):
+                          run = 0
+                  except Exception:
+                      run = 1
+          if os.environ.get('FORCE_RUN') == '1':
+              run = 1
+          print(f"run={run}")
+          print(f"::notice::广度长历史 gate run={run} (today={today})")
+          PY
+
+  scan:
+    needs: gate
+    if: needs.gate.outputs.run == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装依赖
+        run: pip install --quiet numpy
+      - name: 广度长历史回补（均线占比族 + 新高新低）
+        timeout-minutes: 80
+        run: |
+          python3 quant_scripts/breadth_long.py --pool all_mainboard.csv --years 11 --workers 12
+          echo "广度长历史: $(python3 -c "import json;d=json.load(open('outputs/breadth_long_latest.json'));print(f\"{d['date']} 序列{d['series_n']}日 分位 {d['pct_rank']}\")" 2>/dev/null || echo '计算失败')"
+      - name: 提交产物
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 git_api_commit.py --msg "chore: 广度长历史刷新 $(date +%Y-%m-%d)" \
+            outputs/breadth_long_history.json outputs/breadth_long_latest.json
+      - name: 产物契约自检
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          python3 quant_scripts/run_and_verify.py --tag "广度长历史·产量契约" \
+            --expect "outputs/breadth_long_latest.json" --min-bytes 80 || true
