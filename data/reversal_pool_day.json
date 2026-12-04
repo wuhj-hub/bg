@@ -1,7 +1,7 @@
 {
  "tf": "day",
  "updated": "2026-12-04",
- "total": 78,
+ "total": 79,
  "items": {
   "sh600467": {
    "code": "sh600467",
@@ -2484,6 +2484,40 @@
    "last_date": "2026-12-04",
    "last_close": 9.9,
    "gc_mark": ""
+  },
+  "sz002567": {
+   "code": "sz002567",
+   "name": "唐人神",
+   "first_date": "2026-12-04",
+   "tp_date": "2026-11-30",
+   "tp_val": 2.89,
+   "red_high": 0.77,
+   "pullback": 0.1,
+   "line": 1.17,
+   "m_low": -0.1,
+   "angle": "改2",
+   "valid": true,
+   "star": null,
+   "rev": false,
+   "rev_stand": false,
+   "rev_date": "",
+   "rev_lvl": null,
+   "rev_l2": 2.89,
+   "macd_now": 0.0,
+   "dif_now": 1.21,
+   "dea_now": 1.21,
+   "jc_gap": 0,
+   "jc_date": "2026-12-04",
+   "dif_above": true,
+   "gc_up": true,
+   "sub": "改2·水上",
+   "big_yang": true,
+   "by_date": "2026-11-20",
+   "by_gain": 5.3,
+   "gap": 4,
+   "last_date": "2026-12-04",
+   "last_close": 3.88,
+   "gc_mark": "2026-12-04"
   }
  }
 }
