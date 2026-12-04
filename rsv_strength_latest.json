@@ -42,23 +42,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sz000032",
-   "name": "深桑达Ａ",
-   "close": 11.08,
-   "rsv_day": 10.2,
-   "rsv_week": 6.0,
-   "estimator": false,
-   "state": "启动",
-   "signals": [
-    {
-     "type": "日线启动",
-     "desc": "RSV均10.2<20拐头向上（半年级别）"
-    }
-   ],
-   "rsg_dev": -165.9,
-   "rsg_strong": false
-  },
-  {
    "code": "sz000099",
    "name": "中信海直",
    "close": 11.12,
@@ -95,6 +78,23 @@
    ],
    "rsg_dev": 269.9,
    "rsg_strong": true
+  },
+  {
+   "code": "sz000032",
+   "name": "深桑达Ａ",
+   "close": 11.08,
+   "rsv_day": 10.2,
+   "rsv_week": 6.0,
+   "estimator": false,
+   "state": "启动",
+   "signals": [
+    {
+     "type": "日线启动",
+     "desc": "RSV均10.2<20拐头向上（半年级别）"
+    }
+   ],
+   "rsg_dev": -165.9,
+   "rsg_strong": false
   },
   {
    "code": "sz000062",
@@ -507,23 +507,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sz002183",
-   "name": "怡 亚 通",
-   "close": 3.65,
-   "rsv_day": 14.1,
-   "rsv_week": 20.9,
-   "estimator": false,
-   "state": "启动",
-   "signals": [
-    {
-     "type": "日线启动",
-     "desc": "RSV均14.1<20拐头向上（半年级别）"
-    }
-   ],
-   "rsg_dev": -68.6,
-   "rsg_strong": false
-  },
-  {
    "code": "sz002229",
    "name": "鸿博股份",
    "close": 8.71,
@@ -562,6 +545,40 @@
    "rsg_strong": true
   },
   {
+   "code": "sz002183",
+   "name": "怡 亚 通",
+   "close": 3.65,
+   "rsv_day": 14.1,
+   "rsv_week": 20.9,
+   "estimator": false,
+   "state": "启动",
+   "signals": [
+    {
+     "type": "日线启动",
+     "desc": "RSV均14.1<20拐头向上（半年级别）"
+    }
+   ],
+   "rsg_dev": -68.6,
+   "rsg_strong": false
+  },
+  {
+   "code": "sz002226",
+   "name": "江南化工",
+   "close": 7.46,
+   "rsv_day": 100.0,
+   "rsv_week": 100.0,
+   "estimator": false,
+   "state": "启动",
+   "signals": [
+    {
+     "type": "周线突破50",
+     "desc": "周RSV100.0突破50（3年级别）"
+    }
+   ],
+   "rsg_dev": 719.8,
+   "rsg_strong": true
+  },
+  {
    "code": "sz002213",
    "name": "大为股份",
    "close": 21.38,
@@ -581,23 +598,6 @@
    ],
    "rsg_dev": -75.1,
    "rsg_strong": false
-  },
-  {
-   "code": "sz002226",
-   "name": "江南化工",
-   "close": 7.46,
-   "rsv_day": 100.0,
-   "rsv_week": 100.0,
-   "estimator": false,
-   "state": "启动",
-   "signals": [
-    {
-     "type": "周线突破50",
-     "desc": "周RSV100.0突破50（3年级别）"
-    }
-   ],
-   "rsg_dev": 719.8,
-   "rsg_strong": true
   },
   {
    "code": "sz002235",
@@ -1162,6 +1162,23 @@
    "rsg_strong": true
   },
   {
+   "code": "sh600165",
+   "name": "宁科生物",
+   "close": 2.74,
+   "rsv_day": 62.7,
+   "rsv_week": 53.7,
+   "estimator": false,
+   "state": "启动",
+   "signals": [
+    {
+     "type": "周线突破50",
+     "desc": "周RSV53.7突破50（3年级别）"
+    }
+   ],
+   "rsg_dev": 81.3,
+   "rsg_strong": true
+  },
+  {
    "code": "sh600156",
    "name": "华升股份",
    "close": 8.91,
@@ -1183,23 +1200,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh600165",
-   "name": "宁科生物",
-   "close": 2.74,
-   "rsv_day": 62.7,
-   "rsv_week": 53.7,
-   "estimator": false,
-   "state": "启动",
-   "signals": [
-    {
-     "type": "周线突破50",
-     "desc": "周RSV53.7突破50（3年级别）"
-    }
-   ],
-   "rsg_dev": 81.3,
-   "rsg_strong": true
-  },
-  {
    "code": "sh600203",
    "name": "福日电子",
    "close": 8.13,
@@ -1214,23 +1214,6 @@
     }
    ],
    "rsg_dev": -85.2,
-   "rsg_strong": false
-  },
-  {
-   "code": "sh600288",
-   "name": "大恒科技",
-   "close": 9.4,
-   "rsv_day": 19.1,
-   "rsv_week": 29.9,
-   "estimator": false,
-   "state": "启动",
-   "signals": [
-    {
-     "type": "日线启动",
-     "desc": "RSV均19.1<20拐头向上（半年级别）"
-    }
-   ],
-   "rsg_dev": -87.7,
    "rsg_strong": false
   },
   {
@@ -1251,24 +1234,20 @@
    "rsg_strong": false
   },
   {
-   "code": "sh600343",
-   "name": "航天动力",
-   "close": 15.09,
-   "rsv_day": 7.5,
-   "rsv_week": 18.4,
-   "estimator": true,
+   "code": "sh600288",
+   "name": "大恒科技",
+   "close": 9.4,
+   "rsv_day": 19.1,
+   "rsv_week": 29.9,
+   "estimator": false,
    "state": "启动",
    "signals": [
     {
      "type": "日线启动",
-     "desc": "RSV均7.5<20拐头向上（半年级别）"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
+     "desc": "RSV均19.1<20拐头向上（半年级别）"
     }
    ],
-   "rsg_dev": -298.6,
+   "rsg_dev": -87.7,
    "rsg_strong": false
   },
   {
@@ -1312,6 +1291,27 @@
    ],
    "rsg_dev": 478.1,
    "rsg_strong": true
+  },
+  {
+   "code": "sh600343",
+   "name": "航天动力",
+   "close": 15.09,
+   "rsv_day": 7.5,
+   "rsv_week": 18.4,
+   "estimator": true,
+   "state": "启动",
+   "signals": [
+    {
+     "type": "日线启动",
+     "desc": "RSV均7.5<20拐头向上（半年级别）"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": -298.6,
+   "rsg_strong": false
   },
   {
    "code": "sh600498",
@@ -1779,23 +1779,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh603977",
-   "name": "国泰集团",
-   "close": 9.32,
-   "rsv_day": 18.5,
-   "rsv_week": 8.9,
-   "estimator": false,
-   "state": "启动",
-   "signals": [
-    {
-     "type": "日线启动",
-     "desc": "RSV均18.5<20拐头向上（半年级别）"
-    }
-   ],
-   "rsg_dev": -82.8,
-   "rsg_strong": false
-  },
-  {
    "code": "sh603956",
    "name": "威派格",
    "close": 7.59,
@@ -1813,20 +1796,20 @@
    "rsg_strong": true
   },
   {
-   "code": "sh605069",
-   "name": "正和生态",
-   "close": 8.45,
-   "rsv_day": 13.9,
-   "rsv_week": 26.6,
+   "code": "sh603977",
+   "name": "国泰集团",
+   "close": 9.32,
+   "rsv_day": 18.5,
+   "rsv_week": 8.9,
    "estimator": false,
    "state": "启动",
    "signals": [
     {
      "type": "日线启动",
-     "desc": "RSV均13.9<20拐头向上（半年级别）"
+     "desc": "RSV均18.5<20拐头向上（半年级别）"
     }
    ],
-   "rsg_dev": -117.3,
+   "rsg_dev": -82.8,
    "rsg_strong": false
   },
   {
@@ -1865,6 +1848,23 @@
     }
    ],
    "rsg_dev": -259.8,
+   "rsg_strong": false
+  },
+  {
+   "code": "sh605069",
+   "name": "正和生态",
+   "close": 8.45,
+   "rsv_day": 13.9,
+   "rsv_week": 26.6,
+   "estimator": false,
+   "state": "启动",
+   "signals": [
+    {
+     "type": "日线启动",
+     "desc": "RSV均13.9<20拐头向上（半年级别）"
+    }
+   ],
+   "rsg_dev": -117.3,
    "rsg_strong": false
   },
   {
@@ -1980,23 +1980,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sz000690",
-   "name": "宝新能源",
-   "close": 5.57,
-   "rsv_day": 76.4,
-   "rsv_week": 79.0,
-   "estimator": true,
-   "state": "持有",
-   "signals": [
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 427.2,
-   "rsg_strong": true
-  },
-  {
    "code": "sz000598",
    "name": "兴蓉环境",
    "close": 7.27,
@@ -2015,6 +1998,23 @@
     }
    ],
    "rsg_dev": 309.6,
+   "rsg_strong": true
+  },
+  {
+   "code": "sz000690",
+   "name": "宝新能源",
+   "close": 5.57,
+   "rsv_day": 76.4,
+   "rsv_week": 79.0,
+   "estimator": true,
+   "state": "持有",
+   "signals": [
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 427.2,
    "rsg_strong": true
   },
   {
@@ -2589,23 +2589,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh600236",
-   "name": "桂冠电力",
-   "close": 9.78,
-   "rsv_day": 64.0,
-   "rsv_week": 76.2,
-   "estimator": true,
-   "state": "持有",
-   "signals": [
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 324.9,
-   "rsg_strong": true
-  },
-  {
    "code": "sh600295",
    "name": "鄂尔多斯",
    "close": 14.27,
@@ -2620,6 +2603,23 @@
     }
    ],
    "rsg_dev": 313.4,
+   "rsg_strong": true
+  },
+  {
+   "code": "sh600236",
+   "name": "桂冠电力",
+   "close": 9.78,
+   "rsv_day": 64.0,
+   "rsv_week": 76.2,
+   "estimator": true,
+   "state": "持有",
+   "signals": [
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 324.9,
    "rsg_strong": true
   },
   {
@@ -2994,6 +2994,23 @@
    "rsg_strong": true
   },
   {
+   "code": "sh601100",
+   "name": "恒立液压",
+   "close": 97.18,
+   "rsv_day": 71.9,
+   "rsv_week": 70.1,
+   "estimator": true,
+   "state": "持有",
+   "signals": [
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 176.8,
+   "rsg_strong": true
+  },
+  {
    "code": "sh601033",
    "name": "永兴股份",
    "close": 15.34,
@@ -3020,23 +3037,6 @@
     }
    ],
    "rsg_dev": 358.2,
-   "rsg_strong": true
-  },
-  {
-   "code": "sh601100",
-   "name": "恒立液压",
-   "close": 97.18,
-   "rsv_day": 71.9,
-   "rsv_week": 70.1,
-   "estimator": true,
-   "state": "持有",
-   "signals": [
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 176.8,
    "rsg_strong": true
   },
   {
@@ -3091,18 +3091,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh601900",
-   "name": "南方传媒",
-   "close": 14.24,
-   "rsv_day": 77.3,
-   "rsv_week": 70.6,
-   "estimator": false,
-   "state": "持有",
-   "signals": [],
-   "rsg_dev": 390.9,
-   "rsg_strong": true
-  },
-  {
    "code": "sh601518",
    "name": "吉林高速",
    "close": 2.8,
@@ -3117,6 +3105,18 @@
     }
    ],
    "rsg_dev": 245.6,
+   "rsg_strong": true
+  },
+  {
+   "code": "sh601900",
+   "name": "南方传媒",
+   "close": 14.24,
+   "rsv_day": 77.3,
+   "rsv_week": 70.6,
+   "estimator": false,
+   "state": "持有",
+   "signals": [],
+   "rsg_dev": 390.9,
    "rsg_strong": true
   },
   {
@@ -3234,6 +3234,27 @@
    "rsg_strong": true
   },
   {
+   "code": "sh603183",
+   "name": "建研院",
+   "close": 4.66,
+   "rsv_day": 81.7,
+   "rsv_week": 75.5,
+   "estimator": true,
+   "state": "持有",
+   "signals": [
+    {
+     "type": "日线卖点",
+     "desc": "RSV均81.7>80拐头向下"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 280.1,
+   "rsg_strong": true
+  },
+  {
    "code": "sh603301",
    "name": "振德医疗",
    "close": 81.81,
@@ -3306,27 +3327,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh603183",
-   "name": "建研院",
-   "close": 4.66,
-   "rsv_day": 81.7,
-   "rsv_week": 75.5,
-   "estimator": true,
-   "state": "持有",
-   "signals": [
-    {
-     "type": "日线卖点",
-     "desc": "RSV均81.7>80拐头向下"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 280.1,
-   "rsg_strong": true
-  },
-  {
    "code": "sh603355",
    "name": "莱克电气",
    "close": 33.55,
@@ -3341,18 +3341,6 @@
     }
    ],
    "rsg_dev": 372.3,
-   "rsg_strong": true
-  },
-  {
-   "code": "sh603323",
-   "name": "苏农银行",
-   "close": 4.44,
-   "rsv_day": 80.4,
-   "rsv_week": 70.1,
-   "estimator": false,
-   "state": "持有",
-   "signals": [],
-   "rsg_dev": 290.3,
    "rsg_strong": true
   },
   {
@@ -3382,6 +3370,35 @@
    "state": "持有",
    "signals": [],
    "rsg_dev": 337.7,
+   "rsg_strong": true
+  },
+  {
+   "code": "sh603323",
+   "name": "苏农银行",
+   "close": 4.44,
+   "rsv_day": 80.4,
+   "rsv_week": 70.1,
+   "estimator": false,
+   "state": "持有",
+   "signals": [],
+   "rsg_dev": 290.3,
+   "rsg_strong": true
+  },
+  {
+   "code": "sh603373",
+   "name": "安邦护卫",
+   "close": 42.87,
+   "rsv_day": 70.8,
+   "rsv_week": 76.8,
+   "estimator": true,
+   "state": "持有",
+   "signals": [
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 553.6,
    "rsg_strong": true
   },
   {
@@ -3432,23 +3449,6 @@
     }
    ],
    "rsg_dev": 554.2,
-   "rsg_strong": true
-  },
-  {
-   "code": "sh603373",
-   "name": "安邦护卫",
-   "close": 42.87,
-   "rsv_day": 70.8,
-   "rsv_week": 76.8,
-   "estimator": true,
-   "state": "持有",
-   "signals": [
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 553.6,
    "rsg_strong": true
   },
   {
@@ -3524,23 +3524,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh603926",
-   "name": "铁流股份",
-   "close": 22.63,
-   "rsv_day": 89.1,
-   "rsv_week": 81.2,
-   "estimator": true,
-   "state": "持有",
-   "signals": [
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 539.6,
-   "rsg_strong": true
-  },
-  {
    "code": "sh603838",
    "name": "四通股份",
    "close": 12.86,
@@ -3555,6 +3538,23 @@
     }
    ],
    "rsg_dev": 622.1,
+   "rsg_strong": true
+  },
+  {
+   "code": "sh603926",
+   "name": "铁流股份",
+   "close": 22.63,
+   "rsv_day": 89.1,
+   "rsv_week": 81.2,
+   "estimator": true,
+   "state": "持有",
+   "signals": [
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 539.6,
    "rsg_strong": true
   },
   {
@@ -3725,23 +3725,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sz000513",
-   "name": "丽珠集团",
-   "close": 29.48,
-   "rsv_day": 84.0,
-   "rsv_week": 38.0,
-   "estimator": false,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "日线卖点",
-     "desc": "RSV均84.0>80拐头向下"
-    }
-   ],
-   "rsg_dev": 269.9,
-   "rsg_strong": true
-  },
-  {
    "code": "sz000156",
    "name": "华数传媒",
    "close": 6.97,
@@ -3756,6 +3739,23 @@
     }
    ],
    "rsg_dev": 203.4,
+   "rsg_strong": true
+  },
+  {
+   "code": "sz000513",
+   "name": "丽珠集团",
+   "close": 29.48,
+   "rsv_day": 84.0,
+   "rsv_week": 38.0,
+   "estimator": false,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "日线卖点",
+     "desc": "RSV均84.0>80拐头向下"
+    }
+   ],
+   "rsg_dev": 269.9,
    "rsg_strong": true
   },
   {
@@ -3814,23 +3814,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sz000716",
-   "name": "黑芝麻",
-   "close": 6.09,
-   "rsv_day": 81.3,
-   "rsv_week": 46.2,
-   "estimator": false,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "日线卖点",
-     "desc": "RSV均81.3>80拐头向下"
-    }
-   ],
-   "rsg_dev": 422.4,
-   "rsg_strong": true
-  },
-  {
    "code": "sz000700",
    "name": "模塑科技",
    "close": 15.56,
@@ -3852,24 +3835,20 @@
    "rsg_strong": true
   },
   {
-   "code": "sz000719",
-   "name": "中原传媒",
-   "close": 12.09,
-   "rsv_day": 51.1,
-   "rsv_week": 66.8,
-   "estimator": true,
+   "code": "sz000716",
+   "name": "黑芝麻",
+   "close": 6.09,
+   "rsv_day": 81.3,
+   "rsv_week": 46.2,
+   "estimator": false,
    "state": "离场",
    "signals": [
     {
-     "type": "周线破70",
-     "desc": "周RSV66.8跌破70（离场）"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
+     "type": "日线卖点",
+     "desc": "RSV均81.3>80拐头向下"
     }
    ],
-   "rsg_dev": 223.7,
+   "rsg_dev": 422.4,
    "rsg_strong": true
   },
   {
@@ -3891,6 +3870,27 @@
     }
    ],
    "rsg_dev": 271.5,
+   "rsg_strong": true
+  },
+  {
+   "code": "sz000719",
+   "name": "中原传媒",
+   "close": 12.09,
+   "rsv_day": 51.1,
+   "rsv_week": 66.8,
+   "estimator": true,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "周线破70",
+     "desc": "周RSV66.8跌破70（离场）"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 223.7,
    "rsg_strong": true
   },
   {
@@ -3949,24 +3949,20 @@
    "rsg_strong": true
   },
   {
-   "code": "sz001228",
-   "name": "永泰运",
-   "close": 30.86,
-   "rsv_day": 65.3,
-   "rsv_week": 67.8,
-   "estimator": true,
+   "code": "sz001283",
+   "name": "豪鹏科技",
+   "close": 47.4,
+   "rsv_day": 49.4,
+   "rsv_week": 59.7,
+   "estimator": false,
    "state": "离场",
    "signals": [
     {
      "type": "周线破70",
-     "desc": "周RSV67.8跌破70（离场）"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
+     "desc": "周RSV59.7跌破70（离场）"
     }
    ],
-   "rsg_dev": 282.8,
+   "rsg_dev": 167.9,
    "rsg_strong": true
   },
   {
@@ -3991,20 +3987,24 @@
    "rsg_strong": true
   },
   {
-   "code": "sz001283",
-   "name": "豪鹏科技",
-   "close": 47.4,
-   "rsv_day": 49.4,
-   "rsv_week": 59.7,
-   "estimator": false,
+   "code": "sz001228",
+   "name": "永泰运",
+   "close": 30.86,
+   "rsv_day": 65.3,
+   "rsv_week": 67.8,
+   "estimator": true,
    "state": "离场",
    "signals": [
     {
      "type": "周线破70",
-     "desc": "周RSV59.7跌破70（离场）"
+     "desc": "周RSV67.8跌破70（离场）"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
     }
    ],
-   "rsg_dev": 167.9,
+   "rsg_dev": 282.8,
    "rsg_strong": true
   },
   {
@@ -4092,24 +4092,24 @@
    "rsg_strong": true
   },
   {
-   "code": "sz002258",
-   "name": "利尔化学",
-   "close": 11.95,
-   "rsv_day": 36.7,
-   "rsv_week": 50.3,
+   "code": "sz002164",
+   "name": "宁波东力",
+   "close": 23.51,
+   "rsv_day": 86.5,
+   "rsv_week": 99.0,
    "estimator": true,
    "state": "离场",
    "signals": [
     {
-     "type": "周线破70",
-     "desc": "周RSV50.3跌破70（离场）"
+     "type": "日线卖点",
+     "desc": "RSV均86.5>80拐头向下"
     },
     {
      "type": "月线估波正",
      "desc": "估波信号>0（月牛3确认）"
     }
    ],
-   "rsg_dev": 63.4,
+   "rsg_dev": 1062.9,
    "rsg_strong": true
   },
   {
@@ -4134,6 +4134,27 @@
    "rsg_strong": true
   },
   {
+   "code": "sz002258",
+   "name": "利尔化学",
+   "close": 11.95,
+   "rsv_day": 36.7,
+   "rsv_week": 50.3,
+   "estimator": true,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "周线破70",
+     "desc": "周RSV50.3跌破70（离场）"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 63.4,
+   "rsg_strong": true
+  },
+  {
    "code": "sz002262",
    "name": "恩华药业",
    "close": 22.46,
@@ -4151,24 +4172,20 @@
    "rsg_strong": true
   },
   {
-   "code": "sz002164",
-   "name": "宁波东力",
-   "close": 23.51,
-   "rsv_day": 86.5,
-   "rsv_week": 99.0,
-   "estimator": true,
+   "code": "sz002265",
+   "name": "建设工业",
+   "close": 22.5,
+   "rsv_day": 84.8,
+   "rsv_week": 42.8,
+   "estimator": false,
    "state": "离场",
    "signals": [
     {
      "type": "日线卖点",
-     "desc": "RSV均86.5>80拐头向下"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
+     "desc": "RSV均84.8>80拐头向下"
     }
    ],
-   "rsg_dev": 1062.9,
+   "rsg_dev": 298.1,
    "rsg_strong": true
   },
   {
@@ -4190,23 +4207,6 @@
     }
    ],
    "rsg_dev": 253.5,
-   "rsg_strong": true
-  },
-  {
-   "code": "sz002265",
-   "name": "建设工业",
-   "close": 22.5,
-   "rsv_day": 84.8,
-   "rsv_week": 42.8,
-   "estimator": false,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "日线卖点",
-     "desc": "RSV均84.8>80拐头向下"
-    }
-   ],
-   "rsg_dev": 298.1,
    "rsg_strong": true
   },
   {
@@ -4324,27 +4324,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sz002578",
-   "name": "闽发铝业",
-   "close": 4.13,
-   "rsv_day": 48.3,
-   "rsv_week": 56.9,
-   "estimator": true,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "周线破70",
-     "desc": "周RSV56.9跌破70（离场）"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 286.5,
-   "rsg_strong": true
-  },
-  {
    "code": "sz002563",
    "name": "森马服饰",
    "close": 6.05,
@@ -4363,6 +4342,27 @@
     }
    ],
    "rsg_dev": 384.6,
+   "rsg_strong": true
+  },
+  {
+   "code": "sz002578",
+   "name": "闽发铝业",
+   "close": 4.13,
+   "rsv_day": 48.3,
+   "rsv_week": 56.9,
+   "estimator": true,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "周线破70",
+     "desc": "周RSV56.9跌破70（离场）"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 286.5,
    "rsg_strong": true
   },
   {
@@ -4450,20 +4450,24 @@
    "rsg_strong": true
   },
   {
-   "code": "sz002727",
-   "name": "一心堂",
-   "close": 13.12,
-   "rsv_day": 84.2,
-   "rsv_week": 29.4,
-   "estimator": false,
+   "code": "sz002708",
+   "name": "光洋股份",
+   "close": 27.06,
+   "rsv_day": 87.5,
+   "rsv_week": 100.0,
+   "estimator": true,
    "state": "离场",
    "signals": [
     {
      "type": "日线卖点",
-     "desc": "RSV均84.2>80拐头向下"
+     "desc": "RSV均87.5>80拐头向下"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
     }
    ],
-   "rsg_dev": 355.6,
+   "rsg_dev": 1288.7,
    "rsg_strong": true
   },
   {
@@ -4488,27 +4492,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sz002708",
-   "name": "光洋股份",
-   "close": 27.06,
-   "rsv_day": 87.5,
-   "rsv_week": 100.0,
-   "estimator": true,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "日线卖点",
-     "desc": "RSV均87.5>80拐头向下"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 1288.7,
-   "rsg_strong": true
-  },
-  {
    "code": "sz002811",
    "name": "郑中设计",
    "close": 11.85,
@@ -4528,6 +4511,23 @@
    ],
    "rsg_dev": 47.1,
    "rsg_strong": false
+  },
+  {
+   "code": "sz002727",
+   "name": "一心堂",
+   "close": 13.12,
+   "rsv_day": 84.2,
+   "rsv_week": 29.4,
+   "estimator": false,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "日线卖点",
+     "desc": "RSV均84.2>80拐头向下"
+    }
+   ],
+   "rsg_dev": 355.6,
+   "rsg_strong": true
   },
   {
    "code": "sz002860",
@@ -5069,6 +5069,23 @@
    "rsg_strong": false
   },
   {
+   "code": "sh600757",
+   "name": "长江传媒",
+   "close": 8.25,
+   "rsv_day": 68.8,
+   "rsv_week": 60.9,
+   "estimator": false,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "周线破70",
+     "desc": "周RSV60.9跌破70（离场）"
+    }
+   ],
+   "rsg_dev": 267.0,
+   "rsg_strong": true
+  },
+  {
    "code": "sh600825",
    "name": "新华传媒",
    "close": 9.99,
@@ -5087,23 +5104,6 @@
     }
    ],
    "rsg_dev": 692.9,
-   "rsg_strong": true
-  },
-  {
-   "code": "sh600757",
-   "name": "长江传媒",
-   "close": 8.25,
-   "rsv_day": 68.8,
-   "rsv_week": 60.9,
-   "estimator": false,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "周线破70",
-     "desc": "周RSV60.9跌破70（离场）"
-    }
-   ],
-   "rsg_dev": 267.0,
    "rsg_strong": true
   },
   {
@@ -5651,27 +5651,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh603048",
-   "name": "浙江黎明",
-   "close": 18.26,
-   "rsv_day": 44.2,
-   "rsv_week": 47.3,
-   "estimator": true,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "周线破70",
-     "desc": "周RSV47.3跌破70（离场）"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 75.6,
-   "rsg_strong": true
-  },
-  {
    "code": "sh603030",
    "name": "全筑股份",
    "close": 3.13,
@@ -5690,6 +5669,27 @@
     }
    ],
    "rsg_dev": 623.4,
+   "rsg_strong": true
+  },
+  {
+   "code": "sh603048",
+   "name": "浙江黎明",
+   "close": 18.26,
+   "rsv_day": 44.2,
+   "rsv_week": 47.3,
+   "estimator": true,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "周线破70",
+     "desc": "周RSV47.3跌破70（离场）"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 75.6,
    "rsg_strong": true
   },
   {
@@ -5815,6 +5815,27 @@
    "rsg_strong": true
   },
   {
+   "code": "sh603183",
+   "name": "建研院",
+   "close": 4.66,
+   "rsv_day": 81.7,
+   "rsv_week": 75.5,
+   "estimator": true,
+   "state": "持有",
+   "signals": [
+    {
+     "type": "日线卖点",
+     "desc": "RSV均81.7>80拐头向下"
+    },
+    {
+     "type": "月线估波正",
+     "desc": "估波信号>0（月牛3确认）"
+    }
+   ],
+   "rsg_dev": 280.1,
+   "rsg_strong": true
+  },
+  {
    "code": "sh603296",
    "name": "华勤技术",
    "close": 66.5,
@@ -5896,27 +5917,6 @@
     }
    ],
    "rsg_dev": 390.7,
-   "rsg_strong": true
-  },
-  {
-   "code": "sh603183",
-   "name": "建研院",
-   "close": 4.66,
-   "rsv_day": 81.7,
-   "rsv_week": 75.5,
-   "estimator": true,
-   "state": "持有",
-   "signals": [
-    {
-     "type": "日线卖点",
-     "desc": "RSV均81.7>80拐头向下"
-    },
-    {
-     "type": "月线估波正",
-     "desc": "估波信号>0（月牛3确认）"
-    }
-   ],
-   "rsg_dev": 280.1,
    "rsg_strong": true
   },
   {
@@ -6173,23 +6173,6 @@
    "rsg_strong": true
   },
   {
-   "code": "sh603855",
-   "name": "华荣股份",
-   "close": 18.4,
-   "rsv_day": 87.2,
-   "rsv_week": 51.5,
-   "estimator": false,
-   "state": "离场",
-   "signals": [
-    {
-     "type": "日线卖点",
-     "desc": "RSV均87.2>80拐头向下"
-    }
-   ],
-   "rsg_dev": 300.3,
-   "rsg_strong": true
-  },
-  {
    "code": "sh603889",
    "name": "新澳股份",
    "close": 6.33,
@@ -6208,6 +6191,23 @@
     }
    ],
    "rsg_dev": 304.8,
+   "rsg_strong": true
+  },
+  {
+   "code": "sh603855",
+   "name": "华荣股份",
+   "close": 18.4,
+   "rsv_day": 87.2,
+   "rsv_week": 51.5,
+   "estimator": false,
+   "state": "离场",
+   "signals": [
+    {
+     "type": "日线卖点",
+     "desc": "RSV均87.2>80拐头向下"
+    }
+   ],
+   "rsg_dev": 300.3,
    "rsg_strong": true
   },
   {
