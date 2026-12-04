@@ -511,6 +511,20 @@ def load_long_history(paths=None):
     return {}
 
 
+def load_erp():
+    """读 ERP（股债性价比）最新值；缺失返回 {}（报告自动跳过该节）。"""
+    for hp in (os.path.join("outputs", "erp_latest.json"), "erp_latest.json",
+               os.path.join("..", "outputs", "erp_latest.json")):
+        if os.path.exists(hp):
+            try:
+                d = json.load(open(hp, encoding="utf-8"))
+                if isinstance(d, dict) and d.get("erp300") is not None:
+                    return d
+            except Exception:
+                pass
+    return {}
+
+
 def _peek_history(outdir):
     for hp in (os.path.join(outdir, "xihu_breadth_history.json"), "xihu_breadth_history.json"):
         if os.path.exists(hp):
@@ -541,15 +555,16 @@ def build_panel(agg, long_hist, hist=None):
             cur = val if val is not None else vals[-1]
             pr = round(sum(1 for x in vals if x <= cur) / len(vals) * 100, 1)
         rows.append({"key": key, "label": label, "val": val, "pct_rank": pr,
-                     "level": (ma_level(val) if key != "net" else
-                               ("☀️ 多头扩散(>0)" if (val or 0) > 0 else "🌧️ 空头扩散(<0)"))})
+                     "level": (ma_level(val) if key != "net" else (
+                               "☀️ 多头扩散(>0)" if (val or 0) > 0 else
+                               ("⛅ 均衡(=0)" if val == 0 else "🌧️ 空头扩散(<0)")))})
     bti = agg.get("bti")
     return {"rows": rows, "bti": bti, "bti_level": bti_level(bti),
             "src": src, "n": len(ks), "span": (f"{ks[0]}~{ks[-1]}" if ks else ""),
             "last": (ks[-1] if ks else "")}
 
 
-def build_report(agg, result, jd, date_str, p, panel=None):
+def build_report(agg, result, jd, date_str, p, panel=None, erp=None):
     top_high = sorted([(c, v) for c, v in result.items() if v.get("new_high")],
                       key=lambda x: -(x[1].get("pct_to_high") or 0))[:20]
     stage2_list = sorted([(c, v) for c, v in result.items() if v.get("stage2")],
@@ -590,6 +605,24 @@ def build_report(agg, result, jd, date_str, p, panel=None):
                  "占比极低（<10%）且分位处历史低位 = 超跌区，需等 BTI 回到 40 上方与新高-新低差转正确认；"
                  "占比极高（≥90%）且分位高位 = 过热区。BTI 为 5日占比与 50日占比之差的自建近似（原文口径未公开），"
                  ">60 记高位、<40 记低位。\n")
+    if erp:
+        pr = (erp.get("pct_rank") or {})
+        gap = erp.get("gap_to_6")
+        L.append("## 股债性价比 ERP（1/PE − 10年国债）\n")
+        L.append(f"> 口径：PE = Σ市值 / Σ(市值/PE_TTM)，仅正 PE 样本；r10 = 10 年期国债到期收益率｜"
+                 f"历史分位基数 {erp.get('series_n')} 个月末（{erp.get('span')}）\n")
+        L.append("| 指标 | 数值 | 说明 |")
+        L.append("|---|---|---|")
+        L.append(f"| 沪深300近似 PE(TTM) | {erp.get('pe300')} | 当日总市值前300 市值加权（与原文口径最接近，主口径） |")
+        L.append(f"| 全A PE(TTM) | {erp.get('pe_all')} | 沪深A 全样本市值加权（剔除北交所） |")
+        L.append(f"| 10年国债收益率 | {erp.get('r10')}% | 分位 {pr.get('r10', '—')}% |")
+        L.append(f"| **ERP（沪深300近似）** | **{erp.get('erp300')}%** | "
+                 f"距 6% 经验阈值 {('%+.2f' % gap) + 'pp' if gap is not None else '—'}｜历史分位 {pr.get('erp300', '—')}% |")
+        L.append(f"| ERP（全A） | {erp.get('erp_all')}% | 历史分位 {pr.get('erp_all', '—')}% |")
+        L.append("")
+        L.append(f"- 档位：{erp.get('level')}")
+        L.append("- 读法：ERP 越高＝股票相对债券越便宜（>6% 为原文经验阈值，2022-10 大底曾到 7.6%，"
+                 "2021-01 抱团顶仅 2.5%）；该指标是**中长期资产比价刻度**，不提供短线买点。\n")
     L.append(f"## 创新高个股（{len(top_high)}只，展示前20）\n")
     L.append("| 代码 | 名称 | 收盘 | 距250日高点 |")
     L.append("|---|---|---|---|")
@@ -702,8 +735,13 @@ def main():
     else:
         print("[WARN] 未找到 breadth_long_history.json → 历史分位退化为西湖history窗口", flush=True)
     panel = build_panel(agg, long_hist, hist=_peek_history(args.outdir))
+    erp = load_erp()
+    if erp:
+        print(f"[INFO] ERP {erp.get('date')} {erp.get('erp300')}%（分位 {erp.get('pct_rank', {}).get('erp300')}%）", flush=True)
+    else:
+        print("[WARN] 未找到 erp_latest.json → 报告不含 ERP 小节", flush=True)
 
-    md = build_report(agg, result, jd, bar_str, p, panel=panel)
+    md = build_report(agg, result, jd, bar_str, p, panel=panel, erp=erp)
     md_path = os.path.join(args.outdir, f"xihu_breadth_{bar_str}.md")
     open(md_path, "w", encoding="utf-8").write(md)
 
@@ -718,6 +756,8 @@ def main():
         "ma5_pct": agg.get("ma5_pct"), "ma20_pct": agg.get("ma20_pct"),
         "ma50_pct": agg.get("ma50_pct"), "ma120_pct": agg.get("ma120_pct"),
         "ma250_pct": agg.get("ma250_pct"), "bti": agg.get("bti"),
+        "erp": ({k: erp.get(k) for k in ("date", "pe300", "pe_all", "r10", "erp300", "erp_all",
+                                          "pct_rank", "level", "gap_to_6")} if erp else None),
         "panel": {"src": panel["src"], "n": panel["n"], "span": panel["span"],
                   "pct_rank": {r["key"]: r["pct_rank"] for r in panel["rows"]},
                   "level": {r["key"]: r["level"] for r in panel["rows"]},

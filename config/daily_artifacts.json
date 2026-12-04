@@ -17,6 +17,21 @@
    "producer": "xihu_breadth.py"
   },
   {
+   "path": "outputs/erp_latest.json",
+   "min_bytes": 120,
+   "producer": "erp_monitor.py"
+  },
+  {
+   "path": "outputs/erp_history.json",
+   "min_bytes": 500,
+   "producer": "erp_monitor.py"
+  },
+  {
+   "path": "outputs/breadth_long_latest.json",
+   "min_bytes": 80,
+   "producer": "breadth_long.py"
+  },
+  {
    "path": "hot_emotion_latest.json",
    "min_bytes": 100,
    "producer": "hot_emotion.py"
