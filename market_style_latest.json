@@ -3,12 +3,12 @@
  "data_date": "2026-12-04",
  "style": "情绪市",
  "icon": "🔥",
- "score": 27,
+ "score": 26,
  "score_detail": {
   "size_style": 18,
   "limitup_structure": 9,
   "volume_structure": 0,
-  "sector_fund": 0
+  "sector_fund": -1
  },
  "size_style": {
   "hs300_5d": -1.41,
@@ -57,13 +57,6 @@
     "zdf": "-7.07",
     "main_net5d": 70.5,
     "retail_net": 107.6,
-    "tag": "混合"
-   },
-   {
-    "name": "化学制品",
-    "zdf": "-5.18",
-    "main_net5d": 32.1,
-    "retail_net": 29.3,
     "tag": "混合"
    }
   ]
