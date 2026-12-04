@@ -640,6 +640,7 @@ def build_report(agg, result, jd, date_str, p, panel=None, erp=None):
     L.append("")
     L.append("---")
     L.append("*本报告由 xihu_breadth.py 自动生成｜复刻自「西湖大盘量化分析系统」｜量化规律总结非投资建议*")
+    L.append("*读法（怎么看这两张表）：知识库「报告 / 指标存档」→《西湖广度_广度面板与ERP_读表指南》*")
     return "\n".join(L)
 
 
