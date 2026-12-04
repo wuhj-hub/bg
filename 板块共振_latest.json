@@ -1,7 +1,7 @@
 {
  "date": "2026-12-04",
  "source": "local(westock独立口径·无外部依赖)",
- "pool_size": 47,
+ "pool_size": 48,
  "resonance_boards": [
   {
    "name": "黑色家电",
@@ -51,7 +51,7 @@
   },
   {
    "name": "农产品加工",
-   "code": "pt01801012",
+   "code": "",
    "value": 11.7
   },
   {
@@ -66,11 +66,6 @@
   }
  ],
  "absorption_top": [
-  {
-   "name": "农产品加工",
-   "code": "pt01801012",
-   "value": 2.83
-  },
   {
    "name": "房地产开发",
    "code": "pt01801181",
