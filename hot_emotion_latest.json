@@ -19,9 +19,7 @@
   }
  },
  "persistence": [],
- "alerts": [
-  "⚠️ 高度退潮：最高板从6板降至3板（昨2026-12-03）"
- ],
+ "alerts": [],
  "lianban_rows": [
   {
    "code": "sz000536",
@@ -201,6 +199,24 @@
  ],
  "broken": [
   {
+   "code": "sz000525",
+   "name": "红太阳",
+   "price": 5.24,
+   "chg": -8.07,
+   "lianban": 0,
+   "lb_prev": 3,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "基础化工",
+    "回购计划"
+   ]
+  },
+  {
    "code": "sz000062",
    "name": "深圳华强",
    "price": 26.67,
@@ -241,24 +257,6 @@
    ]
   },
   {
-   "code": "sz000525",
-   "name": "红太阳",
-   "price": 5.24,
-   "chg": -8.07,
-   "lianban": 0,
-   "lb_prev": 3,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "基础化工",
-    "回购计划"
-   ]
-  },
-  {
    "code": "sz002065",
    "name": "东华软件",
    "price": 7.35,
@@ -279,6 +277,23 @@
    ]
   },
   {
+   "code": "sz002642",
+   "name": "荣联科技",
+   "price": 13.77,
+   "chg": 9.29,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "华为鲲鹏"
+   ]
+  },
+  {
    "code": "sz002388",
    "name": "新亚制程",
    "price": 5.56,
@@ -296,23 +311,6 @@
     "其他电子Ⅱ",
     "电子",
     "增持计划"
-   ]
-  },
-  {
-   "code": "sz002642",
-   "name": "荣联科技",
-   "price": 13.77,
-   "chg": 9.29,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "华为鲲鹏"
    ]
   },
   {
