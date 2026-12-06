@@ -1688,7 +1688,8 @@ def get_prescreen_candidates(limit: int = 60):
         except Exception:
             return []
 
-    base_dirs = ["/sandbox/workspace/beast_strength", "outputs", "."]
+    base_dirs = [os.environ.get("BEAST_HOME", ""),
+                 os.path.dirname(os.path.abspath(__file__)), "outputs", "."]
     def _find(rel):
         for d in base_dirs:
             p = os.path.join(d, rel)
@@ -1698,7 +1699,7 @@ def get_prescreen_candidates(limit: int = 60):
 
     picked = {}
 
-    p = _find("out_full/strength_snapshot.csv")
+    p = _find("out_full/strength_snapshot.csv") or _find("strength_snapshot.csv")
     if p:
         for r in _rows(p):
             try:
