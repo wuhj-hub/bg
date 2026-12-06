@@ -1,0 +1,90 @@
+name: 领先结构融合扫描
+
+on:
+  schedule:
+    - cron: '35 8 * * 1-5'   # 北京 16:35（周一至周五，节假日由 trade_gate 拦截）
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lead-merged
+  cancel-in-progress: false
+
+jobs:
+  trade_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.g.outputs.is_trade_day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判断是否交易日
+        id: g
+        continue-on-error: true
+        run: python3 quant_scripts/trade_day_check.py --github-output
+
+  scan:
+    needs: trade_gate
+    if: needs.trade_gate.outputs.ok == '1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install pandas numpy
+
+      - name: 融合扫描（32大类×领先个股 / 细分候选 / 入牛个股）
+        id: scan
+        continue-on-error: true
+        run: |
+          mkdir -p .cache/lead outputs
+          python3 quant_scripts/lead_merged.py --fetch --cache .cache/lead
+
+      - name: 上传知识库（报告·全盘量化）
+        if: always() && steps.scan.outcome == 'success'
+        env:
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+        run: |
+          F=$(ls -t outputs/入牛时点_融合领先_*.md 2>/dev/null | head -1)
+          if [ -n "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "上传知识库失败(非致命)"
+          else
+            echo "::warning::未找到融合报告文件"
+          fi
+
+      - name: 提交产物入库
+        if: always() && steps.scan.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          FILES="outputs/入牛时点_融合领先_latest.json"
+          MD=$(ls -t outputs/入牛时点_融合领先_*.md 2>/dev/null | head -1)
+          if [ -n "$MD" ]; then FILES="$FILES $MD"; fi
+          python3 git_api_commit.py --msg "chore: 领先结构融合扫描 $(date +%Y-%m-%d)" $FILES || echo "产物提交失败(非致命)"
+
+      - name: 异常告警
+        if: always() && steps.scan.outcome == 'failure'
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          if [ -n "$PUSH_TOKEN" ]; then
+            curl -s -X POST "https://www.pushplus.plus/send" \
+              -H "Content-Type: application/json" \
+              -d "{\"token\":\"$PUSH_TOKEN\",\"title\":\"⚠️ 领先结构融合扫描失败\",\"content\":\"$(date +%Y-%m-%d) 扫描 job 未完成，请查看 Actions 日志\"}" > /dev/null || true
+          fi
