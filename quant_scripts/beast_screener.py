@@ -1757,10 +1757,10 @@ def load_htr_env():
                 d = json.load(open(p, encoding="utf-8"))
                 h40 = float(d.get("htr40", 50))
                 if h40 >= 87:
-                    level, action = "沸腾", "降级(防追高)"
+                    level, action = "沸腾", "高热度·防追高(不强制降级)"
                 elif h40 >= 50:
                     level, action = "正常", "正常"
-                elif h40 >= 20:
+                elif h40 >= 13:
                     level, action = "偏冷", "只做回调/观察池"
                 else:
                     level, action = "冰点", "领先股降级观察，不入主池"
