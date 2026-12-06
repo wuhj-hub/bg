@@ -159,6 +159,7 @@ def main():
     ap.add_argument("--ind128", default=os.path.join(ROOT, "quant_scripts/em_industry.json"))
     ap.add_argument("--months", type=int, default=6)
     ap.add_argument("--outdir", default=os.path.join(ROOT, "outputs"))
+    ap.add_argument("--mode", default="daily", choices=["daily", "monthend"], help="monthend=只用已收完的月（月末正式版）")
     ap.add_argument("--push", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.cache, exist_ok=True)
@@ -210,6 +211,30 @@ def main():
             mr.append((c, y, v))
     piv = pd.DataFrame(mr, columns=["code", "ym", "close"]).pivot_table(index="ym", columns="code", values="close")
     cur = list(piv.index)[-1]
+    _suffix = ""
+    if a.mode == "monthend":
+        # 判断最后一个月是否已收完（最后数据日 == 该月最后一个交易日）
+        _last_date = None
+        for _c, _days in stocks.items():
+            if _days and _days[-1][0][:7] == cur and (_last_date is None or _days[-1][0] > _last_date):
+                _last_date = _days[-1][0]
+        _complete = False
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from trade_day_check import judge as _judge
+            from datetime import date as _date
+            import calendar
+            _y, _m = int(cur[:4]), int(cur[5:7])
+            _last_td = max(d for d in (f"{_y}-{_m:02d}-{dd:02d}" for dd in range(1, calendar.monthrange(_y, _m)[1] + 1)) if _judge(_date.fromisoformat(d)))
+            _complete = (_last_date is not None and _last_date >= _last_td)
+        except Exception as e:
+            print("交易日历判断失败，按月内是否含最后一日保守判断", e)
+            _complete = bool(_last_date and _last_date[8:10] >= "25")
+        if not _complete:
+            piv = piv.iloc[:-1]
+            cur = list(piv.index)[-1]
+        _suffix = "_正式"
+        print(f"[monthend] 数据月 {cur}（已收完={_complete}）")
     ret = piv.pct_change(fill_method=None)
 
     S = {}
@@ -262,7 +287,7 @@ def main():
     R128 = [x for x in ALL128 if not x["bull"] and x["nb"] >= 2 and x["pct"] >= 10]
     R128.sort(key=lambda x: (-{"扩散型": 2, "混合型": 1, "单极型": 0}[x["typ"]], -x["pct"]))
 
-    L = [f"# 入牛时点 × 领先结构 融合扫描 · {cur}\n",
+    L = [f"# 入牛时点 × 领先结构 融合扫描 · {cur}{'（月末正式版）' if a.mode=='monthend' else ''}\n",
          "- 行业口径：表一 = 32 大类（申万一级），表二 = 128 细分（东财）；成分等权合成指数",
          "- 入牛 = 月线 MA5/10/20/30 向上 + DIF(EMA10−EMA22) 向上；「领先个股」= 当前已入牛的成分股",
          "- 分型：扩散型（≥3 只且入牛前3市值占行业<50%）/ 混合型 / 单极型（前3≥60%，多为大票独立行情）",
@@ -313,10 +338,10 @@ def main():
     L.append("3. **表三看个股**：「领先月数」为正 = 比行业先入牛；「跟随」= 行业牛了才入牛（历史 Q2/Q3 优于 L 层）。")
     L.append("4. 现价 <15 元标红；领先个股只是跟踪池，不是买入信号。")
     md = "\n".join(L)
-    fp = os.path.join(a.outdir, f"入牛时点_融合领先_{cur}.md")
+    fp = os.path.join(a.outdir, f"入牛时点_融合领先_{cur}{_suffix}.md")
     open(fp, "w", encoding="utf-8").write(md)
     json.dump(dict(date=cur, r32=R32, r128=R128, n32=len(R32)),
-              open(os.path.join(a.outdir, "入牛时点_融合领先_latest.json"), "w"),
+              open(os.path.join(a.outdir, f"入牛时点_融合领先{_suffix}_latest.json"), "w"),
               ensure_ascii=False, default=str)
     print(md[:1200])
     print("\n已保存", fp)
