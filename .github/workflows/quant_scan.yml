@@ -333,6 +333,12 @@ jobs:
       - name: 动态生成鱼身股票池（近20日日均成交额排名前300）
         run: python3 quant_scripts/gen_fish_pool.py
 
+      # ─── 第二步.9：HTR 情绪（TR 广度，供猛兽环境门控）───
+      - name: HTR 情绪（TR 广度 HTR10/20/40）
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 quant_scripts/htr_sentiment.py --universe all_mainboard.csv --limit 600 --out outputs
+
       # ─── 第三步：三系统预运行 ───
       - name: 量化系统预运行（双弦+鱼身+猛兽）
         env:
@@ -520,6 +526,7 @@ jobs:
               一统天下建仓区股池_latest.json 一统天下建仓区股池_latest.md yitong_pool.txt \
               sector_component_em.json 涨停概念排行_latest.json 情绪指标跟踪.json \
               outputs/limitup_history.json limitup_history.json \
+              outputs/htr_latest.json outputs/htr_report.md \
               outputs/env_latest.json outputs/env_history.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
             RC=$?
