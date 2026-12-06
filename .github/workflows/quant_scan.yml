@@ -339,6 +339,12 @@ jobs:
         timeout-minutes: 35
         run: python3 quant_scripts/beast_snapshot_ci.py --universe all_mainboard.csv --out outputs
 
+      # ─── 第二步.8b：池内寻锚（对 RSR 快照前 60 只补算 MAO）───
+      - name: 池内寻锚（MAO · 东财扣非）
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python3 quant_scripts/xunmao_em.py --pool-file outputs/strength_snapshot.csv --limit 60 --out outputs
+
       # ─── 第二步.9：HTR 情绪（TR 广度，供猛兽环境门控）───
       - name: HTR 情绪（TR 广度 HTR10/20/40）
         continue-on-error: true
@@ -534,6 +540,7 @@ jobs:
               outputs/limitup_history.json limitup_history.json \
               outputs/htr_latest.json outputs/htr_report.md \
               outputs/strength_snapshot.csv \
+              outputs/xunmao_em.csv outputs/xunmao_em.md \
               outputs/env_latest.json outputs/env_history.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
             RC=$?
