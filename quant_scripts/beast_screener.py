@@ -81,8 +81,23 @@ def is_not_st(name: str) -> bool:
     if not name: return False
     return not ('ST' in name or '*ST' in name)
 
+def norm_code(code: str) -> str:
+    """6 位代码补市场前缀；已带 sh/sz/bj 则原样返回（幂等）"""
+    c = str(code).strip().lower()
+    if c[:2] in ("sh", "sz", "bj"):
+        return c
+    if not (c.isdigit() and len(c) == 6):
+        return c
+    if c[0] == "6":
+        return "sh" + c
+    if c[0] in ("4", "8"):
+        return "bj" + c
+    return "sz" + c
+
+
 def parse_kline_df(code: str, limit: int = 60) -> pd.DataFrame:
     """获取K线并解析为DataFrame (时间正序)"""
+    code = norm_code(code)
     raw = cli(f"kline {code} --period day --limit {limit}")
     rows = parse_table(raw)
     if len(rows) < 10:
@@ -419,8 +434,8 @@ def calc_rs_d(df: pd.DataFrame, index_df: pd.DataFrame, n: int = 5) -> dict:
             "dr": round(dr, 2), "zr": round(zr, 2), "dr_signal": signal}
 
 
-def calc_ambush_line(df: pd.DataFrame, m: int = 10) -> dict:
-    """伏击线 / 警戒线（VWA10 ± 3σ）"""
+def calc_ambush_line(df: pd.DataFrame, m: int = 10, *legacy) -> dict:
+    """伏击线 / 警戒线（VWA M ± 3σ，默认 M=10）。*legacy 兼容旧调用 (df, days, m)，忽略。"""
     result = {"vwa": 0, "sd": 0, "msd": 0, "ub": 0, "ubm": 0, "lb": 0,
               "dist_lb_pct": 0, "ambush_score": 0, "zone": "数据不足"}
     if df is None or df.empty or len(df) < m + 5:
@@ -1792,6 +1807,8 @@ def main():
     print("-" * 40)
     candidates = get_prescreen_candidates(60)
     if candidates:
+        for _c in candidates:
+            _c["code"] = norm_code(_c["code"])
         _srcs = {}
         for _c in candidates:
             for _s in _c["src"].split("+"):
@@ -1799,6 +1816,8 @@ def main():
         print(f"  全市场预筛 {len(candidates)} 只（{' '.join(k + ':' + str(v) for k, v in _srcs.items())}）")
     else:
         candidates = get_candidate_stocks(25)
+        for _c in candidates:
+            _c["code"] = norm_code(_c["code"])
         print(f"  预筛文件缺失，回退热搜候选 {len(candidates)} 只")
     if not candidates:
         print("\n❌ 无候选股，终止扫描")
@@ -1953,7 +1972,7 @@ def main():
                if s["setup_total"] >= 40 and s["breakout_score"] >= 8
                and s["details"].get("rsva_20", 0) >= 65]
 
-    env_ice = bool(htr and htr["htr40"] < 20)
+    env_ice = bool(htr and htr["htr40"] < 13)
     if env_ice:
         for _s in leaders:
             _s["env_hold"] = True
@@ -1961,7 +1980,7 @@ def main():
     print(f"\n{'=' * 72}")
     print("🟢 二、领先股 — 强势突破信号 (Setup≥40 + 突破强 + RSVA高)")
     if env_ice:
-        print("  ⚠️ 环境冰点(HTR40<20)：以下领先股降级为观察，不建议入主池")
+        print("  ⚠️ 环境冰点(HTR40<13)：以下领先股降级为观察，不建议入主池")
     print("=" * 72)
     if leaders:
         print(f"  {'代码':<11} {'名称':<7} {'总分':>4} {'突破':>4} {'RSVA':>5} {'孤狼':>6} {'近高点':>6}  模式  {'月线'}  {'评级'}")
