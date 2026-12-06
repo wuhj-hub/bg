@@ -1,5 +1,5 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-07",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -46,6 +46,8 @@
    "skills_backup/强势体系/wuwei_verify.py"
   ],
   "{var}.json": [
+   "quant_scripts/breadth_long.py",
+   "quant_scripts/erp_monitor.py",
    "skills_backup/强势体系/backtest.py"
   ],
   "longtou_pool.txt": [
@@ -107,7 +109,6 @@
   ],
   "mode_aggregate_latest.json": [
    ".github/workflows/quant_scan.yml",
-   "quant_scripts/beast_screener.py",
    "skills_backup/猛兽体系/scripts/beast_screener.py"
   ],
   "{var}_{var}.csv": [
@@ -147,6 +148,20 @@
   "入牛阈值漂移_{var}.md": [
    "quant_scripts/inbull_threshold_monitor.py"
   ],
+  "sw_l1_industry.json": [
+   "quant_scripts/inbull_scan.py",
+   "quant_scripts/lead_merged.py"
+  ],
+  "em_industry.json": [
+   "quant_scripts/inbull_scan.py",
+   "quant_scripts/lead_merged.py"
+  ],
+  "入牛时点_融合领先_{var}{var}.md": [
+   "quant_scripts/lead_merged.py"
+  ],
+  "入牛时点_融合领先{var}_latest.json": [
+   "quant_scripts/lead_merged.py"
+  ],
   "liangxue_minute_check_latest.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/liangxue_minute_check.py"
@@ -169,6 +184,12 @@
   ],
   "reversal_perf_{var}.csv": [
    "quant_scripts/reversal_daily_screener.py"
+  ],
+  "xunmao_em.csv": [
+   "quant_scripts/xunmao_em.py"
+  ],
+  "xunmao_em.md": [
+   "quant_scripts/xunmao_em.py"
   ],
   "衔接_{var}.md": [
    "quant_scripts/month_screen.py",
@@ -222,6 +243,13 @@
   "yitong_pool.txt": [
    "quant_scripts/yitong_screener.py"
   ],
+  "erp_history.json": [
+   "quant_scripts/erp_monitor.py"
+  ],
+  "erp_latest.json": [
+   "quant_scripts/erp_monitor.py",
+   "quant_scripts/xihu_breadth.py"
+  ],
   "pipeline_audit.json": [
    "quant_scripts/attrib.py"
   ],
@@ -233,6 +261,10 @@
   ],
   "attrib_latest.json": [
    "quant_scripts/attrib.py"
+  ],
+  "strength_snapshot.csv": [
+   "quant_scripts/beast_snapshot_ci.py",
+   "quant_scripts/beast_strength.py"
   ],
   "拥挤度监控_{var}.md": [
    "quant_scripts/crowding_watch.py"
@@ -290,6 +322,9 @@
   "情绪预判_latest.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/emotion_forecast.py"
+  ],
+  "strength_report.md": [
+   "quant_scripts/beast_strength.py"
   ],
   "sector_component_em.json": [
    ".github/workflows/probe_em.yml",
@@ -360,18 +395,18 @@
    ".github/workflows/quant_scan.yml",
    "quant_scripts/env_engine.py"
   ],
+  "htr_latest.json": [
+   "quant_scripts/htr_sentiment.py"
+  ],
+  "htr_report.md": [
+   "quant_scripts/htr_sentiment.py"
+  ],
   "双弦观察池_latest.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/run_shuangxian.py"
   ],
   "ww_period_{var}_auto.csv": [
    "quant_scripts/wuwei_scan_month.py"
-  ],
-  "em_industry.json": [
-   "quant_scripts/inbull_scan.py"
-  ],
-  "sw_l1_industry.json": [
-   "quant_scripts/inbull_scan.py"
   ],
   "入牛时点_latest.json": [
    ".github/workflows/inbull_scan.yml",
@@ -414,6 +449,13 @@
   ],
   "sector_component_em.json": [
    "probe_em.yml",
+   "quant_scan.yml"
+  ],
+  "breadth_long_history.json": [
+   "breadth_long.yml"
+  ],
+  "breadth_long_latest.json": [
+   "breadth_long.yml",
    "quant_scan.yml"
   ],
   "month_screen_latest.json": [
@@ -479,6 +521,12 @@
    "quant_scan.yml"
   ],
   "yearline_breadth_history.json": [
+   "quant_scan.yml"
+  ],
+  "erp_history.json": [
+   "quant_scan.yml"
+  ],
+  "erp_latest.json": [
    "quant_scan.yml"
   ],
   "123_2b_latest.json": [
@@ -555,6 +603,21 @@
    "quant_scan.yml"
   ],
   "limitup_history.json": [
+   "quant_scan.yml"
+  ],
+  "htr_latest.json": [
+   "quant_scan.yml"
+  ],
+  "htr_report.md": [
+   "quant_scan.yml"
+  ],
+  "strength_snapshot.csv": [
+   "quant_scan.yml"
+  ],
+  "xunmao_em.csv": [
+   "quant_scan.yml"
+  ],
+  "xunmao_em.md": [
    "quant_scan.yml"
   ],
   "env_latest.json": [
@@ -905,11 +968,14 @@
   "em_concept_map.json",
   "em_industry.json",
   "kline_{var}_{var}_{var}.json",
+  "strength_report.md",
   "sw_l1_industry.json",
   "ww_period_{var}_auto.csv",
   "ww_period_{var}_full.csv",
   "ww_period_{var}_v21.csv",
   "ww_period_{var}_v21.md",
+  "入牛时点_融合领先_{var}{var}.md",
+  "入牛时点_融合领先{var}_latest.json",
   "入牛阈值漂移_{var}.md",
   "拥挤度监控_{var}.json",
   "拥挤度监控_{var}.md",
@@ -929,10 +995,14 @@
   "env_history.json",
   "env_latest.json",
   "env_对照_latest.md",
+  "erp_history.json",
+  "erp_latest.json",
   "fish_body_latest.json",
   "hot_emotion_history.json",
   "hot_emotion_latest.json",
   "hot_emotion_{var}.md",
+  "htr_latest.json",
+  "htr_report.md",
   "jingjia_auction.csv",
   "jingjia_signals.csv",
   "kb_health_latest.json",
@@ -965,6 +1035,7 @@
   "reversal_pool_{var}.json",
   "rsv_strength_latest.json",
   "sector_component_em.json",
+  "strength_snapshot.csv",
   "system_temp_history.json",
   "top_signal_latest.json",
   "wangzhe_breakout_latest.json",
@@ -975,6 +1046,8 @@
   "xihu_breadth_latest.json",
   "xihu_rsv_latest.json",
   "xihu_turns_latest.json",
+  "xunmao_em.csv",
+  "xunmao_em.md",
   "yao_pool.txt",
   "yearline_breadth_history.json",
   "yearline_breadth_latest.json",
@@ -1011,6 +1084,8 @@
   "artifact_audit_latest.md",
   "artifact_audit_{var}.md",
   "beast_pool_latest.json",
+  "breadth_long_history.json",
+  "breadth_long_latest.json",
   "caige_articles",
   "caige_pool.txt",
   "cross_source_latest.json",
@@ -1062,8 +1137,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-03",
-   "outputs": "2026-12-03",
+   "root": "2026-12-04",
+   "outputs": "2026-12-04",
    "status": "同步"
   },
   {
