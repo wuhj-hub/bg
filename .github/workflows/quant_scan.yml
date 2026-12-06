@@ -333,6 +333,12 @@ jobs:
       - name: 动态生成鱼身股票池（近20日日均成交额排名前300）
         run: python3 quant_scripts/gen_fish_pool.py
 
+      # ─── 第二步.8：全市场强度快照（RSR 横截面，供猛兽预筛）───
+      - name: 全市场强度快照（RSR / RSVA / 趋势模板）
+        continue-on-error: true
+        timeout-minutes: 35
+        run: python3 quant_scripts/beast_snapshot_ci.py --universe all_mainboard.csv --out outputs
+
       # ─── 第二步.9：HTR 情绪（TR 广度，供猛兽环境门控）───
       - name: HTR 情绪（TR 广度 HTR10/20/40）
         continue-on-error: true
@@ -527,6 +533,7 @@ jobs:
               sector_component_em.json 涨停概念排行_latest.json 情绪指标跟踪.json \
               outputs/limitup_history.json limitup_history.json \
               outputs/htr_latest.json outputs/htr_report.md \
+              outputs/strength_snapshot.csv \
               outputs/env_latest.json outputs/env_history.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
             RC=$?
