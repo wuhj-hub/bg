@@ -1671,6 +1671,17 @@ def setup_score_stock(code: str, name: str, index_df: pd.DataFrame) -> dict:
     result["gap_score_display"] = result["gap_score"]
     result["gap_score"] = gap_score_adj
 
+    # ⑪ 蓝钻（8 条件，需 index_df；失败静默）
+    result["diamond"] = False
+    try:
+        from m8_selector import calc_blue_diamond
+        _bl = calc_blue_diamond(df, index_df)
+        result["diamond"] = bool(_bl.get("blue"))
+        result["details"]["diamond"] = {k: _bl.get(k) for k in
+                                        ("drrr", "drss", "xz_pv", "qz_pv", "turn", "ored", "tren")}
+    except Exception:
+        pass
+
     return result
 
 
@@ -1820,6 +1831,25 @@ def main():
         for _c in candidates:
             _c["code"] = norm_code(_c["code"])
         print(f"  预筛文件缺失，回退热搜候选 {len(candidates)} 只")
+
+    # ---- Step 2.2: 池内寻锚（xunmao_em，独立步骤对 RSR 池补算）----
+    mao_set = set()
+    import os as _osm
+    for _p in ("out_xm_em/xunmao_em.csv", "outputs/xunmao_em.csv", "xunmao_em.csv"):
+        if _osm.path.exists(_p):
+            try:
+                import csv as _csv
+                with open(_p, encoding="utf-8-sig") as _f:
+                    for _r in _csv.DictReader(_f):
+                        if str(_r.get("mao", "")).lower() == "true":
+                            _c6 = str(_r.get("code", ""))[-6:]
+                            if _c6.isdigit():
+                                mao_set.add(_c6)
+            except Exception:
+                pass
+            break
+    if mao_set:
+        print(f"  🔶 池内寻锚(MAO): {len(mao_set)} 只")
     if not candidates:
         print("\n❌ 无候选股，终止扫描")
         return
@@ -1942,7 +1972,8 @@ def main():
         elif mode_tag == "欧马模式": mode_tag = "🐎欧马"
         elif mode_tag == "混合模式": mode_tag = "🔀混合"
 
-        print(f"  {c['code']:<11} {c['name']:<7} "
+        _mtag = ("🔶" if c["code"][-6:] in mao_set else "") + ("💎" if setup.get("diamond") else "")
+        print(f"  {c['code']:<11} {(c['name'] + _mtag):<7} "
               f"{setup['setup_total']:>3}/{100:<2} "
               f"{setup['vcp_score']:>2}/{20:<2} "
               f"{setup['ma_score']:>2}/{20:<2} "
@@ -2185,6 +2216,9 @@ def main():
     print(f"  热门板块TOP3: {', '.join([s['name'] for s in sectors[:3]])}")
     print(f"  领先板块: {len(sectors)}个 | 领先股: {len(leaders)}只 | 回调股: {len(pullbacks)}只")
     print(f"  净利润断层: {len(gap_sigs)}只 | G点信号: {len(gpoint_sigs)}只")
+    _mao_n = len([1 for _s in setup_results if _s["code"][-6:] in mao_set])
+    _dia_n = len([1 for _s in setup_results if _s.get("diamond")])
+    print(f"  寻锚MAO: {_mao_n}只 | 蓝钻: {_dia_n}只")
     print(f"  伏击线低吸: {len(ambush_sigs)}只 | RS_D背离: {len(rsd_sigs)}只")
     # 统计三季盈增通过数
     anchor_count = sum(1 for c in candidates if c.get("anchor_score", 0) > 0)
