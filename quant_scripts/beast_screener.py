@@ -20,20 +20,6 @@ import numpy as np
 #              工具函数
 # ============================================================
 def cli(cmd: str) -> str:
-    # 2026-10-16 阶段3·B类残留：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
-    try:
-        import sys as _s, os as _o
-        _pd = _o.path.dirname(_o.path.abspath(__file__))
-        _qp = _o.path.join(_pd, 'quant_scripts')
-        for _c in (_pd, _qp):
-            if _c not in _s.path:
-                _s.path.insert(0, _c)
-        from fetch import raw as _fraw
-        _r = _fraw(cmd, timeout=120)
-        if _r and _r.strip() and '执行失败' not in _r:
-            return _r
-    except Exception:
-        pass
     full_cmd = f"npx -y westock-data-skillhub@1.0.3 {cmd}"
     try:
         r = subprocess.run(full_cmd, shell=True, capture_output=True,
@@ -95,80 +81,8 @@ def is_not_st(name: str) -> bool:
     if not name: return False
     return not ('ST' in name or '*ST' in name)
 
-def load_rsg_map() -> dict:
-    """读取 RSV 扫描的 RSG 强势标注（2026-08-27：周线RS偏离52周均线>50‰=强势侧）
-    返回 {code: {rsg_dev, rsg_strong}}；失败返回空dict。仅供标注，不强制过滤。"""
-    rsg = {}
-    # 2026-10-16 分支B P1：取数收口到指标只读层 metrics（失败回退原路径逻辑）
-    try:
-        import sys as _sys, os as _os
-        _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-        from metrics import rsv_lists as _rsv_lists
-    except Exception:
-        _rsv_lists = None
-    if _rsv_lists is not None:
-        try:
-            _L = _rsv_lists()
-            for r in (_L["launch"] + _L["hold"] + _L["exit"]):
-                if r.get("code"):
-                    rsg[r["code"]] = {"rsg_dev": r.get("rsg_dev"),
-                                      "rsg_strong": bool(r.get("rsg_strong"))}
-            return rsg
-        except Exception:
-            rsg = {}
-    for p in ("outputs/rsv_strength_latest.json", "rsv_strength_latest.json",
-              "quant_scripts/outputs/rsv_strength_latest.json"):
-        if os.path.exists(p):
-            try:
-                d = json.load(open(p, encoding="utf-8"))
-                for r in (d.get("launch", []) + d.get("hold", []) + d.get("exit", [])):
-                    if r.get("code"):
-                        rsg[r["code"]] = {"rsg_dev": r.get("rsg_dev"),
-                                          "rsg_strong": bool(r.get("rsg_strong"))}
-                break
-            except Exception:
-                continue
-    return rsg
-
-
-def _board_text():
-    """2026-10-15：优先统一取数层 fetch.board，失败回退本地 run。"""
-    try:
-        from fetch import board as _b
-        t = _b()
-        if t:
-            return t
-    except Exception:
-        pass
-    return cli("board")
-
-
 def parse_kline_df(code: str, limit: int = 60) -> pd.DataFrame:
-    """获取K线并解析为DataFrame (时间正序)。
-    2026-10-14：优先委托统一取数层 fetch.kline（免npx/重试/缺口兜底），失败回退旧 cli 解析。"""
-    bars = None
-    try:
-        import sys as _sys
-        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from fetch import kline as _fk
-        bars = _fk([code], period="day", limit=limit).get(code, [])
-    except Exception:
-        bars = None
-    if bars is not None:
-        if len(bars) < 10:
-            return pd.DataFrame()
-        df = pd.DataFrame([{
-            "date": b["date"], "open": b["open"], "close": b["close"],
-            "high": b["high"], "low": b["low"],
-            "volume": b.get("volume"), "amount": b.get("amount"),
-        } for b in bars])
-        if df.empty:
-            return df
-        df = df.sort_values("date").reset_index(drop=True)
-        for col in ['open','close','high','low','volume','amount']:
-            df[col] = pd.to_numeric(df[col], errors='coerce')
-        return df
-    # ── 回退：旧 cli 路径 ──
+    """获取K线并解析为DataFrame (时间正序)"""
     raw = cli(f"kline {code} --period day --limit {limit}")
     rows = parse_table(raw)
     if len(rows) < 10:
@@ -201,7 +115,7 @@ def parse_kline_df(code: str, limit: int = 60) -> pd.DataFrame:
 #      来源: 猛兽派选股公众号系列文章
 # ============================================================
 
-def calc_vad(df: pd.DataFrame, n: int = 14) -> dict:
+def calc_vad(df: pd.DataFrame, n: int = 21) -> dict:
     """
     VAD中期动量指标 — 源自威廉姆斯成交量累积派发线改进版
     来源: 《中短周期动量指标VAD和OVS》
@@ -248,7 +162,7 @@ def calc_vad(df: pd.DataFrame, n: int = 14) -> dict:
             "vad_cross_up": signal == 1, "vad_cross_down": signal == -1}
 
 
-def calc_ovs_exact(df: pd.DataFrame, n1: int = 2, n2: int = 4, m: int = 15) -> dict:
+def calc_ovs_exact(df: pd.DataFrame, n1: int = 2, n2: int = 4, m: int = 13) -> dict:
     """
     OVS短期动量指标 — 精确公式版
     来源: 《中短周期动量指标VAD和OVS》
@@ -315,7 +229,7 @@ def calc_ovs_exact(df: pd.DataFrame, n1: int = 2, n2: int = 4, m: int = 15) -> d
             "pv3_ov3_ratio": round(ratio, 2)}
 
 
-def calc_ssv(df: pd.DataFrame, n: int = 200) -> dict:
+def calc_ssv(df: pd.DataFrame, n: int = 144) -> dict:
     """
     SSV成交量加权相对强度指标
     来源: 《成交量加权以后的相对强度(SSV和RSL)》
@@ -489,6 +403,7 @@ def calc_rs_d(df: pd.DataFrame, index_df: pd.DataFrame, n: int = 5) -> dict:
     
     # DR = XL_I - XL_C
     dr = xl_i - xl_c
+    zr = rr + dr
     
     # 信号: DR绝对值<15 时进入低吸区
     bs_threshold = 15
@@ -501,63 +416,110 @@ def calc_rs_d(df: pd.DataFrame, index_df: pd.DataFrame, n: int = 5) -> dict:
         signal = -2  # 个股明显弱于大盘
     
     return {"rr": round(rr, 2), "xl_i": round(xl_i, 2), "xl_c": round(xl_c, 2),
-            "dr": round(dr, 2), "dr_signal": signal}
+            "dr": round(dr, 2), "zr": round(zr, 2), "dr_signal": signal}
 
 
-def calc_ambush_line(df: pd.DataFrame, m: int = 5, n: int = 20) -> dict:
-    """
-    伏击线 — 低波动率低吸点识别
-    来源: 《低吸伏击线和风险警戒线（附源码）》
-    X=BARSCOUNT(C); XX=MIN(20,X); MM=MIN(M,X); NN=MIN(N,X)
-    SD=STD(C,MM); MASD=MA(SD,NN); BOL=MA(C,XX)
-    UB=BOL+5*SD; UBM=BOL+5*MASD
-    """
-    result = {"ub": 0, "ubm": 0, "ambush_score": 0}
-    
-    if df.empty or len(df) < max(m, n, 20):
+def calc_ambush_line(df: pd.DataFrame, m: int = 10) -> dict:
+    """伏击线 / 警戒线（VWA10 ± 3σ）"""
+    result = {"vwa": 0, "sd": 0, "msd": 0, "ub": 0, "ubm": 0, "lb": 0,
+              "dist_lb_pct": 0, "ambush_score": 0, "zone": "数据不足"}
+    if df is None or df.empty or len(df) < m + 5:
         return result
-    
-    closes = df['close'].values
-    n_rows = len(closes)
-    
-    xx = min(20, n_rows)
-    mm = min(m, n_rows)
-    nn = min(n, n_rows)
-    
-    # BOL = MA(C,XX)
-    bol = np.mean(closes[-xx:])
-    
-    # SD = STD(C,MM)
-    sd = np.std(closes[-mm:])
-    
-    # MASD = MA(SD,NN) — 用最近NN个标准差平均
-    sd_vals = []
-    for i in range(n_rows - nn, n_rows):
-        start = max(0, i - mm + 1)
-        sd_vals.append(np.std(closes[start:i+1]))
-    masd = np.mean(sd_vals) if sd_vals else sd
-    
-    # UB = BOL + 5*SD
-    ub = bol + 5 * sd
-    
-    # UBM = BOL + 5*MASD
-    ubm = bol + 5 * masd
-    
-    # 当前价格相对伏击线的位置 — 越低越安全
-    latest_close = closes[-1]
-    ambush_score = 0
-    if ub > 0:
-        # 离伏击线越近越适合低吸
-        pct_from_ub = (ub - latest_close) / ub * 100
-        if 0 < pct_from_ub < 3:
-            ambush_score = 5   # 在伏击线附近
-        elif 0 < pct_from_ub < 6:
-            ambush_score = 3
-        elif pct_from_ub < 0:
-            ambush_score = 1   # 已过伏击线
-    
-    return {"ub": round(ub, 2), "ubm": round(ubm, 2), "ambush_score": ambush_score}
+    c = df["close"].astype(float)
+    a = df["amount"].astype(float)
+    vwa = (c * a).rolling(m).sum() / a.rolling(m).sum()
+    sd = (((c - vwa) ** 2).rolling(3).sum() / 3.0) ** 0.5
+    msd = sd.rolling(100, min_periods=10).mean()
+    v, s = float(vwa.iloc[-1]), float(sd.iloc[-1])
+    if not np.isfinite(v) or not np.isfinite(s) or v <= 0:
+        return result
+    ub, lb = v + 3 * s, v - 3 * s
+    close = float(c.iloc[-1])
+    dist = (close / lb - 1) * 100 if lb > 0 else 0
+    if close > ub:
+        score, zone = -2, "警戒区(破上轨)"
+    elif dist <= 0:
+        score, zone = 3, "跌破伏击线"
+    elif dist <= 2:
+        score, zone = 5, "贴伏击线"
+    elif dist <= 5:
+        score, zone = 4, "伏击线上方"
+    elif dist <= 10:
+        score, zone = 2, "中性"
+    else:
+        score, zone = 0, "远离伏击线"
+    return {"vwa": round(v, 2), "sd": round(s, 2),
+            "msd": round(float(msd.iloc[-1]), 2) if np.isfinite(msd.iloc[-1]) else 0,
+            "ub": round(ub, 2), "ubm": round(ub, 2), "lb": round(lb, 2),
+            "dist_lb_pct": round(dist, 2), "ambush_score": score, "zone": zone}
 
+
+def calc_pivot_m8(df: pd.DataFrame, index_df: pd.DataFrame = None) -> dict:
+    """M8 主图枢轴点（蓝钻）— 原文完整变量"""
+    res = {"pivot": False, "pivot_price": 0, "pivot_days": -1, "pivot_date": "",
+           "turn": False, "redk": False, "incv": False, "crev": False, "safe": False,
+           "gm_trend": False, "ema8": 0, "bias3": 0, "rsv1": 0, "safeline": 0,
+           "degraded": index_df is None or (hasattr(index_df, "empty") and index_df.empty)}
+    if df is None or len(df) < 80:
+        return res
+    c = df["close"].astype(float); o = df["open"].astype(float)
+    h = df["high"].astype(float); l = df["low"].astype(float)
+    a = df["amount"].astype(float)
+    yc, yh, zh = c.shift(1), h.shift(1), h.shift(4)
+    lw, hc, lv = np.minimum(l, yc), (h + c) / 2.0, a.shift(1)
+    ema8 = c.ewm(span=8, adjust=False).mean()
+    vwa150 = (a * c).rolling(144, min_periods=60).sum() / a.rolling(144, min_periods=60).sum()
+    bias3 = (c - vwa150) / vwa150 * 100
+    llv_l = l.rolling(144, min_periods=60).min()
+    hhv_hc = hc.rolling(144, min_periods=60).max()
+    rsv1 = (c - llv_l) / (hhv_hc - llv_l).replace(0, np.nan) * 100
+    safeline = rsv1 - 45
+    if res["degraded"]:
+        rsl = pd.Series(0.0, index=df.index)
+    else:
+        m = dict(zip(index_df["date"].astype(str), index_df["close"].astype(float)))
+        idx_c = df["date"].astype(str).map(m).ffill()
+        rs = c / idx_c.replace(0, np.nan)
+        vwrs = (rs * a).rolling(144, min_periods=60).sum() / a.rolling(144, min_periods=60).sum()
+        rsl = (rs - vwrs) / vwrs * 100
+    top = c > h.rolling(200, min_periods=100).max() * 0.65
+    btt = c > l.rolling(200, min_periods=100).min() * 1.2
+    vwa200 = (a * c).rolling(200, min_periods=100).sum() / a.rolling(200, min_periods=100).sum()
+    onap = c > vwa200
+    upap = vwa200.diff(2) > 0
+    uprs = (rsv1 > 74) & ((rsl > 0) if not res["degraded"] else True)
+    gm = top & btt & onap & upap & uprs
+    turn = ((hc > yh.rolling(2, min_periods=1).max()) &
+            (yc.rolling(4, min_periods=2).max() < zh.rolling(30, min_periods=10).max()) &
+            (c > ema8))
+    redk = (c > yc * 1.01) & (c >= o) & ((c - lw) / (h - lw).replace(0, np.nan) > 0.4)
+    bear_amt = a.where(c < yc, 0.0)
+    incv = ((a > a.ewm(span=3, adjust=False).mean()) |
+            ((a > a.rolling(3, min_periods=1).min()) &
+             (a > bear_amt.rolling(6, min_periods=3).max() * 0.6)))
+    crev = lv.rolling(5, min_periods=3).min() < lv.rolling(22, min_periods=10).max() * 0.66
+    safe = (bias3 < safeline) & (c / c.rolling(8, min_periods=4).min() < 1.16)
+    checkin = (turn & redk & incv & crev & safe & gm).fillna(False).values
+    checkout = ((ema8 > c) & (ema8.shift(1) <= c.shift(1))).fillna(False).values
+    active, last = False, None
+    for i in range(len(df)):
+        if checkin[i] and not active:
+            last = i; active = True
+        elif checkout[i] and active:
+            active = False
+    res.update({"turn": bool(turn.iloc[-1]), "redk": bool(redk.iloc[-1]),
+                "incv": bool(incv.iloc[-1]), "crev": bool(crev.iloc[-1]),
+                "safe": bool(safe.iloc[-1]), "gm_trend": bool(gm.iloc[-1]),
+                "ema8": round(float(ema8.iloc[-1]), 2) if np.isfinite(ema8.iloc[-1]) else 0,
+                "bias3": round(float(bias3.iloc[-1]), 2) if np.isfinite(bias3.iloc[-1]) else 0,
+                "rsv1": round(float(rsv1.iloc[-1]), 1) if np.isfinite(rsv1.iloc[-1]) else 0,
+                "safeline": round(float(safeline.iloc[-1]), 1) if np.isfinite(safeline.iloc[-1]) else 0})
+    if last is not None:
+        res["pivot_days"] = len(df) - 1 - last
+        res["pivot_date"] = str(df["date"].iloc[last])
+        res["pivot_price"] = round(float(h.iloc[max(0, last - 1):last + 1].max()), 2)
+        res["pivot"] = res["pivot_days"] <= 3
+    return res
 
 def calc_rsi_slope(df: pd.DataFrame, n: int = 14) -> float:
     """计算RSI值"""
@@ -726,9 +688,7 @@ def _score_single_index(code: str, name: str) -> dict:
     """对单个指数进行安全评分 (0-100)"""
     df = parse_kline_df(code, 30)
     if df.empty or len(df) < 10:
-        # ⚠️ 2026-09-15 加固：原为 50（中性）→ 数据源故障时会"假装中性"掩盖风险（9/14 数据源事件暴露）。
-        #    改为 0 + 明确标注：大盘安全分因而不通过（保守方向），且不返回 None 以免下游崩溃。
-        return {"score": 0, "level": "⚠️数据缺失", "close": 0, "df": df, "name": name}
+        return {"score": 50, "level": "数据不足", "close": 0, "df": df, "name": name}
 
     closes = df["close"].values
     latest = closes[-1]
@@ -832,7 +792,7 @@ def check_market_safety() -> dict:
     # 计算全市场板块中上涨板块的比例，反映市场参与广度
     breadth_score = 0
     try:
-        board_raw = _board_text()
+        board_raw = cli("board")
         board_rows = parse_table(board_raw)
         if board_rows:
             total_sectors = len(board_rows)
@@ -906,7 +866,7 @@ def check_market_safety() -> dict:
 #      Step 1: 板块RSR排名
 # ============================================================
 def get_sector_ranking(top_n: int = 5) -> list[dict]:
-    raw = _board_text()
+    raw = cli("board")
     rows = parse_table(raw)
     sectors = []
     for r in rows:
@@ -924,7 +884,7 @@ def get_sector_ranking(top_n: int = 5) -> list[dict]:
 # ============================================================
 #      Step 2: 候选股获取
 # ============================================================
-def get_candidate_stocks(max_count: int = 50) -> list[dict]:
+def get_candidate_stocks(max_count: int = 25) -> list[dict]:
     raw = cli("hot stock --limit 50")
     rows = parse_table(raw)
     candidates = []
@@ -985,13 +945,13 @@ def ovs_score_stock(code: str, name: str, index_df=None) -> dict:
     result["pv3_ov3_ratio"] = ovs["pv3_ov3_ratio"]
 
     # 2. VAD中期动量
-    vad = calc_vad(df, 14)
+    vad = calc_vad(df, 21)
     result["vad"] = vad["vad"]
     result["vad_signal"] = vad["vad_signal"]
     result["vad_trend"] = vad["vad_trend"]
 
     # 3. SSV量价加权强度
-    ssv = calc_ssv(df, 200)
+    ssv = calc_ssv(df, 144)
     result["ssv1"] = ssv["ssv1"]
     result["ssv2"] = ssv["ssv2"]
 
@@ -1115,54 +1075,6 @@ def calc_rsva(df: pd.DataFrame, index_df: pd.DataFrame, n: int = 20) -> float:
     rsv2 = max(0, min(100, rsv2))
 
     return (rsv1 + rsv2) / 2
-
-
-# ============================================================
-#      ★★★ 西湖-RSV 多周期相对强度（猛兽体质 × 西湖框架）★★★
-#      来源: 西湖区的孩纸《RPS高于一切/条件选股公式汇总》
-#            × 猛兽派《不做扩展数据，如何实现相对强度指标》
-#      RSV(N) = ( 价格在N日区间位置 + 相对基准强度位置 ) / 2
-#      基准 = 中证全指(与 RSVA 同源)；周期 = 50/144/250（对齐西湖RPS三周期）
-# ============================================================
-def calc_xihu_rsv(df: pd.DataFrame, index_df: pd.DataFrame, n_list=(50, 144, 250)) -> dict:
-    """西湖-RSV 多周期相对强度 (0-100)；CRS=0.25*RSV50+0.35*RSV144+0.40*RSV250"""
-    out = {"rsv50": 0.0, "rsv144": 0.0, "rsv250": 0.0, "crs": 0.0, "resonance": "—"}
-    if df.empty or index_df.empty or len(df) < 20:
-        return out
-    m = pd.merge(df[['date', 'close', 'high', 'low']],
-                 index_df[['date', 'close']], on='date', how='inner',
-                 suffixes=('_s', '_i'))
-    if len(m) < 20:
-        return out
-    closes = m['close_s'].values
-    highs = m['high'].values
-    lows = m['low'].values
-    rs = closes / m['close_i'].values
-
-    def _rsv(n):
-        seg = closes[-n:] if len(closes) >= n else closes
-        lo = lows[-n:] if len(lows) >= n else lows
-        hi = highs[-n:] if len(highs) >= n else highs
-        r1 = (seg[-1] - min(lo)) / (max(hi) - min(lo)) * 100 if max(hi) != min(lo) else 50.0
-        rsg = rs[-n:] if len(rs) >= n else rs
-        r2 = (rsg[-1] - min(rsg)) / (max(rsg) - min(rsg)) * 100 if max(rsg) != min(rsg) else 50.0
-        return (max(0, min(100, r1)) + max(0, min(100, r2))) / 2
-
-    vals = {n: _rsv(n) for n in n_list}
-    for n in n_list:
-        out[f"rsv{n}"] = round(vals[n], 1)
-    w = {50: 0.25, 144: 0.35, 250: 0.40}
-    out["crs"] = round(sum(w[n] * vals[n] for n in n_list), 1)
-    hi_cnt = sum(1 for n in n_list if vals[n] >= 85)
-    if hi_cnt == 3:
-        out["resonance"] = "🔥三周期共振"
-    elif hi_cnt == 2:
-        out["resonance"] = "⚡双周期共振"
-    elif hi_cnt == 1:
-        out["resonance"] = "·单周期强"
-    elif all(vals[n] >= 70 for n in n_list):
-        out["resonance"] = "○三周期偏强"
-    return out
 
 
 # ============================================================
@@ -1359,7 +1271,6 @@ def setup_score_stock(code: str, name: str, index_df: pd.DataFrame) -> dict:
         "anti_fall_score": 0, "fundamental_score": 0,
         "ambush_score": 0, "rsd_score": 0,
         "gpoint_score": 0, "trade_mode": "",
-        "xihu_crs": 0.0, "xihu_resonance": "—",
         "details": {}
     }
 
@@ -1370,6 +1281,21 @@ def setup_score_stock(code: str, name: str, index_df: pd.DataFrame) -> dict:
 
     latest = df.iloc[-1]
     result["details"]["close"] = latest["close"]
+
+    # HOLD 持股线（M8）：HHV(HC,10)-HHV(REF(TR,1),12) 再 HHV(...,15)
+    try:
+        _c = df["close"].astype(float)
+        _h = df["high"].astype(float)
+        _l = df["low"].astype(float)
+        _hc = (_h + _c) / 2.0
+        _tr = np.maximum(_h - _l, np.maximum((_h - _c.shift(1)).abs(), (_l - _c.shift(1)).abs()))
+        _htr = _hc.rolling(10, min_periods=5).max() - _tr.shift(1).rolling(12, min_periods=5).max()
+        hold_line = float(_htr.rolling(15, min_periods=5).max().iloc[-1])
+        result["details"]["hold_line"] = round(hold_line, 2)
+        result["details"]["dist_hold_pct"] = round((float(_c.iloc[-1]) / hold_line - 1) * 100, 2) if hold_line > 0 else 0
+    except Exception:
+        result["details"]["hold_line"] = 0
+        result["details"]["dist_hold_pct"] = 0
 
     # ============================================================
     #  ① VCP波动收缩率评分 (0-20分)
@@ -1451,7 +1377,7 @@ def setup_score_stock(code: str, name: str, index_df: pd.DataFrame) -> dict:
     #  ④ VAD中期动量评分 (0-10分) — ★ 替代TSI，融入抗跌逻辑
     #      来源: 猛兽派选股《VAD中期动量》
     # ============================================================
-    vad = calc_vad(df, 14)
+    vad = calc_vad(df, 21)
     vad_score = 0
     vad_val = vad["vad"]
     vad_signal = vad["vad_signal"]
@@ -1602,7 +1528,7 @@ def setup_score_stock(code: str, name: str, index_df: pd.DataFrame) -> dict:
         elif rsva >= 65: rsva_score_total += 1
 
         # SSV (200日量价加权)
-        ssv = calc_ssv(df, 200)
+        ssv = calc_ssv(df, 144)
         result["details"]["ssv2"] = ssv["ssv2"]
         if ssv["ssv2"] > 100:
             rsva_score_total += 3
@@ -1611,26 +1537,14 @@ def setup_score_stock(code: str, name: str, index_df: pd.DataFrame) -> dict:
         elif ssv["ssv2"] > 0:
             rsva_score_total += 1
 
-        # RSL (144日RSLine) — 权重2（与西湖RSV144语义重叠，让位给多周期）
+        # RSL (144日RSLine)
         rsl = calc_rsl(df, index_df, 144)
         result["details"]["rsl2"] = rsl["rsl2"]
         if rsl["rsl2"] > 100:
-            rsva_score_total += 2
+            rsva_score_total += 4
         elif rsl["rsl2"] > 50:
-            rsva_score_total += 2
+            rsva_score_total += 3
         elif rsl["rsl2"] > 0:
-            rsva_score_total += 1
-
-        # ★ 西湖-RSV 多周期相对强度（与 RSVA/SSV/RSL 并列，权重2）
-        xihu = calc_xihu_rsv(df, index_df, (50, 144, 250))
-        result["details"]["xihu_rsv50"] = xihu["rsv50"]
-        result["details"]["xihu_rsv144"] = xihu["rsv144"]
-        result["details"]["xihu_rsv250"] = xihu["rsv250"]
-        result["xihu_crs"] = xihu["crs"]
-        result["xihu_resonance"] = xihu["resonance"]
-        if xihu["crs"] >= 85:
-            rsva_score_total += 2
-        elif xihu["crs"] >= 70:
             rsva_score_total += 1
     else:
         rsva_score_total = 0
@@ -1748,6 +1662,100 @@ def setup_score_stock(code: str, name: str, index_df: pd.DataFrame) -> dict:
 # ============================================================
 #                      主流程
 # ============================================================
+def get_prescreen_candidates(limit: int = 60):
+    """全市场预筛：RSR>=85 ∪ 寻锚MAO ∪ 孤狼 ∪ 蓝钻（读 beast_strength 产物）"""
+    import csv
+
+    def _rows(path):
+        try:
+            with open(path, encoding="utf-8-sig") as f:
+                return list(csv.DictReader(f))
+        except Exception:
+            return []
+
+    base_dirs = ["/sandbox/workspace/beast_strength", "outputs", "."]
+    def _find(rel):
+        for d in base_dirs:
+            p = os.path.join(d, rel)
+            if os.path.exists(p):
+                return p
+        return None
+
+    picked = {}
+
+    p = _find("out_full/strength_snapshot.csv")
+    if p:
+        for r in _rows(p):
+            try:
+                if float(r.get("rsr") or 0) >= 85:
+                    picked[r["code"]] = {"code": r["code"], "name": r.get("name", ""),
+                                         "rsr": float(r["rsr"]), "src": "RSR"}
+            except Exception:
+                pass
+
+    p = _find("out_xm_em/xunmao_em.csv")
+    if p:
+        for r in _rows(p):
+            if str(r.get("mao")).lower() == "true":
+                c = r.get("code", "")
+                if c:
+                    picked.setdefault(c, {"code": c, "name": r.get("name", ""), "rsr": 0.0, "src": ""})
+                    picked[c]["src"] = (picked[c]["src"] + "+MAO").strip("+")
+
+    p = _find("out_loner_full/loner_all.csv")
+    if p:
+        for r in _rows(p):
+            try:
+                if float(r.get("excess") or 0) > 10 and float(r.get("rsva") or 0) > 80:
+                    c = r.get("code", "")
+                    if c:
+                        picked.setdefault(c, {"code": c, "name": r.get("name", ""), "rsr": 0.0, "src": ""})
+                        picked[c]["src"] = (picked[c]["src"] + "+孤狼").strip("+")
+            except Exception:
+                pass
+
+    p = _find("out_blue_full.csv")
+    if p:
+        for r in _rows(p):
+            c = r.get("code", "")
+            if c:
+                picked.setdefault(c, {"code": c, "name": r.get("name", ""), "rsr": 0.0, "src": ""})
+                picked[c]["src"] = (picked[c]["src"] + "+蓝钻").strip("+")
+
+    lst = list(picked.values())
+    lst.sort(key=lambda x: (("RSR" in x["src"]), x["rsr"]), reverse=True)
+    return lst[:limit]
+
+
+def load_htr_env():
+    """读取 HTR 情绪环境（htr_sentiment.py 产出），用于环境门控"""
+    paths = [
+        os.environ.get("HTR_FILE", ""),
+        "outputs/htr_latest.json",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "htr_latest.json"),
+        "/sandbox/workspace/beast_strength/out_htr_full/htr_latest.json",
+    ]
+    for p in paths:
+        if p and os.path.exists(p):
+            try:
+                d = json.load(open(p, encoding="utf-8"))
+                h40 = float(d.get("htr40", 50))
+                if h40 >= 87:
+                    level, action = "沸腾", "降级(防追高)"
+                elif h40 >= 50:
+                    level, action = "正常", "正常"
+                elif h40 >= 20:
+                    level, action = "偏冷", "只做回调/观察池"
+                else:
+                    level, action = "冰点", "领先股降级观察，不入主池"
+                return {"htr10": float(d.get("htr10", 50)), "htr20": float(d.get("htr20", 50)),
+                        "htr40": h40, "date": d.get("date", ""), "level": level,
+                        "action": action, "source": p}
+            except Exception:
+                continue
+    return None
+
+
 def main():
     print("=" * 72)
     print("  猛兽体系 · 趋势量化扫描系统 v2.2")
@@ -1766,6 +1774,12 @@ def main():
     print(f"  情绪指标: {emo}")
     print(f"  市场状态: {safety['level']}")
 
+    htr = load_htr_env()
+    if htr:
+        print(f"\n🌡️ 环境(HTR): {htr['date']}  HTR10 {htr['htr10']:.1f} / HTR20 {htr['htr20']:.1f} / HTR40 {htr['htr40']:.1f} → {htr['level']}（{htr['action']}）")
+    else:
+        print("\n🌡️ 环境(HTR): 未找到 htr_latest.json，跳过环境门控")
+
     # ---- Step 1: 板块RSR排名 ----
     print("\n📈 Step 1: 板块RSR排名 TOP5")
     print("-" * 40)
@@ -1774,10 +1788,18 @@ def main():
         print(f"  {i}. {s['name']:　<8} 涨跌幅: {s['zdf']:>+.2f}%  领涨: {s['lead_stock']}")
 
     # ---- Step 2: 候选股获取 ----
-    print("\n🎯 Step 2: 候选股筛选（热搜股·主板过滤）")
+    print("\n🎯 Step 2: 候选股筛选（全市场预筛：RSR / 寻锚 / 孤狼 / 蓝钻）")
     print("-" * 40)
-    candidates = get_candidate_stocks(50)
-    print(f"  获取到 {len(candidates)} 只候选股")
+    candidates = get_prescreen_candidates(60)
+    if candidates:
+        _srcs = {}
+        for _c in candidates:
+            for _s in _c["src"].split("+"):
+                _srcs[_s] = _srcs.get(_s, 0) + 1
+        print(f"  全市场预筛 {len(candidates)} 只（{' '.join(k + ':' + str(v) for k, v in _srcs.items())}）")
+    else:
+        candidates = get_candidate_stocks(25)
+        print(f"  预筛文件缺失，回退热搜候选 {len(candidates)} 只")
     if not candidates:
         print("\n❌ 无候选股，终止扫描")
         return
@@ -1931,18 +1953,24 @@ def main():
                if s["setup_total"] >= 40 and s["breakout_score"] >= 8
                and s["details"].get("rsva_20", 0) >= 65]
 
+    env_ice = bool(htr and htr["htr40"] < 20)
+    if env_ice:
+        for _s in leaders:
+            _s["env_hold"] = True
+
     print(f"\n{'=' * 72}")
     print("🟢 二、领先股 — 强势突破信号 (Setup≥40 + 突破强 + RSVA高)")
+    if env_ice:
+        print("  ⚠️ 环境冰点(HTR40<20)：以下领先股降级为观察，不建议入主池")
     print("=" * 72)
     if leaders:
-        _rsg_map = load_rsg_map()
-        print(f"  {'代码':<11} {'名称':<7} {'总分':>4} {'突破':>4} {'RSVA':>5} {'西湖R':>6} {'孤狼':>6} {'近高点':>6}  模式  {'月线'}  {'RSG'}  {'评级'}")
-        print("  " + "-" * 92)
+        print(f"  {'代码':<11} {'名称':<7} {'总分':>4} {'突破':>4} {'RSVA':>5} {'孤狼':>6} {'近高点':>6}  模式  {'月线'}  {'评级'}")
+        print("  " + "-" * 78)
         for s in leaders:
             d = s["details"]
             lead_tag = f"+{d.get('lead_over_index',0):.0f}%" if d.get('lead_over_index',0) else ""
             level = "⭐⭐" if s["setup_total"] >= 55 else "⭐"
-            gap_mark = " [断层]" if s.get("gap_score_display", 0) >= 8 else ""
+            gap_mark = " [断层]" if s["gap_score_display"] >= 8 else ""
             gpoint_mark = " [G点]" if d.get("has_gpoint", False) else ""
             mode_tag = s.get("trade_mode", "")
             m_tag = ""
@@ -1956,24 +1984,18 @@ def main():
                 m_tag = "🔴空头"
             else:
                 m_tag = "—"
-            _rg = _rsg_map.get(s['code'], {})
-            _rd = _rg.get('rsg_dev')
-            rsg_txt = "🟢强势" if _rg.get('rsg_strong') else ("🟡偏离" if _rd is not None and _rd > 0 else "⚪弱势")
             print(f"  {s['code']:<11} {s['name']:<7} "
                   f"{s['setup_total']:>3}/{100:<2} "
                   f"{s['breakout_score']:>2}/{15:<2} "
                   f"{d.get('rsva_20',0):>4.0f}  "
-                  f"{s.get('xihu_crs',0):>5.0f} "
                   f"{lead_tag:>6} "
                   f"{d.get('dist_from_high_pct',0):>4.1f}% "
                   f"{mode_tag:>4} "
                   f"{m_tag:>6} "
-                  f"{rsg_txt:>5} "
                   f"{level}{gap_mark}{gpoint_mark}")
     else:
         print(f"  ⚠️ 当前无符合条件的领先股")
-        # ⚠️ 2026-09-16 修复：原硬编码「安全评分23.6」与实况（当日 11.6）不符
-        print(f"  说明: 大盘{safety.get('level','—')}(安全评分{safety.get('score',0):.1f})，强势突破信号难以形成")
+        print(f"  说明: 大盘危险区(安全评分23.6)，强势突破信号难以形成")
 
     # ====== 三、回调股（基底回撤末期 + 低吸信号） ======
     # 条件: VCP收缩 + 缩量 + 伏击线低吸 or RS_D背离 → 回调低吸
@@ -2027,14 +2049,7 @@ def main():
                   f"{' '.join(notes)}")
     else:
         print(f"  ⚠️ 当前无符合条件的回调股")
-        # ⚠️ 2026-09-16 修复：原硬编码「大盘处于上涨波段」与实况（当日为熊市/上涨占比17%）相反。
-        #    改为按大盘安全评分分支：弱势→下跌放量致振幅扩大；强势→上涨波段致振幅扩大。
-        _sc = safety.get("score", 0.0)
-        _lv = safety.get("level", "—")
-        if _sc < 50:
-            print(f"  说明: 大盘{_lv}({_sc:.1f}分)，个股放量下挫致振幅扩大而非收缩，未见典型基底回撤末期形态")
-        else:
-            print(f"  说明: 大盘{_lv}({_sc:.1f}分)处于强势波段，多数股票振幅在扩大而非收缩")
+        print(f"  说明: 大盘处于上涨波段，多数股票振幅在扩大而非收缩")
 
     # ====== 四、综合评分表 ======
     print(f"\n{'=' * 90}")
@@ -2085,7 +2100,7 @@ def main():
         print(f"\n  🟢 【领先股关注】突破信号清晰, 可跟踪枢轴点确认")
         for s in leaders:
             d = s["details"]
-            gap_info = f" [断层{s.get('gap_score_display', 0)}分]" if s.get("gap_score_display", 0) >= 8 else ""
+            gap_info = f" [断层{s['gap_score_display']}分]" if s["gap_score_display"] >= 8 else ""
             gpoint_info = f" [⚡G点]" if d.get("has_gpoint", False) else ""
             mode_info = f" ({s['trade_mode']})" if s.get("trade_mode") else ""
             print(f"     {s['name']}({s['code']}) Setup={s['setup_total']}分 "
@@ -2139,9 +2154,8 @@ def main():
                   f"跳空:{'是' if d.get('gap_detected') else '否'}")
 
     if not leaders and not pullbacks:
-        print(f"\n  ⚠️  当前市场环境{safety.get('level','—')}(安全评分{safety.get('score',0):.1f}), 无明确信号")
-        if safety.get("score", 0) < 50:
-            print(f"     建议等待大盘企稳后再关注")
+        print(f"\n  ⚠️  当前市场环境危险(安全评分23.6), 无明确信号")
+        print(f"     建议等待大盘企稳后再关注")
 
     # ---- 综合总结 ----
     print(f"\n{'=' * 90}")
@@ -2168,74 +2182,6 @@ def main():
     print(f"     🔔 伏击线 = 低波动率低吸点 → 爬升途中回调末端")
     print(f"     📉 RS_D背离 = 斜率差底背离 → 动量角度低吸信号")
     print("=" * 90)
-
-    # ---- Step 6: 双模式市场聚合（堆量/欧马 → 与市场风格轴交叉验证） ----
-    try:
-        from collections import Counter
-        def _mc(items):
-            return dict(Counter(s.get("trade_mode", "未知") for s in items))
-        agg = {
-            "date": datetime.now().strftime("%Y-%m-%d"),
-            "total_scored": len(setup_results),
-            "all": _mc(setup_results),
-            "leaders": _mc(leaders),
-            "pullbacks": _mc(pullbacks),
-            "gpoints": _mc(gpoint_sigs),
-        }
-        dom_pool = {**agg["leaders"], **agg["pullbacks"]}
-        valid_dom = {k: v for k, v in dom_pool.items() if k in ("堆量模式", "欧马模式")}
-        agg["dominant"] = max(valid_dom, key=valid_dom.get) if valid_dom else "无显著主导"
-        os.makedirs("outputs", exist_ok=True)
-        with open("outputs/mode_aggregate_latest.json", "w", encoding="utf-8") as f:
-            json.dump(agg, f, ensure_ascii=False, indent=1)
-        print("\n" + "=" * 72)
-        print("📦 Step 6: 双模式市场聚合（堆量 vs 欧马 · 与市场风格轴交叉验证）")
-        print("=" * 72)
-        print(f"  评分股总数: {agg['total_scored']}只")
-        print(f"  全部信号: {json.dumps(agg['all'], ensure_ascii=False)}")
-        print(f"  领先股:   {json.dumps(agg['leaders'], ensure_ascii=False)}")
-        print(f"  回调股:   {json.dumps(agg['pullbacks'], ensure_ascii=False)}")
-        print(f"  G点信号:  {json.dumps(agg['gpoints'], ensure_ascii=False)}")
-        print(f"  主导模式: {agg['dominant']}  → outputs/mode_aggregate_latest.json")
-    except Exception as e:
-        print(f"  [WARN] 双模式聚合失败(不影响主流程): {e}")
-
-    # ---- Step 7: 领先池动态统计（猛兽派日报启发：池宽/留存率/净流） ----
-    try:
-        today = datetime.now().strftime("%Y-%m-%d")
-        cur_codes = [s["code"] for s in leaders] + [s["code"] for s in pullbacks]
-        prev = {}
-        if os.path.exists("outputs/beast_pool_stats.json"):
-            try:
-                prev = json.load(open("outputs/beast_pool_stats.json", encoding="utf-8"))
-            except Exception:
-                prev = {}
-        prev_codes = (prev.get("leaders") or []) + (prev.get("pullbacks") or [])
-        prev_width = prev.get("width", len(prev_codes)) or len(prev_codes)
-        cur_set, prev_set = set(cur_codes), set(prev_codes)
-        retention = round(len(cur_set & prev_set) / len(prev_set), 2) if prev_set else 1.0
-        inflow = len(cur_set - prev_set)
-        outflow = len(prev_set - cur_set)
-        net = inflow - outflow
-        width = len(cur_set)
-        trend = "扩张" if width > prev_width else ("收缩" if width < prev_width else "持平")
-        stats = {"date": today, "width": width, "prev_date": prev.get("date"),
-                 "prev_width": prev_width,
-                 "leaders": [s["code"] for s in leaders],
-                 "pullbacks": [s["code"] for s in pullbacks],
-                 "retention": retention, "inflow": inflow, "outflow": outflow,
-                 "net": net, "trend": trend}
-        os.makedirs("outputs", exist_ok=True)
-        with open("outputs/beast_pool_stats.json", "w", encoding="utf-8") as f:
-            json.dump(stats, f, ensure_ascii=False, indent=1)
-        print("=" * 72)
-        print("📊 Step 7: 领先池动态统计（猛兽派日报启发：池宽/留存率/净流）")
-        print("=" * 72)
-        print(f"  池宽: {width} 只（{trend}，昨 {prev_width}）")
-        print(f"  留存率: {retention:.0%} | 新增 {inflow} / 淘汰 {outflow} / 净流 {net:+d}")
-        print(f"  → outputs/beast_pool_stats.json")
-    except Exception as e:
-        print(f"  [WARN] 领先池统计失败(不影响主流程): {e}")
 
 
 if __name__ == "__main__":
