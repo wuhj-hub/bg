@@ -199,7 +199,7 @@ def _px(v):
         return str(v) if v not in (None, "") else "-"
     s = f"{x:.2f}"
     if x < RED_PRICE:
-        return f"<font color=\"red\">**{s}**</font>"
+        return f"🔴 **{s}**"
     return s
 
 
@@ -285,7 +285,7 @@ def main():
         fh.write(f"> 生成 {today} ｜ 窗口内信号 {len(rows)} 条 → **在池 {len(pool)} 只** / 已出池 {len(outs)} 只"
                  f"（淘汰 {stat['淘汰']} / 待确认 {len(pend)} / 无数据 {stat['无数据']}）\n>\n")
         fh.write("> 口径：涨停 + 首板 + 换手>5% + 量比1.5~4，**不限价格**；A2~A5 确认；"
-                 "**确认后收盘跌破涨停日开盘价即出池**。🔴 价格 < 15 元标红。\n\n")
+                 "**确认后收盘跌破涨停日开盘价即出池**。🔴 = 价格 < 15 元。\n\n")
         fh.write("## 一、在池\n\n")
         if pool:
             fh.write("| 代码 | 名称 | 确认日 | 确认次数 | 涨停开盘价 | 信号日价 | 最新价 | 确认后5日均值% |\n")
