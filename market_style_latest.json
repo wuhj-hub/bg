@@ -1,63 +1,69 @@
 {
- "date": "2026-12-04",
- "data_date": "2026-12-04",
- "style": "情绪市",
- "icon": "🔥",
- "score": 26,
+ "date": "2026-12-07",
+ "data_date": "2026-12-07",
+ "style": "均衡市",
+ "icon": "⚖️",
+ "score": 3,
  "score_detail": {
-  "size_style": 18,
-  "limitup_structure": 9,
+  "size_style": -17,
+  "limitup_structure": 16,
   "volume_structure": 0,
-  "sector_fund": -1
+  "sector_fund": 4
  },
  "size_style": {
-  "hs300_5d": -1.41,
-  "hs300_10d": 1.3,
-  "zz1000_5d": 1.46,
-  "zz1000_10d": 7.46,
-  "rel_5d": 2.87,
-  "rel_10d": 6.16,
-  "rel_20d": -5.5,
-  "zz500_5d": 1.61,
-  "small_mid_diverg": "小盘独涨·中盘不跟"
+  "hs300_5d": -2.92,
+  "hs300_10d": 0.9,
+  "zz1000_5d": -4.55,
+  "zz1000_10d": 2.89,
+  "rel_5d": -1.62,
+  "rel_10d": 1.98,
+  "rel_20d": -6.46,
+  "zz500_5d": -3.31
  },
  "limitup_structure": {
-  "limitup": 32,
-  "strong": 46,
-  "width_score": 40.5,
-  "level": "结构分化（涨少跌多·资金抱团）",
+  "limitup": 47,
+  "strong": 117,
+  "width_score": 69.2,
+  "level": "结构性偏强（涨停潮·涨少跌多分化）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 1.5,
-  "zhaban_rate": 53.6,
-  "lianban": 9
+  "strong_ratio": 3.8,
+  "zhaban_rate": 46.6,
+  "lianban": 10
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.751,
-  "small_big_ratio_5d": 0.698
+  "small_big_ratio_now": 0.702,
+  "small_big_ratio_5d": 0.733
  },
  "sector_fund": {
   "sectors": [
    {
     "name": "白酒Ⅱ",
-    "zdf": "1.97",
-    "main_net5d": 4.2,
-    "retail_net": -9.1,
+    "zdf": "2.36",
+    "main_net5d": 16.4,
+    "retail_net": -15.9,
     "tag": "机构型"
    },
    {
-    "name": "半导体",
-    "zdf": "-2.57",
-    "main_net5d": 215.8,
-    "retail_net": 42.5,
+    "name": "黄酒概念",
+    "zdf": "6.02",
+    "main_net5d": -0.2,
+    "retail_net": -1.4,
+    "tag": "游资型"
+   },
+   {
+    "name": "房地产开发",
+    "zdf": "0.47",
+    "main_net5d": 10.1,
+    "retail_net": 1.6,
     "tag": "混合"
    },
    {
-    "name": "通信设备",
-    "zdf": "-7.07",
-    "main_net5d": 70.5,
-    "retail_net": 107.6,
-    "tag": "混合"
+    "name": "半导体",
+    "zdf": "-2.81",
+    "main_net5d": -59.7,
+    "retail_net": 77.7,
+    "tag": "游资型"
    }
   ]
  },
@@ -73,8 +79,8 @@
    "堆量模式": 1
   },
   "gpoints": {},
-  "verdict": "✅ 强共振（风格轴与猛兽双模式一致）",
+  "verdict": "ℹ️ 均衡市（风格轴中性，以猛兽信号为准）",
   "total_scored": 15
  },
- "advice": "游资主导·中小盘题材场子：主扫猛兽堆量模式/武威G1低吸，快进快出；警惕A字杀跌（文章：游资票暴涨暴跌、退潮即A杀），连板退潮日减仓"
+ "advice": "多空风格混杂：三阶漏斗正常执行，大小盘均衡配置，单日脉冲后确认再追"
 }
