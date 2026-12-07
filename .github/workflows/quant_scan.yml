@@ -337,7 +337,7 @@ jobs:
       - name: 全市场强度快照（RSR / RSVA / 趋势模板）
         continue-on-error: true
         timeout-minutes: 35
-        run: python3 quant_scripts/beast_snapshot_ci.py --universe all_mainboard.csv --out outputs
+        run: python3 quant_scripts/beast_snapshot_ci.py --universe all --out outputs
 
       # ─── 第二步.8b：池内寻锚（对 RSR 快照前 60 只补算 MAO）───
       - name: 池内寻锚（MAO · 东财扣非）
