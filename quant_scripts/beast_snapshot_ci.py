@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 
 import pandas as pd
 
@@ -40,13 +41,41 @@ def norm(code):
         return c
     if c[0] == "6":
         return "sh" + c
-    if c[0] in ("4", "8"):
+    if c[0] in ("4", "8") or c[:2] == "92":
         return "bj" + c
     return "sz" + c
 
 
+def sina_all():
+    """新浪沪深A股全量（含创业板 300/301、科创板 688），返回 [(code, name)]"""
+    import json as _json
+    out, seen = [], set()
+    for page in range(1, 70):
+        u = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+             "Market_Center.getHQNodeData?page=%d&num=100&sort=symbol&asc=1&node=hs_a" % page)
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
+                                                     "Referer": "https://finance.sina.com.cn"})
+            arr = _json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore"))
+        except Exception:
+            time.sleep(1)
+            continue
+        if not arr:
+            break
+        for it in arr:
+            c = str(it.get("code", ""))
+            if len(c) == 6 and c.isdigit() and c[:2] in ("60", "00", "30", "68") and c not in seen:
+                seen.add(c)
+                out.append((c, str(it.get("name", ""))))
+        if len(arr) < 100:
+            break
+    return out
+
+
 def load_universe(path):
-    """返回 [(6位代码, 名称)]，兼容 code,name 与带前缀格式"""
+    """返回 [(6位代码, 名称)]；path="all" 用新浪沪深全A"""
+    if path == "all":
+        return sina_all()
     out, seen = [], set()
     with open(path, encoding="utf-8-sig") as f:
         for row in csv.reader(f):
@@ -106,7 +135,7 @@ def parse_md(text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--universe", default="all_mainboard.csv")
+    ap.add_argument("--universe", default="all", help="all=新浪沪深全A；或 csv 路径")
     ap.add_argument("--limit", type=int, default=0, help="0=全部")
     ap.add_argument("--days", type=int, default=250)
     ap.add_argument("--batch", type=int, default=100)
@@ -142,11 +171,20 @@ def main():
         return
     print("取数完成 %d 只，%.0fs" % (len(data), time.time() - t0), flush=True)
 
+    # 基准：当日全市场收盘价算术平均（等同通达信 880003 平均股价）
     try:
-        idx = bs.fetch_index("1A0001")
+        frames = [df[["date", "close"]] for _, df in data.values()]
+        big = pd.concat(frames, ignore_index=True)
+        big["close"] = pd.to_numeric(big["close"], errors="coerce")
+        idx = big[big["close"] > 0].groupby("date")["close"].mean().reset_index()
+        print("基准: 自建平均股价（等同 880003）%d 日，最新 %.2f" % (len(idx), idx["close"].iloc[-1]), flush=True)
     except Exception as e:
-        print("指数获取失败: %s" % e)
-        return
+        print("自建基准失败，回退上证指数: %s" % e)
+        try:
+            idx = bs.fetch_index("1A0001")
+        except Exception as e2:
+            print("指数获取失败: %s" % e2)
+            return
 
     latest = max(str(df["date"].iloc[-1]) for _, df in data.values())
     cut = (pd.Timestamp(latest) - pd.Timedelta(days=5)).strftime("%Y-%m-%d")
