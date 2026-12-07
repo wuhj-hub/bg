@@ -64,7 +64,7 @@ def sina_all():
             break
         for it in arr:
             c = str(it.get("code", ""))
-            if len(c) == 6 and c.isdigit() and c[:2] in ("60", "00", "30", "68") and c not in seen:
+            if len(c) == 6 and c.isdigit() and c not in seen:
                 seen.add(c)
                 out.append((c, str(it.get("name", ""))))
         if len(arr) < 100:
@@ -144,27 +144,36 @@ def main():
     args = ap.parse_args()
 
     pairs = load_universe(args.universe)
+    shsz = [(c, n) for c, n in pairs if c[:2] in ("60", "00", "30", "68")]
+    bjp = [(c, n) for c, n in pairs if c[:2] not in ("60", "00", "30", "68")]
     if args.limit > 0:
-        pairs = pairs[:args.limit]
-    print("universe %d 只" % len(pairs), flush=True)
+        shsz = shsz[:args.limit]
+    print("沪深 %d 只 + 北交所 %d 只" % (len(shsz), len(bjp)), flush=True)
 
-    data, fail = {}, 0
     t0 = time.time()
-    for i in range(0, len(pairs), args.batch):
-        chunk = pairs[i:i + args.batch]
-        txt = run_ws(["kline", ",".join(norm(c) for c, _ in chunk),
-                      "--period", "day", "--limit", str(args.days)])
-        got = parse_md(txt)
-        for c, name in chunk:
-            df = got.get(norm(c))
-            if df is None or len(df) < 30:
-                fail += 1
-            else:
-                data[c] = (name, df)
-        print("  %d/%d 成功 %d 失败 %d 用时 %.0fs" % (min(i + args.batch, len(pairs)),
-                                                    len(pairs), len(data), fail, time.time() - t0),
-              flush=True)
-        time.sleep(0.3)
+
+    def grab(plist, tag):
+        out = {}
+        for i in range(0, len(plist), args.batch):
+            chunk = plist[i:i + args.batch]
+            txt = run_ws(["kline", ",".join(norm(c) for c, _ in chunk),
+                          "--period", "day", "--limit", str(args.days)])
+            got = parse_md(txt)
+            for c, name in chunk:
+                df = got.get(norm(c))
+                if df is not None and len(df) >= 30:
+                    out[c] = (name, df)
+            print("  %s %d/%d 累计 %d  %.0fs" % (tag, min(i + args.batch, len(plist)),
+                                                len(plist), len(out), time.time() - t0), flush=True)
+            time.sleep(0.3)
+        return out
+
+    data = grab(shsz, "沪深")
+    data_bj = grab(bjp, "北交所") if bjp else {}
+    data_all = dict(data)
+    data_all.update(data_bj)
+    print("取数完成：沪深 %d + 北交所 %d，%.0fs" % (len(data), len(data_bj), time.time() - t0), flush=True)
+    fail = len(shsz) - len(data) + len(bjp) - len(data_bj)
 
     if len(data) < 30:
         print("有效样本过少（%d），放弃" % len(data))
@@ -173,7 +182,7 @@ def main():
 
     # 基准：当日全市场收盘价算术平均（等同通达信 880003 平均股价）
     try:
-        frames = [df[["date", "close"]] for _, df in data.values()]
+        frames = [df[["date", "close"]] for _, df in data_all.values()]
         big = pd.concat(frames, ignore_index=True)
         big["close"] = pd.to_numeric(big["close"], errors="coerce")
         idx = big[big["close"] > 0].groupby("date")["close"].mean().reset_index()
