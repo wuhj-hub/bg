@@ -57,6 +57,13 @@ except Exception:
     _fk = None
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def log(m):
     print(f"[{datetime.now(BJT).strftime('%H:%M:%S')}] {m}", flush=True)
 
@@ -696,7 +703,7 @@ def main():
                       dict(scanned=len(codes_names), covered=len(bars_map)), a.limit, a.max_price)
     os.makedirs(OUT, exist_ok=True)
     rp = os.path.join(OUT, f"王者突破_{target}.md")
-    open(rp, "w", encoding="utf-8").write(md)
+    open(rp, "w", encoding="utf-8").write(_hlmd(md))
     _valid = [x for x in removed_all if x.get("ret") is not None and not x.get("invalid")]
     _why = {}
     for _x in _valid:
