@@ -38,6 +38,13 @@ GS1, GS2 = 1.10, 1.20              # 减仓档位 +10% / +20%
 TRAIL = 0.05                       # 峰值回撤 5% 清仓
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def log(m):
     print(f"[{datetime.now(BJT).strftime('%H:%M:%S')}] {m}", flush=True)
 
@@ -268,7 +275,7 @@ def main():
     lines += ["", "> 减仓①：+10% 卖出 1/3；减仓②：+20% 再卖 1/3；清仓：从最高点回撤 5% 卖剩余",
               "> 回测（1615信号）：平均+2.90% / 中位+10.01% / 胜率65% / 持有约32天"]
     md = "\n".join(lines)
-    open(os.path.join(OUT, f"猛兽突破池_{datetime.now(BJT).strftime('%Y%m%d')}.md"), "w", encoding="utf-8").write(md)
+    open(os.path.join(OUT, f"猛兽突破池_{datetime.now(BJT).strftime('%Y%m%d')}.md"), "w", encoding="utf-8").write(_hlmd(md))
     log(f"报告已存 outputs/猛兽突破池_{datetime.now(BJT).strftime('%Y%m%d')}.md")
 
     if a.push:
