@@ -17,6 +17,13 @@ from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def _fetch_layer(args, timeout):
     """统一取数层（fetch.raw；免npx + 重试退避 + 超时）。不可用/空返回 -> ""（回退原实现）。
     2026-10-16 阶段3 迁移：https://…/docs/取数层迁移进度.md"""
@@ -469,7 +476,7 @@ def main():
     os.makedirs("outputs", exist_ok=True)
     out = os.path.join("outputs", a.out_file or f"股池标的跟踪报告_{today}.md")
     with open(out, "w", encoding="utf-8") as f:
-        f.write(md)
+        f.write(_hlmd(md))
     print(f"[OK] {out} ({len(md)} chars)")
 
     # 信号日志累积（胜率跟踪数据源）
