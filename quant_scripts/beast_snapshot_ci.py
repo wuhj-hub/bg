@@ -248,6 +248,11 @@ def main():
     data_all.update(data_bj)
     print("取数完成：沪深 %d + 北交所 %d，%.0fs" % (len(data), len(data_bj), time.time() - t0), flush=True)
     fail = len(shsz) - len(data) + len(bjp) - len(data_bj)
+    _tot = max(1, len(shsz) + len(bjp))
+    _fr = fail * 100.0 / _tot
+    print("取数成功率 %.1f%%（失败 %d/%d）" % (100 - _fr, fail, _tot), flush=True)
+    if _fr > 6:
+        print("::warning::取数失败率 %.1f%%（%d/%d），基准可能失真" % (_fr, fail, _tot), flush=True)
 
     if len(data) < 30:
         print("有效样本过少（%d），放弃" % len(data))
