@@ -15,6 +15,13 @@ import numpy as np
 import month_screen as ms
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def qibao_upto(x, t):
     vm5 = x['vm5']
     valid = np.flatnonzero(~np.isnan(vm5))
@@ -97,7 +104,7 @@ def main():
         md = ms.render({0: res}, scanned, len(codes) - scanned, bar_date, False,
                        stale=0, label=p, mp=a.max_price, scope=a.price_scope)
         fn = os.path.join(a.outdir, f'衔接_{p}.md')
-        open(fn, 'w').write(md)
+        open(fn, 'w').write(_hlmd(md))
         print(f'[{p}] 弱启 {len(res["弱启"])} / 强启 {len(res["强启"])} '
               f'| 有效 {scanned} 无该月bar {no_bar} 数据不足 {short} 取数失败 {bad} '
               f'| {round(time.time()-t0)}s -> {fn}', flush=True)
