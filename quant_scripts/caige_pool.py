@@ -15,6 +15,13 @@
 import subprocess, sys, os, re, json, time, argparse
 from datetime import datetime, timezone, timedelta
 BJ_TZ = timezone(timedelta(hours=8))
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def now_bj():
     return datetime.now(BJ_TZ)
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -363,7 +370,7 @@ def main():
     md_path = os.path.join(args.out_dir, f'才哥战法股池_{date_str}.md')
     json_path = os.path.join(args.out_dir, f'才哥战法股池_{date_str}.json')
     with open(md_path, 'w', encoding='utf-8') as f:
-        f.write(build_report(results, scanned, date_str))
+        f.write(_hlmd(build_report(results, scanned, date_str)))
     with open(json_path, 'w', encoding='utf-8') as f:
         json.dump({'date': date_str, 'scanned': scanned,
                    'results': results}, f, ensure_ascii=False, indent=2)
