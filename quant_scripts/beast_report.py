@@ -172,7 +172,17 @@ def main():
     L.append("|---|---|")
     L.append("| 预筛候选 | %s |" % (b["prescreen"] or "未获取"))
     if not snap.empty:
-        L.append("| 快照样本 | %d 只（沪深，剔除ST） |" % len(snap))
+        meta = {}
+        try:
+            meta = json.load(open(os.path.join(args.out, "snapshot_meta.json"), encoding="utf-8"))
+        except Exception:
+            pass
+        if meta.get("n_total"):
+            L.append("| 快照样本 | %d 只（沪深剔ST，其中 RSR≥40 的 %d 只入表） |"
+                     % (meta["n_total"], meta.get("n_kept", len(snap))))
+            L.append("| 平均股价(880003) | %.2f（全A含ST含北交所） |" % meta.get("avg_price", 0))
+        else:
+            L.append("| 快照样本 | %d 只（沪深，剔除ST） |" % len(snap))
         for c, name in [("rsr", "RSR 中位"), ("rsva", "RSV均 中位")]:
             if c in snap.columns:
                 s = pd.to_numeric(snap[c], errors="coerce").dropna()
