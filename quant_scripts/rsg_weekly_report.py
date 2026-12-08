@@ -16,6 +16,13 @@ from collections import defaultdict
 
 PORTFOLIO = "outputs/paper_portfolio.json"
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def stat(rets):
     if len(rets) < 3:
         return None
@@ -93,7 +100,7 @@ def main():
     md = "\n".join(L)
     os.makedirs("outputs", exist_ok=True)
     out = f"outputs/RSG过滤验证周报_{today}.md"
-    open(out, "w", encoding="utf-8").write(md)
+    open(out, "w", encoding="utf-8").write(_hlmd(md))
     print(f"[OK] {out}")
     print(md[:1200])
 
