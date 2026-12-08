@@ -25,6 +25,13 @@ except Exception:  # 兜底：报告关键路径不应因公共模块导入失�
 WESTOCK = ["npx", "-y", "westock-data-skillhub@1.0.3"]
 TIMEOUT = 60
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def run(args, timeout=TIMEOUT):
     # 2026-10-16 阶段3·B类残留：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -1444,7 +1451,7 @@ def main():
     except Exception as _e:
         print("[WARN] GLM 插入失败:", _e)
     with open(fname, "w", encoding="utf-8") as f:
-        f.write(md)
+        f.write(_hlmd(md))
     print(f"[OK] {fname} generated ({len(md)} chars)")
     
     # 导出结构化预判JSON（供复盘报告真实验证读取）
