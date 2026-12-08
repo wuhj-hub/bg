@@ -40,6 +40,13 @@ OUT_DIR = os.path.join(ROOT, "outputs")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def wcode(code):
     return ("sh" if code[0] == "6" else "sz") + code
 
@@ -713,7 +720,7 @@ def brief_report(uni, args):
 
     out = os.path.join(OUT_DIR, f"竞价快报_{today}.md")
     with open(out, "w", encoding="utf-8") as f:
-        f.write("\n".join(md) + "\n")
+        f.write(_hlmd("\n".join(md)) + "\n")
     print(f"[brief] {out}  有效 {len(rows)} 只 / 竞价额 {tot_amt / 1e8:.1f} 亿", file=sys.stderr)
     return out
 
@@ -854,7 +861,7 @@ def main():
         md += special_section(by_strat)
         outmd = os.path.join(OUT_DIR, f"竞价统计_{args.date}.md")
         with open(outmd, "w", encoding="utf-8") as f:
-            f.write("\n".join(md))
+            f.write(_hlmd("\n".join(md)))
         print("[report]", outmd)
 
     summary = {st: sum(1 for v in sig.values() if v["strategy"] == st) for st in ["紫霞牛", "一进二", "超级竞价"]}
