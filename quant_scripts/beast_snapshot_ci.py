@@ -31,7 +31,7 @@ SLIM = ["code", "name", "date", "close", "rsr", "rsva", "rsv", "ssv1", "ssv2",
         "vwa200_slope", "vwa10", "lb10", "ub10", "dblv", "minv", "maxv",
         "gm_trend", "ss", "ants", "spng", "hold", "pivot", "pivot_days",
         "pivot_price", "dist_lb_pct", "dist_vwa_pct", "ambush_zone",
-        "trend_pass", "ind", "rsr_in_ind", "w_rsv", "w_rsv144", "rps_20", "rps_60", "rps_120", "ind_rsr"]
+        "trend_pass", "ind", "rsr_in_ind", "w_rsv", "w_rsv144", "rps_20", "rps_60", "rps_120", "ind_l3", "ind_rsr"]
 
 
 def bin_cmd():
@@ -174,6 +174,17 @@ def parse_md(text):
     return out
 
 
+def load_l3_map():
+    """三级行业映射（东财细分板块，201 个，覆盖约 3900 只）"""
+    for p in ("quant_scripts/industry_map_l3.json", "industry_map_l3.json"):
+        if os.path.exists(p):
+            try:
+                return json.load(open(p, encoding="utf-8"))
+            except Exception:
+                pass
+    return {}
+
+
 def load_ind_map():
     """个股→行业映射（东财细分行业，单值）"""
     for p in ("quant_scripts/em_industry.json", "em_industry.json",
@@ -303,6 +314,7 @@ def main():
 
     # 行业归属 + 行业内分位
     ind_map = load_ind_map()
+    l3_map = load_l3_map()
     if ind_map:
         snap["ind"] = snap["code"].astype(str).str.zfill(6).map(
             lambda c: ind_map.get(c) or "未分类")
@@ -323,6 +335,15 @@ def main():
         snap["w_rsv"] = None
         print("周线RSV失败: %s" % e, flush=True)
 
+    # 三级行业归属（优先 L3，回退 em_ind）——行业 RSR 用它
+    if l3_map or ind_map:
+        snap["ind_l3"] = snap["code"].astype(str).str.zfill(6).map(
+            lambda c: l3_map.get(c) or ind_map.get(c) or "未分类")
+        print("三级行业覆盖 %d/%d 只，行业数 %d"
+              % (int(snap["ind_l3"].notna().sum()), len(snap), snap["ind_l3"].nunique()), flush=True)
+    else:
+        snap["ind_l3"] = "未分类"
+
     # 周线 RSV 144（周更产物，存在则合并）
     for _p in ("outputs/weekly_rsv_144.csv", "weekly_rsv_144.csv"):
         if os.path.exists(_p):
@@ -342,7 +363,12 @@ def main():
         import os as _osr
         _by = {}
         for _c, (_nm, _df) in data_snap.items():
-            _i = ind_map.get(str(_c).zfill(6)) if ind_map else None
+            _i = None
+            _c6 = str(_c).zfill(6)
+            if l3_map:
+                _i = l3_map.get(_c6) or (ind_map.get(_c6) if ind_map else None)
+            elif ind_map:
+                _i = ind_map.get(_c6)
             if not _i:
                 continue
             _by.setdefault(_i, []).append(_df[["date", "close", "amount"]])
@@ -376,7 +402,7 @@ def main():
             _ird.to_csv(_osr.path.join(args.out, "industry_rsr_self.csv"),
                         index=False, encoding="utf-8-sig")
             _m2 = dict(zip(_ird["ind"], _ird["rsr"]))
-            snap["ind_rsr"] = snap["ind"].map(_m2)
+            snap["ind_rsr"] = snap["ind_l3"].map(_m2)
             print("自建细分行业RSR %d 个（与个股同源），个股覆盖 %d 只"
                   % (len(_ird), int(snap["ind_rsr"].notna().sum())), flush=True)
         else:
@@ -388,14 +414,14 @@ def main():
 
     # 行业强度聚合（用过滤前全量，保证行业口径代表全体成分股）
     try:
-        _g = snap.groupby("ind")
+        _g = snap.groupby("ind_l3")
         _ind = pd.DataFrame({
             "n": _g.size(),
             "rsr_med": _g["rsr"].median().round(1),
             "hi85_pct": _g["rsr"].apply(lambda x: (x >= 85).mean() * 100).round(1),
             "rsva_med": _g["rsva"].median().round(1),
             "trend_pct": _g["trend_pass"].apply(lambda x: (x == True).mean() * 100).round(1),
-        }).reset_index()
+        }).reset_index().rename(columns={"ind_l3": "ind"})
         _ind = _ind[(_ind["ind"] != "未分类") & (_ind["n"] >= 5)].sort_values("rsr_med", ascending=False)
         os.makedirs(args.out, exist_ok=True)
         _ind.to_csv(os.path.join(args.out, "industry_strength.csv"), index=False, encoding="utf-8-sig")
