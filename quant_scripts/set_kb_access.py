@@ -28,6 +28,19 @@ def api(path, body):
         return json.loads(r.read().decode("utf-8"))
 
 
+def find_media_list(kb, name, folder=""):
+    body = {"knowledge_base_id": kb, "limit": 50, "page": 1}
+    if folder:
+        body["folder_id"] = folder
+    r = api("openapi/wiki/v1/get_knowledge_list", body)
+    data = r.get("data") or {}
+    items = data.get("knowledge_list") or data.get("info_list") or []
+    for it in items:
+        if (it.get("title") or it.get("name")) == name:
+            return it.get("media_id") or it.get("id")
+    return None
+
+
 def find_media(kb, name):
     r = api("openapi/wiki/v1/search_knowledge",
             {"knowledge_base_id": kb, "query": name, "limit": 20})
@@ -45,9 +58,10 @@ def main():
     ap.add_argument("--kb-name", default="")
     ap.add_argument("--name", required=True)
     ap.add_argument("--status", default="1", choices=["1", "2", "3"])
+    ap.add_argument("--folder", default="")
     a = ap.parse_args()
 
-    mid = find_media(a.kb, a.name)
+    mid = find_media(a.kb, a.name) or find_media_list(a.kb, a.name, a.folder)
     if not mid:
         print("未找到同名文件：%s" % a.name)
         return
