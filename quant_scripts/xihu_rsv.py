@@ -48,6 +48,13 @@ DEFAULT_POOL = ["sh600519", "sz000993", "sh601138", "sz002415", "sh600036", "sh6
 # ============================================================
 #  猛兽数据层
 # ============================================================
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def cli(args, timeout=180):
     # 2026-10-16 阶段3·B类残留：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -372,7 +379,7 @@ def main():
         print(f"[OK] JSON → {args.json}")
     if args.report:
         Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-        open(args.report, "w", encoding="utf-8").write(build_report(top, len(results), args))
+        open(args.report, "w", encoding="utf-8").write(_hlmd(build_report(top, len(results), args)))
         print(f"[OK] 报告 → {args.report}")
 
 
