@@ -48,6 +48,13 @@ FIELDS = ["signal_date", "code", "name", "price", "vol_ratio", "turnover", "vr_c
           "b5", "b10", "b20", "ex5", "ex10", "ex20"]
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def log(m):
     print(f"[{datetime.now(BJT).strftime('%H:%M:%S')}] {m}", flush=True)
 
@@ -818,7 +825,7 @@ def write_report(rows, st_all, st_year, st_recent, by):
               "5. **免责**：历史统计不代表未来表现。", ""]
     text = "\n".join(lines)
     out = os.path.join(OUT, f"涨停型王者_成功率报告_{datetime.now(BJT).strftime('%Y-%m-%d')}.md")
-    open(out, "w", encoding="utf-8").write(text)
+    open(out, "w", encoding="utf-8").write(_hlmd(text))
     log(f"报告已生成: {out}")
     return out
 
