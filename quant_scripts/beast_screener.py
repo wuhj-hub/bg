@@ -2102,6 +2102,42 @@ def main():
         print(f"  ⚠️ 当前无符合条件的回调股")
         print(f"  说明: 大盘处于上涨波段，多数股票振幅在扩大而非收缩")
 
+    # ====== 结构化 JSON（供 beast_report.py 生成报告） ======
+    try:
+        import os as _osx
+
+        def _row(_s):
+            _d = _s.get("details", {})
+            return {"code": _s["code"], "name": _s["name"],
+                    "setup": _s["setup_total"], "breakout": _s["breakout_score"],
+                    "rsva": round(float(_d.get("rsva_20", 0) or 0), 1),
+                    "lead5": round(float(_d.get("lead_over_index", 0) or 0), 1),
+                    "dist_high": round(float(_d.get("dist_from_high_pct", 0) or 0), 1),
+                    "mode": _s.get("trade_mode", ""),
+                    "month": _s.get("month_gate", ""),
+                    "reversal": bool(_s.get("month_reversal")),
+                    "ambush": _s.get("ambush_score", 0), "rsd": _s.get("rsd_score", 0),
+                    "vcp": _s.get("vcp_score", 0), "gap": _s.get("gap_score_display", 0),
+                    "gpoint": bool(_d.get("has_gpoint", False)),
+                    "mao": str(_s["code"])[-6:] in mao_set,
+                    "diamond": bool(_s.get("diamond", False))}
+
+        _payload = {
+            "safety": safety.get("score"), "level": safety.get("level"),
+            "htr": htr or {}, "prescreen_n": len(candidates), "mao_n": len(mao_set),
+            "sectors": [{"name": x.get("name"), "zdf": x.get("zdf")} for x in sectors[:8]],
+            "leaders": [_row(x) for x in leaders[:30]],
+            "pullbacks": [_row(x) for x in pullbacks[:30]],
+            "signals": {"gap": len(gap_sigs), "gpoint": len(gpoint_sigs),
+                        "ambush": len(ambush_sigs), "rsd": len(rsd_sigs)},
+        }
+        _osx.makedirs("outputs", exist_ok=True)
+        json.dump(_payload, open(_osx.path.join("outputs", "beast_latest.json"), "w",
+                                 encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+        print("\n💾 结构化输出 → outputs/beast_latest.json")
+    except Exception as _e:
+        print("\n⚠️ 结构化输出失败: %s" % _e)
+
     # ====== 四、综合评分表 ======
     print(f"\n{'=' * 90}")
     print("📋 四、候选股综合评分表")
