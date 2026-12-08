@@ -28,6 +28,13 @@ KB_ID = os.environ.get("IMA_KB_ID", "")
 CLIENT_ID = os.environ.get("IMA_OPENAPI_CLIENTID", "")
 API_KEY = os.environ.get("IMA_OPENAPI_APIKEY", "")
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def run(args, timeout=60):
     # 2026-10-16 阶段3·B类残留：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -1371,7 +1378,7 @@ def main():
     fname = f"复盘报告_{today}.md"
     os.makedirs("outputs", exist_ok=True)
     with open(f"outputs/{fname}", "w", encoding="utf-8") as f:
-        f.write(md)
+        f.write(_hlmd(md))
     print(f"[OK] {fname} generated")
     
     # 上传（IMA失效兜底：显式告警 + git落盘仓库，防报告丢失）
