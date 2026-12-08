@@ -23,6 +23,13 @@ N_TAIL = 30          # 只需尾部 30 根即可算 MA5 / BIAS / 20日涨幅
 BIAS_TH = -7.0
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def fetch_tail(six):
     """取该股最近 N_TAIL 根日线（升序），返回 (dates, opens, highs, lows, closes, vols)"""
     url = f"http://d.10jqka.com.cn/v6/line/hs_{six}/01/all.js"
@@ -130,7 +137,7 @@ def main():
     L.append("\n> ⚠️ 机械规则输出，不构成投资建议；该信号为「急跌低吸」，须配合止损（建议 2×ATR）。")
     md = "\n".join(L)
     with open(os.path.join(args.out, f"乖离低买_{date_str}.md"), "w", encoding="utf-8") as f:
-        f.write(md)
+        f.write(_hlmd(md))
     with open(os.path.join(args.out, "乖离低买_latest.json"), "w", encoding="utf-8") as f:
         json.dump({"date": date_str, "threshold": BIAS_TH, "total": len(hits), "hits": hits},
                   f, ensure_ascii=False, indent=1)
