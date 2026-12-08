@@ -317,10 +317,26 @@ def main():
 
     # 体积控制：只保留 RSR>=40（约 2500 行）
     before = len(snap)
+    _meta = {"date": str(snap["date"].iloc[0]) if "date" in snap.columns else "",
+             "n_total": int(before), "avg_price": round(float(idx["close"].iloc[-1]), 2),
+             "ind_covered": int((snap["ind"] != "未分类").sum())}
+    try:
+        os.makedirs(args.out, exist_ok=True)
+        json.dump(_meta, open(os.path.join(args.out, "snapshot_meta.json"), "w",
+                              encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
     snap = snap[snap["rsr"].astype(float) >= 40].copy()
     print("快照体积控制：%d → %d 只（保留 RSR≥40）" % (before, len(snap)), flush=True)
 
     os.makedirs(args.out, exist_ok=True)
+    _meta["n_kept"] = int(len(snap))
+    try:
+        json.dump(_meta, open(os.path.join(args.out, "snapshot_meta.json"), "w",
+                              encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
+
     cols = [c for c in SLIM if c in snap.columns]
     path = os.path.join(args.out, "strength_snapshot.csv")
     snap[cols].to_csv(path, index=False, encoding="utf-8-sig")
