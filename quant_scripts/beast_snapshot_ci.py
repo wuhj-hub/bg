@@ -20,6 +20,7 @@ import sys
 import time
 import urllib.request
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,7 +31,7 @@ SLIM = ["code", "name", "date", "close", "rsr", "rsva", "rsv", "ssv1", "ssv2",
         "vwa200_slope", "vwa10", "lb10", "ub10", "dblv", "minv", "maxv",
         "gm_trend", "ss", "ants", "spng", "hold", "pivot", "pivot_days",
         "pivot_price", "dist_lb_pct", "dist_vwa_pct", "ambush_zone",
-        "trend_pass", "ind", "rsr_in_ind", "w_rsv", "w_rsv144", "rps_20", "rps_60", "rps_120"]
+        "trend_pass", "ind", "rsr_in_ind", "w_rsv", "w_rsv144", "rps_20", "rps_60", "rps_120", "ind_rsr"]
 
 
 def bin_cmd():
@@ -333,6 +334,57 @@ def main():
             except Exception as _e:
                 print("周线RSV144 合并失败: %s" % _e, flush=True)
             break
+    else:
+        snap["w_rsv144"] = None
+
+    # 自建细分行业指数（与个股同一套行业分类）→ 行业 RSR → 个股关联
+    try:
+        import os as _osr
+        _by = {}
+        for _c, (_nm, _df) in data_snap.items():
+            _i = ind_map.get(str(_c).zfill(6)) if ind_map else None
+            if not _i:
+                continue
+            _by.setdefault(_i, []).append(_df[["date", "close", "amount"]])
+        _rows = []
+        for _i, _dfs in _by.items():
+            if len(_dfs) < 5:
+                continue
+            _all = pd.concat([d.assign(date=d["date"].astype(str)) for d in _dfs], ignore_index=True)
+            _ag = _all.groupby("date").agg(close=("close", "mean"), amount=("amount", "sum")).reset_index()
+            _ag = _ag.sort_values("date").reset_index(drop=True)
+            if len(_ag) < 160:
+                continue
+            _c = _ag["close"].astype(float)
+            _a = _ag["amount"].astype(float)
+            _vwa = (_c * _a).rolling(144).sum() / _a.rolling(144).sum()
+            _ssv = float(((_c - _vwa) / _vwa * 100).iloc[-1])
+            _seg = _c.tail(144)
+            _lo, _hi = float(_seg.min()), float(_seg.max())
+            if not (_hi > _lo) or not np.isfinite(_ssv):
+                continue
+            _rsv = (_c.iloc[-1] - _lo) / (_hi - _lo) * 100
+            _rows.append({"ind": _i, "n": len(_dfs), "close": round(float(_c.iloc[-1]), 2),
+                          "ssv": round(_ssv, 1), "rsv": round(float(_rsv), 1)})
+        if len(_rows) >= 20:
+            _ird = pd.DataFrame(_rows)
+            _ird["ssv_pct"] = _ird["ssv"].rank(pct=True) * 100
+            _ird["rsv_pct"] = _ird["rsv"].rank(pct=True) * 100
+            _ird["rsr"] = (0.6 * _ird["ssv_pct"] + 0.4 * _ird["rsv_pct"]).round(1)
+            _ird = _ird.sort_values("rsr", ascending=False)
+            _osr.makedirs(args.out, exist_ok=True)
+            _ird.to_csv(_osr.path.join(args.out, "industry_rsr_self.csv"),
+                        index=False, encoding="utf-8-sig")
+            _m2 = dict(zip(_ird["ind"], _ird["rsr"]))
+            snap["ind_rsr"] = snap["ind"].map(_m2)
+            print("自建细分行业RSR %d 个（与个股同源），个股覆盖 %d 只"
+                  % (len(_ird), int(snap["ind_rsr"].notna().sum())), flush=True)
+        else:
+            print("自建行业指数样本不足（%d 个行业），跳过" % len(_rows), flush=True)
+            snap["ind_rsr"] = None
+    except Exception as _e:
+        print("自建行业RSR失败: %s" % _e, flush=True)
+        snap["ind_rsr"] = None
 
     # 行业强度聚合（用过滤前全量，保证行业口径代表全体成分股）
     try:
