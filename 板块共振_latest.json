@@ -1,13 +1,13 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "source": "local(westock独立口径·无外部依赖)",
- "pool_size": 45,
+ "pool_size": 47,
  "resonance_boards": [
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "zdf": 2.36,
-   "strength": 8,
+   "name": "贵金属",
+   "code": "pt01801053",
+   "zdf": 6.52,
+   "strength": 7,
    "factors": [
     "抢筹",
     "进场",
@@ -15,9 +15,20 @@
    ]
   },
   {
-   "name": "非白酒",
-   "code": "pt01801126",
-   "zdf": 5.23,
+   "name": "金属新材料",
+   "code": "pt01801051",
+   "zdf": 5.58,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "房地产开发",
+   "code": "pt01801181",
+   "zdf": 2.27,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -28,65 +39,9 @@
   {
    "name": "饮料乳品",
    "code": "pt01801127",
-   "zdf": 4.3,
-   "strength": 7,
+   "zdf": 0.05,
+   "strength": 5,
    "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "酒店餐饮",
-   "code": "pt01801219",
-   "zdf": 3.81,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "装修建材",
-   "code": "pt01801713",
-   "zdf": 3.57,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "食品饮料",
-   "code": "pt01801120",
-   "zdf": 2.73,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "房地产服务",
-   "code": "pt01801183",
-   "zdf": 2.98,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "食品饮料概念",
-   "code": "pt02021349",
-   "zdf": 1.02,
-   "strength": 7,
-   "factors": [
-    "抢筹",
     "进场",
     "吸筹"
    ]
@@ -94,173 +49,74 @@
  ],
  "grab_top": [
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "value": 8
-  },
-  {
-   "name": "非白酒",
-   "code": "pt01801126",
+   "name": "贵金属",
+   "code": "pt01801053",
    "value": 7
   },
   {
-   "name": "饮料乳品",
-   "code": "pt01801127",
+   "name": "金属新材料",
+   "code": "pt01801051",
    "value": 7
   },
   {
-   "name": "酒店餐饮",
-   "code": "pt01801219",
-   "value": 7
-  },
-  {
-   "name": "装修建材",
-   "code": "pt01801713",
-   "value": 7
-  },
-  {
-   "name": "食品饮料",
-   "code": "pt01801120",
-   "value": 7
-  },
-  {
-   "name": "房地产服务",
-   "code": "pt01801183",
-   "value": 7
-  },
-  {
-   "name": "食品饮料概念",
-   "code": "pt02021349",
+   "name": "房地产开发",
+   "code": "pt01801181",
    "value": 7
   }
  ],
  "entry_top": [
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "value": 33.7
-  },
-  {
-   "name": "其他电子Ⅱ",
-   "code": "pt01801082",
-   "value": 20.3
-  },
-  {
-   "name": "食品饮料",
-   "code": "pt01801120",
-   "value": 17.4
-  },
-  {
-   "name": "食品饮料概念",
-   "code": "pt02021349",
-   "value": 9.9
-  },
-  {
    "name": "饮料乳品",
    "code": "pt01801127",
-   "value": 3.8
+   "value": 11.5
   },
   {
-   "name": "装修建材",
-   "code": "pt01801713",
-   "value": 2.7
+   "name": "房地产开发",
+   "code": "pt01801181",
+   "value": 8.0
   },
   {
-   "name": "非白酒",
-   "code": "pt01801126",
-   "value": 1.5
+   "name": "金属新材料",
+   "code": "pt01801051",
+   "value": 0.8
   },
   {
-   "name": "房地产服务",
-   "code": "pt01801183",
-   "value": 1.5
-  },
-  {
-   "name": "酒店餐饮",
-   "code": "pt01801219",
-   "value": 1.2
+   "name": "贵金属",
+   "code": "pt01801053",
+   "value": 0.6
   }
  ],
  "absorption_top": [
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "value": 3.37
-  },
-  {
-   "name": "其他电子Ⅱ",
-   "code": "pt01801082",
-   "value": 2.07
-  },
-  {
-   "name": "酒店餐饮",
-   "code": "pt01801219",
-   "value": 2.01
-  },
-  {
-   "name": "房地产服务",
-   "code": "pt01801183",
-   "value": 1.36
-  },
-  {
-   "name": "装修建材",
-   "code": "pt01801713",
-   "value": 1.15
-  },
-  {
-   "name": "非白酒",
-   "code": "pt01801126",
-   "value": 1.07
-  },
-  {
    "name": "饮料乳品",
    "code": "pt01801127",
-   "value": 0.94
+   "value": 2.69
   },
   {
-   "name": "食品饮料",
-   "code": "pt01801120",
-   "value": 0.77
+   "name": "房地产开发",
+   "code": "pt01801181",
+   "value": 1.06
   },
   {
-   "name": "食品饮料概念",
-   "code": "pt02021349",
-   "value": 0.23
+   "name": "金属新材料",
+   "code": "pt01801051",
+   "value": 0.15
+  },
+  {
+   "name": "贵金属",
+   "code": "pt01801053",
+   "value": 0.09
   }
  ],
  "control_top": [],
  "zhongjun_candidates": [
   {
-   "board": "酒店餐饮",
-   "stock": "西安饮食",
-   "code": "sz000721",
-   "zdf": "10.05",
-   "main1": 0.86,
-   "main5": 0.49
-  },
-  {
-   "board": "装修建材",
-   "stock": "伟星新材",
-   "code": "sz002372",
-   "zdf": "10.05",
-   "main1": 0.4,
-   "main5": 0.24
-  },
-  {
-   "board": "非白酒",
-   "stock": "古越龙山",
-   "code": "sh600059",
-   "zdf": "10.06",
-   "main1": 0.69,
-   "main5": 0.16
-  },
-  {
-   "board": "饮料乳品",
-   "stock": "贝因美",
-   "code": "sz002570",
-   "zdf": "7.75",
-   "main1": 0.29,
-   "main5": 0.04
+   "board": "贵金属",
+   "stock": "四川黄金",
+   "code": "sz001337",
+   "zdf": "10.01",
+   "main1": 1.21,
+   "main5": 0.11
   }
  ]
 }
