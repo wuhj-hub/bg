@@ -30,7 +30,7 @@ SLIM = ["code", "name", "date", "close", "rsr", "rsva", "rsv", "ssv1", "ssv2",
         "vwa200_slope", "vwa10", "lb10", "ub10", "dblv", "minv", "maxv",
         "gm_trend", "ss", "ants", "spng", "hold", "pivot", "pivot_days",
         "pivot_price", "dist_lb_pct", "dist_vwa_pct", "ambush_zone",
-        "trend_pass", "ind", "rsr_in_ind", "w_rsv"]
+        "trend_pass", "ind", "rsr_in_ind", "w_rsv", "w_rsv144"]
 
 
 def bin_cmd():
@@ -302,6 +302,18 @@ def main():
     except Exception as e:
         snap["w_rsv"] = None
         print("周线RSV失败: %s" % e, flush=True)
+
+    # 周线 RSV 144（周更产物，存在则合并）
+    for _p in ("outputs/weekly_rsv_144.csv", "weekly_rsv_144.csv"):
+        if os.path.exists(_p):
+            try:
+                _w = pd.read_csv(_p, dtype={"code": str})
+                _m = dict(zip(_w["code"].astype(str).str.zfill(6), _w["w_rsv144"]))
+                snap["w_rsv144"] = snap["code"].astype(str).str.zfill(6).map(_m)
+                print("周线RSV144 合并 %d 只（%s）" % (int(snap["w_rsv144"].notna().sum()), _p), flush=True)
+            except Exception as _e:
+                print("周线RSV144 合并失败: %s" % _e, flush=True)
+            break
 
     # 行业强度聚合（用过滤前全量，保证行业口径代表全体成分股）
     try:
