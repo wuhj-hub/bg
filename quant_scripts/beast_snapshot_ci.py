@@ -30,7 +30,7 @@ SLIM = ["code", "name", "date", "close", "rsr", "rsva", "rsv", "ssv1", "ssv2",
         "vwa200_slope", "vwa10", "lb10", "ub10", "dblv", "minv", "maxv",
         "gm_trend", "ss", "ants", "spng", "hold", "pivot", "pivot_days",
         "pivot_price", "dist_lb_pct", "dist_vwa_pct", "ambush_zone",
-        "trend_pass", "ind", "rsr_in_ind", "w_rsv", "w_rsv144"]
+        "trend_pass", "ind", "rsr_in_ind", "w_rsv", "w_rsv144", "rps_20", "rps_60", "rps_120"]
 
 
 def bin_cmd():
@@ -276,10 +276,29 @@ def main():
 
     latest = max(str(df["date"].iloc[-1]) for _, df in data.values())
     cut = (pd.Timestamp(latest) - pd.Timedelta(days=5)).strftime("%Y-%m-%d")
-    snap = bs.build_snapshot(data, idx, N=args.n, min_date=cut, exclude_st=True)
+    # 上市满一年过滤（新股会污染横截面分位）
+    data_snap = {c: v for c, v in data.items() if len(v[1]) >= 250}
+    print("上市满一年过滤：%d → %d 只" % (len(data), len(data_snap)), flush=True)
+
+    snap = bs.build_snapshot(data_snap, idx, N=args.n, min_date=cut, exclude_st=True)
     if snap.empty:
         print("快照为空")
         return
+
+    # 多周期 RPS（涨幅横截面分位，等价通达信扩展数据 RPS1-5 思路）
+    for _N in (20, 60, 120):
+        _rets = {}
+        for _c, (_, _df) in data_snap.items():
+            try:
+                _cl = _df["close"].astype(float)
+                if len(_cl) > _N:
+                    _rets[_c] = (_cl.iloc[-1] / _cl.iloc[-1 - _N] - 1) * 100
+            except Exception:
+                pass
+        _col = "rps_%d" % _N
+        snap[_col] = snap["code"].astype(str).map(_rets).astype(float)
+        snap[_col] = (snap[_col].rank(pct=True) * 100).round(1)
+    print("多周期RPS 计算完成（20/60/120）", flush=True)
 
     # 行业归属 + 行业内分位
     ind_map = load_ind_map()
