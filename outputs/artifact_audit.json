@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -123,6 +123,13 @@
    "docs/backtests_archive/backtest_reversal_levels.py",
    "quant_scripts/backtest_reversal_combo.py",
    "quant_scripts/backtest_reversal_levels.py"
+  ],
+  "market_timing.json": [
+   "quant_scripts/beast_report.py",
+   "quant_scripts/market_timing.py"
+  ],
+  "market_timing.md": [
+   "quant_scripts/market_timing.py"
   ],
   "caige_track.json": [
    "quant_scripts/caige_track.py"
@@ -262,6 +269,15 @@
   "attrib_latest.json": [
    "quant_scripts/attrib.py"
   ],
+  "industry_strength.csv": [
+   "quant_scripts/beast_report.py",
+   "quant_scripts/beast_snapshot_ci.py",
+   "quant_scripts/industry_strength.py"
+  ],
+  "snapshot_meta.json": [
+   "quant_scripts/beast_report.py",
+   "quant_scripts/beast_snapshot_ci.py"
+  ],
   "strength_snapshot.csv": [
    "quant_scripts/beast_snapshot_ci.py",
    "quant_scripts/beast_strength.py"
@@ -353,6 +369,12 @@
    "quant_scripts/wangzhe_funnel.py",
    "quant_scripts/wangzhe_track.py"
   ],
+  "weekly_rsv_144.csv": [
+   "quant_scripts/weekly_rsv_144.py"
+  ],
+  "weekly_rsv_144.md": [
+   "quant_scripts/weekly_rsv_144.py"
+  ],
   "board_top_latest.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/top_signal.py"
@@ -376,6 +398,9 @@
   "wangzhe_stats.json": [
    "quant_scripts/wangzhe_track.py"
   ],
+  "industry_strength.md": [
+   "quant_scripts/industry_strength.py"
+  ],
   "执行纪律_latest.json": [
    ".github/workflows/quant_report.yml",
    "quant_scripts/trade_journal.py"
@@ -383,6 +408,16 @@
   "rsv_strength_latest.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/rsv_strength.py"
+  ],
+  "beast_latest.json": [
+   "quant_scripts/beast_report.py"
+  ],
+  "industry_rsr_ths.csv": [
+   "quant_scripts/beast_report.py",
+   "quant_scripts/industry_rsr_ths.py"
+  ],
+  "猛兽体系报告_{var}.md": [
+   "quant_scripts/beast_report.py"
   ],
   "liangxue_latest.json": [
    ".github/workflows/quant_scan.yml",
@@ -404,6 +439,9 @@
   "双弦观察池_latest.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/run_shuangxian.py"
+  ],
+  "industry_rsr_ths.md": [
+   "quant_scripts/industry_rsr_ths.py"
   ],
   "ww_period_{var}_auto.csv": [
    "quant_scripts/wuwei_scan_month.py"
@@ -614,6 +652,30 @@
   "strength_snapshot.csv": [
    "quant_scan.yml"
   ],
+  "industry_strength.csv": [
+   "quant_scan.yml"
+  ],
+  "beast_latest.json": [
+   "quant_scan.yml"
+  ],
+  "snapshot_meta.json": [
+   "quant_scan.yml"
+  ],
+  "market_timing.json": [
+   "quant_scan.yml"
+  ],
+  "market_timing.md": [
+   "quant_scan.yml"
+  ],
+  "industry_rsr_ths.csv": [
+   "quant_scan.yml"
+  ],
+  "industry_rsr_ths.md": [
+   "quant_scan.yml"
+  ],
+  "industry_rsr_self.csv": [
+   "quant_scan.yml"
+  ],
   "xunmao_em.csv": [
    "quant_scan.yml"
   ],
@@ -792,6 +854,12 @@
   "attrib_latest.json": [
    "selfcheck_daily.yml"
   ],
+  "weekly_rsv_144.csv": [
+   "weekly_rsv.yml"
+  ],
+  "weekly_rsv_144.md": [
+   "weekly_rsv.yml"
+  ],
   "regime_history.csv": [
    "pool_winrate_biweekly.yml"
   ],
@@ -967,6 +1035,7 @@
   "changelog.md",
   "em_concept_map.json",
   "em_industry.json",
+  "industry_strength.md",
   "kline_{var}_{var}_{var}.json",
   "strength_report.md",
   "sw_l1_industry.json",
@@ -981,6 +1050,7 @@
   "拥挤度监控_{var}.md",
   "权重提案_{var}.json",
   "涨停复盘_{var}.md",
+  "猛兽体系报告_{var}.md",
   "衔接_{var}.md"
  ],
  "ok": [
@@ -988,6 +1058,7 @@
   "ai_chokepoint_watch_{var}.json",
   "all_mainboard.csv",
   "attrib_latest.json",
+  "beast_latest.json",
   "board_top_latest.json",
   "caige_track.json",
   "data_guard_audit_{var}.md",
@@ -1003,6 +1074,9 @@
   "hot_emotion_{var}.md",
   "htr_latest.json",
   "htr_report.md",
+  "industry_rsr_ths.csv",
+  "industry_rsr_ths.md",
+  "industry_strength.csv",
   "jingjia_auction.csv",
   "jingjia_signals.csv",
   "kb_health_latest.json",
@@ -1015,6 +1089,8 @@
   "longtou_pool.txt",
   "market_regime_latest.json",
   "market_regime_latest.md",
+  "market_timing.json",
+  "market_timing.md",
   "market_width_latest.json",
   "mode_aggregate_latest.json",
   "month_screen_latest.json",
@@ -1035,6 +1111,7 @@
   "reversal_pool_{var}.json",
   "rsv_strength_latest.json",
   "sector_component_em.json",
+  "snapshot_meta.json",
   "strength_snapshot.csv",
   "system_temp_history.json",
   "top_signal_latest.json",
@@ -1042,6 +1119,8 @@
   "wangzhe_breakout_pool.json",
   "wangzhe_signals.csv",
   "wangzhe_stats.json",
+  "weekly_rsv_144.csv",
+  "weekly_rsv_144.md",
   "xihu_breadth_history.json",
   "xihu_breadth_latest.json",
   "xihu_rsv_latest.json",
@@ -1096,6 +1175,7 @@
   "glm_brief_{var}.md",
   "hot_emotion_latest.md",
   "ima_cred_last_ok.json",
+  "industry_rsr_self.csv",
   "market_style_latest.json",
   "paper_portfolio.json",
   "param_contract_latest.md",
@@ -1137,8 +1217,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-07",
-   "outputs": "2026-12-07",
+   "root": "2026-12-08",
+   "outputs": "2026-12-08",
    "status": "同步"
   },
   {
