@@ -550,6 +550,7 @@ jobs:
               outputs/limitup_history.json limitup_history.json \
               outputs/htr_latest.json outputs/htr_report.md \
               outputs/strength_snapshot.csv \
+              outputs/industry_strength.csv \
               outputs/xunmao_em.csv outputs/xunmao_em.md \
               outputs/env_latest.json outputs/env_history.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
