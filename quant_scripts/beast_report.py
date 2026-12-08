@@ -196,6 +196,23 @@ def main():
                         r.get("accum_yi", "-")))
         L.append("")
 
+    # 三.5 行业强度
+    L.append("## 三.5 行业强度（等权扩散，不是涨幅榜）")
+    L.append("")
+    try:
+        ind = pd.read_csv(os.path.join(args.out, "industry_strength.csv"))
+        L.append("| # | 行业 | 成分 | RSR中位 | ≥85占比 | 趋势模板% |")
+        L.append("|---|---|---|---|---|---|")
+        for i, r in enumerate(ind.head(8).itertuples(), 1):
+            L.append("| %d | %s | %d | %.1f | %.1f%% | %.1f%% |"
+                     % (i, r.ind, r.n, r.rsr_med, r.hi85_pct, r.trend_pct))
+        weak = ind.tail(5).iloc[::-1]
+        L.append("")
+        L.append("**最弱**：" + "、".join("%s(%.0f)" % (r.ind, r.rsr_med) for r in weak.itertuples()))
+    except Exception:
+        L.append("_行业强度数据缺失_")
+    L.append("")
+
     # 四、领先股
     L.append("## 四、领先股（强势突破型）")
     L.append("")
