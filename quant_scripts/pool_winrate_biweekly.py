@@ -42,6 +42,13 @@ except Exception as _e:  # noqa: BLE001
     print(f"[WARN] perf_schema 不可用: {_e}", flush=True)
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def run(args, timeout=300):
     # 2026-10-16 阶段3·批次4：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -322,7 +329,7 @@ def main():
           "- 休眠脚本 `win_rate_pool.py` / `win_rate_liangxue.py` 的能力已并入本总览。", ""]
 
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    open(out_path, "w", encoding="utf-8").write("\n".join(L))
+    open(out_path, "w", encoding="utf-8").write(_hlmd("\n".join(L)))
     print(f"[OK] {out_path}")
 
     if a.push:
