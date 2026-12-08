@@ -179,6 +179,13 @@ def main():
     else:
         L.append("| HTR 情绪 | 未获取 | — |")
     L.append("| 市场状态 | %s | 综合安全评分与情绪档位 |" % (b["level"] or "—"))
+    try:
+        mt = json.load(open(os.path.join(args.out, "market_timing.json"), encoding="utf-8"))
+        L.append("| 指数中期信号 | 日线 %d/%d、周线新高 %d/%d | **%s** |"
+                 % (mt.get("red_n", 0), mt.get("n_index", 0),
+                    mt.get("newhigh_n", 0), mt.get("n_index", 0), mt.get("state", "—")))
+    except Exception:
+        L.append("| 指数中期信号 | 未获取 | — |")
     L.append("")
 
     # 二、板块
@@ -359,6 +366,18 @@ def main():
         reasons.append("领先股 %d 只，结构性尚可" % n_leader)
     if b["mao_n"]:
         reasons.append("寻锚命中 %d 只，具备基本面驱动" % b["mao_n"])
+    try:
+        mt = json.load(open(os.path.join(args.out, "market_timing.json"), encoding="utf-8"))
+        if mt.get("light") == "RED":
+            verdict.append("中期空仓区")
+            reasons.append("指数中期信号 🔴（日线 %d/%d、周线新高 %d/%d），按陶博士体系应回避——"
+                           "单日反弹不改中期方向"
+                           % (mt.get("red_n", 0), mt.get("n_index", 0),
+                              mt.get("newhigh_n", 0), mt.get("n_index", 0)))
+        elif mt.get("light") == "GREEN":
+            reasons.append("指数中期信号 🟢 双确认，中期方向向上")
+    except Exception:
+        pass
     L.append("**结论：%s**" % ("·".join(verdict) if verdict else "数据不足"))
     L.append("")
     for r in reasons:
