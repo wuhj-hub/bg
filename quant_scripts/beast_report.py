@@ -112,6 +112,38 @@ def main():
     except Exception:
         pass
 
+    bj = {}
+    try:
+        bj = json.load(open(os.path.join(args.out, "beast_latest.json"), encoding="utf-8"))
+    except Exception:
+        pass
+
+    snap_idx = pd.DataFrame()
+    if not snap.empty and "code" in snap.columns:
+        snap_idx = snap.assign(_c6=snap["code"].astype(str).str[-6:]).set_index("_c6")
+
+    def snap_val(code, col, default=None):
+        try:
+            c6 = str(code)[-6:]
+            if c6 in snap_idx.index and col in snap_idx.columns:
+                return snap_idx.at[c6, col]
+        except Exception:
+            pass
+        return default
+
+    def stars(r):
+        t = "⭐⭐" if int(r.get("setup", 0)) >= 55 else "⭐"
+        t += "🔶" if r.get("mao") else ""
+        t += "💎" if r.get("diamond") else ""
+        t += " [断层]" if int(r.get("gap", 0) or 0) >= 8 else ""
+        t += " [G点]" if r.get("gpoint") else ""
+        return t
+
+    def month_txt(r):
+        if r.get("reversal"):
+            return "⚡反转"
+        return {"PASS": "🟢多头", "WARN": "🟡纠缠", "BLOCK": "🔴空头"}.get(r.get("month", ""), "—")
+
     mao_hits = []
     try:
         xm = pd.read_csv(args.xunmao, dtype={"code": str})
@@ -226,7 +258,22 @@ def main():
     # 四、领先股
     L.append("## 四、领先股（强势突破型）")
     L.append("")
-    if b["leaders"]:
+    if bj.get("leaders"):
+        L.append("| 代码 | 名称 | 总分 | 突破 | RSVA | 超额5日 | 距高 | 周RSV | 行业内分位 | 月线 | 标记 |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        for r in bj["leaders"][:20]:
+            w = snap_val(r["code"], "w_rsv", "")
+            rii = snap_val(r["code"], "rsr_in_ind", "")
+            L.append("| %s | %s | %d | %d/15 | %.0f | %+.0f%% | %.1f%% | %s | %s | %s | %s |"
+                     % (r["code"], r["name"], int(r.get("setup", 0)), int(r.get("breakout", 0)),
+                        float(r.get("rsva", 0)), float(r.get("lead5", 0)),
+                        float(r.get("dist_high", 0)),
+                        ("%.0f" % float(w)) if w not in ("", None) else "—",
+                        ("%.0f" % float(rii)) if rii not in ("", None) else "—",
+                        month_txt(r), stars(r)))
+        L.append("")
+        L.append("> 周RSV=周收盘在近 50 周区间的位置（0-100，50 为中枢）；行业内分位=RSR 在本行业内的百分位。")
+    elif b["leaders"]:
         L.append("```")
         for r in b["leaders"][:20]:
             L.append(r)
@@ -238,7 +285,18 @@ def main():
     # 五、回调股
     L.append("## 五、回调股（基底回撤末期）")
     L.append("")
-    if b["pullbacks"]:
+    if bj.get("pullbacks"):
+        L.append("| 代码 | 名称 | 总分 | VCP | 伏击 | RS_D | 距高 | 周RSV | 月线 | 标记 |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|")
+        for r in bj["pullbacks"][:20]:
+            w = snap_val(r["code"], "w_rsv", "")
+            L.append("| %s | %s | %d | %d/20 | %d/5 | %d/5 | %.1f%% | %s | %s | %s |"
+                     % (r["code"], r["name"], int(r.get("setup", 0)), int(r.get("vcp", 0)),
+                        int(r.get("ambush", 0)), int(r.get("rsd", 0)),
+                        float(r.get("dist_high", 0)),
+                        ("%.0f" % float(w)) if w not in ("", None) else "—",
+                        month_txt(r), stars(r)))
+    elif b["pullbacks"]:
         L.append("```")
         for r in b["pullbacks"][:20]:
             L.append(r)
@@ -250,7 +308,15 @@ def main():
     # 六、信号计数
     L.append("## 六、信号计数")
     L.append("")
-    if b["summary"]:
+    if bj.get("signals"):
+        _sg = bj["signals"]
+        L.append("| 信号 | 数量 |")
+        L.append("|---|---|")
+        for _k, _lab in [("gap", "净利润断层"), ("gpoint", "G点信号"),
+                         ("ambush", "伏击线低吸"), ("rsd", "RS_D背离")]:
+            L.append("| %s | %d |" % (_lab, int(_sg.get(_k, 0))))
+        L.append("| 池内寻锚(MAO) | %d |" % int(bj.get("mao_n", 0)))
+    elif b["summary"]:
         L.append("| 信号 | 数量 |")
         L.append("|---|---|")
         for k, v in b["summary"].items():
