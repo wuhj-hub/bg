@@ -1,5 +1,14 @@
 {
- "date": "2026-12-08",
- "calls": 216,
- "mismatches": []
+ "date": "2026-12-09",
+ "calls": 223,
+ "mismatches": [
+  {
+   "wf": "quant_scan.yml",
+   "script": "quant_scripts/industry_rsr_ths.py",
+   "missing": [
+    "--out"
+   ],
+   "known": []
+  }
+ ]
 }
