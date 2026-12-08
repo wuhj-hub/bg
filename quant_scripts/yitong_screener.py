@@ -34,6 +34,13 @@ BUDGET_MIN = float(os.environ.get("YITONG_BUDGET_MIN", "28"))   # 沙箱全市�
 _T0 = time.time()
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def elapsed_min():
     return (time.time() - _T0) / 60.0
 
@@ -529,7 +536,7 @@ def main():
         L.append("📭 无")
     report = "\n".join(L)
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write(report)
+        f.write(_hlmd(report))
     json_path = f"{BASE}/outputs/一统天下建仓区股池_{date_str}.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump({"date": date_str, "total": len(results), "results": results}, f, ensure_ascii=False, indent=2)
