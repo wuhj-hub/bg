@@ -284,19 +284,21 @@ def main():
     L.append("## 四、领先股（强势突破型）")
     L.append("")
     if bj.get("leaders"):
-        L.append("| 代码 | 名称 | 总分 | 突破 | RSVA | 超额5日 | 距高 | 周RSV50 | **周RSV144** | 行业内分位 | 月线 | 标记 |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        L.append("| 代码 | 名称 | 总分 | 突破 | RSVA | 超额5日 | 距高 | 周RSV50 | 周RSV144 | 行业内分位 | **行业RSR** | 月线 | 标记 |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in bj["leaders"][:20]:
             w = snap_val(r["code"], "w_rsv", "")
             w144 = snap_val(r["code"], "w_rsv144", "")
             rii = snap_val(r["code"], "rsr_in_ind", "")
-            L.append("| %s | %s | %d | %d/15 | %.0f | %+.0f%% | %.1f%% | %s | %s | %s | %s | %s |"
+            irs = snap_val(r["code"], "ind_rsr", "")
+            L.append("| %s | %s | %d | %d/15 | %.0f | %+.0f%% | %.1f%% | %s | %s | %s | %s | %s | %s |"
                      % (r["code"], r["name"], int(r.get("setup", 0)), int(r.get("breakout", 0)),
                         float(r.get("rsva", 0)), float(r.get("lead5", 0)),
                         float(r.get("dist_high", 0)),
                         ("%.0f" % float(w)) if w not in ("", None) else "—",
                         ("%.0f" % float(w144)) if w144 not in ("", None) else "—",
                         ("%.0f" % float(rii)) if rii not in ("", None) else "—",
+                        ("%.0f" % float(irs)) if irs not in ("", None) else "—",
                         month_txt(r), stars(r)))
         L.append("")
         L.append("> 周RSV=周收盘在近 50 周区间的位置（0-100，50 为中枢）；行业内分位=RSR 在本行业内的百分位。")
