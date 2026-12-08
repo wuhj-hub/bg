@@ -44,15 +44,25 @@ def wcode(code):
     return ("sh" if code[0] == "6" else "sz") + code
 
 
+ORDER = ["紫霞牛", "一进二", "超级竞价"]
+SRC_RANK = {"tdx": 3, "m1": 2, "gtimg": 1, "": 0}   # 竞价库来源优先级：事后源覆盖盘前快照
+
+
+def _bjhm():
+    """当前北京时间 HH:MM（CI runner 默认 UTC）。"""
+    return time.strftime("%H:%M", time.gmtime(time.time() + 8 * 3600))
+
 # ---------------- 竞价库 ----------------
 def load_auction():
-    """→ {date: {code: {'o','v','amt'}}}"""
+    """→ {date: {code: {'o','v','amt','src'}}}（src=gtimg/m1/tdx；旧 5 列文件缺列视为 ''）"""
     out = defaultdict(dict)
     if os.path.exists(AUCTION_CSV):
         with open(AUCTION_CSV, encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 try:
-                    out[r["date"]][r["code"]] = {"o": float(r["open"]), "v": float(r["vol"]), "amt": float(r["amt"])}
+                    out[r["date"]][r["code"]] = {"o": float(r["open"]), "v": float(r["vol"]),
+                                                 "amt": float(r["amt"]),
+                                                 "src": (r.get("src") or "")}
                 except Exception:
                     continue
     return out
@@ -61,21 +71,37 @@ def load_auction():
 def save_auction(store):
     with open(AUCTION_CSV, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["date", "code", "open", "vol", "amt"])
+        w.writerow(["date", "code", "open", "vol", "amt", "src"])
         for d in sorted(store):
             for c in sorted(store[d]):
                 a = store[d][c]
-                w.writerow([d, c, f"{a['o']:.3f}", f"{a['v']:.0f}", f"{a['amt']:.0f}"])
+                w.writerow([d, c, f"{a['o']:.3f}", f"{a['v']:.0f}", f"{a['amt']:.0f}",
+                            a.get("src", "")])
 
 
-def merge_auction(store, date, bought):
-    """bought: {code: {'o','v','amt'}}"""
-    added = 0
+def merge_auction(store, date, bought, src=""):
+    """bought: {code: {'o','v','amt'}} → (新增, 覆盖)。
+
+    src 优先级 m1 > gtimg：09:27 快报用腾讯快照先入，15:05 完整统计用 m1 事后
+    覆盖同码（m1 更权威）；数值一致时只升级 src 标记。只增不减，历史缺口补齐不受影响。
+    """
+    added = updated = 0
+    rank = SRC_RANK.get(src, 0)
     for c, a in bought.items():
-        if c not in store[date]:
-            store[date][c] = a
+        rec = {"o": a["o"], "v": a.get("v") or 0, "amt": a.get("amt") or 0, "src": src}
+        old = store[date].get(c)
+        if old is None:
+            store[date][c] = rec
             added += 1
-    return added
+        elif rank > SRC_RANK.get(old.get("src") or "", 0):
+            same = (abs((old.get("o") or 0) - rec["o"]) < 1e-9
+                    and abs((old.get("amt") or 0) - rec["amt"]) <= 1)
+            if same:
+                old["src"] = src
+            else:
+                store[date][c] = rec
+                updated += 1
+    return added, updated
 
 
 def fetch_auction_days(uni, dates):
@@ -147,8 +173,12 @@ def save_signals(sig):
 
 # ---------------- 报告：紫霞牛 / 一进二 明细（2026-09-30 新增） ----------------
 # ---------------- 当日竞价回顾（2026-11-26 新增） ----------------
-def review_section(sig, store, daily, date):
-    """当日竞价回顾：今日信号当场表现 / 昨日信号今日承接 / 今日竞价情绪 / 最差案例。"""
+def review_section(sig, store, daily, date, names=None):
+    """当日竞价回顾：今日信号当场表现 / 昨日信号今日承接 / 今日竞价情绪 / 最差案例。
+
+    2026-12-08：第 2、3 节改为与「竞价快报」共用 strategy_table / snapshot_summary，
+    两份报告同名、同列、同口径，便于当日竞价回溯。
+    """
     def wc(c):
         return ("sh" if c[:1] in ("6", "9", "5") else "sz") + c
 
@@ -162,7 +192,7 @@ def review_section(sig, store, daily, date):
         md += ["（今日无信号）", ""]
     else:
         md += ["| 策略 | 数量 | 胜率 | 均值 | 中位 | 最好 | 最差 |", "|---|---|---|---|---|---|---|"]
-        for st in ["紫霞牛", "一进二", "超级竞价"]:
+        for st in ORDER:
             rs = [r for r in today if r.get("strategy") == st]
             if not rs:
                 continue
@@ -174,34 +204,44 @@ def review_section(sig, store, daily, date):
                       f"{b['code']} {b.get('name', '')} {float(b['R0']):+.2%} | "
                       f"{w['code']} {w.get('name', '')} {float(w['R0']):+.2%} |")
         md += ["", "> ⚠️ = 超级竞价是**日线公式**，当天 9:25 无法判定，其 R0 是「事后用当日开盘价回算」，"
-               "**不可执行**（今日 14 只 93%/+8.62% 即由此虚高）；可执行口径看第 2 节的 T+1 承接。", ""]
+               "**不可执行**；可执行口径看第 2 节的 T+1 承接。", ""]
 
-    # 2) 昨日信号今日承接
+    # 2) 昨日信号今日承接（与快报「五」同函数、同列）
     try:
         alld = sorted({r["date"] for d in daily.values() for r in d})
         prev = next((x for x in reversed(alld) if x < date), None)
     except Exception:
         prev = None
     md += [f"### 2. 昨日信号 · 今日承接（{prev or '-'} 信号 → R1）", ""]
-    y = [r for r in rows if r.get("date") == prev and r.get("R1") not in (None, "")]
-    if not prev or not y:
+    au_t = store.get(date) or {}
+    cands = defaultdict(list)
+    for r in rows:
+        if r.get("date") != prev:
+            continue
+        c = r["code"]
+        a = au_t.get(c) or {}
+        o = a.get("o") or 0
+        pc = 0
+        bars = daily.get(wc(c))
+        if bars:
+            bi = {x["date"]: i for i, x in enumerate(bars)}
+            i = bi.get(prev)
+            if i is not None:
+                pc = bars[i]["close"]
+        cands[r.get("strategy", "")].append(
+            {"code": c, "name": r.get("name") or ((names or {}).get(c, "")),
+             "prev": pc, "open": o, "amt": a.get("amt") or 0,
+             "gap": (o / pc - 1) if (o and pc) else None, "R1": r.get("R1")})
+    if not prev or not cands:
         md += ["（昨日无信号或未满 T+1）", ""]
     else:
-        md += ["| 策略 | 数量 | 胜率 | 均值 | 最弱 |", "|---|---|---|---|---|"]
-        for st in ["紫霞牛", "一进二", "超级竞价"]:
-            rs = [r for r in y if r.get("strategy") == st]
-            if not rs:
-                continue
-            a = np.array([float(r["R1"]) for r in rs])
-            w = min(rs, key=lambda r: float(r["R1"]))
-            md.append(f"| {st} | {len(a)} | {(a > 0).mean():.0%} | {a.mean():+.2%} | "
-                      f"{w['code']} {w.get('name', '')} {float(w['R1']):+.2%} |")
+        md += strategy_table(cands, with_r1=True)
         md.append("")
 
-    # 3) 今日竞价情绪
+    # 3) 今日竞价情绪（与快报「四」同函数、同列）
     md += ["### 3. 今日竞价情绪（全 universe）", ""]
     au = store.get(date) or {}
-    stat = []
+    srows = []
     for c, v in au.items():
         bars = daily.get(wc(c))
         if not bars:
@@ -213,23 +253,14 @@ def review_section(sig, store, daily, date):
         pc = bars[i - 1]["close"]
         o = v.get("o") or 0
         if pc > 0 and o > 0:
-            stat.append((c, (o / pc - 1) * 100, (v.get("amt") or 0) / 1e8, o))
-    if not stat:
+            srows.append({"code": c, "name": (names or {}).get(c, ""), "open": o, "prev": pc,
+                          "gap": o / pc - 1, "amt": v.get("amt") or 0, "vol": v.get("v") or 0})
+    if not srows:
         md += ["（今日竞价库无数据，需先 --fetch / --ingest）", ""]
     else:
-        hi = [x for x in stat if x[1] > 0]
-        up3 = [x for x in stat if x[1] >= 3]
-        dn3 = [x for x in stat if x[1] <= -3]
-        md += [f"- 覆盖 {len(stat)} 只；**高开 {len(hi)} 只（{len(hi) / len(stat):.0%}）**，"
-               f"其中高开≥3% {len(up3)} 只；低开≤−3% {len(dn3)} 只",
-               f"- 竞价金额合计 {sum(x[2] for x in stat):.1f} 亿；平均高开 {np.mean([x[1] for x in stat]):+.2f}%", ""]
-        top = sorted(stat, key=lambda x: -x[2])[:10]
-        md += ["| 代码 | 竞价金额(亿) | 高开% | 竞价开盘 |", "|---|---|---|---|"]
-        for c, g, amt, o in top:
-            md.append(f"| {c} | {amt:.2f} | {g:+.2f}% | {o:.2f} |")
-        md.append("")
+        md += snapshot_summary(srows, note="> 与「竞价快报」四、同函数同列；数据源见竞价库 `src` 列（gtimg/m1）。")
 
-    # 4) 最差案例
+    # 4) 今日最差案例
     md += ["### 4. 今日最差案例（R0 后 5）", ""]
     worst = sorted(today, key=lambda r: float(r["R0"]))[:5]
     if worst:
@@ -274,12 +305,95 @@ def _load_industry():
     return {}
 
 
-def limitup_section(store, daily, date):
-    """涨停梯队 / 板块热点 → 今日竞价承接。回答三个问题：
-    1) 昨日各连板梯队，今天竞价给多少溢价、多少晋级；
-    2) 昨日哪些板块涨停最多，今天承接最强（=方向）；
-    3) 今天竞价最强的一批票，集中在哪些板块。
+def _render_limitup(recs, prev, has_chg=True):
+    """「昨日涨停梯队 → 今日竞价」+「昨日板块热点 → 今日承接」渲染（快报与统计共用）。
+
+    recs: [{'c6','name','lb','hybk','gap'(%),'amt'(亿),'chg'(%)}]；
+    has_chg=False（09:27 盘前，无收盘价）时不输出「当日晋级率」列，其余完全一致。
     """
+    md = [f"### 1. 昨日（{prev}）涨停梯队 → 今日竞价", ""]
+    if not recs:
+        return md + ["（昨日涨停股今日竞价数据缺失）", ""]
+    if has_chg:
+        md += ["| 梯队 | 数量 | 竞价高开率 | 平均高开 | 竞价金额(亿) | 当日晋级率 |",
+               "|---|---|---|---|---|---|"]
+    else:
+        md += ["| 梯队 | 数量 | 竞价高开率 | 平均高开 | 竞价金额(亿) |",
+               "|---|---|---|---|---|"]
+
+    def tier(lb):
+        return "4板+" if lb >= 4 else f"{lb}板"
+
+    for t in ["1板", "2板", "3板", "4板+"]:
+        sub = [x for x in recs if tier(x["lb"]) == t]
+        if not sub:
+            continue
+        up = sum(1 for x in sub if x["gap"] > 0)
+        line = (f"| {t} | {len(sub)} | {up / len(sub):.0%} | "
+                f"{np.mean([x['gap'] for x in sub]):+.2f}% | {sum(x['amt'] for x in sub):.1f} |")
+        if has_chg:
+            adv = sum(1 for x in sub if (x.get("chg") or -99) >= 9.5)
+            line += f" {adv / len(sub):.0%} |"
+        else:
+            pass   # 盘前版无晋级率列，不追加空单元格
+        md.append(line)
+    tot = len(recs)
+    line = (f"| **合计** | {tot} | {sum(1 for x in recs if x['gap'] > 0) / tot:.0%} | "
+            f"{np.mean([x['gap'] for x in recs]):+.2f}% | {sum(x['amt'] for x in recs):.1f} |")
+    if has_chg:
+        line += f" {sum(1 for x in recs if (x.get('chg') or -99) >= 9.5) / tot:.0%} |"
+    else:
+        pass   # 盘前版无晋级率列，不追加空单元格
+    md += [line, ""]
+
+    md += ["### 2. 昨日板块热点 → 今日承接（按昨日涨停家数排序）", ""]
+    byb = defaultdict(list)
+    for x in recs:
+        byb[x["hybk"]].append(x)
+    if has_chg:
+        md += ["| 板块 | 昨日涨停 | 今日竞价高开率 | 平均高开 | 晋级率 |", "|---|---|---|---|---|"]
+    else:
+        md += ["| 板块 | 昨日涨停 | 今日竞价高开率 | 平均高开 |", "|---|---|---|---|"]
+    for b, sub in sorted(byb.items(), key=lambda kv: -len(kv[1]))[:12]:
+        up = sum(1 for x in sub if x["gap"] > 0)
+        line = (f"| {b} | {len(sub)} | {up / len(sub):.0%} | "
+                f"{np.mean([x['gap'] for x in sub]):+.2f}% |")
+        if has_chg:
+            adv = sum(1 for x in sub if (x.get("chg") or -99) >= 9.5)
+            line += f" {adv / len(sub):.0%} |"
+        else:
+            pass   # 盘前版无晋级率列，不追加空单元格
+        md.append(line)
+    md.append("")
+    if has_chg:
+        md += ["> 判读：**高开率高 + 晋级率高** = 该板块资金还在；**高开率低但晋级率高** = 低吸承接强；"
+               "**普遍低开低走** = 昨日情绪已退潮。", ""]
+    return md
+
+
+def _render_strong_sectors(qmap, n_all, act="竞价"):
+    """「今日竞价强势股 → 板块分布（高开≥3%）」渲染。qmap={code6:{'gap'(%),'amt'(亿)}}"""
+    ind = _load_industry()
+    cnt = defaultdict(int)
+    amt_sum = defaultdict(float)
+    for c6, v in qmap.items():
+        if (v.get("gap") or -99) >= 3:
+            k = ind.get(c6) or "未分类"
+            cnt[k] += 1
+            amt_sum[k] += v.get("amt") or 0
+    md = [f"### 3. 今日{act}强势股 → 板块分布（高开≥3%）", ""]
+    if not cnt:
+        return md + [f"（今日无高开≥3% 的{act}标的）", ""]
+    md += [f"- 全市场{act}覆盖 {n_all} 只，高开≥3% 共 {sum(cnt.values())} 只", ""]
+    md += ["| 板块 | 高开≥3% 只数 | 竞价金额(亿) |", "|---|---|---|"]
+    for k, n in sorted(cnt.items(), key=lambda kv: -kv[1])[:12]:
+        md.append(f"| {k} | {n} | {amt_sum[k]:.2f} |")
+    md.append("")
+    return md
+
+
+def limitup_section(store, daily, date):
+    """涨停梯队 / 板块热点 → 今日竞价承接（收盘后完整版，含当日晋级率）。"""
     md = ["", "## 四、涨停梯队 × 次日竞价", ""]
     hh = _load_limitup_hist()
     if not hh:
@@ -322,50 +436,10 @@ def limitup_section(store, daily, date):
         recs.append(dict(c6=c6, name=r.get("name", ""), lb=int(r.get("lianban") or 1),
                          hybk=r.get("hybk") or "未分类", **m))
 
-    md += [f"### 1. 昨日（{prev}）涨停梯队 → 今日竞价", ""]
-    if not recs:
-        md += ["（昨日涨停股今日竞价数据缺失）", ""]
-    else:
-        md += ["| 梯队 | 数量 | 竞价高开率 | 平均高开 | 竞价金额(亿) | 当日晋级率 |",
-               "|---|---|---|---|---|---|"]
-        def tier(lb):
-            return "4板+" if lb >= 4 else f"{lb}板"
-        for t in ["1板", "2板", "3板", "4板+"]:
-            sub = [x for x in recs if tier(x["lb"]) == t]
-            if not sub:
-                continue
-            up = sum(1 for x in sub if x["gap"] > 0)
-            adv = sum(1 for x in sub if x["chg"] >= 9.5)
-            md.append(f"| {t} | {len(sub)} | {up / len(sub):.0%} | "
-                      f"{np.mean([x['gap'] for x in sub]):+.2f}% | "
-                      f"{sum(x['amt'] for x in sub):.1f} | {adv / len(sub):.0%} |")
-        tot = len(recs)
-        md.append(f"| **合计** | {tot} | {sum(1 for x in recs if x['gap'] > 0) / tot:.0%} | "
-                  f"{np.mean([x['gap'] for x in recs]):+.2f}% | "
-                  f"{sum(x['amt'] for x in recs):.1f} | "
-                  f"{sum(1 for x in recs if x['chg'] >= 9.5) / tot:.0%} |")
-        md.append("")
-
-        # 2) 板块承接
-        md += [f"### 2. 昨日板块热点 → 今日承接（按昨日涨停家数排序）", ""]
-        byb = defaultdict(list)
-        for x in recs:
-            byb[x["hybk"]].append(x)
-        md += ["| 板块 | 昨日涨停 | 今日竞价高开率 | 平均高开 | 晋级率 |", "|---|---|---|---|---|"]
-        for b, sub in sorted(byb.items(), key=lambda kv: -len(kv[1]))[:12]:
-            up = sum(1 for x in sub if x["gap"] > 0)
-            adv = sum(1 for x in sub if x["chg"] >= 9.5)
-            md.append(f"| {b} | {len(sub)} | {up / len(sub):.0%} | "
-                      f"{np.mean([x['gap'] for x in sub]):+.2f}% | {adv / len(sub):.0%} |")
-        md.append("")
-        md += ["> 判读：**高开率高 + 晋级率高** = 该板块资金还在；**高开率低但晋级率高** = 低吸承接强；"
-               "**普遍低开低走** = 昨日情绪已退潮。", ""]
+    md += _render_limitup(recs, prev, has_chg=True)
 
     # 3) 今日竞价强势板块
-    md += ["### 3. 今日竞价强势股 → 板块分布（高开≥3%）", ""]
-    ind = _load_industry()
-    cnt = defaultdict(int)
-    amt_sum = defaultdict(float)
+    qmap = {}
     n_all = 0
     for c6, v in au.items():
         bars = daily.get(_wc(c6))
@@ -380,18 +454,8 @@ def limitup_section(store, daily, date):
         if pc <= 0 or o <= 0:
             continue
         n_all += 1
-        if (o / pc - 1) * 100 >= 3:
-            k = ind.get(c6) or "未分类"
-            cnt[k] += 1
-            amt_sum[k] += (v.get("amt") or 0) / 1e8
-    if not cnt:
-        md += ["（今日无高开≥3% 的竞价标的）", ""]
-    else:
-        md += [f"- 全市场竞价覆盖 {n_all} 只，高开≥3% 共 {sum(cnt.values())} 只", ""]
-        md += ["| 板块 | 高开≥3% 只数 | 竞价金额(亿) |", "|---|---|---|"]
-        for k, n in sorted(cnt.items(), key=lambda kv: -kv[1])[:12]:
-            md.append(f"| {k} | {n} | {amt_sum[k]:.2f} |")
-        md.append("")
+        qmap[c6] = {"gap": (o / pc - 1) * 100, "amt": (v.get("amt") or 0) / 1e8}
+    md += _render_strong_sectors(qmap, n_all)
     md += ["> 说明：第 1、2 节的板块口径来自涨停池 `hybk`（与复盘报告涨停梯队一致）；"
            "第 3 节用 `em_industry.json` 行业口径（全市场覆盖）。", ""]
     return md
@@ -423,14 +487,85 @@ def special_section(by_strat):
     return md
 
 
+# ---------------- 公共渲染（快报 / 统计共用） ----------------
+def snapshot_rows(uni, recs):
+    """腾讯快照 → 统一行 [{code,name,w,open,prev,gap,amt,vol}]（与竞价库同构）。"""
+    rows = []
+    for code, nm, w in uni:
+        r = recs.get(w) or {}
+        op, pc = r.get("open") or 0, r.get("prev_close") or 0
+        if op <= 0 or pc <= 0:
+            continue
+        rows.append({"code": code, "name": nm, "w": w, "open": op, "prev": pc,
+                     "gap": op / pc - 1, "amt": (r.get("amount") or 0) * 1e4,
+                     "vol": r.get("volume") or 0})
+    return rows
+
+
+def snapshot_summary(rows, note=""):
+    """全市场竞价汇总（快报「四」与统计「三、3」共用，文字/列完全一致）。"""
+    if not rows:
+        return ["（无有效竞价数据）", ""]
+    n = len(rows)
+    hi = sum(1 for x in rows if x["gap"] > 0)
+    up3 = sum(1 for x in rows if x["gap"] >= 0.03)
+    dn3 = sum(1 for x in rows if x["gap"] <= -0.03)
+    md = [f"- 覆盖 {n} 只；**高开 {hi} 只（{hi / n:.0%}）**，其中高开≥3% {up3} 只；低开≤−3% {dn3} 只",
+          f"- 竞价金额合计 {sum(x['amt'] for x in rows) / 1e8:.1f} 亿；"
+          f"平均高开 {np.mean([x['gap'] for x in rows]) * 100:+.2f}%", ""]
+    top = sorted(rows, key=lambda x: -x["amt"])[:10]
+    md += ["| 代码 | 名称 | 竞价金额(亿) | 高开% | 竞价开盘 |", "|---|---|---|---|---|"]
+    for x in top:
+        md.append(f"| {x['code']} | {x['name']} | {x['amt'] / 1e8:.2f} | "
+                  f"{x['gap'] * 100:+.2f}% | {x['open']:.2f} |")
+    md.append("")
+    if note:
+        md += [note, ""]
+    return md
+
+
+def strategy_table(cands, with_r1=False, order=None):
+    """三策略候选统一表（快报「五」与统计「三、2」共用）：
+    策略｜候选数｜竞价高开｜竞价低开｜均值高开%｜[R1胜率｜R1均值｜最弱(R1)]
+    """
+    order = order or ORDER
+    head = ["策略", "候选数", "竞价高开", "竞价低开", "均值高开%"]
+    if with_r1:
+        head += ["R1胜率", "R1均值", "最弱(R1)"]
+    md = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for st in order:
+        xs = cands.get(st) or []
+        if not xs:
+            continue
+        gaps = [x["gap"] for x in xs if x.get("gap") is not None]
+        cells = [st, str(len(xs))]
+        if gaps:
+            up = sum(1 for g in gaps if g > 0)
+            cells += [str(up), str(len(gaps) - up), f"{np.mean(gaps) * 100:+.2f}%"]
+        else:
+            cells += ["-", "-", "-"]
+        if with_r1:
+            r1 = [x for x in xs if x.get("R1") not in (None, "")]
+            if r1:
+                a = np.array([float(x["R1"]) for x in r1])
+                w = min(r1, key=lambda x: float(x["R1"]))
+                cells += [f"{(a > 0).mean():.0%}", f"{a.mean():+.2%}",
+                          f"{w['code']} {w.get('name', '')} {float(w['R1']):+.2%}"]
+            else:
+                cells += ["-", "-", "-"]
+        md.append("| " + " | ".join(cells) + " |")
+    return md
+
+
 # ---------------- 竞价快报（盘前轻量模式） ----------------
 def brief_report(uni, args):
     """09:27 盘前竞价快报：只读腾讯行情快照，不做日线/信号重算 → 目标 <2min。
 
-    数据来源 fetch.ext_gtimg（qt.gtimg）：open=集合竞价撮合价、prev_close=昨收、
-    amount=累计成交额（万元；09:25 撮合完成至 09:30 连续竞价前，该值即竞价成交额）。
-    数据未就绪（有效只数不足）时等待重试，仍无则输出提示并以 0 退出（不误报红）。
-    完整「三策略信号判定 + T+1~T+5 收益回填」仍由收盘后的完整模式产出。
+    2026-12-08 起与「完整统计」部分一致：
+      ① 快照直接写入竞价库（`src=gtimg`）→ 当日全市场竞价可回溯，15:05 由 m1 覆盖同码；
+      ② 「四 今日竞价情绪」「五 昨日信号→今日竞价」「六 涨停梯队×次日竞价」与统计共用
+         同一渲染函数（snapshot_summary / strategy_table / _render_limitup），同名同列同口径。
+    三策略信号判定与 T+1~T+5 收益回填仍只由收盘后的完整模式产出。
     """
     _d = os.path.dirname(os.path.abspath(__file__))
     if _d not in sys.path:
@@ -453,44 +588,58 @@ def brief_report(uni, args):
             print(f"[brief] 竞价数据未就绪（有效 {ready} 只），60s 后重试", file=sys.stderr)
             time.sleep(60)
 
-    rows = []
-    for code, nm, w in uni:
-        r = recs.get(w) or {}
-        op, pc = r.get("open") or 0, r.get("prev_close") or 0
-        amt = (r.get("amount") or 0) * 1e4          # 万元 → 元
-        if op <= 0 or pc <= 0:
-            continue
-        rows.append({"code": code, "name": nm, "open": op, "prev": pc,
-                     "gap": op / pc - 1, "amt": amt})
+    rows = snapshot_rows(uni, recs)
     if not rows:
         print(f"[brief] 无有效竞价数据（{today}），可能未开盘或休市，跳过", file=sys.stderr)
         return None
+
+    # ① 快照入库（src=gtimg）：当日竞价全量可回溯；失败不影响出报
+    #    ⚠️ 只在集合竞价快照窗口（09:25~09:32）入库：更晚抓到的 amount/volume
+    #    已含连续竞价成交额，入库会把「竞价额」写错（15:05 的 m1 只能修正被覆盖的票）。
+    hm = _bjhm()
+    in_win = "09:25" <= hm <= "09:32"
+    if in_win:
+        try:
+            store = load_auction()
+            bought = {x["code"]: {"o": x["open"], "v": x["vol"], "amt": x["amt"]} for x in rows}
+            added, updated = merge_auction(store, today, bought, src="gtimg")
+            save_auction(store)
+            print(f"[brief] 竞价库 {today}：新增 {added} 只 / 覆盖 {updated} 只（src=gtimg）", file=sys.stderr)
+        except Exception as e:
+            print(f"[brief] 竞价入库失败（不影响快报）：{e}", file=sys.stderr)
+        src_txt = "已写入竞价库（`src=gtimg`）"
+    else:
+        print(f"[brief] 北京 {hm} 已过集合竞价快照窗口（09:25~09:32），本次快照不入库，"
+              f"避免把连续竞价成交额写成竞价额", file=sys.stderr)
+        src_txt = f"未入库（抓取时点 {hm} 已过 09:25~09:32 快照窗口）"
 
     tot_amt = sum(x["amt"] for x in rows)
     by_amt = sorted(rows, key=lambda x: -x["amt"])[:20]
     by_gap = sorted(rows, key=lambda x: -x["gap"])[:20]
     by_low = sorted(rows, key=lambda x: x["gap"])[:15]
 
-    # 上一交易日（最近信号日）三策略信号 → 今日竞价买点表现
+    # 上一交易日三策略信号 → 今日竞价买点表现（与统计「三、2」同函数）
     sig_by = defaultdict(list)
-    d0 = ""
+    d0, sig_last = "", ""
     if os.path.exists(SIGNAL_CSV):
-        ds = set()
+        px = {x["code"]: x for x in rows}
+        ds = []
         with open(SIGNAL_CSV, encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                if r.get("date") and r["date"] < today:
-                    ds.add(r["date"])
+                if r.get("date"):
+                    sig_last = max(sig_last, r["date"])
+                    if r["date"] < today:
+                        ds.append(r["date"])
         if ds:
             d0 = max(ds)
-            px = {x["code"]: x for x in rows}
             with open(SIGNAL_CSV, encoding="utf-8") as f:
                 for r in csv.DictReader(f):
                     if r.get("date") != d0 or r.get("code") not in px:
                         continue
                     x = px[r["code"]]
                     sig_by[r.get("strategy", "")].append(
-                        {"code": r["code"], "name": r.get("name") or x["name"],
-                         "prev": x["prev"], "open": x["open"], "gap": x["gap"], "amt": x["amt"]})
+                        {"code": r["code"], "name": r.get("name") or x["name"], "prev": x["prev"],
+                         "open": x["open"], "gap": x["gap"], "amt": x["amt"]})
 
     def _tbl(head, keys, data):
         out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -499,10 +648,11 @@ def brief_report(uni, args):
         return out
 
     md = [f"# ⚡ 竞价快报 · {today}", "",
-          f"- 数据：腾讯行情快照（09:25 集合竞价撮合结果），有效 **{len(rows)}** 只沪深主板",
+          f"- 数据：腾讯行情快照（09:25 集合竞价撮合结果），有效 **{len(rows)}** 只沪深主板；"
+          f"抓取时点 {hm}（北京），{src_txt}",
           f"- 全市场竞价成交额合计 **{tot_amt / 1e8:.1f} 亿元**",
-          "- 用途：盘前资金/情绪参考。**三策略信号判定与 T+1~T+5 收益回填由收盘后 15:05 的完整统计产出**", "",
-          "## 一、竞价金额 Top 20（资金主攻方向）", ""]
+          "- 用途：盘前资金/情绪参考。**三策略信号判定与 T+1~T+5 收益回填由收盘后 15:05 的完整统计产出**",
+          "", "## 一、竞价金额 Top 20（资金主攻方向）", ""]
     md += _tbl(["代码", "名称", "竞价金额(亿)", "今开", "高开%", "昨收"],
                lambda x: [x["code"], x["name"], f"{x['amt'] / 1e8:.2f}", f"{x['open']:.2f}",
                           f"{x['gap'] * 100:+.2f}%", f"{x['prev']:.2f}"], by_amt)
@@ -514,20 +664,18 @@ def brief_report(uni, args):
     md += _tbl(["代码", "名称", "低开%", "今开", "竞价金额(亿)"],
                lambda x: [x["code"], x["name"], f"{x['gap'] * 100:+.2f}%", f"{x['open']:.2f}",
                           f"{x['amt'] / 1e8:.2f}"], by_low)
-    ORDER = ["紫霞牛", "一进二", "超级竞价"]
+
+    # 四、今日竞价情绪（与统计「三、3」同函数同列）
+    md += ["", "## 四、今日竞价情绪（快照口径·全市场）", ""]
+    md += snapshot_summary(rows, note="> 与收盘后统计「三、3. 今日竞价情绪」同一函数、同一列，可直接对照"
+                                      "（仅数据源不同：快照 gtimg / 统计 m1）。")
+
+    # 五、昨日信号 → 今日竞价（与统计「三、2」同函数）
+    md += ["", f"## 五、昨日信号 → 今日竞价（信号日 {d0 or '-'} 收盘确认）", ""]
     if sig_by:
-        md += ["", f"## 四、三策略今日竞价候选（信号日 {d0} 收盘确认 → 今日集合竞价买点）", "",
-               "> 说明：三策略均为「当日收盘确认信号 → 次日集合竞价买入」，故今日可执行的是"
+        md += ["> 说明：三策略均为「当日收盘确认信号 → 次日集合竞价买入」，故今日可执行的是"
                f"**上一交易日（{d0}）**的信号；今日新信号要等收盘后完整统计产出。", ""]
-        summ = []
-        for st in ORDER:
-            xs = sig_by.get(st) or []
-            if not xs:
-                continue
-            up = sum(1 for x in xs if x["gap"] > 0)
-            summ.append((st, len(xs), up, sum(x["gap"] for x in xs) / len(xs)))
-        md += _tbl(["策略", "候选数", "竞价高开", "竞价低开", "均值高开%"],
-                   lambda x: [x[0], str(x[1]), str(x[2]), str(x[1] - x[2]), f"{x[3] * 100:+.2f}%"], summ)
+        md += strategy_table(sig_by)
         for st in ORDER:
             xs = sig_by.get(st) or []
             md += ["", f"### {st}（{len(xs)} 条）" if xs else f"### {st}（当日无信号）", ""]
@@ -537,8 +685,31 @@ def brief_report(uni, args):
                            lambda x: [x["code"], x["name"], f"{x['prev']:.2f}", f"{x['open']:.2f}",
                                       f"{x['gap'] * 100:+.2f}%", f"{x['amt'] / 1e8:.2f}"], xs)
     else:
-        md += ["", "## 四、三策略今日竞价候选", "",
-               f"- 信号库中无 {today} 之前的信号记录（`--brief` 依赖收盘后完整统计写入的 signals）"]
+        md += [f"- 信号库中无 {today} 之前的信号记录（依赖收盘后完整统计写入 signals）"]
+    if sig_last and d0 and sig_last < d0:
+        md += ["", f"> ⚠️ 信号库最新日期 {sig_last} 早于 {d0}，可能因完整统计延迟/失败导致本节缺条，"
+                   "请对照统计「二、当日新增信号」。", ""]
+
+    # 六、涨停梯队 × 次日竞价（盘前版，与统计「四」同函数）
+    hh = _load_limitup_hist()
+    prevd = next((k for k in reversed(sorted(hh)) if k < today), None) if hh else None
+    if prevd:
+        px = {x["code"]: x for x in rows}
+        recs_lb = []
+        for r in hh.get(prevd) or []:
+            c6 = (r.get("c6") or "").strip()
+            x = px.get(c6)
+            if not c6 or not x:
+                continue
+            recs_lb.append({"c6": c6, "name": r.get("name", ""),
+                            "lb": int(r.get("lianban") or 1), "hybk": r.get("hybk") or "未分类",
+                            "gap": x["gap"] * 100, "amt": x["amt"] / 1e8, "chg": None})
+        md += ["", "## 六、涨停梯队 × 次日竞价（盘前版）", ""]
+        md += _render_limitup(recs_lb, prevd, has_chg=False)
+        qmap = {x["code"]: {"gap": x["gap"] * 100, "amt": x["amt"] / 1e8} for x in rows}
+        md += _render_strong_sectors(qmap, len(rows))
+        md += ["> 说明：与收盘后统计「四、涨停梯队 × 次日竞价」同函数；盘前版无「当日晋级率」"
+               "（需收盘价），其余列同口径。", ""]
 
     out = os.path.join(OUT_DIR, f"竞价快报_{today}.md")
     with open(out, "w", encoding="utf-8") as f:
@@ -582,13 +753,13 @@ def main():
         print(f"[backfill] {days[0]} ~ {days[-1]}（{len(days)}日）", file=sys.stderr)
         by_date = fetch_auction_days(uni, days)
         for d, bought in by_date.items():
-            merge_auction(store, d, bought)
+            merge_auction(store, d, bought, src="m1")
     if args.fetch:
         today = args.date
         by_date = fetch_auction_days(uni, [today])
         for d, bought in by_date.items():
-            n = merge_auction(store, d, bought)
-            print(f"[fetch] {d} 新增 {n} 只竞价", file=sys.stderr)
+            a1, u1 = merge_auction(store, d, bought, src="m1")
+            print(f"[fetch] {d} 新增 {a1} 只 / m1 覆盖 {u1} 只", file=sys.stderr)
     if args.ingest:
         with open(args.ingest, encoding="utf-8") as f:
             raw = json.load(f)
@@ -599,8 +770,8 @@ def main():
             amt = float(v.get("auction_amt") or v.get("amt") or 0)
             if o > 0 and amt > 0:
                 bought[c] = {"o": o, "v": v.get("vol") or amt / o / 100.0, "amt": amt}
-        n = merge_auction(store, day, bought)
-        print(f"[ingest] {day} 新增 {n} 只竞价", file=sys.stderr)
+        a1, u1 = merge_auction(store, day, bought, src="tdx")
+        print(f"[ingest] {day} 新增 {a1} 只 / 覆盖 {u1} 只", file=sys.stderr)
 
     save_auction(store)
     print(f"[auction] 库 {n_before}→{sum(len(v) for v in store.values())} 条，覆盖 {len(store)} 个交易日", file=sys.stderr)
@@ -671,7 +842,7 @@ def main():
                     r0 = f"{float(r['R0']):+.2%}" if r.get("R0") else "-"
                     md.append(f"| {r['code']} | {r['name']} | {r['buy_open']} | {r0} |")
                 md.append("")
-        md += review_section(sig, store, daily, args.date)
+        md += review_section(sig, store, daily, args.date, name_of)
         md += limitup_section(store, daily, args.date)
         # 全部信号清单
         md += ["", "## 五、信号全清单", "", "| 日期 | 代码 | 名称 | 策略 | 当天 | 次日 |", "|---|---|---|---|---|---|"]
