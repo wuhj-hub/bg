@@ -72,6 +72,13 @@ ZT_URL = ("https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbf
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def cli(args, timeout=180):
     # 2026-10-16 阶段3·B类残留：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -1379,14 +1386,14 @@ def main():
           "三类行情无优劣，只是手法不同：第1类做趋势、第2类做行业龙头与补涨、第3类只做概念龙头（连板优先）。"]
     md = "\n".join(L)
     mp = os.path.join(outdir, f"涨停概念排行_{today}.md")
-    open(mp, "w", encoding="utf-8").write(md)
+    open(mp, "w", encoding="utf-8").write(_hlmd(md))
 
     # ── 涨停复盘（2026-11-28 · 独立报告 + JSON 片段）──
     rv_json = {}
     try:
         rv_md, rv_json = build_review(ups, code_sector, today, mkt_lb_jj, mkt_first_jj, mood)
         rp = os.path.join(outdir, f"涨停复盘_{today}.md")
-        open(rp, "w", encoding="utf-8").write("\n".join(rv_md))
+        open(rp, "w", encoding="utf-8").write(_hlmd("\n".join(rv_md)))
         print(f"[OK] {rp}")
     except Exception as _e:  # noqa: BLE001
         print(f"[WARN] 涨停复盘生成失败: {_e}", file=sys.stderr)
