@@ -28,6 +28,13 @@ POOL_DIR = "pools"
 MONTH_POOL_KB_FOLDER = "folder_7483172363202542"  # 知识库「猛兽」本月股池
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def run(args, timeout=60):
     # 2026-10-16 阶段3·批次4：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -282,7 +289,7 @@ def main():
     L.append(f"> 月度累积 {len(month_main)} 只 | 综合: 领先股{beast['summary'].get('leaders','?')} 回调股{beast['summary'].get('pullbacks','?')}")
     md = "\n".join(L)
 
-    open(day_path, "w", encoding="utf-8").write(md)
+    open(day_path, "w", encoding="utf-8").write(_hlmd(md))
     # 月度文件（重写：仅主池累积）
     with open(month_path, "w", encoding="utf-8") as f:
         f.write(f"# 🐅 猛兽本月股池 · 累积 {month_str}\n\n> 主池滚动累积（跨日去重）\n\n| 代码 | 名称 |\n|---|---|\n")
