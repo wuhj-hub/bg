@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""猛兽体系 · 结构化报告生成器
+
+输入（均由 quant_scan 前序步骤产出）：
+  outputs/beast_results.txt       猛兽主引擎 stdout（安全评分/板块/预筛/评分/信号）
+  outputs/strength_snapshot.csv   全市场强度快照（RSR/RSVA/趋势模板/HOLD/枢轴）
+  outputs/htr_latest.json         TR 广度情绪
+  outputs/xunmao_em.csv           池内寻锚（MAO）
+
+输出：
+  outputs/猛兽体系报告_YYYY-MM-DD.md
+
+用法：
+  python3 quant_scripts/beast_report.py --date 2026-12-08 --out outputs
+"""
+import argparse
+import json
+import os
+import re
+
+import pandas as pd
+
+
+def read_text(p):
+    try:
+        return open(p, encoding="utf-8", errors="ignore").read()
+    except Exception:
+        return ""
+
+
+def parse_beast(txt):
+    d = {"ok": bool(txt), "safety": None, "level": "", "htr": "", "prescreen": "",
+         "mao_n": 0, "leaders": [], "pullbacks": [], "sectors": [], "summary": {}}
+    if not txt:
+        return d
+    m = re.search(r"安全评分:\s*([\d.]+)/100", txt)
+    if m:
+        d["safety"] = float(m.group(1))
+    m = re.search(r"市场状态:\s*(\S+)", txt)
+    if m:
+        d["level"] = m.group(1)
+    m = re.search(r"环境\(HTR\):\s*(.+)", txt)
+    if m:
+        d["htr"] = m.group(1).strip()
+    m = re.search(r"全市场预筛\s*(\d+)\s*只（([^）]*)）", txt)
+    if m:
+        d["prescreen"] = "%s 只（%s）" % (m.group(1), m.group(2))
+    m = re.search(r"池内寻锚\(MAO\):\s*(\d+)\s*只", txt)
+    if m:
+        d["mao_n"] = int(m.group(1))
+
+    # 板块 TOP5
+    sec = []
+    in_sec = False
+    for line in txt.splitlines():
+        if "领先板块 TOP5" in line:
+            in_sec = True
+            continue
+        if in_sec:
+            if re.match(r"\s*\d+\.\s", line):
+                sec.append(line.strip())
+            elif sec:
+                break
+    d["sectors"] = sec[:8]
+
+    # 领先股 / 回调股 表
+    def grab_block(start_kw, end_kw):
+        rows, flag = [], False
+        for line in txt.splitlines():
+            if start_kw in line:
+                flag = True
+                continue
+            if flag and end_kw in line:
+                break
+            if flag and re.match(r"\s*(sh|sz|bj)\d{6}", line):
+                rows.append(line.strip())
+        return rows
+
+    d["leaders"] = grab_block("二、领先股", "三、回调股")
+    d["pullbacks"] = grab_block("三、回调股", "四、候选股")
+
+    for k in ["净利润断层", "G点信号", "伏击线低吸", "RS_D背离", "寻锚MAO", "蓝钻"]:
+        m = re.search(k + r":\s*([\d]+)\s*只", txt)
+        if m:
+            d["summary"][k] = int(m.group(1))
+    return d
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default="")
+    ap.add_argument("--out", default="outputs")
+    ap.add_argument("--beast", default="outputs/beast_results.txt")
+    ap.add_argument("--snap", default="outputs/strength_snapshot.csv")
+    ap.add_argument("--htr", default="outputs/htr_latest.json")
+    ap.add_argument("--xunmao", default="outputs/xunmao_em.csv")
+    args = ap.parse_args()
+
+    txt = read_text(args.beast)
+    b = parse_beast(txt)
+
+    htr = {}
+    try:
+        htr = json.load(open(args.htr, encoding="utf-8"))
+    except Exception:
+        pass
+
+    snap = pd.DataFrame()
+    try:
+        snap = pd.read_csv(args.snap, dtype={"code": str}, on_bad_lines="skip")
+    except Exception:
+        pass
+
+    mao_hits = []
+    try:
+        xm = pd.read_csv(args.xunmao, dtype={"code": str})
+        if "mao" in xm.columns:
+            mao_hits = xm[xm["mao"].astype(str).str.lower() == "true"].to_dict("records")
+    except Exception:
+        pass
+
+    date = args.date or (str(snap["date"].iloc[0]) if not snap.empty and "date" in snap.columns else "")
+    L = []
+    L.append("# 🐅 猛兽体系报告 · %s" % date)
+    L.append("")
+    L.append("> 结构性报告：环境 → 板块 → 入口 → 领先股 → 回调股 → 信号 → 判读。"
+             "数据源为当日盘后量化（全A强度快照 + TR广度 + 池内寻锚）。")
+    L.append("")
+
+    # 一、环境
+    L.append("## 一、环境（能不能做）")
+    L.append("")
+    L.append("| 维度 | 数值 | 判读 |")
+    L.append("|---|---|---|")
+    safety = b["safety"]
+    if safety is None:
+        L.append("| 大盘安全评分 | 未获取 | — |")
+    else:
+        zone = "防守区" if safety < 40 else ("中性区" if safety < 60 else "可攻区")
+        L.append("| 大盘安全评分 | **%.1f/100** | %s |" % (safety, zone))
+    if htr:
+        h = float(htr.get("htr40", 50))
+        hlabel = "🔥沸腾" if h >= 87 else ("正常" if h >= 50 else ("偏冷" if h >= 13 else "🧊冰点"))
+        L.append("| HTR 情绪 | HTR10 %.1f / HTR20 %.1f / **HTR40 %.1f** | %s（样本 %s） |"
+                 % (htr.get("htr10", 0), htr.get("htr20", 0), h, hlabel, htr.get("sample", "-")))
+    else:
+        L.append("| HTR 情绪 | 未获取 | — |")
+    L.append("| 市场状态 | %s | 综合安全评分与情绪档位 |" % (b["level"] or "—"))
+    L.append("")
+
+    # 二、板块
+    L.append("## 二、板块（做哪条线）")
+    L.append("")
+    if b["sectors"]:
+        L.append("| # | 板块 | 涨幅 / 领涨 |")
+        L.append("|---|---|---|")
+        for s in b["sectors"]:
+            m = re.match(r"(\d+)\.\s*(\S+)\s*涨幅:\s*([+\-\d.]+)%\s*领涨:\s*(.+)", s)
+            if m:
+                L.append("| %s | %s | %s%% / %s |" % (m.group(1), m.group(2), m.group(3), m.group(4)))
+            else:
+                L.append("| — | %s | — |" % s.replace("|", "/"))
+    else:
+        L.append("_未获取板块排行_")
+    L.append("")
+
+    # 三、入口
+    L.append("## 三、入口（候选怎么来的）")
+    L.append("")
+    L.append("| 项目 | 数值 |")
+    L.append("|---|---|")
+    L.append("| 预筛候选 | %s |" % (b["prescreen"] or "未获取"))
+    if not snap.empty:
+        L.append("| 快照样本 | %d 只（沪深，剔除ST） |" % len(snap))
+        for c, name in [("rsr", "RSR 中位"), ("rsva", "RSV均 中位")]:
+            if c in snap.columns:
+                s = pd.to_numeric(snap[c], errors="coerce").dropna()
+                if len(s):
+                    L.append("| %s | %.1f（≥85 共 %d 只，%.1f%%） |"
+                             % (name, s.median(), int((s >= 85).sum()), (s >= 85).mean() * 100))
+        if "trend_pass" in snap.columns:
+            L.append("| 趋势模板通过 | %d 只 |" % int((snap["trend_pass"] == True).sum()))
+    L.append("| 池内寻锚命中 | %d 只 |" % b["mao_n"])
+    L.append("")
+    if mao_hits:
+        L.append("**寻锚命中明细**：")
+        L.append("")
+        L.append("| 代码 | 名称 | 单季营收同比 | 单季扣非同比 | 累计扣非(亿) |")
+        L.append("|---|---|---|---|---|")
+        for r in mao_hits[:10]:
+            L.append("| %s | %s | %s/%s/%s | %s/%s/%s | %s |"
+                     % (r.get("code", ""), r.get("name", ""),
+                        r.get("toi1", "-"), r.get("toi2", "-"), r.get("toi3", "-"),
+                        r.get("ded1", "-"), r.get("ded2", "-"), r.get("ded3", "-"),
+                        r.get("accum_yi", "-")))
+        L.append("")
+
+    # 四、领先股
+    L.append("## 四、领先股（强势突破型）")
+    L.append("")
+    if b["leaders"]:
+        L.append("```")
+        for r in b["leaders"][:20]:
+            L.append(r)
+        L.append("```")
+    else:
+        L.append("_当日无符合条件的领先股_")
+    L.append("")
+
+    # 五、回调股
+    L.append("## 五、回调股（基底回撤末期）")
+    L.append("")
+    if b["pullbacks"]:
+        L.append("```")
+        for r in b["pullbacks"][:20]:
+            L.append(r)
+        L.append("```")
+    else:
+        L.append("_当日无符合条件的回调股_")
+    L.append("")
+
+    # 六、信号计数
+    L.append("## 六、信号计数")
+    L.append("")
+    if b["summary"]:
+        L.append("| 信号 | 数量 |")
+        L.append("|---|---|")
+        for k, v in b["summary"].items():
+            L.append("| %s | %d |" % (k, v))
+    else:
+        L.append("_未获取_")
+    L.append("")
+
+    # 七、判读
+    L.append("## 七、判读（今天该不该打）")
+    L.append("")
+    verdict, reasons = [], []
+    if safety is not None:
+        if safety < 40:
+            verdict.append("防守")
+            reasons.append("安全评分 %.1f < 40，强势突破信号难以形成" % safety)
+        elif safety < 60:
+            verdict.append("中性")
+            reasons.append("安全评分 %.1f 处中性区，只做低吸不追高" % safety)
+        else:
+            verdict.append("可攻")
+            reasons.append("安全评分 %.1f ≥ 60，突破信号可参与" % safety)
+    if htr:
+        h = float(htr.get("htr40", 50))
+        if h < 13:
+            verdict.append("观望")
+            reasons.append("HTR40 %.1f < 13 冰点，领先股降级为观察" % h)
+        elif h < 50:
+            reasons.append("HTR40 %.1f 偏冷，只做回调/低吸，不追突破" % h)
+        else:
+            reasons.append("HTR40 %.1f 正常，情绪支持持有" % h)
+    n_leader = len(b["leaders"])
+    if n_leader == 0:
+        reasons.append("领先股 0 只，当日无强势突破标的")
+    elif n_leader < 5:
+        reasons.append("领先股 %d 只，结构性偏弱" % n_leader)
+    else:
+        reasons.append("领先股 %d 只，结构性尚可" % n_leader)
+    if b["mao_n"]:
+        reasons.append("寻锚命中 %d 只，具备基本面驱动" % b["mao_n"])
+    L.append("**结论：%s**" % ("·".join(verdict) if verdict else "数据不足"))
+    L.append("")
+    for r in reasons:
+        L.append("- %s" % r)
+    L.append("")
+    L.append("---")
+    L.append("")
+    L.append("_本报告由 beast_report.py 自动生成，口径见《猛兽体系_融合落地与CI接入》。_")
+
+    os.makedirs(args.out, exist_ok=True)
+    path = os.path.join(args.out, "猛兽体系报告_%s.md" % date)
+    open(path, "w", encoding="utf-8").write("\n".join(L))
+    print("猛兽体系报告 → %s（%d 字）" % (path, len("\n".join(L))))
+
+
+if __name__ == "__main__":
+    main()
