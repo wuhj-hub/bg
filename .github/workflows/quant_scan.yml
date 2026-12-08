@@ -379,8 +379,8 @@ jobs:
         timeout-minutes: 45   # 历史曾跑 55min+ 拖死 job，超时后由 continue-on-error 继续
         run: python3 quad_resonance.py --pool panhou_lianghua.csv --top 15
 
-      # ─── 第三步.4：上传三系统原始数据到知识库（供次日盘前报告引用，防止缺失）───
-      - name: 上传三系统原始数据（鱼身/双弦/猛兽，盘前引用数据源）
+      # ─── 第三步.4：上传三系统报告到知识库（2026-12-08 起停传 JSON —— 中间数据不入库）───
+      - name: 上传三系统报告（鱼身 md / 猛兽 txt；JSON 已停传）
         continue-on-error: true
         env:
           IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
@@ -390,19 +390,12 @@ jobs:
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
         run: |
           FAILS=0
-          # 鱼身JSON+报告（原内部上传因无凭证静默失败，改为workflow统一上传）
-          FISH_JSON=$(ls outputs/fish_body_enhanced_*.json 2>/dev/null | head -1)
+          # 2026-12-08 用户要求：JSON 不再作为报告上传知识库（只留给人看的 md / 原始 txt）。
+          #   依赖核查：盘前报告的 quant_results 读仓库文件（gen_premarket_report.read_quant_results
+          #   → quant_results_latest.json），不从知识库取，故停传 JSON 不影响任何链路。
           FISH_MD=$(ls outputs/鱼身报告_*.md 2>/dev/null | head -1)
-          if [ -n "$FISH_JSON" ]; then
-            python3 upload_ima.py --file "$FISH_JSON" --name "$(basename $FISH_JSON)" || FAILS=$((FAILS+1))
-          fi
           if [ -n "$FISH_MD" ]; then
             python3 upload_ima.py --file "$FISH_MD" --name "$(basename $FISH_MD)" || FAILS=$((FAILS+1))
-          fi
-          # 量化汇总JSON（盘前premarket_quant引用）
-          QJSON=$(ls outputs/quant_results_$(date +%Y-%m-%d).json 2>/dev/null | head -1)
-          if [ -n "$QJSON" ]; then
-            python3 upload_ima.py --file "$QJSON" --name "$(basename $QJSON)" || FAILS=$((FAILS+1))
           fi
           # 猛兽原始输出
           if [ -f "outputs/beast_results.txt" ]; then
@@ -410,7 +403,7 @@ jobs:
           fi
           if [ "$FAILS" -gt 0 ]; then
             echo "::warning::三系统原始数据上传失败 ${FAILS} 个"
-            curl -s "https://pushplus.plus/send" -d "token=${PUSH_TOKEN}&title=⚠️三系统数据上传失败&content=quant_scan 知识库上传失败 ${FAILS} 个文件（鱼身/猛兽/量化汇总）,盘前引用数据源可能缺失&template=txt" > /dev/null || true
+            curl -s "https://pushplus.plus/send" -d "token=${PUSH_TOKEN}&title=⚠️三系统数据上传失败&content=quant_scan 知识库上传失败 ${FAILS} 个文件（鱼身 md / 猛兽 txt）&template=txt" > /dev/null || true
           fi
 
       # ─── 第四步（原）：上传全盘量化报告到全盘量化文件夹（尽早传，用户先看到扫描结果）───
