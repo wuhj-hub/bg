@@ -138,6 +138,13 @@ POOL_DIR = os.path.join(ROOT, "data")
 MAXGAP = {"day": 45, "week": 30, "month": 18}   # 最大跟踪期（根）
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def _fetch_layer(args, timeout):
     """统一取数层（fetch.raw；免npx + 重试退避 + 超时）。不可用/空返回 -> ""（回退原实现）。
     2026-10-16 阶段3 迁移（见 docs/取数层迁移进度.md）。"""
@@ -932,7 +939,7 @@ def main():
     os.makedirs("outputs", exist_ok=True)
     fn = {"day": f"反转数值日线信号_{today}.md", "week": f"反转数值周线跟踪_{today}.md", "month": f"反转数值月线跟踪_{today}.md"}[tf]
     fp = os.path.join("outputs", fn)
-    open(fp, "w", encoding="utf-8").write("\n".join(L))
+    open(fp, "w", encoding="utf-8").write(_hlmd("\n".join(L)))
     print(f"✅ [{tf}] 新增{len(added)} 在池{len(kept)} 移除{len(removed)} 观察{len(watch)} 池内{len(tracked)} | 报告: {fp} | 池: {pool_fp}")
     for s in added[:12]:
         print(f"   + [{_sub(s)}] {s['code']} {s['name']} 价{s['last_close']} 突破{s['tp_date']} MACD{s.get('macd_now',0):+.2f} vs 线{_line_signed(s):+.2f}")
