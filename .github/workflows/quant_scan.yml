@@ -566,6 +566,7 @@ jobs:
               outputs/beast_latest.json outputs/snapshot_meta.json \
               outputs/market_timing.json outputs/market_timing.md \
               outputs/industry_rsr_ths.csv outputs/industry_rsr_ths.md \
+              outputs/industry_rsr_self.csv \
               outputs/xunmao_em.csv outputs/xunmao_em.md \
               outputs/env_latest.json outputs/env_history.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
