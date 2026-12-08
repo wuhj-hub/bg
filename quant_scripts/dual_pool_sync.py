@@ -17,6 +17,13 @@ OUT_DIR = "outputs"
 SHUANGXIAN_KB_FOLDER = "folder_7484244066591607"
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def _fmt_price(e):
     """价格格式化：<=0 或缺失显示为 —（2026-10-08修复：0价不以0展示）"""
     try:
@@ -109,7 +116,7 @@ def main():
     L.append("")
     L.append(f"> 股池轮动: 新增 {len(entries)} 只 | 上月移除见轮动报告 | 均分 {pool.get('total_count','?')}只")
     md = "\n".join(L)
-    open(out_path, "w", encoding="utf-8").write(md)
+    open(out_path, "w", encoding="utf-8").write(_hlmd(md))
     print(f"[OK] {out_path}")
     print(f"[SYNC] 上传至知识库「双弦」月度股池文件夹 {SHUANGXIAN_KB_FOLDER}")
     return out_path
