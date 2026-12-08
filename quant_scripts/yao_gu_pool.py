@@ -37,6 +37,13 @@ BJ = timezone(timedelta(hours=8))
 import shutil as _shutil
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def _fetch_layer(args, timeout):
     """统一取数层（fetch.raw；免npx + 重试退避 + 超时）。不可用/空返回 -> ""（回退原实现）。
     2026-10-16 阶段3 迁移：https://…/docs/取数层迁移进度.md"""
@@ -472,7 +479,7 @@ def main():
     report = "\n".join(md)
     md_path = f"/sandbox/workspace/outputs/妖股池_{date_str}.md"
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write(report)
+        f.write(_hlmd(report))
     json_path = f"/sandbox/workspace/outputs/妖股池_{date_str}.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump({"date": date_str, "candidates": results}, f, ensure_ascii=False, indent=2)
