@@ -25,6 +25,13 @@ WORKERS = int(os.environ.get('MS_WORKERS', '6'))
 
 
 # ---------------- 股票池 / 名称 ----------------
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def load_pool():
     for p in (os.path.join(ROOT, 'all_mainboard.csv'), os.path.join(os.getcwd(), 'all_mainboard.csv')):
         if os.path.exists(p):
@@ -495,12 +502,12 @@ def main():
 
     os.makedirs(a.outdir, exist_ok=True)
     p_md = os.path.join(a.outdir, f'衔接_{ym}.md')
-    open(p_md, 'w').write(md)
+    open(p_md, 'w').write(_hlmd(md))
     if res_prev is not None:
         md_prev = render(res_prev, scanned, skipped, bar_date, False, stale=stale, label=prev_ym,
                          mp=a.max_price, scope=a.price_scope)
         p_prev = os.path.join(a.outdir, f'衔接_{prev_ym}.md')
-        open(p_prev, 'w').write(md_prev)
+        open(p_prev, 'w').write(_hlmd(md_prev))
         print(f"[out] {p_prev}（{prev_ym} 完整版：弱启={len(res_prev[0]['弱启'])} 强启={len(res_prev[0]['强启'])}）")
 
     payload = {'bar_date': bar_date, 'scanned': scanned, 'skipped': skipped,
