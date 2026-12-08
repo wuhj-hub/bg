@@ -407,6 +407,23 @@ jobs:
           fi
 
       # ─── 第四步（原）：上传全盘量化报告到全盘量化文件夹（尽早传，用户先看到扫描结果）───
+      # ─── 第三步.6：猛兽体系结构化报告（生成 → 上传 → 设为不可查看）───
+      - name: 猛兽体系报告（结构化·生成/上传/设为不可查看）
+        if: always()
+        continue-on-error: true
+        env:
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+        run: |
+          python3 quant_scripts/beast_report.py --out outputs
+          F=$(ls -1 outputs/猛兽体系报告_*.md 2>/dev/null | tail -1)
+          if [ -z "$F" ]; then echo "no beast report"; exit 0; fi
+          N=$(basename "$F")
+          IMA_FOLDER_ID=folder_7485264708529742 python3 upload_ima.py --file "$F" --name "$N" || true
+          python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --name "$N" --status 1 || true
+          python3 git_api_commit.py --msg "chore: beast report" "$F" || true
+
       - name: 上传全盘量化报告到全盘量化文件夹
         if: always()  # 防阻断：前置步骤失败仍执行
         timeout-minutes: 15  # 防卡死（2026-08-26：upload_ima无超时曾挂起2.5h+）
