@@ -1,0 +1,47 @@
+name: 周线RSV144（周更）
+
+on:
+  # 每周六 10:00 北京时间（UTC 02:00）；周更任务用原生 schedule，不用外部 cron 触发
+  schedule:
+    - cron: "0 2 * * 6"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-rsv
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装依赖
+        run: pip install pandas numpy
+
+      - name: 生成周线RSV144（同花顺全历史，约10~20分钟）
+        run: python3 quant_scripts/weekly_rsv_144.py --universe all --out outputs
+
+      - name: 提交产物
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 git_api_commit.py --msg "chore: weekly rsv144" \
+            outputs/weekly_rsv_144.csv outputs/weekly_rsv_144.md || true
+
+      - name: 上传知识库（报告·全盘量化）
+        continue-on-error: true
+        env:
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+        run: |
+          F=outputs/weekly_rsv_144.md
+          [ -f "$F" ] && python3 upload_ima.py --file "$F" --name "周线RSV144_$(date +%Y-%m-%d).md" || true
