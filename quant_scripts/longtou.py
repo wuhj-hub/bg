@@ -30,6 +30,13 @@ BATCH = 20
 KLIMIT = 6
 WORKERS = 4
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def cli(cmd, timeout=180):
     # 2026-10-16 阶段3·批次4：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -378,7 +385,7 @@ def main():
     report = "\n".join(L)
     md_path = f"/sandbox/workspace/outputs/龙头定位_{date_str}.md"
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write(report)
+        f.write(_hlmd(report))
     # 跟踪池
     # ⚠️ 2026-09-15 修复：原写 "/sandbox/workspace/longtou_pool.txt"（=仓库根），而 workflow 提交的是
     #    "quant_scripts/longtou_pool.txt" → 路径错位，导致股池实际自 2026-08-17 起断更近一个月（一直"假绿"）。
