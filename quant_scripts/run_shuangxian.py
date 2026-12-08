@@ -34,6 +34,13 @@ os.chdir(BASE_DIR)
 # ============================================================
 # 工具函数
 # ============================================================
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def cli(cmd: str) -> str:
     """执行westock-data CLI并返回输出"""
     full_cmd = f"npx -y westock-data-skillhub@1.0.3 {cmd}"
@@ -723,7 +730,7 @@ def run_daily(pool_path=None):
     # Step 6: 输出报告 (含猛兽信号标签 + 轮动信息)
     print("\n[Step 6] 月度股池报告:")
     pool = MonthlyPool()
-    print(pool.format_report())
+    print(_hlmd(pool.format_report()))
     
     # 轮动报告
     rotation = pool.format_rotation_report()
