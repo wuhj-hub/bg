@@ -31,6 +31,13 @@ MONTHS = 48          # 请求月数（够算 MA30）
 WESTOCK = None       # 运行时确定
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def westock_bin():
     w = shutil.which("westock-data-skillhub")
     return [w] if w else ["npx", "-y", "westock-data-skillhub@1.0.3"]
@@ -313,7 +320,7 @@ def main():
         L.append(f"| {x['code']} | {x['ind']} | {x['entry']} |")
     L.append("")
     L.append("> 回测口径：Q4(板块入牛>6月后个股才入牛)+大盘牛 最优；Q1(板块当月同步)最差；「个股领先板块」无超额。止盈=周线顶背离后破周线黄金线。")
-    open(os.path.join(OUT, f"入牛时点扫描_{date_str}.md"), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(OUT, f"入牛时点扫描_{date_str}.md"), "w", encoding="utf-8").write(_hlmd("\n".join(L)))
 
     # ── 推送（PushPlus）：每日直接推送 + 大盘入牛预警 + 广度档位 ──
     alert = bool(mkt_bull) and (prev_bull is not True)
