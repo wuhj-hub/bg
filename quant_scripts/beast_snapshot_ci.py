@@ -11,6 +11,7 @@
 """
 import argparse
 import csv
+import json
 import os
 import re
 import shutil
@@ -24,8 +25,12 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beast_strength as bs  # noqa: E402
 
-SLIM = ["code", "name", "date", "close", "rsr", "rsva", "ssv_pct", "rsv_pct",
-        "trend_pass", "hold", "pivot", "pivot_days", "pivot_price", "dist_lb_pct"]
+SLIM = ["code", "name", "date", "close", "rsr", "rsva", "rsv", "ssv1", "ssv2",
+        "rsl1", "rsl2", "rsv_rsline", "ssv_pct", "rsv_pct", "vwap", "vwa200",
+        "vwa200_slope", "vwa10", "lb10", "ub10", "dblv", "minv", "maxv",
+        "gm_trend", "ss", "ants", "spng", "hold", "pivot", "pivot_days",
+        "pivot_price", "dist_lb_pct", "dist_vwa_pct", "ambush_zone",
+        "trend_pass", "ind", "rsr_in_ind", "w_rsv"]
 
 
 def bin_cmd():
@@ -168,6 +173,40 @@ def parse_md(text):
     return out
 
 
+def load_ind_map():
+    """个股→行业映射（东财细分行业，单值）"""
+    for p in ("quant_scripts/em_industry.json", "em_industry.json",
+              "outputs/em_industry.json"):
+        if os.path.exists(p):
+            try:
+                j = json.load(open(p, encoding="utf-8"))
+                st = j.get("stocks") or j
+                return {str(k).zfill(6): (v.get("ind", "") if isinstance(v, dict) else "")
+                        for k, v in st.items()}
+            except Exception:
+                pass
+    return {}
+
+
+def weekly_rsv(data, weeks=50):
+    """周线 RSV（周收盘在最近 N 周的区间位置）；日线聚合，日线 250 根≈50 周"""
+    out = {}
+    for code, (_, df) in data.items():
+        try:
+            d = df[["date", "close"]].copy()
+            d["date"] = pd.to_datetime(d["date"])
+            w = d.set_index("date")["close"].resample("W-FRI").last().dropna()
+            if len(w) < 20:
+                continue
+            seg = w.tail(weeks)
+            lo, hi = float(seg.min()), float(seg.max())
+            if hi > lo:
+                out[code] = round((float(w.iloc[-1]) - lo) / (hi - lo) * 100, 1)
+        except Exception:
+            pass
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--universe", default="all", help="all=新浪沪深全A；或 csv 路径")
@@ -236,6 +275,50 @@ def main():
     if snap.empty:
         print("快照为空")
         return
+
+    # 行业归属 + 行业内分位
+    ind_map = load_ind_map()
+    if ind_map:
+        snap["ind"] = snap["code"].astype(str).str.zfill(6).map(
+            lambda c: ind_map.get(c) or "未分类")
+        snap["rsr_in_ind"] = snap.groupby("ind")["rsr"].transform(
+            lambda x: x.rank(pct=True) * 100).round(1)
+        print("行业映射覆盖 %d/%d 只，行业数 %d"
+              % (int((snap["ind"] != "未分类").sum()), len(snap), snap["ind"].nunique()), flush=True)
+    else:
+        snap["ind"] = "未分类"
+        snap["rsr_in_ind"] = 50.0
+
+    # 周线 RSV（50 周，日线聚合）
+    try:
+        wmap = weekly_rsv(data)
+        snap["w_rsv"] = snap["code"].map(wmap)
+        print("周线RSV(50周) 覆盖 %d 只" % int(snap["w_rsv"].notna().sum()), flush=True)
+    except Exception as e:
+        snap["w_rsv"] = None
+        print("周线RSV失败: %s" % e, flush=True)
+
+    # 行业强度聚合（用过滤前全量，保证行业口径代表全体成分股）
+    try:
+        _g = snap.groupby("ind")
+        _ind = pd.DataFrame({
+            "n": _g.size(),
+            "rsr_med": _g["rsr"].median().round(1),
+            "hi85_pct": _g["rsr"].apply(lambda x: (x >= 85).mean() * 100).round(1),
+            "rsva_med": _g["rsva"].median().round(1),
+            "trend_pct": _g["trend_pass"].apply(lambda x: (x == True).mean() * 100).round(1),
+        }).reset_index()
+        _ind = _ind[(_ind["ind"] != "未分类") & (_ind["n"] >= 5)].sort_values("rsr_med", ascending=False)
+        os.makedirs(args.out, exist_ok=True)
+        _ind.to_csv(os.path.join(args.out, "industry_strength.csv"), index=False, encoding="utf-8-sig")
+        print("行业强度 %d 个（全量口径）→ %s" % (len(_ind), os.path.join(args.out, "industry_strength.csv")), flush=True)
+    except Exception as e:
+        print("行业强度聚合失败: %s" % e, flush=True)
+
+    # 体积控制：只保留 RSR>=40（约 2500 行）
+    before = len(snap)
+    snap = snap[snap["rsr"].astype(float) >= 40].copy()
+    print("快照体积控制：%d → %d 只（保留 RSR≥40）" % (before, len(snap)), flush=True)
 
     os.makedirs(args.out, exist_ok=True)
     cols = [c for c in SLIM if c in snap.columns]
