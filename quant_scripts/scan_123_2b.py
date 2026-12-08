@@ -39,6 +39,13 @@ KLINE_LIMIT = 90
 GAP_PERSTOCK_CAP = 20   # 缺口逐只补齐上限（退市票无数据，逐只=空耗 npx 启动）
 
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def cli(args, timeout=60):
     # 2026-10-16 阶段3·B类残留：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -400,7 +407,7 @@ def main():
     md += ["", "---", "*本报告由 scan_123_2b.py 自动生成，量化规律总结非投资建议*"]
     md_path = os.path.join(args.outdir, f"123_2b反转信号_{date_str}.md")
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(md))
+        f.write(_hlmd("\n".join(md)))
 
     js = {"date": date_str, "pool": len(pool), "total": len(results),
           "buy": buy, "risk": risk, "abc": abc}
