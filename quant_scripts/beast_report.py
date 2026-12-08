@@ -262,6 +262,24 @@ def main():
         L.append("_行业强度数据缺失_")
     L.append("")
 
+    # 三.6 行业 RSR（指数口径，对应通达信「RSR行业」扩展数据5）
+    L.append("## 三.6 行业 RSR（指数口径 · 对应通达信「RSR行业」）")
+    L.append("")
+    try:
+        ir = pd.read_csv(os.path.join(args.out, "industry_rsr_ths.csv"))
+        L.append("| # | 行业 | 点位 | 20日% | RSR |")
+        L.append("|---|---|---|---|---|")
+        for i, r in enumerate(ir.head(10).itertuples(), 1):
+            L.append("| %d | %s | %.0f | %+.1f%% | %.1f |"
+                     % (i, r.ind, r.close, r.ret20, r.rsr))
+        L.append("")
+        L.append("> 口径：行业指数 SSV144(成交额加权偏离) 分位×0.6 + RSV144(区间位置) 分位×0.4，"
+                 "79 个行业之间横截面排名。与「三.5 行业强度」的区别：三.5 看成分股是否普遍走强，"
+                 "三.6 看板块指数自身强度（会受龙头权重影响）。")
+    except Exception:
+        L.append("_行业 RSR 数据缺失_")
+    L.append("")
+
     # 四、领先股
     L.append("## 四、领先股（强势突破型）")
     L.append("")
