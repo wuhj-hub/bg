@@ -46,19 +46,42 @@ def norm(code):
     return "sz" + c
 
 
-def sina_all():
-    """新浪沪深A股全量（含创业板 300/301、科创板 688），返回 [(code, name)]"""
+def sina_total():
+    """新浪 hs_a 股票总数（用于校验分页是否取全）"""
+    u = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+         "Market_Center.getHQNodeStockCount?node=hs_a")
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
+                                                 "Referer": "https://finance.sina.com.cn"})
+        t = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+        m = re.search(r"(\d{3,6})", t)
+        return int(m.group(1)) if m else 0
+    except Exception:
+        return 0
+
+
+def _sina_page(page):
     import json as _json
-    out, seen = [], set()
-    for page in range(1, 70):
-        u = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
-             "Market_Center.getHQNodeData?page=%d&num=100&sort=symbol&asc=1&node=hs_a" % page)
+    u = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+         "Market_Center.getHQNodeData?page=%d&num=100&sort=symbol&asc=1&node=hs_a" % page)
+    for k in range(3):
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0",
                                                      "Referer": "https://finance.sina.com.cn"})
-            arr = _json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore"))
+            return _json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore"))
         except Exception:
-            time.sleep(1)
+            time.sleep(0.8 + k)
+    return None
+
+
+def sina_all():
+    """新浪沪深全A（含北交所），带总数校验与失败页补拉"""
+    total = sina_total()
+    out, seen, bad = [], set(), []
+    for page in range(1, 70):
+        arr = _sina_page(page)
+        if arr is None:
+            bad.append(page)
             continue
         if not arr:
             break
@@ -69,6 +92,18 @@ def sina_all():
                 out.append((c, str(it.get("name", ""))))
         if len(arr) < 100:
             break
+    for page in bad:                      # 失败页补拉
+        arr = _sina_page(page)
+        if not arr:
+            continue
+        for it in arr:
+            c = str(it.get("code", ""))
+            if len(c) == 6 and c.isdigit() and c not in seen:
+                seen.add(c)
+                out.append((c, str(it.get("name", ""))))
+    miss = (total - len(out)) if total else 0
+    print("新浪 hs_a 总数 %s ｜ 实取 %d ｜ 缺失 %d ｜ 失败页 %s"
+          % (total or "?", len(out), miss, bad or "无"), flush=True)
     return out
 
 
