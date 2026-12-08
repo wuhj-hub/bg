@@ -345,6 +345,12 @@ jobs:
         timeout-minutes: 20
         run: python3 quant_scripts/xunmao_em.py --pool-file outputs/strength_snapshot.csv --limit 60 --out outputs
 
+      # ─── 第二步.87：行业RSR（指数口径，79个行业横截面）───
+      - name: 行业RSR（指数口径）
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 quant_scripts/industry_rsr_ths.py --out outputs
+
       # ─── 第二步.85：指数中期信号（陶博士体系）───
       - name: 指数中期信号（日线EMA20红绿灯+周线四周新高）
         continue-on-error: true
@@ -559,6 +565,7 @@ jobs:
               outputs/industry_strength.csv \
               outputs/beast_latest.json outputs/snapshot_meta.json \
               outputs/market_timing.json outputs/market_timing.md \
+              outputs/industry_rsr_ths.csv outputs/industry_rsr_ths.md \
               outputs/xunmao_em.csv outputs/xunmao_em.md \
               outputs/env_latest.json outputs/env_history.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
