@@ -14,6 +14,13 @@ EXCLUDE_CODES = {"sh603669"}  # 灵康药业
 
 class C:
     G='\033[92m'; Y='\033[93m'; R='\033[91m'; C='\033[96m'; B='\033[1m'; N='\033[0m'
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def c(t,color): return f"{color}{t}{C.N}"
 
 def run(cmd, timeout=60):
@@ -804,7 +811,7 @@ def main():
         
         md_file=f"./outputs/鱼身报告_{now.strftime('%Y%m%d_%H%M')}.md"
         with open(md_file,'w',encoding='utf-8') as f:
-            f.write(md)
+            f.write(_hlmd(md))
         print(f"  Markdown报告: {md_file}")
         
         # ⚠️2026-10-03 删除此处的「内置上传多维度知识库」死代码：
