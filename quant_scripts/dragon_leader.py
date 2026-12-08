@@ -33,6 +33,13 @@ import numpy as np
 # 工具函数
 # ============================================================
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:  # 独立运行时降级（不影响报告）
+    def _hlmd(s, *a, **k):
+        return s
+
+
 def _is_mainboard(code) -> bool:
     """bg 统一口径：仅沪深主板（60x/000/001/002/003），排除科创688/创业300·301/北交所"""
     c = str(code).strip().zfill(6)
@@ -1305,7 +1312,7 @@ def main():
     if not picked:
         md.append("\n📭 今日无标的达到入池门槛。")
     md_path = out_dir / f"龙头战法池_{target_date}.md"
-    md_path.write_text("\n".join(md), encoding="utf-8")
+    md_path.write_text(_hlmd("\n".join(md)), encoding="utf-8")
     print(f"[OK] 报告: {md_path}")
 
     # 全量 JSON（供下游/复盘引用）
