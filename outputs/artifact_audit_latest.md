@@ -1,7 +1,7 @@
-# 🔍 产物入库审计 · 2026-12-08
+# 🔍 产物入库审计 · 2026-12-09
 
-> 扫描 113 个产出路径 / 128 个提交路径 / 31 个消费读取路径
-> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **20** ｜ ✅ 已提交 **93** ｜ ❔ 提交但未见生成 48 ｜ 🧬 陈旧副本 **0**
+> 扫描 124 个产出路径 / 138 个提交路径 / 31 个消费读取路径
+> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **22** ｜ ✅ 已提交 **102** ｜ ❔ 提交但未见生成 49 ｜ 🧬 陈旧副本 **0**
 
 ## 🟡 写而未提交（其余，多为研究/一次性产物）
 
@@ -12,6 +12,7 @@
 | `changelog.md` | update_changelog.py |
 | `em_concept_map.json` | quant_scripts/fetch_concepts.py |
 | `em_industry.json` | quant_scripts/inbull_scan.py, quant_scripts/lead_merged.py |
+| `industry_strength.md` | quant_scripts/industry_strength.py |
 | `kline_{var}_{var}_{var}.json` | quant_scripts/fetch.py |
 | `strength_report.md` | quant_scripts/beast_strength.py |
 | `sw_l1_industry.json` | quant_scripts/inbull_scan.py, quant_scripts/lead_merged.py |
@@ -26,11 +27,12 @@
 | `拥挤度监控_{var}.md` | quant_scripts/crowding_watch.py |
 | `权重提案_{var}.json` | quant_scripts/learn_weights.py |
 | `涨停复盘_{var}.md` | quant_scripts/limitup_concept_rank.py |
+| `猛兽体系报告_{var}.md` | quant_scripts/beast_report.py |
 | `衔接_{var}.md` | quant_scripts/month_screen.py, quant_scripts/month_screen_period.py |
 
 ## ✅ 已提交
 
-`123_2b_latest.json`, `ai_chokepoint_watch_{var}.json`, `all_mainboard.csv`, `attrib_latest.json`, `board_top_latest.json`, `caige_track.json`, `data_guard_audit_{var}.md`, `data_guard_{var}.md`, `env_history.json`, `env_latest.json`, `env_对照_latest.md`, `erp_history.json`, `erp_latest.json`, `fish_body_latest.json`, `hot_emotion_history.json`, `hot_emotion_latest.json`, `hot_emotion_{var}.md`, `htr_latest.json`, `htr_report.md`, `jingjia_auction.csv`, `jingjia_signals.csv`, `kb_health_latest.json`, `kb_health_latest.md`, `kb_health_{var}.md`, `liangxue_latest.json`, `liangxue_minute_check_latest.json`, `liangxue_month_join_latest.json`, `limitup_history.json`, `longtou_pool.txt`, `market_regime_latest.json`, `market_regime_latest.md`, `market_width_latest.json`, `mode_aggregate_latest.json`, `month_screen_latest.json`, `monthly_macd_latest.json`, `panhou_lianghua.csv`, `param_contract_latest.json`, `pipeline_audit.json`, `pool_entries.csv`, `pool_{var}.json`, `premarket_judgment_.json`, `premarket_judgment_latest.json`, `premarket_judgment_{var}.json`, `qiankun_a_latest.json`, `quant_results_2.json`, `quant_results_latest.json`, `quant_results_{var}.json`, `reversal_perf_{var}.csv`, `reversal_pool_{var}.json`, `rsv_strength_latest.json`, `sector_component_em.json`, `strength_snapshot.csv`, `system_temp_history.json`, `top_signal_latest.json`, `wangzhe_breakout_latest.json`, `wangzhe_breakout_pool.json`, `wangzhe_signals.csv`, `wangzhe_stats.json`, `xihu_breadth_history.json`, `xihu_breadth_latest.json`, `xihu_rsv_latest.json`, `xihu_turns_latest.json`, `xunmao_em.csv`, `xunmao_em.md`, `yao_pool.txt`, `yearline_breadth_history.json`, `yearline_breadth_latest.json`, `yitong_pool.txt`, `{var}.json`, `{var}_latest.json`, `{var}_{var}.csv`, `{var}_{var}.json`, `{var}_{var}.md`, `乖离低买_latest.json`, `仲裁信号日志.csv`, `信号仲裁_latest.json`, `入牛时点_latest.json`, `入牛阈值漂移_latest.json`, `双弦观察池_latest.json`, `四维共振_chinext_kcb_latest.json`, `市场状态判定_{var}.md`, `归因_latest.md`, `情绪指标跟踪.json`, `情绪预判_latest.json`, `执行纪律_latest.json`, `断档分歧_latest.json`, `板块共振_latest.json`, `涨停概念排行_latest.json`, `王者突破_{var}.md`, `竞价快报_{var}.md`, `竞价统计_{var}.md`, `组合风控_latest.json`, `鱼身报告_latest.md`
+`123_2b_latest.json`, `ai_chokepoint_watch_{var}.json`, `all_mainboard.csv`, `attrib_latest.json`, `beast_latest.json`, `board_top_latest.json`, `caige_track.json`, `data_guard_audit_{var}.md`, `data_guard_{var}.md`, `env_history.json`, `env_latest.json`, `env_对照_latest.md`, `erp_history.json`, `erp_latest.json`, `fish_body_latest.json`, `hot_emotion_history.json`, `hot_emotion_latest.json`, `hot_emotion_{var}.md`, `htr_latest.json`, `htr_report.md`, `industry_rsr_ths.csv`, `industry_rsr_ths.md`, `industry_strength.csv`, `jingjia_auction.csv`, `jingjia_signals.csv`, `kb_health_latest.json`, `kb_health_latest.md`, `kb_health_{var}.md`, `liangxue_latest.json`, `liangxue_minute_check_latest.json`, `liangxue_month_join_latest.json`, `limitup_history.json`, `longtou_pool.txt`, `market_regime_latest.json`, `market_regime_latest.md`, `market_timing.json`, `market_timing.md`, `market_width_latest.json`, `mode_aggregate_latest.json`, `month_screen_latest.json`, `monthly_macd_latest.json`, `panhou_lianghua.csv`, `param_contract_latest.json`, `pipeline_audit.json`, `pool_entries.csv`, `pool_{var}.json`, `premarket_judgment_.json`, `premarket_judgment_latest.json`, `premarket_judgment_{var}.json`, `qiankun_a_latest.json`, `quant_results_2.json`, `quant_results_latest.json`, `quant_results_{var}.json`, `reversal_perf_{var}.csv`, `reversal_pool_{var}.json`, `rsv_strength_latest.json`, `sector_component_em.json`, `snapshot_meta.json`, `strength_snapshot.csv`, `system_temp_history.json`, `top_signal_latest.json`, `wangzhe_breakout_latest.json`, `wangzhe_breakout_pool.json`, `wangzhe_signals.csv`, `wangzhe_stats.json`, `weekly_rsv_144.csv`, `weekly_rsv_144.md`, `xihu_breadth_history.json`, `xihu_breadth_latest.json`, `xihu_rsv_latest.json`, `xihu_turns_latest.json`, `xunmao_em.csv`, `xunmao_em.md`, `yao_pool.txt`, `yearline_breadth_history.json`, `yearline_breadth_latest.json`, `yitong_pool.txt`, `{var}.json`, `{var}_latest.json`, `{var}_{var}.csv`, `{var}_{var}.json`, `{var}_{var}.md`, `乖离低买_latest.json`, `仲裁信号日志.csv`, `信号仲裁_latest.json`, `入牛时点_latest.json`, `入牛阈值漂移_latest.json`, `双弦观察池_latest.json`, `四维共振_chinext_kcb_latest.json`, `市场状态判定_{var}.md`, `归因_latest.md`, `情绪指标跟踪.json`, `情绪预判_latest.json`, `执行纪律_latest.json`, `断档分歧_latest.json`, `板块共振_latest.json`, `涨停概念排行_latest.json`, `王者突破_{var}.md`, `竞价快报_{var}.md`, `竞价统计_{var}.md`, `组合风控_latest.json`, `鱼身报告_latest.md`
 
 ## ❔ 提交但未见脚本生成（手工或外部产物）
 
@@ -53,6 +55,7 @@
 | `glm_brief_{var}.md` | premarket_report.yml |
 | `hot_emotion_latest.md` | quant_scan.yml |
 | `ima_cred_last_ok.json` | quant_scan.yml |
+| `industry_rsr_self.csv` | quant_scan.yml |
 | `market_style_latest.json` | quant_report.yml |
 | `paper_portfolio.json` | quant_report.yml |
 | `param_contract_latest.md` | selfcheck_daily.yml |
@@ -90,5 +93,5 @@
 | 产物 | 根日期 | outputs日期 | 判定 |
 |---|---|---|---|
 | `limitup_history.json` | 2026-11-30 | 2026-11-30 | 同步 |
-| `sector_component_em.json` | 2026-12-07 | 2026-12-07 | 同步 |
+| `sector_component_em.json` | 2026-12-08 | 2026-12-08 | 同步 |
 | `xihu_breadth_history.json` | 2024-06-11 | 2024-06-11 | 同步 |
