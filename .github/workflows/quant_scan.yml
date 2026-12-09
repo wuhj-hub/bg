@@ -351,6 +351,23 @@ jobs:
         timeout-minutes: 10
         run: python3 quant_scripts/industry_rsr_ths.py --out outputs
 
+      # ─── 第二步.87b：板块领涨集群 + 个股买点特征（猛兽选股派：≥2只RPS95 + 同步突破）───
+      - name: 板块领涨集群（RPS95集群 + 个股买点标签）
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          if [ -f outputs/strength_snapshot.csv ]; then
+            python3 quant_scripts/sector_leaders.py --snapshot outputs/strength_snapshot.csv --out outputs
+          else
+            echo "::warning::缺少 outputs/strength_snapshot.csv，跳过领涨集群"
+          fi
+
+      # ─── 第二步.87c：板块 RS Line（行业指数/大盘比值线 + 多周期 RPS）───
+      - name: 板块RSLine（行业相对强度比值线）
+        continue-on-error: true
+        timeout-minutes: 10
+        run: OUT_DIR=outputs python3 quant_scripts/sector_rsline.py
+
       # ─── 第二步.85：指数中期信号（陶博士体系）───
       - name: 指数中期信号（日线EMA20红绿灯+周线四周新高）
         continue-on-error: true
@@ -567,6 +584,8 @@ jobs:
               outputs/market_timing.json outputs/market_timing.md \
               outputs/industry_rsr_ths.csv outputs/industry_rsr_ths.md \
               outputs/industry_rsr_self.csv \
+              outputs/sector_leaders_$(date +%Y-%m-%d).md outputs/sector_leaders_$(date +%Y-%m-%d).csv \
+              outputs/sector_rsline.md outputs/sector_rsline.csv \
               outputs/xunmao_em.csv outputs/xunmao_em.md \
               outputs/env_latest.json outputs/env_history.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
