@@ -69,6 +69,10 @@ def load_local_list():
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="outputs", help="输出目录（默认 outputs）")
+    args = ap.parse_args()
     _loc = load_local_list()
     if _loc:
         inds = [(x["code"], x["ind"]) for x in _loc]
@@ -111,7 +115,7 @@ def main():
     df["ssv_pct"] = df["ssv"].rank(pct=True) * 100
     df["rsr"] = 0.6 * df["ssv_pct"] + 0.4 * df["rsv_pct"]
     df = df.sort_values("rsr", ascending=False)
-    outdir = os.path.join(BASE, "out_ind_ths")
+    outdir = args.out if os.path.isabs(args.out) else os.path.abspath(args.out)
     os.makedirs(outdir, exist_ok=True)
     df.to_csv(os.path.join(outdir, "industry_rsr_ths.csv"), index=False, encoding="utf-8-sig")
 
