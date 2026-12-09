@@ -255,8 +255,6 @@ def load_hot_concepts(limit=12):
 def glm_concept_check(results, hot, date_str):
     """判定妖股候选「属不属于最近的热点概念」。
     返回 (markdown 文本, verdict_map{6位代码: (概念, 判定, 理由)})。调用方须 try/except 兜底。"""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from llm_glm import chat
     hot_lines = []
     for c in (hot or []):
         stocks = "、".join((c.get("stocks") or [])[:3])
@@ -275,40 +273,13 @@ def glm_concept_check(results, hot, date_str):
         "「判定」只能是 ✅属于 或 ⚠️存疑 或 ❌不属于；「理由」一句(≤30字，结合该概念与个股业务的真实关联)。\n"
         "最后另起一行：关注：名称1、名称2…（≤5只，仅取自判定为✅的；若无则写“暂无”）。"
         "只基于给定信息与公开常识，不确定写“信息不足”，不要编造。")
-    reply, _ = chat(prompt, max_tokens=1200,
-                    system="你是A股短线热点与题材分析师，语言精炼、结论明确，只基于事实，不编造。")
-    def _clean(s, pres):
-        s = s.strip()
-        for p in pres:
-            if s.startswith(p):
-                s = s[len(p):].strip("：: \u3000").strip()
-        return s
-
-    vmap = {}
-    name2code = {r["name"]: r["code"][-6:] for r in results if r.get("name")}
-    for ln in reply.splitlines():
-        if "|" not in ln:
-            continue
-        parts = [p.strip() for p in ln.split("|")]
-        if len(parts) < 3:
-            continue
-        m = re.search(r"\d{6}", parts[0])
-        c6 = m.group(0) if m else ""
-        if not c6:                      # 模型漏写代码 → 回退按名称匹配
-            for nm, cd in name2code.items():
-                if nm and nm in parts[0]:
-                    c6 = cd
-                    break
-        if not c6:
-            continue
-        vmap[c6] = (_clean(parts[1] if len(parts) > 1 else "", ["归属概念", "概念"]),
-                    _clean(parts[2] if len(parts) > 2 else "", ["判定"]),
-                    _clean(parts[3] if len(parts) > 3 else "", ["理由"]))
+    reply, vmap = _parse_or_retry(prompt, results)
     return render_concept_table(results, vmap), vmap
 
 
 # 财务/资金/交易类标签——不是热点概念（GLM 常把这些误判为"属于热点"）
 PSEUDO_CONCEPTS = ("连续亏损", "基金增仓", "基金减仓", "预盈预增", "预亏预减", "业绩预增", "业绩预减",
+                   "定增", "增发", "配股", "预案", "解禁", "质押", "商誉", "摘帽", "ST",
                    "融资融券", "沪股通", "深股通", "转债标的", "高送转", "破净", "次新股",
                    "股权转让", "举牌", "回购", "增持", "减持", "解禁", "破发", "低价股")
 
@@ -317,7 +288,11 @@ PSEUDO_CONCEPTS = ("连续亏损", "基金增仓", "基金减仓", "预盈预增
 GENERIC_SECTORS = ("电子", "电力", "化工", "有色", "钢铁", "煤炭", "机械", "医药", "汽车", "地产",
                    "房地产", "银行", "券商", "证券", "传媒", "计算机", "食品", "纺织", "造纸", "建筑",
                    "建材", "军工", "通信", "家电", "轻工", "农林牧渔", "环保", "公用事业", "交通",
-                   "商业", "贸易", "综合", "石油", "天然气")
+                   "商业", "贸易", "综合", "石油", "天然气",
+                   # 申万一级（行业名，不是热点概念）
+                   "基础化工", "有色金属", "家用电器", "食品饮料", "纺织服饰", "轻工制造", "医药生物",
+                   "交通运输", "商贸零售", "社会服务", "建筑材料", "建筑装饰", "电力设备", "国防军工",
+                   "非银金融", "机械设备", "石油石化", "美容护理", "公用事业")
 
 _IND_NAMES = set()
 
@@ -339,18 +314,91 @@ def _load_ind_names():
             continue
 
 
-def is_pseudo_concept(concept):
-    """归属概念是否为财务/资金标签或泛行业名（都不算热点概念）。"""
+def pseudo_concept_reason(concept):
+    """归属概念若为财务/资金标签或泛行业名，返回原因（都不算热点概念）；否则空串。"""
     c = (concept or "").strip()
     if not c:
-        return False
+        return ""
     if any(k in c for k in PSEUDO_CONCEPTS):
-        return True
+        return "财务/资金标签，非热点概念"
     if c in GENERIC_SECTORS:
-        return True
+        return "行业名，非热点概念"
     if not _IND_NAMES:
         _load_ind_names()
-    return c in _IND_NAMES
+    if c in _IND_NAMES:
+        return "行业名，非热点概念"
+    return ""
+
+
+def is_pseudo_concept(concept):
+    return bool(pseudo_concept_reason(concept))
+
+
+def _clean_text(t, pres):
+    t = (t or "").strip()
+    for p in pres:
+        if t.startswith(p):
+            t = t[len(p):].strip("：: \u3000").strip()
+    return t
+
+
+def _parse_reply(reply, results):
+    """解析 GLM 回复 → {6位代码: (概念, 判定, 理由)}。兼容半角/全角竖线、markdown 表格、缺代码。"""
+    vmap = {}
+    name2code = {(r["name"] or "").strip(): r["code"][-6:] for r in results if r.get("name")}
+    for ln in (reply or "").splitlines():
+        ln = ln.replace("\uff5c", "|").strip()
+        if not ln or "|" not in ln:
+            continue
+        if set(ln) <= set("|-: \t"):        # markdown 分隔行
+            continue
+        parts = [p.strip() for p in ln.strip("|").split("|")]
+        if len(parts) < 3:
+            continue
+        c6 = ""
+        m = re.search(r"\d{6}", parts[0])
+        if m:
+            c6 = m.group(0)
+        if not c6:
+            p0 = parts[0].replace("名称", "").strip()
+            for nm, cd in name2code.items():
+                if nm and (nm in p0 or p0.startswith(nm)):
+                    c6 = cd
+                    break
+        if not c6:
+            continue
+        vmap[c6] = (_clean_text(parts[1], ["归属概念", "概念"]),
+                    _clean_text(parts[2], ["判定"]),
+                    _clean_text(parts[3] if len(parts) > 3 else "", ["理由"]))
+    return vmap
+
+
+def _parse_or_retry(prompt, results, _clean=None):
+    """调用 GLM 并解析；解析条数不足一半时用 temperature=0 重试一次，取更优者。"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from llm_glm import chat
+    system = "你是A股短线热点与题材分析师，语言精炼、结论明确，只基于事实，不编造。"
+    need = max(3, len(results[:40]) // 2)
+    best_reply, best = "", {}
+    for temp in (0.2, 0.0):
+        try:
+            reply, _ = chat(prompt, max_tokens=1200, temperature=temp, system=system)
+        except Exception as e:
+            print("[WARN] concept glm 调用失败(%s): %s" % (temp, e), file=sys.stderr, flush=True)
+            continue
+        vm = _parse_reply(reply, results)
+        if len(vm) > len(best):
+            best_reply, best = reply, vm
+        if len(vm) >= need:
+            break
+    try:
+        with open("/sandbox/workspace/outputs/concept_reply_%s.txt" % datetime.now(BJ).strftime("%Y-%m-%d"),
+                  "w", encoding="utf-8") as f:
+            f.write(best_reply or "")
+    except Exception:
+        pass
+    print("[INFO] concept glm 解析 %d/%d" % (len(best), len(results[:40])), file=sys.stderr, flush=True)
+    return best_reply, best
 
 
 def render_concept_table(results, vmap):
@@ -373,8 +421,9 @@ def render_concept_table(results, vmap):
         concept, verdict, reason = (v if v else ("—", "—", "GLM 未返回该只"))
         vd = _vnorm(verdict)
         # 兜底：归属概念是财务/资金标签 → 强制判为"不属于热点"
-        if vd == "✅ 属于" and is_pseudo_concept(concept):
-            vd, reason = "❌ 不属于", ((reason or "") + "（归属为财务/资金标签，非热点概念）")[:40]
+        _tag = pseudo_concept_reason(concept)
+        if vd == "✅ 属于" and _tag:
+            vd, reason = "❌ 不属于", ("%s（%s）" % ((reason or "").rstrip("。")[:24], _tag))
         items.append((c6, r.get("name", ""), concept or "—", vd, reason or "—"))
     items.sort(key=lambda x: (rank.get(x[3], 9), x[0]))
     tb = ["| 代码 | 名称 | 归属概念 | 判定 | 理由 |", "|---|---|---|---|---|"]
