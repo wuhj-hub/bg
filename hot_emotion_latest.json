@@ -1,22 +1,23 @@
 {
- "date": "2026-12-08",
- "total": 99,
- "lianban_cnt": 13,
- "max_lb": 4,
- "shouban": 86,
+ "date": "2026-12-09",
+ "total": 49,
+ "lianban_cnt": 16,
+ "max_lb": 5,
+ "shouban": 33,
  "by_lb": {
+  "5": 1,
   "4": 1,
   "3": 3,
-  "2": 9,
-  "1": 86
+  "2": 11,
+  "1": 33
  },
  "score": {
-  "score": 50,
-  "level": "中性",
+  "score": 71,
+  "level": "亢奋",
   "parts": {
-   "涨停家数": 16,
-   "连板高度": 18,
-   "连板占比": 16
+   "涨停家数": 8,
+   "连板高度": 28,
+   "连板占比": 35
   }
  },
  "persistence": [],
@@ -25,11 +26,11 @@
   {
    "code": "sz002268",
    "name": "电科网安",
-   "price": 20.46,
-   "chg": 10.0,
-   "lianban": 4,
-   "lb_prev": 3,
-   "ji_ji_ban": "4天4板",
+   "price": 22.51,
+   "chg": 10.02,
+   "lianban": 5,
+   "lb_prev": 4,
+   "ji_ji_ban": "5天5板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -45,11 +46,11 @@
   {
    "code": "sz000521",
    "name": "长虹美菱",
-   "price": 6.07,
-   "chg": 9.96,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
+   "price": 6.68,
+   "chg": 10.05,
+   "lianban": 4,
+   "lb_prev": 3,
+   "ji_ji_ban": "4天4板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -63,53 +64,13 @@
    ]
   },
   {
-   "code": "sz002855",
-   "name": "捷荣技术",
-   "price": 14.42,
-   "chg": 9.99,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "电子",
-    "消费电子零部件及组装",
-    "消费电子",
-    "私募重仓"
-   ]
-  },
-  {
-   "code": "sh603038",
-   "name": "华立股份",
-   "price": 15.81,
-   "chg": 10.02,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "建筑材料",
-    "其他建材Ⅲ",
-    "装修建材",
-    "QFII新进"
-   ]
-  },
-  {
    "code": "sz000721",
    "name": "西安饮食",
-   "price": 6.86,
-   "chg": 9.94,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 7.55,
+   "chg": 10.06,
+   "lianban": 3,
+   "lb_prev": 2,
+   "ji_ji_ban": "3天3板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -123,67 +84,13 @@
    ]
   },
   {
-   "code": "sz001306",
-   "name": "夏厦精密",
-   "price": 63.07,
-   "chg": 9.99,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "通用设备",
-    "机械设备",
-    "金属制品",
-    "基金减仓"
-   ]
-  },
-  {
-   "code": "sz002868",
-   "name": "绿康生化",
-   "price": 19.95,
-   "chg": 9.98,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "信托重仓"
-   ]
-  },
-  {
-   "code": "sh600280",
-   "name": "中央商场",
-   "price": 3.5,
-   "chg": 10.06,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "连续亏损"
-   ]
-  },
-  {
    "code": "sh601579",
    "name": "会稽山",
-   "price": 24.22,
+   "price": 26.64,
    "chg": 9.99,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "lianban": 3,
+   "lb_prev": 2,
+   "ji_ji_ban": "3天3板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -197,33 +104,13 @@
    ]
   },
   {
-   "code": "sh603112",
-   "name": "华翔股份",
-   "price": 19.18,
-   "chg": 9.98,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "家电零部件Ⅲ",
-    "家电零部件Ⅱ",
-    "家用电器",
-    "减持计划"
-   ]
-  },
-  {
    "code": "sh603040",
    "name": "新坐标",
-   "price": 43.8,
-   "chg": 9.99,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 48.18,
+   "chg": 10.0,
+   "lianban": 3,
+   "lb_prev": 2,
+   "ji_ji_ban": "3天3板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -237,13 +124,343 @@
    ]
   },
   {
-   "code": "sh603080",
-   "name": "新疆火炬",
-   "price": 23.88,
+   "code": "sz002164",
+   "name": "宁波东力",
+   "price": 27.59,
+   "chg": 10.01,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "通用设备",
+    "机械设备",
+    "金属制品",
+    "增持计划"
+   ]
+  },
+  {
+   "code": "sz002456",
+   "name": "欧菲光",
+   "price": 6.36,
+   "chg": 10.03,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "光学元件",
+    "电子",
+    "光学光电子",
+    "增持计划"
+   ]
+  },
+  {
+   "code": "sz002467",
+   "name": "二六三",
+   "price": 5.07,
+   "chg": 9.98,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "腾讯云",
+    "连续亏损",
+    "腾讯概念"
+   ]
+  },
+  {
+   "code": "sz002338",
+   "name": "奥普光电",
+   "price": 44.85,
+   "chg": 10.01,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "军工电子Ⅲ",
+    "军工电子Ⅱ",
+    "基金增仓",
+    "芯片概念"
+   ]
+  },
+  {
+   "code": "sz002786",
+   "name": "银宝山新",
+   "price": 7.04,
    "chg": 10.0,
    "lianban": 2,
    "lb_prev": 1,
    "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "其他专用设备",
+    "机械设备",
+    "专用设备",
+    "基金减仓"
+   ]
+  },
+  {
+   "code": "sh600173",
+   "name": "卧龙新能",
+   "price": 5.35,
+   "chg": 10.08,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "房地产",
+    "房地产开发",
+    "住宅开发",
+    "基金减仓"
+   ]
+  },
+  {
+   "code": "sh600467",
+   "name": "好当家",
+   "price": 3.61,
+   "chg": 10.06,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "中韩自贸区"
+   ]
+  },
+  {
+   "code": "sh600255",
+   "name": "鑫科材料",
+   "price": 3.12,
+   "chg": 9.86,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "其他金属新材料",
+    "金属新材料",
+    "QFII新进",
+    "金属铜"
+   ]
+  },
+  {
+   "code": "sh603270",
+   "name": "金帝股份",
+   "price": 32.22,
+   "chg": 9.89,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "通用设备",
+    "机械设备",
+    "金属制品",
+    "QFII新进"
+   ]
+  },
+  {
+   "code": "sh603316",
+   "name": "诚邦股份",
+   "price": 11.33,
+   "chg": 10.0,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "半导体",
+    "电子",
+    "数字芯片设计",
+    "芯片概念"
+   ]
+  },
+  {
+   "code": "sh603360",
+   "name": "百傲化学",
+   "price": 11.35,
+   "chg": 9.98,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "基础化工",
+    "回购计划"
+   ]
+  }
+ ],
+ "broken": [
+  {
+   "code": "sz001306",
+   "name": "夏厦精密",
+   "price": 66.08,
+   "chg": 4.77,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "通用设备",
+    "机械设备",
+    "金属制品",
+    "基金减仓"
+   ]
+  },
+  {
+   "code": "sz002855",
+   "name": "捷荣技术",
+   "price": 14.14,
+   "chg": -1.94,
+   "lianban": 0,
+   "lb_prev": 3,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "电子",
+    "消费电子零部件及组装",
+    "消费电子",
+    "私募重仓"
+   ]
+  },
+  {
+   "code": "sz002868",
+   "name": "绿康生化",
+   "price": 21.51,
+   "chg": 7.82,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "信托重仓"
+   ]
+  },
+  {
+   "code": "sh600280",
+   "name": "中央商场",
+   "price": 3.43,
+   "chg": -2.0,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "连续亏损"
+   ]
+  },
+  {
+   "code": "sh603112",
+   "name": "华翔股份",
+   "price": 19.92,
+   "chg": 3.86,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "家电零部件Ⅲ",
+    "家电零部件Ⅱ",
+    "家用电器",
+    "减持计划"
+   ]
+  },
+  {
+   "code": "sh603038",
+   "name": "华立股份",
+   "price": 15.23,
+   "chg": -3.67,
+   "lianban": 0,
+   "lb_prev": 3,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "建筑材料",
+    "其他建材Ⅲ",
+    "装修建材",
+    "QFII新进"
+   ]
+  },
+  {
+   "code": "sh603080",
+   "name": "新疆火炬",
+   "price": 23.62,
+   "chg": -1.09,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -254,11 +471,11 @@
   {
    "code": "sh603273",
    "name": "天元智能",
-   "price": 14.53,
-   "chg": 9.99,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 14.77,
+   "chg": 1.65,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -271,131 +488,13 @@
    ]
   }
  ],
- "broken": [
-  {
-   "code": "sz000536",
-   "name": "华映科技",
-   "price": 4.49,
-   "chg": 2.75,
-   "lianban": 0,
-   "lb_prev": 4,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "电子",
-    "光学光电子",
-    "面板",
-    "QFII新进"
-   ]
-  },
-  {
-   "code": "sz000555",
-   "name": "神州信息",
-   "price": 13.42,
-   "chg": 3.39,
-   "lianban": 0,
-   "lb_prev": 3,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "腾讯概念",
-    "华为鲲鹏"
-   ]
-  },
-  {
-   "code": "sz001255",
-   "name": "博菲电气",
-   "price": 27.9,
-   "chg": -0.57,
-   "lianban": 0,
-   "lb_prev": 3,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "塑料",
-    "合成树脂",
-    "基础化工",
-    "核能核电"
-   ]
-  },
-  {
-   "code": "sh603232",
-   "name": "格尔软件",
-   "price": 21.86,
-   "chg": 2.58,
-   "lianban": 0,
-   "lb_prev": 4,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "网络安全",
-    "连续亏损",
-    "华为鲲鹏",
-    "减持计划"
-   ]
-  },
-  {
-   "code": "sh603838",
-   "name": "四通股份",
-   "price": 14.21,
-   "chg": 0.42,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "轻工制造",
-    "连续亏损",
-    "风险提示"
-   ]
-  },
-  {
-   "code": "sh603919",
-   "name": "金徽酒",
-   "price": 19.59,
-   "chg": 3.54,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "白酒Ⅲ",
-    "白酒Ⅱ",
-    "基金增仓"
-   ]
-  }
- ],
  "jj": [
   {
    "from": 4,
    "to": 5,
-   "prev": 2,
-   "up": 0,
-   "rate": 0.0
+   "prev": 1,
+   "up": 1,
+   "rate": 100.0
   },
   {
    "from": 3,
@@ -407,16 +506,16 @@
   {
    "from": 2,
    "to": 3,
-   "prev": 5,
+   "prev": 9,
    "up": 3,
-   "rate": 60.0
+   "rate": 33.333333333333336
   },
   {
    "from": 1,
    "to": 2,
-   "prev": 37,
-   "up": 9,
-   "rate": 24.324324324324323
+   "prev": 83,
+   "up": 11,
+   "rate": 13.25301204819277
   }
  ],
  "gaps": [],
