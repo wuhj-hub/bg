@@ -79,13 +79,21 @@ def main():
     else:
         inds = fetch_list()
     print("行业 %d 个" % len(inds), flush=True)
-    rows = []
+    rows, nfail = [], 0
     for k, (code, name) in enumerate(inds, 1):
-        try:
-            df = fetch_index(code)
-        except Exception:
-            continue
-        if len(df) < 160:
+        df = None
+        for attempt in range(3):                    # 2026-12-09：加 3 次重试（CI 侧同花顺偶发拦截/超时）
+            try:
+                d = fetch_index(code)
+                if d is not None and len(d) >= 160:
+                    df = d
+                    break
+            except Exception as e:
+                if k <= 3:
+                    print("  [retry] %s %s: %s" % (code, name, e), flush=True)
+            time.sleep(0.4 * (attempt + 1))
+        if df is None:
+            nfail += 1
             continue
         c = df["close"].astype(float)
         a = df["amount"].astype(float)
@@ -108,9 +116,13 @@ def main():
         time.sleep(0.15)
 
     df = pd.DataFrame(rows)
+    print("行业取数：成功 %d / 失败 %d（共 %d）" % (len(rows), nfail, len(inds)), flush=True)
     if df.empty:
-        print("无数据")
+        print("::error::industry_rsr_ths 无任何行业数据（同花顺 bk 接口全部失败）", flush=True)
         return
+    if len(rows) < len(inds) * 0.5:
+        print("::warning::industry_rsr_ths 成功率仅 %.0f%%（%d/%d）"
+              % (len(rows) * 100.0 / len(inds), len(rows), len(inds)), flush=True)
     df["rsv_pct"] = df["rsv"].rank(pct=True) * 100
     df["ssv_pct"] = df["ssv"].rank(pct=True) * 100
     df["rsr"] = 0.6 * df["ssv_pct"] + 0.4 * df["rsv_pct"]
