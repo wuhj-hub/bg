@@ -10,6 +10,8 @@ access_status: 1=不可查看不可导出  2=可查看不可导出  3=可查看�
 import argparse
 import json
 import os
+import sys
+import time
 import urllib.request
 
 
@@ -52,6 +54,17 @@ def find_media(kb, name):
     return None
 
 
+def find_media_retry(kb, name, folder="", tries=4, wait=5):
+    """上传后索引有延迟，多次重试查找（2026-12-09）。"""
+    for i in range(tries):
+        mid = find_media(kb, name) or find_media_list(kb, name, folder)
+        if mid:
+            return mid
+        if i < tries - 1:
+            time.sleep(wait)
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kb", required=True)
@@ -61,17 +74,21 @@ def main():
     ap.add_argument("--folder", default="")
     a = ap.parse_args()
 
-    mid = find_media(a.kb, a.name) or find_media_list(a.kb, a.name, a.folder)
+    mid = find_media_retry(a.kb, a.name, a.folder)
     if not mid:
-        print("未找到同名文件：%s" % a.name)
-        return
+        print("::error::set_kb_access 未找到同名文件：%s" % a.name, flush=True)
+        sys.exit(1)
     body = {"knowledge_base_id": a.kb, "infos": [{"media_id": mid}],
             "access_status": int(a.status)}
     if a.kb_name:
         body["kb_name"] = a.kb_name
     r = api("openapi/wiki/v1/update_knowledge_access_status", body)
+    code = r.get("code", r)
     print("access_status=%s → %s | media_id=%s | resp=%s"
-          % (a.status, a.name, mid, str(r.get("code", r))[:120]))
+          % (a.status, a.name, mid, str(code)[:120]))
+    if code != 0:
+        print("::error::set_kb_access 设置失败 code=%s（%s）" % (code, a.name), flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
