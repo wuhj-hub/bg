@@ -1,7 +1,7 @@
 {
  "data_date": "2026-12-09",
  "run_date": "2026-12-09",
- "temp": 46.2,
+ "temp": 46.1,
  "level": "中性",
  "position_cap": 30,
  "subs": {
@@ -41,11 +41,11 @@
    "date": "2026-12-09"
   },
   "inbull": {
-   "raw": 5.75,
-   "score": 19.2,
+   "raw": 5.37,
+   "score": 17.9,
    "w": 0.09,
    "src": "inbull_scan",
-   "date": "2026-12-08"
+   "date": "2026-12-09"
   }
  },
  "style": {
@@ -61,7 +61,7 @@
  "divergence": {
   "index_vs_emotion": -12.0,
   "breadth_vs_width": -13.6,
-  "structure_vs_inbull": -9.3
+  "structure_vs_inbull": -8.0
  },
  "degraded": false,
  "missing": [],
