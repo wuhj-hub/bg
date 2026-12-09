@@ -803,39 +803,35 @@ def check_market_safety() -> dict:
     # 加权聚合（不含广度情绪）
     raw_agg = sum(r["score"] * r["weight"] for r in results)
 
-    # ---- 新增③：板块广度情绪 (-5 ~ +5) ----
-    # 计算全市场板块中上涨板块的比例，反映市场参与广度
+    # ---- 板块广度情绪 (-5 ~ +5) ----
+    # 【2026-12-09 修复】原实现用 cli("board")（东财行业涨幅 Top6 + 概念涨幅 Top6）当"全市场板块"，
+    # 样本天然偏向上涨（涨幅榜前列几乎不可能为负），实测普跌日仍得 breadth_ratio≈0.86 → 恒给 +5，
+    # 该子项丧失区分度。改为读市场宽度快照的全市场个股上涨占比 up_pct（与 market_width 同源，口径统一）。
     breadth_score = 0
+    breadth_ratio = None
     try:
-        board_raw = cli("board")
-        board_rows = parse_table(board_raw)
-        if board_rows:
-            total_sectors = len(board_rows)
-            positive_sectors = 0
-            for br in board_rows:
-                zdf_str = get_val(br, "changePct", "涨跌幅", "zdf")
-                try:
-                    zdf = float(zdf_str.replace("%", "").replace("+", ""))
-                    if zdf >= 0:
-                        positive_sectors += 1
-                except:
-                    pass
-            if total_sectors > 0:
-                breadth_ratio = positive_sectors / total_sectors
-                if breadth_ratio > 0.7:
-                    breadth_score = 5    # 普涨格局
-                elif breadth_ratio > 0.55:
-                    breadth_score = 3    # 多数上涨
-                elif breadth_ratio > 0.45:
-                    breadth_score = 1    # 涨跌互现略偏多
-                elif breadth_ratio > 0.35:
-                    breadth_score = -1   # 涨跌互现略偏空
-                elif breadth_ratio > 0.2:
-                    breadth_score = -3   # 多数下跌
-                else:
-                    breadth_score = -5   # 普跌格局
-    except:
-        pass
+        _up_pct = None
+        for _p in ("outputs/market_width_latest.json", "market_width_latest.json"):
+            if os.path.exists(_p):
+                with open(_p, "r", encoding="utf-8") as _f:
+                    _up_pct = json.load(_f).get("up_pct")
+                break
+        if _up_pct is not None:
+            breadth_ratio = float(_up_pct) / 100.0 if float(_up_pct) > 1 else float(_up_pct)
+            if breadth_ratio > 0.70:
+                breadth_score = 5    # 普涨格局
+            elif breadth_ratio > 0.55:
+                breadth_score = 3    # 多数上涨
+            elif breadth_ratio > 0.45:
+                breadth_score = 1    # 涨跌互现略偏多
+            elif breadth_ratio > 0.35:
+                breadth_score = -1   # 涨跌互现略偏空
+            elif breadth_ratio > 0.20:
+                breadth_score = -3   # 多数下跌
+            else:
+                breadth_score = -5   # 普跌格局
+    except Exception:
+        breadth_score = 0
 
     agg_score = min(100, max(0, round(raw_agg + breadth_score, 1)))
 
