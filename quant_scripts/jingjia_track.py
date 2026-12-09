@@ -3,7 +3,8 @@
 """
 jingjia_track.py —— 竞价统计·逐日跟踪模块
 ================================================================
-每个交易日运行，让 紫霞牛 / 一进二 / 超级竞价 的样本「天天长出来」。
+每个交易日运行，让 紫霞牛 / 一进二 的样本「天天长出来」。
+（超级竞价 2026-12-09 已从信号体系移除，历史记录保留在 data/jingjia_signals.csv 不再更新。）
 
 流程：
   1) 采集当日集合竞价 → 追加「竞价库」data/jingjia_auction.csv（去重）
@@ -51,7 +52,7 @@ def wcode(code):
     return ("sh" if code[0] == "6" else "sz") + code
 
 
-ORDER = ["紫霞牛", "一进二", "超级竞价"]
+ORDER = ["紫霞牛", "一进二"]   # 超级竞价已于 2026-12-09 停用（见文件头说明）
 SRC_RANK = {"tdx": 3, "m1": 2, "gtimg": 1, "": 0}   # 竞价库来源优先级：事后源覆盖盘前快照
 
 
@@ -139,11 +140,9 @@ def signal_of_day(d, a, cap, code):
         for dt in ye:
             if dt in idx:
                 hits[dt].append("一进二")
-    sig = J.build_gzb(d)
-    for dt in a.keys():
-        i = idx.get(dt)
-        if i is not None and sig[i]:
-            hits[dt].append("超级竞价")
+    # 超级竞价（GZB 日线公式）已于 2026-12-09 移除：
+    #   次日竞价可执行口径 T+1 超额 -0.35%(t=-2.01)，T+2/T+3/T+5 分别为 -2.37%/-1.84%/-1.92%，全负；
+    #   隔夜跳空均值 +2.08%，收益被吃掉。历史记录保留在 data/jingjia_signals.csv 不再更新。
     return hits
 
 
@@ -193,7 +192,8 @@ def review_section(sig, store, daily, date, names=None):
     md = ["", "## 三、当日竞价回顾", ""]
 
     # 1) 今日信号当场表现
-    today = [r for r in rows if r.get("date") == date and r.get("R0") not in (None, "")]
+    today = [r for r in rows if r.get("date") == date and r.get("strategy") in ORDER
+             and r.get("R0") not in (None, "")]
     md += ["### 1. 今日信号 · 当场表现（R0 = 竞价开盘买 → 当日收盘）", ""]
     if not today:
         md += ["（今日无信号）", ""]
@@ -206,12 +206,11 @@ def review_section(sig, store, daily, date, names=None):
             a = np.array([float(r["R0"]) for r in rs])
             b = max(rs, key=lambda r: float(r["R0"]))
             w = min(rs, key=lambda r: float(r["R0"]))
-            lbl = st + (" ⚠️" if st == "超级竞价" else "")
+            lbl = st
             md.append(f"| {lbl} | {len(a)} | {(a > 0).mean():.0%} | {a.mean():+.2%} | {np.median(a):+.2%} | "
                       f"{b['code']} {b.get('name', '')} {float(b['R0']):+.2%} | "
                       f"{w['code']} {w.get('name', '')} {float(w['R0']):+.2%} |")
-        md += ["", "> ⚠️ = 超级竞价是**日线公式**，当天 9:25 无法判定，其 R0 是「事后用当日开盘价回算」，"
-               "**不可执行**；可执行口径看第 2 节的 T+1 承接。", ""]
+        md += ["", "> 紫霞牛 / 一进二 用 9:25 竞价数据即可判定，R0 可执行。", ""]
 
     # 2) 昨日信号今日承接（与快报「五」同函数、同列）
     try:
@@ -275,8 +274,7 @@ def review_section(sig, store, daily, date, names=None):
         for r in worst:
             md.append(f"| {r['code']} | {r.get('name', '')} | {r['strategy']} | {r.get('buy_open', '-')} | {float(r['R0']):+.2%} |")
     md.append("")
-    md += ["> 口径提醒：紫霞牛 / 一进二 用 9:25 竞价数据即可判定，R0 可执行；超级竞价为**日线公式**，"
-           "须收盘才算，其 R0 只是事后统计，真实执行应按 **T+1 开盘**。", ""]
+    md += ["> 口径提醒：紫霞牛 / 一进二 用 9:25 竞价数据即可判定，R0 可执行。", ""]
     return md
 
 
@@ -828,8 +826,9 @@ def main():
               "- universe：沪深主板非ST（剔创业板/科创板/北交所/ST），价格不限",
               f"- 竞价库覆盖：{dates[0] if dates else '-'} ~ {dates[-1] if dates else '-'}（{len(dates)}个交易日）", "",
               "## 一、累计信号收益（当天竞价开盘买入）", "",
+              "> 超级竞价已于 2026-12-09 停用（次日竞价可执行口径 T+1 超额 −0.35%、t=−2.01，T+2/3/5 分别为 −2.37%/−1.84%/−1.92%，全负），本节不再展示其历史统计。", "",
               "| 策略 | 期 | 样本 | 胜率 | 均值 | 中位 |", "|---|---|---|---|---|---|"]
-        for st in ["紫霞牛", "一进二", "超级竞价"]:
+        for st in ORDER:
             rows = by_strat.get(st, [])
             for k in ["R0", "R1", "R2", "R3", "R5"]:
                 vals = [float(r[k]) for r in rows if r.get(k) not in (None, "")]
@@ -839,7 +838,7 @@ def main():
                 else:
                     md.append(f"| {st} | {LBL[k]} | 0 | - | - | - |")
         md += ["", "## 二、当日新增信号", ""]
-        for st in ["紫霞牛", "一进二", "超级竞价"]:
+        for st in ORDER:
             today = [r for r in by_strat.get(st, []) if r["date"] == args.date]
             if today:
                 md.append(f"### {st}（{len(today)}）")
@@ -864,7 +863,7 @@ def main():
             f.write(_hlmd("\n".join(md)))
         print("[report]", outmd)
 
-    summary = {st: sum(1 for v in sig.values() if v["strategy"] == st) for st in ["紫霞牛", "一进二", "超级竞价"]}
+    summary = {st: sum(1 for v in sig.values() if v["strategy"] == st) for st in ORDER}
     print(json.dumps({"signals": summary, "days": len(dates)}, ensure_ascii=False))
 
 
