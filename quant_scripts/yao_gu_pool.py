@@ -270,7 +270,8 @@ def glm_concept_check(results, hot, date_str):
         + "\n\n判断每只候选是否符合短线第一特征：属不属于最近的热点概念。"
         "逐只严格按此格式输出一行（四段用 | 分隔，第一段务必含 6 位股票代码）：\n"
         "名称 代码 | 归属概念 | 判定 | 理由\n"
-        "「归属概念」从上面概念里选最贴近的1个，都不沾边写“不属于热点”；"
+        "「归属概念」必须从上面「热门概念」清单里选最贴近的1个；行业名（如电子、通用设备、化学制品）"
+        "和财务/资金标签（连续亏损、基金减仓、基金增仓、预盈预增）**不算热点概念**，只有这类时写“不属于热点”；"
         "「判定」只能是 ✅属于 或 ⚠️存疑 或 ❌不属于；「理由」一句(≤30字，结合该概念与个股业务的真实关联)。\n"
         "最后另起一行：关注：名称1、名称2…（≤5只，仅取自判定为✅的；若无则写“暂无”）。"
         "只基于给定信息与公开常识，不确定写“信息不足”，不要编造。")
@@ -303,7 +304,42 @@ def glm_concept_check(results, hot, date_str):
         vmap[c6] = (_clean(parts[1] if len(parts) > 1 else "", ["归属概念", "概念"]),
                     _clean(parts[2] if len(parts) > 2 else "", ["判定"]),
                     _clean(parts[3] if len(parts) > 3 else "", ["理由"]))
-    return reply.strip(), vmap
+    return render_concept_table(results, vmap), vmap
+
+
+def render_concept_table(results, vmap):
+    """把 GLM 判定渲染为 markdown 表格（2026-12-09：原来直接贴模型原始行，可读性差）。"""
+    def _vnorm(v):
+        v = (v or "").strip()
+        if "❌" in v or "不属于" in v:
+            return "❌ 不属于"
+        if "⚠" in v or "存疑" in v:
+            return "⚠️ 存疑"
+        if "✅" in v or "属于" in v:
+            return "✅ 属于"
+        return v or "—"
+
+    rank = {"✅ 属于": 0, "⚠️ 存疑": 1, "❌ 不属于": 2}
+    items = []
+    for r in results[:40]:
+        c6 = r["code"][-6:]
+        v = vmap.get(c6)
+        concept, verdict, reason = (v if v else ("—", "—", "GLM 未返回该只"))
+        items.append((c6, r.get("name", ""), concept or "—", _vnorm(verdict), reason or "—"))
+    items.sort(key=lambda x: (rank.get(x[3], 9), x[0]))
+    tb = ["| 代码 | 名称 | 归属概念 | 判定 | 理由 |", "|---|---|---|---|---|"]
+    for it in items:
+        tb.append("| %s | %s | %s | %s | %s |" % it)
+    ok = [x[1] for x in items if x[3] == "✅ 属于"][:5]
+    n_ok = sum(1 for x in items if x[3] == "✅ 属于")
+    tb += ["",
+           "**统计**：共 %d 只，✅属于 %d / ⚠️存疑 %d / ❌不属于 %d" % (
+               len(items), n_ok,
+               sum(1 for x in items if x[3] == "⚠️ 存疑"),
+               sum(1 for x in items if x[3] == "❌ 不属于")),
+           "",
+           "**重点关注**：" + ("、".join(ok) if ok else "暂无")]
+    return "\n".join(tb)
 
 
 def push_daily_summary(results, pool_n, cand_n, date_str, emotion_block=""):
