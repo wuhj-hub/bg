@@ -739,6 +739,23 @@ def index_trend(bars):
     return out
 
 
+# ── 伪概念过滤（2026-12-09）：资金/财务/交易事件标签不是"热点概念" ──
+NOISE_CONCEPTS = (
+    "基金增仓", "基金减仓", "增发预案", "定增预案", "预盈预增", "预亏预减", "业绩预增", "业绩预减",
+    "融资融券", "沪股通", "深股通", "转债标的", "高送转", "破净", "次新股", "股权转让", "举牌",
+    "回购", "增持", "减持", "解禁", "破发", "低价股", "连续亏损", "证金持股", "汇金持股",
+    "QFII重仓", "社保重仓", "机构重仓", "MSCI中国", "标准普尔", "富时罗素", "昨日涨停",
+    "昨日连板", "昨日触板", "百元股", "微盘股", "ST股", "注册制次新股", "参股新三板",
+    "融资余额", "北向资金", "国家队", "养老金", "私募重仓", "险资重仓",
+)
+
+
+def is_noise_concept(s):
+    """是否为伪概念（财务/资金/交易事件标签）。"""
+    t = (s or "").strip()
+    return bool(t) and any(k in t for k in NOISE_CONCEPTS)
+
+
 def industry_conc(ups, code_sector):
     """涨停股行业集中度：前3行业占涨停比。
     优先东财行业（涨停池 hybk），缺失时回退概念口径（一票多概念会放大，已截顶 1.0）。"""
@@ -1204,8 +1221,12 @@ def main():
 
     # 概念聚合
     agg = defaultdict(lambda: {"n": 0, "lb": 0, "first": 0, "maxlb": 0, "prev": 0, "stocks": []})
+    n_noise = 0
     for u in ups:
         for s in (code_sector.get(u["c6"]) or code_sector.get(u["code"]) or []):
+            if is_noise_concept(s):
+                n_noise += 1
+                continue
             g = agg[s]
             g["n"] += 1
             g["lb"] += 1 if u["lianban"] >= 2 else 0
@@ -1214,8 +1235,12 @@ def main():
             g["stocks"].append(u)
     for c6 in prev_zt_codes:
         for s in (code_sector.get(c6) or []):
+            if is_noise_concept(s):
+                continue
             agg[s]["prev"] += 1
 
+    if n_noise:
+        print(f"[INFO] 伪概念过滤：剔除 {n_noise} 条板块标签（基金增减仓/定增预案/融资融券等）", flush=True)
     rank = []
     for s, v in agg.items():
         if v["n"] < 2:
