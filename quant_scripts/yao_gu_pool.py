@@ -307,6 +307,52 @@ def glm_concept_check(results, hot, date_str):
     return render_concept_table(results, vmap), vmap
 
 
+# 财务/资金/交易类标签——不是热点概念（GLM 常把这些误判为"属于热点"）
+PSEUDO_CONCEPTS = ("连续亏损", "基金增仓", "基金减仓", "预盈预增", "预亏预减", "业绩预增", "业绩预减",
+                   "融资融券", "沪股通", "深股通", "转债标的", "高送转", "破净", "次新股",
+                   "股权转让", "举牌", "回购", "增持", "减持", "解禁", "破发", "低价股")
+
+
+# 泛行业词——同样不是"热点概念"
+GENERIC_SECTORS = ("电子", "电力", "化工", "有色", "钢铁", "煤炭", "机械", "医药", "汽车", "地产",
+                   "房地产", "银行", "券商", "证券", "传媒", "计算机", "食品", "纺织", "造纸", "建筑",
+                   "建材", "军工", "通信", "家电", "轻工", "农林牧渔", "环保", "公用事业", "交通",
+                   "商业", "贸易", "综合", "石油", "天然气")
+
+_IND_NAMES = set()
+
+
+def _load_ind_names():
+    """加载行业名表（em_industry.json / industry_map_l3.json），用于识别"归属概念=行业名"。"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for p in (os.path.join(here, "em_industry.json"), "quant_scripts/em_industry.json", "em_industry.json",
+              os.path.join(here, "industry_map_l3.json"), "quant_scripts/industry_map_l3.json"):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+            if isinstance(d, dict) and "stocks" in d:
+                _IND_NAMES.update(v.get("ind") for v in d["stocks"].values() if v.get("ind"))
+            elif isinstance(d, dict):
+                _IND_NAMES.update(x for x in d.values() if isinstance(x, str))
+            if _IND_NAMES:
+                return
+        except Exception:
+            continue
+
+
+def is_pseudo_concept(concept):
+    """归属概念是否为财务/资金标签或泛行业名（都不算热点概念）。"""
+    c = (concept or "").strip()
+    if not c:
+        return False
+    if any(k in c for k in PSEUDO_CONCEPTS):
+        return True
+    if c in GENERIC_SECTORS:
+        return True
+    if not _IND_NAMES:
+        _load_ind_names()
+    return c in _IND_NAMES
+
+
 def render_concept_table(results, vmap):
     """把 GLM 判定渲染为 markdown 表格（2026-12-09：原来直接贴模型原始行，可读性差）。"""
     def _vnorm(v):
@@ -325,7 +371,11 @@ def render_concept_table(results, vmap):
         c6 = r["code"][-6:]
         v = vmap.get(c6)
         concept, verdict, reason = (v if v else ("—", "—", "GLM 未返回该只"))
-        items.append((c6, r.get("name", ""), concept or "—", _vnorm(verdict), reason or "—"))
+        vd = _vnorm(verdict)
+        # 兜底：归属概念是财务/资金标签 → 强制判为"不属于热点"
+        if vd == "✅ 属于" and is_pseudo_concept(concept):
+            vd, reason = "❌ 不属于", ((reason or "") + "（归属为财务/资金标签，非热点概念）")[:40]
+        items.append((c6, r.get("name", ""), concept or "—", vd, reason or "—"))
     items.sort(key=lambda x: (rank.get(x[3], 9), x[0]))
     tb = ["| 代码 | 名称 | 归属概念 | 判定 | 理由 |", "|---|---|---|---|---|"]
     for it in items:
@@ -493,7 +543,9 @@ def main():
                     if hit:
                         r["concept"], r["verdict"], r["concept_reason"] = hit
                 concept_md = ("\n## 🎯 概念第一特征校验（GLM · 曾星智第一特征）\n\n"
-                              "> 判定妖股候选「属不属于最近的热点概念」——文章第一特征：**不属于者应放弃**。\n\n"
+                              "> 判定妖股候选「属不属于最近的热点概念」——文章第一特征：**不属于者应放弃**。\n"
+                              "> 口径：归属概念必须取自当日热门概念榜；**行业名（电子/通用设备等）与财务资金标签"
+                              "（连续亏损/基金增减仓等）不计为热点概念**，已由程序兜底降级。\n\n"
                               + ck + "\n\n> 模型 glm-4-flash ｜ 仅作参考、可能有误，请结合实盘判断。\n")
             except Exception as e:
                 concept_md = f"\n## 🎯 概念第一特征校验（GLM）\n\n> 跳过（GLM 不可用：{e}）\n"
