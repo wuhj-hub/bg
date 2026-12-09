@@ -803,7 +803,7 @@
   "degraded": false
  },
  "2026-12-09": {
-  "temp": 46.2,
+  "temp": 46.1,
   "level": "中性",
   "position_cap": 30,
   "subs": {
@@ -812,12 +812,12 @@
    "width": 44.3,
    "breadth": 30.7,
    "structure": 9.9,
-   "inbull": 19.2
+   "inbull": 17.9
   },
   "divergence": {
    "index_vs_emotion": -12.0,
    "breadth_vs_width": -13.6,
-   "structure_vs_inbull": -9.3
+   "structure_vs_inbull": -8.0
   },
   "degraded": false
  }
