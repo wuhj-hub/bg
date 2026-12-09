@@ -87,6 +87,44 @@ def parse_beast(txt):
     return d
 
 
+def _lowprice_pool(snap, top_n=20):
+    """主板 · 收盘<15 · 剔ST 的 RSR 观察池（用户口径；RSR 仍为全A横截面分位）"""
+    if snap is None or len(snap) == 0 or "rsr" not in snap.columns:
+        return []
+    d = snap.copy()
+    d["_c6"] = d["code"].astype(str).str.zfill(6).str[-6:]
+    d["_px"] = pd.to_numeric(d.get("close"), errors="coerce")
+    d["_rsr"] = pd.to_numeric(d["rsr"], errors="coerce")
+    is_main = d["_c6"].str[:2].isin(["60", "00"])
+    is_st = d["name"].astype(str).str.contains("ST|退", na=False)
+    base = is_main & (~is_st) & (d["_px"] < 15) & d["_rsr"].notna()
+    pool = d[base]
+    if pool.empty:
+        return ["- 主板低价池为空（strength_snapshot 缺失或当日无数据）"]
+    hi = pool[pool["_rsr"] >= 85]
+    if "trend_pass" in pool.columns:
+        tp = pool[pool["trend_pass"].astype(str).str.lower() == "true"]
+    else:
+        tp = pool.iloc[0:0]
+    out = ["| 层级 | 只数 |", "|---|---:|",
+           "| 主板 + 收盘<15（含ST） | %d |" % int((is_main & (d["_px"] < 15)).sum()),
+           "| 剔除 ST 后 | %d |" % len(pool),
+           "| 其中 RSR>=85（全A前15%%） | %d |" % len(hi),
+           "| 其中 趋势模板5条通过 | %d |" % len(tp),
+           ""]
+    head = tp if len(tp) else hi
+    head = head.sort_values("_rsr", ascending=False).head(top_n)
+    if head.empty:
+        return out
+    out += ["| # | 代码 | 名称 | 收盘 | RSR | 趋势模板 |", "|---:|---|---|---:|---:|:---:|"]
+    for i, (_, r) in enumerate(head.iterrows(), 1):
+        tpv = str(r.get("trend_pass")).lower() == "true"
+        out.append("| %d | %s | %s | %.2f | %.1f | %s |" % (
+            i, r["_c6"], r.get("name", ""), float(r["_px"]), float(r["_rsr"]), "✅" if tpv else "—"))
+    out.append("")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default="")
@@ -278,6 +316,17 @@ def main():
                  "三.6 看板块指数自身强度（会受龙头权重影响）。")
     except Exception:
         L.append("_行业 RSR 数据缺失_")
+    L.append("")
+
+    # 三.7 主板 · 低价15 · RSR 观察池（用户口径）
+    L.append("## 三.7 主板 · 低价15 · RSR 观察池")
+    L.append("")
+    L.append("> 筛选：仅主板（60/00）· 收盘 < 15 元 · 剔除 ST；RSR 仍为 **全A横截面分位**（不因筛池重算）， >=85 = 前15%")
+    L.append("")
+    try:
+        L.extend(_lowprice_pool(snap))
+    except Exception as _lp:
+        L.append("- 生成失败：%s" % _lp)
     L.append("")
 
     # 四、领先股
