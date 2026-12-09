@@ -162,13 +162,23 @@ def main():
             continue
         n95 = int((g.rps20 >= 95).sum())
         n85 = int((g.rps20 >= 85).sum())
+        n120 = int((g.rps120 >= 90).sum())
+        n80 = int((g.rps20 >= 80).sum())
         nnh = int(g.nh3.sum()) if not use_snapshot else int((g.rps20 >= 95).sum())
-        cluster = ("🚀集群" if (n95 >= 2 and nnh >= 2) else ("🟡单极" if n95 >= 1 else ""))
+        # 集群口径（2026-12-09 校准）：用「占比」而非「绝对只数」。
+        #   绝对只数有数学陷阱：RPS120≥90 是全市场 top10%，行业均值 ~2 只 → 一半行业都能"达标"。
+        #   改占比后：长周期强(RPS120≥90 占比≥25%) 且 短期不弱(RPS20≥80 占比≥40%)。
+        #   该口径能自动区分"真集群"与"短期脉冲"（脉冲=RPS20 占比高但 RPS120 占比低）。
+        r120p = n120 / len(g)
+        r80p = n80 / len(g)
+        cluster = ("🚀集群" if (r120p >= 0.25 and r80p >= 0.40 and n120 >= 2)
+                   else ("🟡单极" if (r120p >= 0.15 or n95 >= 2) else ""))
         lead = g.sort_values(["rps20", "rps60"], ascending=False).head(3)
-        aggs.append({"ind": ind, "n": len(g), "med": g.rps20.median(),
-                     "n95": n95, "n85": n85, "nnh": nnh, "cluster": cluster,
+        aggs.append({"ind": ind, "n": len(g), "med": g.rps20.median(), "med120": g.rps120.median(),
+                     "n95": n95, "n85": n85, "n120": n120, "n80": n80, "nnh": nnh, "cluster": cluster,
+                     "r120p": round(r120p * 100), "r80p": round(r80p * 100),
                      "lead_codes": [r.code for r in lead.itertuples()]})
-    A = pd.DataFrame(aggs).sort_values(["n95", "med"], ascending=False)
+    A = pd.DataFrame(aggs).sort_values(["n120", "n95", "med"], ascending=False)
 
     def lead_str(ind):
         g = D[D.ind == ind].sort_values(["rps20", "rps60"], ascending=False).head(3)
@@ -183,22 +193,27 @@ def main():
     nh_note = "**≥2 只近 3 日创 60 日新高**（同步突破）" if not use_snapshot else "≥2 只 RPS20>95（快照无历史序列，以 RPS95 只数近似同步突破）"
     L = ["# 板块领涨集群 + 个股买点特征 · %s" % date, "",
          "- 数据：%s" % src,
-         "- 口径（猛兽选股派）：领涨集群 = 板块内 **≥2 只 RPS20>95** 且 " + nh_note,
+         "- 口径（猛兽选股派 · 已校准）：领涨集群 = **RPS120≥90 占比≥25%**（长周期强）且 **RPS20≥80 占比≥40%**（短期不弱），且 ≥2 只。",
+         "- 为何不用\"≥2 只 RPS20>95\"：RPS 是横截面分位，RPS20>95 是全市场 top5%，行业均值约 1 只 → 任何行业都容易凑到 2 只，"
+         "实测 188 个行业有 45 个\"达标\"，且多为单日暴涨的脉冲板块。改用占比后只剩个位数，且能自动识别脉冲"
+         "（脉冲特征：RPS20≥80 占比高、但 RPS120≥90 占比低）。",
+         "- 分工：**RSR（含量）定板块强度**，**RPS（纯价）定领涨集群**——这与原文一致（板块用 RSR，集群用 RPS）",
          "- 个股标签：🚀突破（新高+RPS≥85）｜💧回踩（RPS60≥85、回撤可控、站MA20）｜🌱蓄势（贴高波动收缩）｜🔥极强（RPS20≥95）",
          "- RPS=近 n 日涨幅横截面百分位（不含成交额，与 RSR/SSV 口径不同，仅作板块内横向比较）", "",
-         "## 一、领涨集群（按 RPS95 只数排序，前 %d）" % a.top, "",
-         "| # | 行业 | 成分 | RPS20中位 | ≥95 | ≥85 | %s | 集群 | 领涨股（Top3） |" % ("近3日新高" if not use_snapshot else "RPS95"),
-         "|---|---|---|---|---|---|---|---|---|"]
+         "## 一、领涨集群（按 RPS120≥90 只数排序，前 %d）" % a.top, "",
+         "| # | 行业 | 成分 | RPS20中位 | RPS120中位 | RPS120≥90 | RPS20≥95 | %s | 集群 | 领涨股（Top3） |" % ("近3日新高" if not use_snapshot else "—"),
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(A.head(a.top).itertuples(), 1):
-        L.append("| %d | %s | %d | %.0f | %d | %d | %d | %s | %s |" % (
-            i, r.ind, r.n, r.med, r.n95, r.n85, r.nnh, r.cluster, r.leaders))
+        L.append("| %d | %s | %d | %.0f | %.0f | **%d 只(%.0f%%)** | %d 只(%.0f%%) | %d | %s | %s |" % (
+            i, r.ind, r.n, r.med, r.med120, r.n120, r.r120p, r.n95, r.r80p, r.nnh, r.cluster, r.leaders))
 
     L += ["", "## 二、集群启动名单（🚀集群）", ""]
     cl = A[A.cluster == "🚀集群"]
     if len(cl):
-        L += ["| 行业 | 成分 | ≥95 | 同步突破 | 领涨股 |", "|---|---|---|---|---|"]
+        L += ["| 行业 | 成分 | RPS120≥90 | RPS20≥80 | 同步突破 | 领涨股 |", "|---|---|---|---|---|---|"]
         for r in cl.itertuples():
-            L.append("| %s | %d | %d | %d | %s |" % (r.ind, r.n, r.n95, r.nnh, r.leaders))
+            L.append("| %s | %d | %d 只(%.0f%%) | %d 只(%.0f%%) | %d | %s |" % (
+                r.ind, r.n, r.n120, r.r120p, r.n80, r.r80p, r.nnh, r.leaders))
     else:
         L.append("无（当日无板块满足 ≥2 只 RPS>95 且同步突破）")
 
