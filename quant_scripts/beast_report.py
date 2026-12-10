@@ -303,6 +303,8 @@ def main():
     # 三.6 行业 RSR（指数口径，对应通达信「RSR行业」扩展数据5）
     L.append("## 三.6 行业 RSR（指数口径 · 对应通达信「RSR行业」）")
     L.append("")
+    L.append("> 口径（原文 RSR 2.0）：RSR行业 = (SSV1分位 + RSVA行业) / 2 等权；RSVA行业 = (RSV1 + RSline区间位置)/2，RS = 行业指数 / 全A平均股价（880003）")
+    L.append("")
     try:
         ir = pd.read_csv(os.path.join(args.out, "industry_rsr_ths.csv"))
         L.append("| # | 行业 | 点位 | 20日% | RSR |")
@@ -321,7 +323,8 @@ def main():
     # 三.7 主板 · 低价15 · RSR 观察池（用户口径）
     L.append("## 三.7 主板 · 低价15 · RSR 观察池")
     L.append("")
-    L.append("> 筛选：仅主板（60/00）· 收盘 < 15 元 · 剔除 ST；RSR 仍为 **全A横截面分位**（不因筛池重算）， >=85 = 前15%")
+    L.append("> 筛选：仅主板（60/00）· 收盘 < 15 元 · 剔除 ST；RSR 为 **全A横截面分位**（不因筛池重算）。")
+    L.append("> 口径（RSR 2.0 = 0.6×SSV分位 + 0.4×RSVA）：**85 ≈ 前 7%**（精英线）｜**前 15% 对应约 74**")
     L.append("")
     try:
         L.extend(_lowprice_pool(snap))
