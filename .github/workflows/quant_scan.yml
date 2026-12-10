@@ -579,6 +579,7 @@ jobs:
               outputs/limitup_history.json limitup_history.json \
               outputs/htr_latest.json outputs/htr_report.md \
               outputs/strength_snapshot.csv \
+              outputs/price_base.csv \
               outputs/industry_strength.csv \
               outputs/beast_latest.json outputs/snapshot_meta.json \
               outputs/market_timing.json outputs/market_timing.md \
