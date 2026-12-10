@@ -6,6 +6,9 @@ on:
   # 外部定时（cron-job.org → repository_dispatch，按仓库惯例）
   repository_dispatch:
     types: [inbull-run]
+  # 2026-12-10 补：原生定时（此前只靠外部 dispatch，实测 2026-10-23 后断档 7 周）
+  schedule:
+    - cron: '20 8 * * 1-5'   # 北京 16:20，早于入牛三周期(16:30)
 
 permissions:
   contents: write
