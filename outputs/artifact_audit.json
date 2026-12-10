@@ -1,5 +1,5 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -52,6 +52,7 @@
    "quant_scripts/hot_emotion.py",
    "quant_scripts/inbull_scan.py",
    "quant_scripts/inbull_threshold_monitor.py",
+   "quant_scripts/inbull_triple.py",
    "quant_scripts/jinji_emotion_backtest.py",
    "quant_scripts/limitup_concept_rank.py",
    "quant_scripts/market_regime.py",
@@ -124,6 +125,12 @@
   "情绪指标跟踪.json": [
    ".github/workflows/quant_scan.yml",
    "quant_scripts/limitup_concept_rank.py"
+  ],
+  "price_base_history.csv": [
+   "quant_scripts/price_base.py"
+  ],
+  "bench_880003.json": [
+   "quant_scripts/price_base.py"
   ],
   "wangzhe_stats.json": [
    "quant_scripts/wangzhe_track.py"
@@ -328,12 +335,22 @@
   "拥挤度监控_{var}.json": [
    "quant_scripts/crowding_watch.py"
   ],
+  "price_base.csv": [
+   "quant_scripts/beast_snapshot_ci.py",
+   "quant_scripts/industry_rsr_ths.py"
+  ],
   "industry_rsr_ths.csv": [
    "quant_scripts/beast_report.py",
    "quant_scripts/industry_rsr_ths.py"
   ],
   "industry_rsr_ths.md": [
    "quant_scripts/industry_rsr_ths.py"
+  ],
+  "入牛三重滤网_{var}.csv": [
+   "quant_scripts/inbull_triple.py"
+  ],
+  "入牛三重滤网_{var}.md": [
+   "quant_scripts/inbull_triple.py"
   ],
   "env_对照_latest.md": [
    "quant_scripts/env_compare.py"
@@ -900,6 +917,15 @@
   "strength_snapshot.csv": [
    "quant_scan.yml"
   ],
+  "price_base.csv": [
+   "quant_scan.yml"
+  ],
+  "price_base_history.csv": [
+   "quant_scan.yml"
+  ],
+  "bench_880003.json": [
+   "quant_scan.yml"
+  ],
   "industry_strength.csv": [
    "quant_scan.yml"
   ],
@@ -941,6 +967,12 @@
   ],
   "xunmao_em.md": [
    "quant_scan.yml"
+  ],
+  "入牛三重滤网_{var}.md": [
+   "inbull_triple.yml"
+  ],
+  "入牛三重滤网_{var}.csv": [
+   "inbull_triple.yml"
   ],
   "regime_history.csv": [
    "pool_winrate_biweekly.yml"
@@ -1103,6 +1135,7 @@
   "all_mainboard.csv",
   "attrib_latest.json",
   "beast_latest.json",
+  "bench_880003.json",
   "board_top_latest.json",
   "caige_track.json",
   "data_guard_audit_{var}.md",
@@ -1147,6 +1180,8 @@
   "premarket_judgment_.json",
   "premarket_judgment_latest.json",
   "premarket_judgment_{var}.json",
+  "price_base.csv",
+  "price_base_history.csv",
   "qiankun_a_latest.json",
   "quant_results_2.json",
   "quant_results_latest.json",
@@ -1187,6 +1222,8 @@
   "乖离低买_latest.json",
   "仲裁信号日志.csv",
   "信号仲裁_latest.json",
+  "入牛三重滤网_{var}.csv",
+  "入牛三重滤网_{var}.md",
   "入牛时点_latest.json",
   "入牛阈值漂移_latest.json",
   "双弦观察池_latest.json",
@@ -1265,8 +1302,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-09",
-   "outputs": "2026-12-09",
+   "root": "2026-12-10",
+   "outputs": "2026-12-10",
    "status": "同步"
   },
   {
