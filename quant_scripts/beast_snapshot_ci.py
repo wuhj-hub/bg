@@ -276,9 +276,30 @@ def main():
         frames = [df[["date", "close"]] for _, df in data_all.values()]
         big = pd.concat(frames, ignore_index=True)
         big["close"] = pd.to_numeric(big["close"], errors="coerce")
-        idx = big[big["close"] > 0].groupby("date")["close"].mean().reset_index()
-        print("基准: 自建平均股价（等同 880003）%d 日，最新 %.2f" % (len(idx), idx["close"].iloc[-1]), flush=True)
+        _big = big[big["close"] > 0]
+        _g = _big.groupby("date")["close"]
+        idx = _g.mean().reset_index()
+        _nn = _g.count().reset_index().rename(columns={"close": "n"})
+        idx = idx.merge(_nn, on="date").sort_values("date").reset_index(drop=True)
+        # 2026-12-10：样本数监控——A股数量（新股/退市/停牌/取数失败）差异过大时告警并外推
+        idx["n_med20"] = idx["n"].rolling(20, min_periods=5).median()
+        _bad = idx[(idx["n_med20"].notna()) & (idx["n"] < idx["n_med20"] * 0.95)]
+        if len(_bad):
+            _t = _bad.iloc[-1]
+            print(f"::warning::平均股价基准样本数异常 {len(_bad)} 日（最近 {_t['date']}: {int(_t['n'])} 只 vs 20日中位 {int(_t['n_med20'])}），当日基准可能失真", flush=True)
+        _chg = idx["n"].pct_change()
+        _jump = idx[_chg.abs() >= 0.03]
+        if len(_jump):
+            _t = _jump.iloc[-1]
+            print(f"::warning::A股样本数日环比变化>=3% 共 {len(_jump)} 日（最近 {_t['date']}），建议重新获取全量列表核对", flush=True)
+        try:
+            idx[["date", "close", "n"]].to_csv(os.path.join(args.out, "price_base.csv"), index=False, encoding="utf-8-sig")
+        except Exception:
+            pass
+        print("基准: 自建平均股价（等同 880003）%d 日，最新 %.2f，样本 %d 只" % (len(idx), idx["close"].iloc[-1], idx["n"].iloc[-1]), flush=True)
+        _base_map = dict(zip(idx["date"].astype(str), idx["close"]))
     except Exception as e:
+        _base_map = {}
         print("自建基准失败，回退上证指数: %s" % e)
         try:
             idx = bs.fetch_index("1A0001")
@@ -390,13 +411,29 @@ def main():
             if not (_hi > _lo) or not np.isfinite(_ssv):
                 continue
             _rsv = (_c.iloc[-1] - _lo) / (_hi - _lo) * 100
+            # RSVA行业 = (RSV1 + RSV2)/2；RS = 行业净值 / 全A平均股价（880003 口径）
+            _rsv2 = float("nan")
+            try:
+                if _base_map:
+                    _bd = [_base_map.get(str(x)) for x in _ag["date"]]
+                    _rs = pd.Series([float(a) / float(b) if (b and float(b) > 0) else np.nan
+                                     for a, b in zip(_c.values, _bd)]).ffill()
+                    _lo2, _hi2 = _rs.tail(144).min(), _rs.tail(144).max()
+                    if _hi2 > _lo2:
+                        _rsv2 = (float(_rs.iloc[-1]) - float(_lo2)) / (float(_hi2) - float(_lo2)) * 100
+            except Exception:
+                pass
+            _rsva_ind = (float(_rsv) + _rsv2) / 2 if _rsv2 == _rsv2 else float(_rsv)
             _rows.append({"ind": _i, "n": len(_dfs), "close": round(float(_c.iloc[-1]), 2),
-                          "ssv": round(_ssv, 1), "rsv": round(float(_rsv), 1)})
+                          "ssv": round(_ssv, 1), "rsv": round(float(_rsv), 1),
+                          "rsva_ind": round(float(_rsva_ind), 1)})
         if len(_rows) >= 20:
             _ird = pd.DataFrame(_rows)
             _ird["ssv_pct"] = _ird["ssv"].rank(pct=True) * 100
             _ird["rsv_pct"] = _ird["rsv"].rank(pct=True) * 100
-            _ird["rsr"] = (0.6 * _ird["ssv_pct"] + 0.4 * _ird["rsv_pct"]).round(1)
+            # 【2026-12-10 对齐原文 2.0】行业 RSR = (SSV1分位 + RSVA行业)/2，等权
+            _ird["rsr"] = ((_ird["ssv_pct"] + _ird["rsva_ind"]) / 2).round(1)
+            _ird["rsr_legacy"] = (0.6 * _ird["ssv_pct"] + 0.4 * _ird["rsv_pct"]).round(1)
             _ird = _ird.sort_values("rsr", ascending=False)
             _osr.makedirs(args.out, exist_ok=True)
             _ird.to_csv(_osr.path.join(args.out, "industry_rsr_self.csv"),
