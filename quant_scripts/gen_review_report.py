@@ -772,13 +772,12 @@ def quad_resonance_section(today):
     if not top:
         top = j.get("stocks", [])[:5]
     if top:
-        A("**TOP 共振标的**（总分≥7 或前5）：")
-        A("| 代码 | 名称 | 资金 | 筹码 | 关联方 | 政策 | 总分 | 共振级 | 证据链 |")
-        A("|---|---|---|---|---|---|---|---|---|")
-        for r in top:
+        A("**TOP 共振标的**（总分≥7，最多10只；证据链明细见独立报告《四维共振》与 CSV）：")
+        A("| 代码 | 名称 | 资金 | 筹码 | 关联方 | 政策 | 总分 | 共振级 |")
+        A("|---|---|---|---|---|---|---|---|")
+        for r in top[:10]:
             v = f" ⚠️{r['veto']}" if r.get("veto") else ""
-            ev = f"{r.get('chip_detail', '')}；{r.get('related_detail', '')}"
-            A(f"| {r['code']} | {r['name']} | {r['fund']} | {r['chip']} | {r['related']} | {r['policy']} | {r['total']} | {r['level']}{v} | {ev} |")
+            A(f"| {r['code']} | {r['name']} | {r['fund']} | {r['chip']} | {r['related']} | {r['policy']} | {r['total']} | {r['level']}{v} |")
         A("")
     veto = [r for r in j.get("stocks", []) if r.get("veto")]
     if veto:
@@ -1008,6 +1007,7 @@ def gen_report(today_str):
     # 三、盘后量化分析
     # ════════════════════════════════════════
     lines.append("\n## 三、盘后量化分析\n")
+    lines.append("> 口径分层：**当日**指标（宽度/涨跌家数/涨停）看情绪，**中期**指标（年线广度 / 200日成本线）看趋势位置——两者常相反，不要混读\n")
     dist = read_lianghua_report()
     if dist:
         lines.append("| 信号类型 | 数量 | 含义 |")
@@ -1070,8 +1070,9 @@ def gen_report(today_str):
                 seq = " → ".join(f"{hist[k].get('net_high',0):+d}" for k in ks)
                 trend = "抬升" if hist[ks[-1]].get('net_high',0) > hist[ks[-2]].get('net_high',0) else "回落"
                 lines.append(f"→ 📈 净值近5日：{seq}（环比**{trend}**）")
-            tp = read_xihu_turns()
-            if tp and tp.get("variants"):
+            # 2026-12-11：拐点过滤验证（历史回测结论）移至指标存档，报告不再每日重复
+            tp = None
+            if False and tp and tp.get("variants"):
                 v = tp["variants"]
                 r, fa = v.get("raw") or {}, v.get("filtA") or {}
                 base = tp.get("baseline") or {}
@@ -1126,9 +1127,19 @@ def gen_report(today_str):
     lines.append("\n## 四、💰 主力信号专表\n")
     lines.append("> 来源：全量量化扫描 · 按信号强度排序\n")
     stocks = read_lianghua_csv()
-    ALL_STOCKS = stocks[:30]  # 全部信号前30只
-    cheap = [s for s in stocks if s["price"] < 10]
-    if ALL_STOCKS:
+    # 2026-12-11：TOP30 与 ③.8 仲裁重复、低价精选与 RSR池/入牛三周期重复 → 明细移出，只留分布
+    if stocks:
+        from collections import Counter as _C
+        _cnt = _C(s["sig"] for s in stocks)
+        lines.append("> 全量 %d 只主力信号｜明细见《全量量化报告》，此处只留分布\n" % len(stocks))
+        lines.append("| 信号类型 | 只数 |")
+        lines.append("|---|---:|")
+        for _k, _v in _cnt.most_common():
+            lines.append("| %s | %d |" % (_k, _v))
+        lines.append("")
+    ALL_STOCKS = []
+    cheap = []
+    if False and ALL_STOCKS:
         lines.append("\n### 全部信号 TOP30\n")
         lines.append("| # | 代码 | 名称 | 价格 | 信号 | 沉淀率 | 5D主力(亿) |")
         lines.append("|---|------|------|:---:|:-----|:----:|:---------:|")
@@ -1371,8 +1382,9 @@ def main():
         if os.path.exists(_gf):
             _g = open(_gf, encoding="utf-8").read().strip()
             if "## 一、大盘全景" in md and "GLM" not in md[:600]:
-                md = md.replace("## 一、大盘全景", _g + "\n\n## 一、大盘全景", 1)
-                print("[OK] GLM 复盘研判已插入报告")
+                # 2026-12-11 起停用：GLM 段主体错配/自我矛盾，噪音大于信息
+                # md = md.replace("## 一、大盘全景", _g + "\n\n## 一、大盘全景", 1)
+                print("[SKIP] GLM 复盘研判已停用（2026-12-11）")
     except Exception as _e:
         print("[WARN] GLM 插入失败:", _e)
     fname = f"复盘报告_{today}.md"
