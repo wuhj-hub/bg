@@ -820,5 +820,24 @@
    "structure_vs_inbull": -8.0
   },
   "degraded": false
+ },
+ "2026-12-10": {
+  "temp": 51.7,
+  "level": "中性",
+  "position_cap": 30,
+  "subs": {
+   "index_trend": 53.2,
+   "emotion": 56.0,
+   "width": 100.0,
+   "breadth": 31.8,
+   "structure": 10.5,
+   "inbull": 17.9
+  },
+  "divergence": {
+   "index_vs_emotion": -2.8,
+   "breadth_vs_width": -68.2,
+   "structure_vs_inbull": -7.4
+  },
+  "degraded": false
  }
 }
