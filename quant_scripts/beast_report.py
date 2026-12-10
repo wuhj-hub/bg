@@ -109,7 +109,8 @@ def _lowprice_pool(snap, top_n=20):
     out = ["| 层级 | 只数 |", "|---|---:|",
            "| 主板 + 收盘<15（含ST） | %d |" % int((is_main & (d["_px"] < 15)).sum()),
            "| 剔除 ST 后 | %d |" % len(pool),
-           "| 其中 RSR>=85（全A前15%%） | %d |" % len(hi),
+           "| 其中 RSR>=85（约前7%%·精英线） | %d |" % len(hi),
+           "| 其中 RSR>=74（约前15%%·池子线） | %d |" % int((pool["_rsr"] >= 74).sum()),
            "| 其中 趋势模板5条通过 | %d |" % len(tp),
            ""]
     head = tp if len(tp) else hi
