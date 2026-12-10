@@ -1,0 +1,67 @@
+name: 入牛三周期（月周日·主板低价15）
+
+on:
+  workflow_dispatch: {}
+  repository_dispatch:
+    types: [inbull-triple-run]
+  schedule:
+    - cron: '30 8 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inbull-triple
+  cancel-in-progress: false
+
+jobs:
+  trade_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.g.outputs.is_trade_day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判断是否交易日
+        id: g
+        continue-on-error: true
+        run: python3 quant_scripts/trade_day_check.py --github-output
+
+  scan:
+    needs: trade_gate
+    if: needs.trade_gate.outputs.ok == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装依赖
+        run: |
+          pip install -q pandas
+          npm i -g westock-data-skillhub@1.0.3 || true
+      - name: 入牛三周期扫描 + 上传 + 推送 + 提交
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+        run: |
+          python3 quant_scripts/inbull_triple.py --max-price 15 --out outputs
+          D=$(date +%Y-%m-%d)
+          F=$(ls outputs/入牛三重滤网_${D}.md 2>/dev/null | head -1)
+          if [ -n "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "入牛三周期_${D}.md" || echo "上传失败(非致命)"
+            PUSH_FILE="$F" python3 push_md.py --file "$F" --title "入牛三周期·主板<15元 ${D}" || echo "推送失败(非致命)"
+          fi
+          python3 git_api_commit.py --msg "chore: inbull triple ${D}" \
+            "outputs/入牛三重滤网_${D}.md" "outputs/入牛三重滤网_${D}.csv" || echo "提交失败(非致命)"
