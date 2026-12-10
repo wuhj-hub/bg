@@ -264,7 +264,7 @@ jobs:
       - name: RSV相对强度扫描
         continue-on-error: true
         run: |
-          python3 quant_scripts/rsv_strength.py --pool panhou_lianghua.csv
+          python3 quant_scripts/rsv_strength.py --pool panhou_lianghua.csv --bench 880003
           cp outputs/rsv_strength_latest.json rsv_strength_latest.json 2>/dev/null || true
           echo "RSV: $(python3 -c "import json;d=json.load(open('outputs/rsv_strength_latest.json'));print('启动%d 持有%d 离场%d'%(len(d.get('launch',[])),len(d.get('hold',[])),len(d.get('exit',[]))))" 2>/dev/null || echo '无数据')"
 
@@ -579,7 +579,7 @@ jobs:
               outputs/limitup_history.json limitup_history.json \
               outputs/htr_latest.json outputs/htr_report.md \
               outputs/strength_snapshot.csv \
-              outputs/price_base.csv \
+              outputs/price_base.csv data/price_base_history.csv quant_scripts/bench_880003.json \
               outputs/industry_strength.csv \
               outputs/beast_latest.json outputs/snapshot_meta.json \
               outputs/market_timing.json outputs/market_timing.md \
