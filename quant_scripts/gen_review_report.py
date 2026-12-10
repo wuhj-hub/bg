@@ -937,6 +937,48 @@ def pool_status_section(today):
     A("\n> 📌 三阶漏斗=月线反转(趋势)→武威G1(低吸)→v2.1质量否决(支撑≥5%+盈利)，详见股池标的跟踪报告\n")
     return "\n".join(L)
 
+OVERSEAS = [("usDJI", "道琼斯", "🇺🇸"), ("usIXIC", "纳斯达克", "🇺🇸"), ("usINX", "标普500", "🇺🇸"),
+            ("hkHSI", "恒生指数", "🇭🇰"), ("hkHSCEI", "国企指数", "🇭🇰")]
+
+
+def render_overseas():
+    """隔夜外围涨跌表（2026-12-11 替代 GLM 研判：只报数，不做板块归因）
+    美股=最近收盘（隔夜），港股=当日收盘。失败返回空串，报告不受影响。"""
+    try:
+        import urllib.request as _ur
+        q = ",".join(k for k, _, _ in OVERSEAS)
+        req = _ur.Request("https://qt.gtimg.cn/q=" + q,
+                          headers={"User-Agent": "Mozilla/5.0", "Referer": "https://gu.qq.com/"})
+        raw = _ur.urlopen(req, timeout=15).read().decode("gbk", "ignore")
+        m = {}
+        for seg in raw.split(";"):
+            if '="' not in seg:
+                continue
+            code = seg.split("=")[0].strip().split("_")[-1]
+            f = seg.split('="')[1].rstrip('"').split("~")
+            if len(f) > 32:
+                m[code] = (f[3], f[32])
+        if not m:
+            return ""
+        L = ["### 🌍 外盘参考（只报数，不做归因）", "",
+             "| 市场 | 最新 | 涨跌% |", "|---|---:|---:|"]
+        for k, name, flag in OVERSEAS:
+            if k in m:
+                price, pct = m[k]
+                try:
+                    pv = float(pct)
+                    mark = "🔴" if pv < 0 else ("🟢" if pv > 0 else "⚪")
+                except Exception:
+                    mark = ""
+                L.append("| %s %s | %s | %s %s%% |" % (flag, name, price, mark, pct))
+        L.append("")
+        L.append("> 美股为最近收盘（隔夜）、港股为当日收盘")
+        L.append("")
+        return "\n".join(L)
+    except Exception:
+        return ""
+
+
 def gen_report(today_str):
     today = today_str
     yesterday = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
@@ -949,6 +991,9 @@ def gen_report(today_str):
     # ════════════════════════════════════════
     # 一、大盘全景
     # ════════════════════════════════════════
+    _ov = render_overseas()
+    if _ov:
+        lines.append(_ov)
     lines.append("## 一、大盘全景\n")
     idx_rows = fetch_kline_table(["sh000001", "sz399001", "sz399006", "sh000688"], "day", 3)
     if idx_rows:
