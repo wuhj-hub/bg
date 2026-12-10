@@ -412,7 +412,9 @@ def build_snapshot(data, idx_df, N=144, min_date=None, asof=None, lag_days=10,
     snap["ssv_pct"] = xs_pct(snap["ssv1"])
     snap["sci_pct"] = xs_pct(snap["sci"])
     snap["rsl_pct"] = xs_pct(snap["rsl1"])
-    snap["rsr"] = 0.6 * snap["ssv_pct"] + 0.4 * snap["rsv_pct"]
+    # 【2026-12-10 对齐原文 RSR 2.0】0.6*SSV分位 + 0.4*RSVA（仅 SSV 做扩展数据，RSV 走免扩展的 RSVA）
+    snap["rsr"] = 0.6 * snap["ssv_pct"] + 0.4 * snap["rsva"]
+    snap["rsr_legacy"] = 0.6 * snap["ssv_pct"] + 0.4 * snap["rsv_pct"]  # 旧口径留档，便于对照
     snap["rsr_alt"] = 0.6 * snap["ssv_pct"] + 0.4 * snap["sci_pct"]  # SCI 版
 
     # 伏击线位置
