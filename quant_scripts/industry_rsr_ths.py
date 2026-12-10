@@ -79,6 +79,15 @@ def main():
     else:
         inds = fetch_list()
     print("行业 %d 个" % len(inds), flush=True)
+    _BASE_MAP = {}
+    try:
+        _od = args.out if os.path.isabs(args.out) else os.path.abspath(args.out)
+        _pb = pd.read_csv(os.path.join(_od, "price_base.csv"), dtype={"date": str})
+        _BASE_MAP = dict(zip(_pb["date"].astype(str), _pb["close"]))
+        print("基准: 平均股价 price_base.csv %d 日（880003 口径）" % len(_BASE_MAP), flush=True)
+    except Exception as _e:
+        print("::warning::未找到 price_base.csv（%s），行业 RSVA 退化为自身 RSV 区间位置" % _e, flush=True)
+
     rows, nfail = [], 0
     for k, (code, name) in enumerate(inds, 1):
         df = None
@@ -106,11 +115,25 @@ def main():
         ssv = dev / vwa * 100
         if not np.isfinite(rsv.iloc[-1]) or not np.isfinite(ssv.iloc[-1]):
             continue
+        # RSVA行业 = (RSV1 + RSV2)/2；RS = 行业指数 / 全A平均股价（880003 口径）
+        _rsv2 = float("nan")
+        try:
+            if _BASE_MAP:
+                _bd = [_BASE_MAP.get(str(x)) for x in df["date"].astype(str)]
+                _rs = pd.Series([float(x) / float(b) if (b and float(b) > 0) else np.nan
+                                 for x, b in zip(c.values, _bd)]).ffill()
+                _lo2, _hi2 = _rs.tail(144).min(), _rs.tail(144).max()
+                if _hi2 > _lo2:
+                    _rsv2 = (float(_rs.iloc[-1]) - float(_lo2)) / (float(_hi2) - float(_lo2)) * 100
+        except Exception:
+            pass
+        _rsva_ind = (float(rsv.iloc[-1]) + _rsv2) / 2 if _rsv2 == _rsv2 else float(rsv.iloc[-1])
         rows.append({"code": code, "ind": name,
                      "close": round(float(c.iloc[-1]), 2),
                      "ret20": round((c.iloc[-1] / c.iloc[-21] - 1) * 100, 2) if len(c) > 21 else None,
                      "rsv": round(float(rsv.iloc[-1]), 1),
-                     "ssv": round(float(ssv.iloc[-1]), 1)})
+                     "ssv": round(float(ssv.iloc[-1]), 1),
+                     "rsva_ind": round(float(_rsva_ind), 1)})
         if k % 20 == 0:
             print("  %d/%d" % (k, len(inds)), flush=True)
         time.sleep(0.15)
@@ -125,7 +148,12 @@ def main():
               % (len(rows) * 100.0 / len(inds), len(rows), len(inds)), flush=True)
     df["rsv_pct"] = df["rsv"].rank(pct=True) * 100
     df["ssv_pct"] = df["ssv"].rank(pct=True) * 100
-    df["rsr"] = 0.6 * df["ssv_pct"] + 0.4 * df["rsv_pct"]
+    # 2026-12-10 对齐原文 RSR 2.0：行业 = (SSV1分位 + RSVA行业)/2 等权
+    if "rsva_ind" in df.columns:
+        df["rsr"] = ((df["ssv_pct"] + df["rsva_ind"]) / 2).round(1)
+    else:
+        df["rsr"] = ((df["ssv_pct"] + df["rsv_pct"]) / 2).round(1)
+    df["rsr_legacy"] = (0.6 * df["ssv_pct"] + 0.4 * df["rsv_pct"]).round(1)
     df = df.sort_values("rsr", ascending=False)
     outdir = args.out if os.path.isabs(args.out) else os.path.abspath(args.out)
     os.makedirs(outdir, exist_ok=True)
