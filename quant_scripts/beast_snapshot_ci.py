@@ -297,6 +297,14 @@ def main():
         except Exception:
             pass
         print("基准: 自建平均股价（等同 880003）%d 日，最新 %.2f，样本 %d 只" % (len(idx), idx["close"].iloc[-1], idx["n"].iloc[-1]), flush=True)
+        # 2026-12-10：统一到平均股价基准 —— 并入 history 并导出 bench_880003.json（供 rsv_strength --bench 880003）
+        try:
+            import price_base as _pb
+            _pb.merge(idx[["date", "close", "n"]])
+            _ok = _pb.export_bench()
+            print("平均股价基准已并入 history，bench_880003.json=%s" % ("OK" if _ok else "跳过(样本不足)"), flush=True)
+        except Exception as _pe:
+            print("::warning::price_base 落盘失败: %s" % _pe, flush=True)
         _base_map = dict(zip(idx["date"].astype(str), idx["close"]))
     except Exception as e:
         _base_map = {}
