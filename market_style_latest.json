@@ -1,69 +1,70 @@
 {
- "date": "2026-12-09",
- "data_date": "2026-12-09",
+ "date": "2026-12-10",
+ "data_date": "2026-12-10",
  "style": "均衡市",
  "icon": "⚖️",
- "score": 20,
+ "score": 13,
  "score_detail": {
-  "size_style": 3,
-  "limitup_structure": 13,
+  "size_style": -2,
+  "limitup_structure": 21,
   "volume_structure": 0,
-  "sector_fund": 4
+  "sector_fund": -6
  },
  "size_style": {
-  "hs300_5d": -1.97,
-  "hs300_10d": 2.5,
-  "zz1000_5d": -2.64,
-  "zz1000_10d": 10.36,
-  "rel_5d": -0.67,
-  "rel_10d": 7.86,
-  "rel_20d": -6.34,
-  "zz500_5d": -1.2
+  "hs300_5d": -1.06,
+  "hs300_10d": 2.98,
+  "zz1000_5d": -2.02,
+  "zz1000_10d": 11.86,
+  "rel_5d": -0.96,
+  "rel_10d": 8.88,
+  "rel_20d": -4.68,
+  "hs300_ma_trend": "多头排列",
+  "zz500_5d": -0.5
  },
  "limitup_structure": {
-  "limitup": 50,
-  "strong": 77,
-  "width_score": 49.3,
-  "level": "结构分化（涨少跌多·资金抱团）",
+  "limitup": 58,
+  "strong": 128,
+  "width_score": 100,
+  "level": "🔥 强势（普涨格局）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 2.5,
-  "zhaban_rate": 40.5,
-  "lianban": 16
+  "strong_ratio": 4.2,
+  "zhaban_rate": 41.4,
+  "lianban": 13
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.758,
-  "small_big_ratio_5d": 0.767
+  "small_big_ratio_now": 0.757,
+  "small_big_ratio_5d": 0.769
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "量子通信",
-    "zdf": "1.50",
-    "main_net5d": 0.4,
-    "retail_net": -45.4,
+    "name": "旅游及景区",
+    "zdf": "6.32",
+    "main_net5d": 0.7,
+    "retail_net": -5.3,
     "tag": "机构型"
    },
    {
     "name": "半导体",
-    "zdf": "0.34",
-    "main_net5d": -58.9,
-    "retail_net": 0.6,
-    "tag": "游资型"
-   },
-   {
-    "name": "计算机设备",
-    "zdf": "1.61",
-    "main_net5d": -6.0,
-    "retail_net": -17.2,
+    "zdf": "1.35",
+    "main_net5d": -77.5,
+    "retail_net": -97.2,
     "tag": "游资型"
    },
    {
     "name": "白酒Ⅱ",
-    "zdf": "0.78",
-    "main_net5d": 24.3,
-    "retail_net": 4.5,
-    "tag": "混合"
+    "zdf": "1.29",
+    "main_net5d": 11.9,
+    "retail_net": -9.6,
+    "tag": "机构型"
+   },
+   {
+    "name": "酒店餐饮",
+    "zdf": "5.28",
+    "main_net5d": 2.6,
+    "retail_net": -0.7,
+    "tag": "机构型"
    }
   ]
  },
