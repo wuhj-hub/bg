@@ -1,8 +1,8 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "n_index": 17,
  "red_n": 4,
- "newhigh_n": 1,
+ "newhigh_n": 2,
  "newlow_n": 1,
  "threshold": 8.5,
  "daily_on": false,
@@ -14,14 +14,14 @@
    "code": "000001",
    "name": "上证指数",
    "ok": true,
-   "red": true,
+   "red": false,
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 12.19,
+   "close": 12.08,
    "ema20": 12.11,
-   "dist_ema_pct": 0.62,
-   "date": "2026-12-08"
+   "dist_ema_pct": -0.26,
+   "date": "2026-12-09"
   },
   {
    "code": "399001",
@@ -31,23 +31,23 @@
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 10667.45,
-   "ema20": 10825.62,
-   "dist_ema_pct": -1.46,
-   "date": "2026-12-09"
+   "close": 10795.1,
+   "ema20": 10822.71,
+   "dist_ema_pct": -0.26,
+   "date": "2026-12-10"
   },
   {
    "code": "399106",
    "name": "深证综指",
    "ok": true,
-   "red": false,
+   "red": true,
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 2024.74,
-   "ema20": 2048.1,
-   "dist_ema_pct": -1.14,
-   "date": "2026-12-09"
+   "close": 2051.28,
+   "ema20": 2048.4,
+   "dist_ema_pct": 0.14,
+   "date": "2026-12-10"
   },
   {
    "code": "399006",
@@ -57,10 +57,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 2304.29,
-   "ema20": 2392.41,
-   "dist_ema_pct": -3.68,
-   "date": "2026-12-09"
+   "close": 2339.31,
+   "ema20": 2387.35,
+   "dist_ema_pct": -2.01,
+   "date": "2026-12-10"
   },
   {
    "code": "399102",
@@ -70,10 +70,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 3014.22,
-   "ema20": 3057.62,
-   "dist_ema_pct": -1.42,
-   "date": "2026-12-08"
+   "close": 3019.39,
+   "ema20": 3047.03,
+   "dist_ema_pct": -0.91,
+   "date": "2026-12-10"
   },
   {
    "code": "000016",
@@ -83,10 +83,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "sina",
-   "close": 2823.69,
-   "ema20": 2806.18,
-   "dist_ema_pct": 0.62,
-   "date": "2026-12-09"
+   "close": 2822.84,
+   "ema20": 2807.76,
+   "dist_ema_pct": 0.54,
+   "date": "2026-12-10"
   },
   {
    "code": "000300",
@@ -96,10 +96,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "sina",
-   "close": 3995.85,
-   "ema20": 4025.3,
-   "dist_ema_pct": -0.73,
-   "date": "2026-12-09"
+   "close": 4016.95,
+   "ema20": 4024.51,
+   "dist_ema_pct": -0.19,
+   "date": "2026-12-10"
   },
   {
    "code": "399905",
@@ -122,10 +122,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 4.6,
-   "ema20": 4.68,
-   "dist_ema_pct": -1.78,
-   "date": "2026-12-09"
+   "close": 4.68,
+   "ema20": 4.69,
+   "dist_ema_pct": -0.14,
+   "date": "2026-12-10"
   },
   {
    "code": "932000",
@@ -140,23 +140,23 @@
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 6854.91,
-   "ema20": 6887.12,
-   "dist_ema_pct": -0.47,
-   "date": "2026-12-08"
+   "close": 6801.01,
+   "ema20": 6878.92,
+   "dist_ema_pct": -1.13,
+   "date": "2026-12-09"
   },
   {
    "code": "399101",
    "name": "中小综指",
    "ok": true,
-   "red": true,
+   "red": false,
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 12094.7,
-   "ema20": 12077.93,
-   "dist_ema_pct": 0.14,
-   "date": "2026-12-08"
+   "close": 12041.61,
+   "ema20": 12066.32,
+   "dist_ema_pct": -0.2,
+   "date": "2026-12-10"
   },
   {
    "code": "399330",
@@ -166,10 +166,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 4517.75,
-   "ema20": 4612.43,
-   "dist_ema_pct": -2.05,
-   "date": "2026-12-08"
+   "close": 4469.36,
+   "ema20": 4598.81,
+   "dist_ema_pct": -2.81,
+   "date": "2026-12-09"
   },
   {
    "code": "000688",
@@ -206,14 +206,14 @@
    "code": "000922",
    "name": "中证红利",
    "ok": true,
-   "red": false,
-   "newhigh": false,
+   "red": true,
+   "newhigh": true,
    "newlow": false,
    "src": "ths",
-   "close": 9.43,
-   "ema20": 9.43,
-   "dist_ema_pct": -0.04,
-   "date": "2026-12-09"
+   "close": 9.54,
+   "ema20": 9.44,
+   "dist_ema_pct": 1.01,
+   "date": "2026-12-10"
   },
   {
    "code": "000159",
@@ -223,10 +223,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "ths",
-   "close": 4.01,
-   "ema20": 4.13,
-   "dist_ema_pct": -2.97,
-   "date": "2026-12-08"
+   "close": 3.93,
+   "ema20": 4.11,
+   "dist_ema_pct": -4.46,
+   "date": "2026-12-09"
   },
   {
    "code": "899050",
@@ -236,10 +236,10 @@
    "newhigh": false,
    "newlow": false,
    "src": "sina",
-   "close": 815.79,
-   "ema20": 842.65,
-   "dist_ema_pct": -3.19,
-   "date": "2026-12-09"
+   "close": 823.76,
+   "ema20": 840.85,
+   "dist_ema_pct": -2.03,
+   "date": "2026-12-10"
   }
  ]
 }
