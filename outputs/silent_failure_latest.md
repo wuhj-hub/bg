@@ -1,6 +1,6 @@
-# 🔍 体系自检元审计 · 2026-12-10
+# 🔍 体系自检元审计 · 2026-12-11
 
-> 扫描 29 个 workflow ｜ 待审风险项 **98** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **47** ｜ 🟢设计性豁免 **49**（以上 🟢 不计入风险项）
+> 扫描 30 个 workflow ｜ 待审风险项 **98** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **47** ｜ 🟢设计性豁免 **50**（以上 🟢 不计入风险项）
 
 > 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。
 > 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）
@@ -10,7 +10,7 @@
 
 - quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L440) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿
 
-## 🟡中危·吞错误（83）
+## 🟡中危·吞错误（84）
 
 - artifact_audit.yml :: 提交审计报告 (L84) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true
 - beast_pool.yml :: 准备候选池 (L71) — 命中 2>/dev/null（屏蔽 stderr）, || true
@@ -23,8 +23,9 @@
 - evidence_review.yml :: 生成 evidence 复核工作单 (L29) — 命中 || echo（吞错误）, || true
 - evidence_review.yml :: 提交工作单到仓库（outputs/） (L41) — 命中 continue-on-error: true
 - evidence_review.yml :: 回测周期回归（月度，report-only 不改代码） (L73) — 命中 continue-on-error: true, set +e
-- inbull_scan.yml :: 入牛时点扫描 + 上传知识库 + 推送 + 提交 (L47) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
+- inbull_scan.yml :: 入牛时点扫描 + 上传知识库 + 推送 + 提交 (L50) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
 - inbull_threshold_monitor.yml :: 季度复算 + 漂移对比 + 上传知识库 + 推送 + 提交 (L35) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
+- inbull_triple.yml :: 入牛三周期扫描 + 上传 + 推送 + 提交 (L49) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
 - jingjia_track.yml :: 上传竞价报告/快报到知识库「报告/竞价」 (L142) — 命中 continue-on-error: true, || echo（吞错误）
 - lead_merged.yml :: 判断是否本月最后一个交易日 (L54) — 命中 continue-on-error: true
 - lead_merged.yml :: 融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） (L59) — 命中 continue-on-error: true
@@ -96,14 +97,13 @@
 - yao_gu_pool.yml :: 准备主板清单 (L73) — 命中 || echo（吞错误）
 - yao_gu_pool.yml :: 上传知识库（报告·全盘量化） (L89) — 命中 continue-on-error: true, || echo（吞错误）
 
-## 🟡中危·依赖外部 cron（14）
+## 🟡中危·依赖外部 cron（13）
 
 - artifact_audit.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - beast_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - bt_cycle.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - evidence_review.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - guard_selfcheck.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
-- inbull_scan.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - intraday_monitor.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - market_regime.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - premarket_report.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
@@ -113,7 +113,7 @@
 - weight_learn.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - yao_gu_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 
-## 🟢信息·设计性豁免（49）
+## 🟢信息·设计性豁免（50）
 
 - artifact_audit.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - artifact_audit.yml :: 🧪 产物契约自检（当日·artifact_audit） (L101) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -127,9 +127,10 @@
 - guard_selfcheck.yml :: 判断是否交易日 (L31) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - guard_selfcheck.yml :: IMA 凭证预检（失效/疑似过期立即微信告警） (L50) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - guard_selfcheck.yml :: 上传自检报告到盘后量化文件夹（供查阅） (L62) — 命中 continue-on-error: true, || echo（吞错误）；自检类步骤，rc 由「异常告警到微信」汇总推送
-- inbull_scan.yml :: 判断是否交易日 (L28) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
-- inbull_scan.yml :: 🧪 产物契约自检（当日·inbull_scan） (L66) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- inbull_scan.yml :: 判断是否交易日 (L31) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- inbull_scan.yml :: 🧪 产物契约自检（当日·inbull_scan） (L69) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - inbull_threshold_monitor.yml :: 🧪 产物契约自检（当日·inbull_threshold_monitor） (L55) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- inbull_triple.yml :: 判断是否交易日 (L28) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - intraday_monitor.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - jingjia_track.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - jingjia_track.yml :: 🧪 产物契约自检（当日·jingjia_track） (L161) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -208,20 +209,21 @@
 - quant_scan.yml :: 扫描产物可信度审计 (L488) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 环境唯一化引擎（env 温度 → 仓位总闸） (L504) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 提交扫描产物到仓库（供盘前引用/报告workflow读取） (L532) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L601) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L628) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L602) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L629) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - reversal_rescan.yml :: 产物校验 (L61) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
 - selfcheck_daily.yml :: 异常告警到微信 (L169) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
 - yao_gu_pool.yml :: 提交产物 (L105) — 命中 set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 
-## 🟢信息·非关键前置（13）
+## 🟢信息·非关键前置（14）
 
 - beast_pool.yml :: 预热 westock 数据包 (L66) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露
 - duowei_fish.yml :: 预热westock数据包 (L85) — 命中 continue-on-error: true, || true；前置步骤失败会在下游取数/扫描步显性暴露
 - emotion_backtest_monthly.yml :: 预热 westock 数据包 (L39) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露
-- inbull_scan.yml :: 安装依赖（pandas + westock CLI 免npx） (L43) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露
+- inbull_scan.yml :: 安装依赖（pandas + westock CLI 免npx） (L46) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露
 - inbull_threshold_monitor.yml :: 安装依赖（pandas + westock CLI 免npx 备用） (L31) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露
+- inbull_triple.yml :: 安装依赖 (L45) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露
 - pool_winrate_biweekly.yml :: 安装依赖 + 全局 westock（免 npx 加速） (L66) — 命中 || echo（吞错误）；前置步骤失败会在下游取数/扫描步显性暴露
 - quant_scan.yml :: 预热westock数据包 (L96) — 命中 set +e, || true；前置步骤失败会在下游取数/扫描步显性暴露
 - reversal_rescan.yml :: 安装依赖 (L28) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露
@@ -244,8 +246,9 @@
 | emotion_backtest_monthly.yml | 0 | — | 4 |
 | evidence_review.yml | 4 | — | 2 |
 | guard_selfcheck.yml | 1 | — | 3 |
-| inbull_scan.yml | 2 | — | 3 |
+| inbull_scan.yml | 1 | — | 3 |
 | inbull_threshold_monitor.yml | 1 | — | 2 |
+| inbull_triple.yml | 1 | — | 2 |
 | intraday_monitor.yml | 1 | — | 1 |
 | jingjia_track.yml | 1 | — | 3 |
 | lead_merged.yml | 6 | — | 2 |
