@@ -1479,12 +1479,14 @@ def plate_section(today=""):
     """📊 板块三口径并列（plate_matrix.py 产出：财联社涨幅 × 开盘啦强度 × 本体系涨停）"""
     if not today:
         today = datetime.now().strftime("%Y-%m-%d")
-    for fp in (f"outputs/板块三口径_{today}.md", f"板块三口径_{today}.md"):
+    _cands = [f"outputs/板块四口径_{today}.md", f"板块四口径_{today}.md",
+              f"outputs/板块三口径_{today}.md", f"板块三口径_{today}.md"]
+    for fp in _cands:
         if os.path.exists(fp):
             try:
                 t = open(fp, encoding="utf-8").read().strip()
                 if t:
-                    return "\n" + t.replace("# 板块三口径并列", "### 📊 板块三口径并列", 1) + "\n"
+                    return "\n" + t.replace("# 板块四口径并列", "### 📊 板块四口径并列", 1).replace("# 板块三口径并列", "### 📊 板块三口径并列", 1) + "\n"
             except Exception:
                 pass
     return ""
