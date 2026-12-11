@@ -1,70 +1,70 @@
 {
- "date": "2026-12-10",
- "data_date": "2026-12-10",
- "style": "均衡市",
- "icon": "⚖️",
- "score": 13,
+ "date": "2026-12-11",
+ "data_date": "2026-12-11",
+ "style": "情绪市",
+ "icon": "🔥",
+ "score": 29,
  "score_detail": {
-  "size_style": -2,
+  "size_style": 8,
   "limitup_structure": 21,
-  "volume_structure": 0,
-  "sector_fund": -6
+  "volume_structure": -8,
+  "sector_fund": 8
  },
  "size_style": {
-  "hs300_5d": -1.06,
-  "hs300_10d": 2.98,
-  "zz1000_5d": -2.02,
-  "zz1000_10d": 11.86,
-  "rel_5d": -0.96,
-  "rel_10d": 8.88,
-  "rel_20d": -4.68,
-  "hs300_ma_trend": "多头排列",
-  "zz500_5d": -0.5
+  "hs300_5d": -0.4,
+  "hs300_10d": -1.8,
+  "zz1000_5d": 1.09,
+  "zz1000_10d": 2.56,
+  "rel_5d": 1.49,
+  "rel_10d": 4.36,
+  "rel_20d": -2.82,
+  "zz500_5d": 1.12
  },
  "limitup_structure": {
-  "limitup": 58,
-  "strong": 128,
-  "width_score": 100,
-  "level": "🔥 强势（普涨格局）",
+  "limitup": 53,
+  "strong": 106,
+  "width_score": 90.9,
+  "level": "🔥 结构性偏强（涨多跌少·赚钱效应强）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 4.2,
-  "zhaban_rate": 41.4,
-  "lianban": 13
+  "strong_ratio": 3.5,
+  "zhaban_rate": 41.8,
+  "lianban": 15
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.757,
-  "small_big_ratio_5d": 0.769
+  "small_big_ratio_now": 0.669,
+  "small_big_ratio_5d": 0.748,
+  "vol_shift": "资金回流大盘"
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "旅游及景区",
-    "zdf": "6.32",
-    "main_net5d": 0.7,
-    "retail_net": -5.3,
-    "tag": "机构型"
-   },
-   {
-    "name": "半导体",
-    "zdf": "1.35",
-    "main_net5d": -77.5,
-    "retail_net": -97.2,
+    "name": "电力",
+    "zdf": "0.91",
+    "main_net5d": -17.3,
+    "retail_net": -17.7,
     "tag": "游资型"
    },
    {
-    "name": "白酒Ⅱ",
-    "zdf": "1.29",
-    "main_net5d": 11.9,
-    "retail_net": -9.6,
-    "tag": "机构型"
+    "name": "旅游及景区",
+    "zdf": "2.98",
+    "main_net5d": 6.3,
+    "retail_net": 1.4,
+    "tag": "混合"
    },
    {
-    "name": "酒店餐饮",
-    "zdf": "5.28",
-    "main_net5d": 2.6,
-    "retail_net": -0.7,
-    "tag": "机构型"
+    "name": "半导体",
+    "zdf": "-3.35",
+    "main_net5d": 78.6,
+    "retail_net": 3.8,
+    "tag": "混合"
+   },
+   {
+    "name": "一般零售",
+    "zdf": "1.89",
+    "main_net5d": -1.8,
+    "retail_net": -5.3,
+    "tag": "游资型"
    }
   ]
  },
@@ -80,8 +80,8 @@
    "堆量模式": 1
   },
   "gpoints": {},
-  "verdict": "ℹ️ 均衡市（风格轴中性，以猛兽信号为准）",
+  "verdict": "✅ 强共振（风格轴与猛兽双模式一致）",
   "total_scored": 15
  },
- "advice": "多空风格混杂：三阶漏斗正常执行，大小盘均衡配置，单日脉冲后确认再追"
+ "advice": "游资主导·中小盘题材场子：主扫猛兽堆量模式/武威G1低吸，快进快出；警惕A字杀跌（文章：游资票暴涨暴跌、退潮即A杀），连板退潮日减仓"
 }
