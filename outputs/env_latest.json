@@ -1,44 +1,44 @@
 {
- "data_date": "2026-12-10",
- "run_date": "2026-12-10",
- "temp": 51.8,
+ "data_date": "2026-12-11",
+ "run_date": "2026-12-11",
+ "temp": 55.1,
  "level": "中性",
  "position_cap": 30,
  "subs": {
   "index_trend": {
-   "raw": 53.2,
-   "score": 53.2,
+   "raw": 59.2,
+   "score": 59.2,
    "w": 0.28,
    "src": "beast_safety",
-   "date": "2026-12-10"
+   "date": "2026-12-11"
   },
   "emotion": {
-   "raw": 56.0,
-   "score": 56.0,
+   "raw": 71.0,
+   "score": 71.0,
    "w": 0.2,
    "src": "hot_emotion",
-   "date": "2026-12-10"
+   "date": "2026-12-11"
   },
   "width": {
-   "raw": 100.0,
-   "score": 100.0,
+   "raw": 90.9,
+   "score": 90.9,
    "w": 0.18,
    "src": "market_width",
-   "date": "2026-12-10"
+   "date": "2026-12-11"
   },
   "breadth": {
-   "raw": 5.36,
-   "score": 31.8,
+   "raw": 5.66,
+   "score": 33.3,
    "w": 0.16,
    "src": "xihu_breadth",
-   "date": "2026-12-10"
+   "date": "2026-12-11"
   },
   "structure": {
-   "raw": 14.0,
-   "score": 10.5,
+   "raw": 14.4,
+   "score": 10.8,
    "w": 0.09,
    "src": "yearline_breadth",
-   "date": "2026-12-10"
+   "date": "2026-12-11"
   },
   "inbull": {
    "raw": 5.63,
@@ -49,19 +49,19 @@
   }
  },
  "style": {
-  "score": 20,
+  "score": 13,
   "label": "均衡市",
   "icon": "⚖️"
  },
  "phase": {
   "label": "中性",
-  "limitup": 58,
-  "date": "2026-12-10"
+  "limitup": 53,
+  "date": "2026-12-11"
  },
  "divergence": {
-  "index_vs_emotion": -2.8,
-  "breadth_vs_width": -68.2,
-  "structure_vs_inbull": -8.3
+  "index_vs_emotion": -11.8,
+  "breadth_vs_width": -57.6,
+  "structure_vs_inbull": -8.0
  },
  "degraded": false,
  "missing": [],
