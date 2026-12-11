@@ -91,8 +91,11 @@ def fetch_cls_leader_meta(max_plates=20):
             st = _get("/web_quote/plate/stocks", {"secu_code": pc})
             for s in (st.get("stocks") or []):
                 c6 = (s.get("secu_code") or "")[-6:]
-                if c6 in meta and meta[c6]["head_num"] is None:
-                    meta[c6]["head_num"] = s.get("head_num")
+                if c6 in meta:
+                    _v = s.get("head_num")
+                    if _v is not None:
+                        _cur = meta[c6]["head_num"]
+                        meta[c6]["head_num"] = _v if _cur is None else max(_cur, _v)
             time.sleep(0.2)
         print(f"[INFO] 财联社龙头元数据: 封板时间 {len(meta)} 只 / 覆盖板块 {min(len(pcodes), max_plates)} 个", flush=True)
     except Exception as e:
@@ -373,21 +376,32 @@ def main():
     # 总龙头
     L.append(f"\n## 👑 总龙头（{len(zong)}只）\n")
     if zong:
-        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 五维分 |")
-        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|")
+        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 类型 | 五维分 |")
+        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|:---|:---:|")
         for s in zong[:5]:
             _m = cls_meta.get((s['code'] or '')[-6:], {})
             _seal = _m.get('seal') or '—'
             _hn = _m.get('head_num')
-            L.append(f"| {s['code']} | {s['name']} | **{s['boards']}板** | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {s['score5']} |")
+            if _hn is None:
+                _typ = '·'
+            elif _hn >= 3:
+                _typ = '⭐带动型'
+            elif _hn <= 1 and s['boards'] >= 3:
+                _typ = '🐺独狼型'
+            else:
+                _typ = '·'
+            L.append(f"| {s['code']} | {s['name']} | **{s['boards']}板** | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {_typ} | {s['score5']} |")
     # 高连板梯队（2板+）
     gaolb = sorted([s for s in zt_stocks.values() if s["boards"] >= 2], key=lambda s: (-s["boards"], -s["amount"]))
     L.append(f"\n## 🏆 高连板梯队（2板以上 {len(gaolb)}只）\n")
     if gaolb:
-        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 板块 | 机构 | 五维分 |")
-        L.append("|------|------|:---:|:---:|:---:|:---:|------|:---:|:---:|")
+        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 板块 | 机构 | 五维分 |")
+        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|------|:---:|:---:|")
         for s in gaolb[:20]:
-            L.append(f"| {s['code']} | {s['name']} | {s['boards']}板 | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {s.get('sector','')} | {s.get('inst_tag','')} | {s['score5']} |")
+            _m = cls_meta.get((s['code'] or '')[-6:], {})
+            _seal = _m.get('seal') or '—'
+            _hn = _m.get('head_num')
+            L.append(f"| {s['code']} | {s['name']} | {s['boards']}板 | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {s.get('sector','')} | {s.get('inst_tag','')} | {s['score5']} |")
     # 板块龙头表
     L.append(f"\n## 🗂️ 板块龙头（{len(sector_boss)}个板块）\n")
     if sector_boss:
