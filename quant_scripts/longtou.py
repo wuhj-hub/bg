@@ -70,6 +70,23 @@ def fetch_cls_leader_meta(max_plates=20):
             time.sleep(0.8)
         return []
 
+    # 优先读 limitup_detail 产出的涨停明细（同一天只请求一次财联社 up_pool）
+    for fp in ("outputs/涨停明细_latest.json", "涨停明细_latest.json"):
+        if os.path.exists(fp):
+            try:
+                d = json.load(open(fp, encoding="utf-8"))
+                m = {}
+                for x in (d.get("up") or []):
+                    c = (x.get("code") or "")[-6:]
+                    if c:
+                        m[c] = {"seal": x.get("seal"), "days": x.get("days") or 1,
+                                "head_num": x.get("head_num"), "plates": x.get("plates") or []}
+                if m:
+                    print(f"[INFO] 龙头元数据读自 涨停明细_latest.json（{len(m)} 只，免重复请求）", flush=True)
+                    return m
+            except Exception:
+                pass
+
     meta = {}
     try:
         pool = _get("/quote/index/up_down_analysis",
