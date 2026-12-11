@@ -40,6 +40,16 @@ UA_WEB = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120",
 UA_KPL = {"User-Agent": "lhb/5.11.0"}
 KPL_URL = "https://apphq.longhuvip.com/w1/api/index.php"
 
+# 开盘啦强度取数统一走 kpl_fetch（仓库内唯一实现，与 skill「板块资金榜」同源）
+try:
+    import sys as _sys, os as _os
+    _d = _os.path.dirname(_os.path.abspath(__file__))
+    if _d not in _sys.path:
+        _sys.path.insert(0, _d)
+    from kpl_fetch import fetch_kpl as _fetch_kpl_shared
+except Exception:
+    _fetch_kpl_shared = None
+
 # ── 主题桶：关键词 → 桶名 ──
 BUCKETS = [
     ("食品饮料", ["食品饮料", "白酒", "酿酒", "啤酒", "乳", "饮料", "调味", "预制菜", "人造肉",
@@ -163,7 +173,14 @@ def _kpl_get(t, index, order=1, st=80):
 
 
 def fetch_kpl(sleep=0.3):
-    """开盘啦板块强度（Type 12/13/14 全量，去重约 135 个）。"""
+    """开盘啦板块强度（优先走共享模块 kpl_fetch）。"""
+    if _fetch_kpl_shared is not None:
+        try:
+            r = _fetch_kpl_shared(sleep=sleep)
+            if r:
+                return r
+        except Exception:
+            pass
     m = {}
     for t in (12, 13, 14):
         for i in range(0, 3):
