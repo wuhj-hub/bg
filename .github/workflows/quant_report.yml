@@ -615,6 +615,13 @@ jobs:
               "outputs/板块三口径_$(date +%Y-%m-%d).md" outputs/板块三口径_latest.json \
               || echo "板块三口径入库失败(非致命)"
           fi
+          # 涨停个股层（财联社涨停池：封板时间/连板/主题/涨停原因，与本体系对齐）
+          python3 quant_scripts/limitup_detail.py --date "$(date +%Y-%m-%d)" || echo "涨停明细生成失败, 复盘继续"
+          if [ -f "outputs/涨停明细_$(date +%Y-%m-%d).md" ]; then
+            python3 git_api_commit.py --msg "chore: limitup detail ($(date +%Y-%m-%d))" \
+              "outputs/涨停明细_$(date +%Y-%m-%d).md" outputs/涨停明细_latest.json \
+              || echo "涨停明细入库失败(非致命)"
+          fi
           # 西湖广度拐点过滤验证（先于复盘报告生成，供其引用）
           python3 quant_scripts/xihu_turns_check.py --json || echo "西湖拐点分析失败, 不阻断复盘"
           # ⭐2026-10-02: turns 产物此前从未提交（被 gen_review_report 消费 → 静默断链），此处补提交
