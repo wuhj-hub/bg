@@ -1273,6 +1273,14 @@ def gen_report(today_str):
     except Exception as e:
         lines.append(f"\n### 📰 消息面 → 题材映射\n\n> 生成失败({e})\n")
 
+    # 五.4b 板块三口径并列（财联社 × 开盘啦 × 本体系涨停）
+    try:
+        _ps = plate_section(today)
+        if _ps:
+            lines.append(_ps)
+    except Exception as e:
+        lines.append(f"\n### 📊 板块三口径并列\n\n> 生成失败({e})\n")
+
     # 五.5 股池三阶漏斗状态（当日，pool_tracking_report.py 产出）
     lines.append(pool_status_section(today))
     # 五.5b 各体系股池速览（双弦/猛兽/鱼身/乾坤/武威）
@@ -1457,6 +1465,21 @@ def news_section(today=""):
     L.append("")
     L.append("> ⚠️ 公开快讯重建，非「复盘盒子」App 原文；排序为自有重要度，非其火苗标。")
     return "\n".join(L) + "\n"
+
+
+def plate_section(today=""):
+    """📊 板块三口径并列（plate_matrix.py 产出：财联社涨幅 × 开盘啦强度 × 本体系涨停）"""
+    if not today:
+        today = datetime.now().strftime("%Y-%m-%d")
+    for fp in (f"outputs/板块三口径_{today}.md", f"板块三口径_{today}.md"):
+        if os.path.exists(fp):
+            try:
+                t = open(fp, encoding="utf-8").read().strip()
+                if t:
+                    return "\n" + t.replace("# 板块三口径并列", "### 📊 板块三口径并列", 1) + "\n"
+            except Exception:
+                pass
+    return ""
 
 
 def main():
