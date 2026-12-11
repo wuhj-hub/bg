@@ -600,6 +600,14 @@ jobs:
             || echo "反转数值跟踪池入库失败(非致命)"
           export ZHIPU_API_KEY="${{ secrets.ZHIPU_API_KEY }}"
           python3 quant_scripts/glm_brief.py --out "outputs/glm_brief_review_$(date +%Y-%m-%d).md" || echo "GLM 复盘研判跳过"
+          # 消息面 → 题材映射（公开快讯重建：新浪7x24 + 东财快讯；复盘报告「五.4」引用）
+          # ⚠️ 非「复盘盒子」App 数据，口径见 quant_scripts/news_board.py 文件头
+          python3 quant_scripts/news_board.py --date "$(date +%Y-%m-%d)" --no-push || echo "消息面生成失败, 复盘继续"
+          if [ -f "outputs/消息面_$(date +%Y-%m-%d).md" ]; then
+            python3 git_api_commit.py --msg "chore: news board ($(date +%Y-%m-%d))" \
+              "outputs/消息面_$(date +%Y-%m-%d).md" outputs/消息面_latest.json \
+              || echo "消息面入库失败(非致命)"
+          fi
           # 西湖广度拐点过滤验证（先于复盘报告生成，供其引用）
           python3 quant_scripts/xihu_turns_check.py --json || echo "西湖拐点分析失败, 不阻断复盘"
           # ⭐2026-10-02: turns 产物此前从未提交（被 gen_review_report 消费 → 静默断链），此处补提交
