@@ -1265,29 +1265,13 @@ def gen_report(today_str):
             lines.append(f"| 🛡️ 猛兽安全评分 | {pm3.get('beast_score') or '—'} |")
             lines.append(f"| 🧭 双弦 | {pm3.get('shuangxian') or '—'} |")
     
-    # 五.4 消息面 → 题材映射（news_board.py 产出；缺数据静默跳过）
+    # 五.4 消息面 · 板块 · 个股（三级下钻：三个来源合成一节，报告不再并列三章）
     try:
-        _ns = news_section(today)
-        if _ns:
-            lines.append(_ns)
+        _dd = drilldown_section(today)
+        if _dd:
+            lines.append(_dd)
     except Exception as e:
-        lines.append(f"\n### 📰 消息面 → 题材映射\n\n> 生成失败({e})\n")
-
-    # 五.4b 板块三口径并列（财联社 × 开盘啦 × 本体系涨停）
-    try:
-        _ps = plate_section(today)
-        if _ps:
-            lines.append(_ps)
-    except Exception as e:
-        lines.append(f"\n### 📊 板块三口径并列\n\n> 生成失败({e})\n")
-
-    # 五.4c 涨停个股层（财联社涨停池 × 本体系：封板时间/连板/主题/涨停原因）
-    try:
-        _ds = detail_section(today)
-        if _ds:
-            lines.append(_ds)
-    except Exception as e:
-        lines.append(f"\n### 🎯 涨停个股层\n\n> 生成失败({e})\n")
+        lines.append(f"\n### 🧭 消息面 · 板块 · 个股\n\n> 生成失败({e})\n")
 
     # 五.5 股池三阶漏斗状态（当日，pool_tracking_report.py 产出）
     lines.append(pool_status_section(today))
@@ -1505,6 +1489,23 @@ def detail_section(today=""):
             except Exception:
                 pass
     return ""
+
+
+def drilldown_section(today=""):
+    """🧭 消息面 · 板块 · 个股 三级下钻（合成一节，避免报告出现三个并列长章节）"""
+    L = ["\n### 🧭 消息面 · 板块 · 个股（三级下钻）\n"]
+    for _fn, _idx in ((news_section, "①"), (plate_section, "②"), (detail_section, "③")):
+        try:
+            t = (_fn(today) or "").strip()
+        except Exception:
+            t = ""
+        if not t:
+            continue
+        ls = t.split("\n")
+        head = ls[0].lstrip("# ").strip()
+        body = "\n".join(ls[1:]).strip("\n")
+        L.append(f"#### {_idx} {head}\n{body}\n")
+    return "" if len(L) == 1 else "\n".join(L)
 
 
 def main():
