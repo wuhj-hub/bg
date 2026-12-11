@@ -31,6 +31,7 @@ import argparse
 import datetime
 import urllib.parse
 import urllib.request
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
@@ -224,6 +225,76 @@ def _load_history_like(d, date_str, ctx):
     return True
 
 
+# ── 财联社电报（主源）──
+CLS_ROLL = "https://www.cls.cn/v1/roll/get_roll_list"
+
+
+def _cls_sign(params):
+    q = "&".join(f"{k}={v}" for k, v in sorted(params.items()))
+    return hashlib.md5(hashlib.sha1(q.encode()).hexdigest().encode()).hexdigest()
+
+
+def _cls_page(last_time="", rn=50):
+    p = {"app": "CailianpressWeb", "category": "", "last_time": str(last_time), "os": "web",
+         "refresh_type": "1", "rn": str(rn), "sv": "8.4.6"}
+    p["sign"] = _cls_sign(p)
+    url = CLS_ROLL + "?" + "&".join(f"{k}={v}" for k, v in p.items())
+    raw = _get(url, timeout=20, retries=3)
+    if not raw:
+        return []
+    try:
+        return (json.loads(raw).get("data") or {}).get("roll_data") or []
+    except Exception:
+        return []
+
+
+def _ts_bj(ts, fmt="%Y-%m-%d %H:%M"):
+    """财联社 ctime 为 UTC 秒 → 北京时间字符串。"""
+    try:
+        return datetime.datetime.fromtimestamp(int(ts) + 8 * 3600, datetime.timezone.utc).strftime(fmt)
+    except Exception:
+        return ""
+
+
+def fetch_cls(date_str, max_pages=30, budget_sec=180):
+    """财联社电报（level A/B/C 分级 + subjects 题材）。串行翻页到越过目标日 00:00。"""
+    out, lt, t0, miss = [], "", time.time(), 0
+    for _ in range(max_pages):
+        if time.time() - t0 > budget_sec:
+            break
+        rows = _cls_page(lt)
+        if not rows:
+            miss += 1
+            if miss >= 3:          # 连续 3 页拿不到才判失败（防临时限频截断）
+                break
+            time.sleep(2.0 * miss)
+            continue
+        miss = 0
+        if out and rows[0].get("id") == out[-1].get("id"):
+            rows = rows[1:]
+        for it in rows:
+            txt = _clean(it.get("title") or "") or _clean(it.get("brief") or "")
+            brief = _clean(it.get("brief") or "")
+            if brief and brief != txt and len(brief) > len(txt):
+                txt = txt + "｜" + brief if txt else brief
+            if not txt:
+                continue
+            out.append({"time": _ts_bj(it.get("ctime")), "text": txt, "src": "cls",
+                        "level": it.get("level") or "C",
+                        "subjects": [x.get("subject_name", "") for x in (it.get("subjects") or []) if isinstance(x, dict)],
+                        "tags": []})
+        lt = rows[-1].get("ctime") if rows else lt
+        try:
+            _d = datetime.datetime.strptime(date_str, "%Y-%m-%d")
+            prev_cut = (_d - datetime.timedelta(days=1)).strftime("%Y-%m-%d") + " 15:00"
+        except Exception:
+            prev_cut = date_str + " 00:00"
+        if out and (out[-1]["time"] or "9999")[:16] < prev_cut:
+            break
+        time.sleep(0.4)
+    return out
+
+
 def load_zt_context(date_str, zt_json=""):
     """当日涨停上下文：概念/行业 → 涨停家数。"""
     ctx = {"concepts": {}, "sectors": {}, "total": 0, "source": ""}
@@ -306,8 +377,12 @@ def gate(text):
     """消息质量闸门：0=丢弃，3=头部政策，2=部委/数据/监管，1=产业订单。"""
     if is_roundup(text) or any(k in text for k in EXCLUDE_KW) or any(k in text for k in STATEMENT_KW):
         return 0
-    if any(k in text for k in ("中央经济工作会议", "政治局会议", "国常会")) and any(k in text for k in ACTION):
-        return 3
+    # 盘面描述类（异动/涨超/收评/拉升）不是消息面，直接丢
+    if any(k in text for k in NOISE_KW) and not any(k in text for k in ("要闻一览", "新闻精选", "早间")):
+        return 0
+    if any(k in text for k in ("中央经济工作会议", "政治局会议", "国常会")):
+        if any(k in text for k in ("召开", "举行", "闭幕", "公报", "决定", "部署", "指出", "强调")) or any(k in text for k in ACTION):
+            return 3
     if any(k in text for k in ISSUER) and any(k in text for k in ACTION):
         return 2
     if any(k in text for k in DATA_KW) and re.search(r"\d", text):
@@ -317,10 +392,12 @@ def gate(text):
     return 0
 
 
-def phase_of(t):
+def phase_of(t, today=""):
     hm = (t or "")[11:16]
     if not hm:
         return ""
+    if today and (t or "")[:10] and (t or "")[:10] != today:
+        return "昨夜"
     if hm < "09:30":
         return "盘前"
     if hm <= "15:00":
@@ -341,6 +418,11 @@ def score_item(it):
         sc += 1
     if "焦点" in (it.get("tags") or []):
         sc += 2
+    lv = it.get("level")
+    if lv == "A":
+        sc += 6
+    elif lv == "B":
+        sc += 3
     sc += min(len(it["concepts"]), 3)
     if not it["concepts"]:
         sc -= 4
@@ -362,6 +444,9 @@ def score_item(it):
 
 
 def _entity(text):
+    if any(k in text[:40] for k in ("中央经济工作会议", "政治局会议", "国常会")):
+        t = re.sub(r"^(【|财联社[^，。]{0,10}电，)", "", text)
+        return t[:18]
     m = re.match(r"^【([^】]{2,30})】", text)
     if m:
         head = re.split(r"[：:]", m.group(1))[0]
@@ -419,15 +504,32 @@ def verify(concepts, ctx):
     return {"concept": best, "zt": zt, "level": lvl}
 
 
-def build(date_str, nd=8, no=4, max_pages=28, use_em=True, zt_json=""):
-    sina, pages = fetch_sina(date_str, max_pages=max_pages)
-    em = fetch_em(date_str) if use_em else []
-    pool = [x for x in (sina + em) if (x["time"] or "")[:10] == date_str] or (sina + em)
+def build(date_str, nd=8, no=4, max_pages=30, use_em=True, zt_json="", source="cls"):
+    srcs = [x.strip() for x in (source or "cls").split(",") if x.strip()]
+    pool, pages = [], 0
+    if "cls" in srcs or "all" in srcs:
+        c = fetch_cls(date_str, max_pages=max_pages)
+        pool += c
+        pages = len(c) // 50 + 1
+    if ("sina" in srcs) or ("all" in srcs):
+        sina, p2 = fetch_sina(date_str, max_pages=max_pages)
+        pool += sina
+        pages = max(pages, p2)
+    if ("em" in srcs) or ("all" in srcs):
+        pool += fetch_em(date_str)
+    try:
+        _d = datetime.datetime.strptime(date_str, "%Y-%m-%d")
+        _prev = (_d - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+    except Exception:
+        _prev = date_str
+    pool = [x for x in pool
+            if (x["time"] or "")[:10] == date_str
+            or ((x["time"] or "")[:10] == _prev and (x["time"] or "")[11:16] >= "15:00")] or pool
     ctx = load_zt_context(date_str, zt_json)
     for it in pool:
         it["concepts"] = tag_concepts(it["text"])
         it["kind"] = classify(it["text"])
-        it["phase"] = phase_of(it["time"])
+        it["phase"] = phase_of(it["time"], date_str)
         it["score"] = score_item(it)
     for it in pool:
         it["tier"] = gate(it["text"])
@@ -448,7 +550,7 @@ def build(date_str, nd=8, no=4, max_pages=28, use_em=True, zt_json=""):
     return {
         "date": date_str,
         "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "sources": (["sina_7x24"] if sina else []) + (["em_kuaixun"] if em else []),
+        "sources": srcs,
         "n_news": len(pool), "n_selected": len(items), "sina_pages": pages,
         "zt_context": {"total_limitup": ctx["total"], "source": ctx["source"],
                        "concept_top": dict(sorted(ctx["concepts"].items(), key=lambda x: -x[1])[:10])},
@@ -470,7 +572,8 @@ def _row(it):
 
 def render_md(d):
     L = [f"### 📰 消息面 → 题材映射（{d['date']}）", ""]
-    L.append(f"> 来源：{'/'.join(d['sources']) or '取数失败'}｜当日快讯 {d['n_news']} 条，筛选 {d['n_selected']} 条｜"
+    _SN = {"cls": "财联社电报", "sina": "新浪7x24", "em": "东财快讯", "all": "全源"}
+    L.append(f"> 来源：{'/'.join(_SN.get(x, x) for x in d['sources']) or '取数失败'}｜当日快讯 {d['n_news']} 条，筛选 {d['n_selected']} 条｜"
              f"盘面验证=当日该题材涨停家数（涨停总数 {d['zt_context']['total_limitup']}，口径 {d['zt_context']['source'] or '缺失'}）")
     L.append("> ⚠️ 本条是**公开快讯重建**，不是「复盘盒子」App 首屏原文，排序也不等同其火苗标。")
     L.append("")
@@ -480,10 +583,16 @@ def render_md(d):
     dom = [x for x in d["items"] if x.get("kind") in ("domestic", "mixed")]
     ovs = [x for x in d["items"] if x.get("kind") == "overseas"]
     head = ["| 优先级 | 时段 | 消息 | 题材标签 | 盘面验证 |", "|:---:|:---:|:---|:---|:---|"]
-    if dom:
-        L.append("**A. 国内政策 / 产业**")
+    dom_hi = [x for x in dom if (x.get("tier") or 0) >= 2]
+    dom_lo = [x for x in dom if (x.get("tier") or 0) < 2]
+    if dom_hi:
+        L.append("**A. 国内政策 / 监管 / 数据**")
         L.append("")
-        L += head + [_row(x) for x in dom] + [""]
+        L += head + [_row(x) for x in dom_hi] + [""]
+    if dom_lo:
+        L.append("**A2. 公司事项（IPO/定增/立案/中标）**")
+        L.append("")
+        L += head + [_row(x) for x in dom_lo] + [""]
     if ovs:
         L.append("**B. 海外外围（隔夜→今日情绪）**")
         L.append("")
@@ -502,15 +611,16 @@ def main():
     ap.add_argument("--outdir", default="outputs")
     ap.add_argument("--domestic", type=int, default=8)
     ap.add_argument("--overseas", type=int, default=4)
-    ap.add_argument("--max-pages", type=int, default=28)
+    ap.add_argument("--max-pages", type=int, default=30)
     ap.add_argument("--zt-json", default="")
     ap.add_argument("--no-em", action="store_true")
+    ap.add_argument("--source", default="cls", help="数据源：cls(财联社，默认) | sina | em | all，逗号分隔")
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
 
     d = build(a.date, nd=a.domestic, no=a.overseas, max_pages=a.max_pages,
-              use_em=not a.no_em, zt_json=a.zt_json)
+              use_em=not a.no_em, zt_json=a.zt_json, source=a.source)
     os.makedirs(a.outdir, exist_ok=True)
     md = render_md(d)
     md_path = os.path.join(a.outdir, f"消息面_{a.date}.md")
