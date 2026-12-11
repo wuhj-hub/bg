@@ -37,6 +37,69 @@ except Exception:  # 独立运行时降级（不影响报告）
         return s
 
 
+# ============================================================
+# 财联社：封板时间 + 板块内领涨次数（head_num）—— 2026-12-12 新增
+#   用途：给「板块龙头」补两个客观维度，组成"真龙头"双条件：
+#        连板最高 且 head_num>=3 且 封板时间<=10:00
+#   口径：head_num = 该股在其所属财联社板块内的领涨次数（0~5+）；
+#         封板时间 = 当日首次封板时间（集合竞价一字记为 09:25）
+#   失败静默返回 {}，不影响主流程
+# ============================================================
+def fetch_cls_leader_meta(max_plates=20):
+    import hashlib, urllib.request
+    UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120",
+          "Referer": "https://www.cls.cn/finance"}
+
+    def _sign(p):
+        q = "&".join(f"{k}={v}" for k, v in sorted(p.items()))
+        return hashlib.md5(hashlib.sha1(q.encode()).hexdigest().encode()).hexdigest()
+
+    def _get(path, params):
+        p = dict(params)
+        p.update({"app": "CailianpressWeb", "os": "web", "sv": "8.4.6"})
+        p["sign"] = _sign(p)
+        url = "https://x-quote.cls.cn" + path + "?" + "&".join(f"{k}={v}" for k, v in p.items())
+        for _ in range(2):
+            try:
+                d = json.loads(urllib.request.urlopen(
+                    urllib.request.Request(url, headers=UA), timeout=12).read().decode("utf-8", "ignore"))
+                if d.get("code") == 200:
+                    return d.get("data") or []
+            except Exception:
+                pass
+            time.sleep(0.8)
+        return []
+
+    meta = {}
+    try:
+        pool = _get("/quote/index/up_down_analysis",
+                    {"type": "up_pool", "way": "last_px", "rever": "1"})
+        pcodes = {}
+        for r in pool:
+            c = (r.get("secu_code") or "")[-6:]
+            if not c:
+                continue
+            pl = [x for x in (r.get("plate") or []) if isinstance(x, dict)]
+            meta[c] = {"seal": (r.get("time") or "")[11:16],
+                       "days": r.get("limit_up_days") or 1,
+                       "head_num": None,
+                       "plates": [x.get("secu_name") for x in pl][:3]}
+            for x in pl[:3]:
+                if x.get("secu_code"):
+                    pcodes[x["secu_code"]] = 1
+        for pc in list(pcodes)[:max_plates]:
+            st = _get("/web_quote/plate/stocks", {"secu_code": pc})
+            for s in (st.get("stocks") or []):
+                c6 = (s.get("secu_code") or "")[-6:]
+                if c6 in meta and meta[c6]["head_num"] is None:
+                    meta[c6]["head_num"] = s.get("head_num")
+            time.sleep(0.2)
+        print(f"[INFO] 财联社龙头元数据: 封板时间 {len(meta)} 只 / 覆盖板块 {min(len(pcodes), max_plates)} 个", flush=True)
+    except Exception as e:
+        print(f"[WARN] 财联社龙头元数据失败: {e}", flush=True)
+    return meta
+
+
 def cli(cmd, timeout=180):
     # 2026-10-16 阶段3·批次4：插入式迁移——优先统一取数层 fetch.raw，失败回退本地 npx
     try:
@@ -300,6 +363,9 @@ def main():
     for s in stats.values():
         s["score5"] = score5(s)
 
+    # 财联社元数据（封板时间 / 板块内领涨次数）——失败降级为空
+    cls_meta = fetch_cls_leader_meta()
+
     # 输出
     os.makedirs("/sandbox/workspace/outputs", exist_ok=True)
     L = [f"# 🐲 龙头定位 {date_str}\n",
@@ -307,10 +373,13 @@ def main():
     # 总龙头
     L.append(f"\n## 👑 总龙头（{len(zong)}只）\n")
     if zong:
-        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 五维分 |")
-        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|")
+        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 五维分 |")
+        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|")
         for s in zong[:5]:
-            L.append(f"| {s['code']} | {s['name']} | **{s['boards']}板** | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {s['score5']} |")
+            _m = cls_meta.get((s['code'] or '')[-6:], {})
+            _seal = _m.get('seal') or '—'
+            _hn = _m.get('head_num')
+            L.append(f"| {s['code']} | {s['name']} | **{s['boards']}板** | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {s['score5']} |")
     # 高连板梯队（2板+）
     gaolb = sorted([s for s in zt_stocks.values() if s["boards"] >= 2], key=lambda s: (-s["boards"], -s["amount"]))
     L.append(f"\n## 🏆 高连板梯队（2板以上 {len(gaolb)}只）\n")
@@ -322,10 +391,21 @@ def main():
     # 板块龙头表
     L.append(f"\n## 🗂️ 板块龙头（{len(sector_boss)}个板块）\n")
     if sector_boss:
-        L.append("| 板块 | 龙头 | 代码 | 连板 | 板块热度排名 |")
-        L.append("|------|------|------|:---:|:---:|")
+        L.append("| 板块 | 龙头 | 代码 | 连板 | 封板 | 领涨次数 | 板块热度排名 | 判定 |")
+        L.append("|------|------|------|:---:|:---:|:---:|:---:|:---|")
         for sec, st in sorted(sector_boss.items(), key=lambda x: x[1].get("sector_rank", 99))[:12]:
-            L.append(f"| {sec} | {st['name']} | {st['code']} | {st['boards']}板 | {st.get('sector_rank','-')} |")
+            _m = cls_meta.get((st['code'] or '')[-6:], {})
+            _seal = _m.get('seal') or '—'
+            _hn = _m.get('head_num')
+            _tag = ''
+            if _hn is not None and _seal != '—':
+                if _hn >= 3 and _seal <= '10:00':
+                    _tag = '⭐真龙头'
+                elif _seal <= '10:00' or _hn >= 3:
+                    _tag = '·待确认'
+                else:
+                    _tag = '—'
+            L.append(f"| {sec} | {st['name']} | {st['code']} | {st['boards']}板 | {_seal} | {_hn if _hn is not None else '—'} | {st.get('sector_rank','-')} | {_tag} |")
     # 中军
     L.append(f"\n## 🏛️ 中军候选（成交额TOP30非涨停·趋势核心）\n")
     L.append("| 代码 | 名称 | 涨幅% | 成交亿 | 量比 | 五维分 |")
