@@ -62,6 +62,38 @@ FILTER_PLATE = ("昨日", "百日新高", "次新", "融资融券", "沪股通",
                 "ST板块", "转债", "B股", "创业板综", "深证", "上证")
 
 
+def fetch_head_num(up_rows, max_plates=20):
+    """补 head_num（板块内领涨次数）：按涨停股所属财联社板块取成分股。"""
+    pcodes = {}
+    for x in up_rows:
+        for pc, nm in zip(x.get("pcodes") or [], x.get("plate_names") or []):
+            if pc:
+                pcodes[pc] = 1
+    if not pcodes:
+        return
+    import hashlib, urllib.request
+    def _sign(p):
+        q = "&".join(f"{k}={v}" for k, v in sorted(p.items()))
+        return hashlib.md5(hashlib.sha1(q.encode()).hexdigest().encode()).hexdigest()
+    idx = {x["code"][-6:]: x for x in up_rows if x.get("code")}
+    for pc in list(pcodes)[:max_plates]:
+        p = {"secu_code": pc, "app": "CailianpressWeb", "os": "web", "sv": "8.4.6"}
+        p["sign"] = _sign(p)
+        url = "https://x-quote.cls.cn/web_quote/plate/stocks?" + "&".join(f"{k}={v}" for k, v in p.items())
+        try:
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=12).read().decode("utf-8", "ignore"))
+        except Exception:
+            continue
+        for st in ((d.get("data") or {}).get("stocks") or []):
+            c6 = (st.get("secu_code") or "")[-6:]
+            if c6 in idx:
+                v = st.get("head_num")
+                if v is not None:
+                    cur = idx[c6].get("head_num")
+                    idx[c6]["head_num"] = v if cur is None else max(cur, v)
+        time.sleep(0.2)
+
+
 def phase_of(t):
     hm = (t or "")[11:16]
     if not hm:
@@ -88,6 +120,8 @@ def norm(r):
         "st": bool(r.get("is_st")),
         "reason": (r.get("up_reason") or "").replace("\n", " ").strip(),
         "plates": [p.get("secu_name") for p in pl if isinstance(p, dict)],
+        "plate_names": [p.get("secu_name") for p in pl if isinstance(p, dict)][:3],
+        "pcodes": [p.get("secu_code") for p in pl if isinstance(p, dict)][:3],
     }
 
 
@@ -130,41 +164,28 @@ def render(date_str, up, cont, zb, ours, src):
              ("封板质量偏强" if early / n_up >= 0.5 else "封板质量偏弱，次日溢价需打折"))
     L.append("")
 
-    # 2) 连板梯队
-    L.append("## 二、连板梯队")
-    L.append("| 板数 | 只数 | 个股 |")
-    L.append("|:--|--:|:---|")
-    dd = {}
-    for x in cont or up:
-        if x["days"] >= 2:
-            dd.setdefault(x["days"], []).append(x["name"])
-    for k in sorted(dd, reverse=True):
-        L.append(f"| {k} 板 | {len(dd[k])} | {'、'.join(dd[k][:8])} |")
-    L.append("")
-
     # 3) 主题聚合（财联社多标签）
     tc = Counter()
     for x in up:
         for p in set(x["plates"]):
             if not any(f in p for f in FILTER_PLATE):
                 tc[p] += 1
-    L.append("## 三、主题标签聚合（财联社多标签口径，一票多标签会放大）")
+    L.append("## 二、主题标签聚合（财联社多标签口径，一票多标签会放大）")
     L.append("| # | 主题 | 涨停数 |")
     L.append("|--:|:---|--:|")
     for i, (k, v) in enumerate(tc.most_common(15), 1):
         L.append(f"| {i} | {k} | {v} |")
     L.append("")
 
-    # 4) 个股明细（按封板时间升序，早封在前）
-    L.append("## 四、个股明细（按封板时间升序）")
-    L.append("| 时间 | 名称 | 代码 | 涨幅 | 连板 | 主题 | 涨停原因 |")
-    L.append("|:---|:---|:---|--:|--:|:---|:---|")
-    for x in sorted(up, key=lambda r: r["time"] or "99"):
+    # 4) 早封板 Top10（只保留最有信息量的头部，避免与龙头定位重复）
+    L.append("## 三、早封板 Top10（同一件事只在龙头定位展开，这里只给封板质量）")
+    L.append("| 时间 | 名称 | 连板 | 领涨次数 | 涨停原因（截断） |")
+    L.append("|:---|:--|--:|--:|:---|")
+    for x in sorted(up, key=lambda r: r["time"] or "99")[:10]:
         tm = (x["time"] or "")[11:16]
         rs = x["reason"] or "—"
-        rs = (rs[:46] + "…") if len(rs) > 46 else rs
-        L.append(f"| {tm} | {x['name']}{'·ST' if x['st'] else ''} | {x['code']} | {x['chg']:+.2f}% | "
-                 f"{x['days']} | {'/'.join(x['plates'][:2]) or '—'} | {rs.replace('|','／')} |")
+        rs = (rs[:40] + "…") if len(rs) > 40 else rs
+        L.append(f"| {tm} | {x['name']} | {x['days']} | {x.get('head_num') if x.get('head_num') is not None else '—'} | {rs.replace('|','／')} |")
     L.append("")
 
     # 5) 与本体系对齐差异
@@ -173,7 +194,7 @@ def render(date_str, up, cont, zb, ours, src):
         cc = {x["code"][-6:] for x in up if x["code"]}
         only_c = [x for x in up if x["code"] and x["code"][-6:] not in oc]
         only_o = [ours[c].get("name") for c in oc if c not in cc]
-        L.append("## 五、与本体系涨停库对齐")
+        L.append("## 四、与本体系涨停库对齐")
         L.append(f"- 财联社有、本体系无：**{len(only_c)} 只** → "
                  + ("、".join(f"{x['name']}{'(ST)' if x['st'] else ''}" for x in only_c[:12]) or "无"))
         L.append(f"- 本体系有、财联社无：**{len(only_o)} 只** → "
@@ -192,6 +213,7 @@ def main():
     up = [norm(x) for x in fetch_pool("up_pool", "last_px")]
     cont = [norm(x) for x in fetch_pool("continuous_up_pool", "limit_up_days")]
     zb = [norm(x) for x in fetch_pool("up_open_pool", "last_px")]
+    fetch_head_num(up)
     ours, src = load_ours(a.date)
     md = render(a.date, up, cont, zb, ours, src)
 
