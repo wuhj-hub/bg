@@ -602,7 +602,7 @@ jobs:
           python3 quant_scripts/glm_brief.py --out "outputs/glm_brief_review_$(date +%Y-%m-%d).md" || echo "GLM 复盘研判跳过"
           # 消息面 → 题材映射（公开快讯重建：新浪7x24 + 东财快讯；复盘报告「五.4」引用）
           # ⚠️ 非「复盘盒子」App 数据，口径见 quant_scripts/news_board.py 文件头
-          python3 quant_scripts/news_board.py --date "$(date +%Y-%m-%d)" --no-push || echo "消息面生成失败, 复盘继续"
+          python3 quant_scripts/news_board.py --date "$(date +%Y-%m-%d)" --source cls --no-push || echo "消息面生成失败, 复盘继续"
           if [ -f "outputs/消息面_$(date +%Y-%m-%d).md" ]; then
             python3 git_api_commit.py --msg "chore: news board ($(date +%Y-%m-%d))" \
               "outputs/消息面_$(date +%Y-%m-%d).md" outputs/消息面_latest.json \
