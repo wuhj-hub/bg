@@ -1265,6 +1265,14 @@ def gen_report(today_str):
             lines.append(f"| 🛡️ 猛兽安全评分 | {pm3.get('beast_score') or '—'} |")
             lines.append(f"| 🧭 双弦 | {pm3.get('shuangxian') or '—'} |")
     
+    # 五.4 消息面 → 题材映射（news_board.py 产出；缺数据静默跳过）
+    try:
+        _ns = news_section(today)
+        if _ns:
+            lines.append(_ns)
+    except Exception as e:
+        lines.append(f"\n### 📰 消息面 → 题材映射\n\n> 生成失败({e})\n")
+
     # 五.5 股池三阶漏斗状态（当日，pool_tracking_report.py 产出）
     lines.append(pool_status_section(today))
     # 五.5b 各体系股池速览（双弦/猛兽/鱼身/乾坤/武威）
@@ -1414,6 +1422,41 @@ def limitup_panel_section(today=""):
                      f"{c.get('n')} | {jjs} | {ls} | {z['name'] if z else '—'} |")
     L.append(f"\n> 数据 {d.get('date', '?')}｜概念口径（一票可属多概念，家数会放大）；龙头=五步法打分；中军以成交额近似市值")
     return "\n".join(L)
+
+
+def news_section(today=""):
+    """📰 消息面 → 题材映射（news_board.py 产出；md 优先，其次 json）"""
+    if not today:
+        today = datetime.now().strftime("%Y-%m-%d")
+    for fp in (f"outputs/消息面_{today}.md", f"消息面_{today}.md"):
+        if os.path.exists(fp):
+            try:
+                t = open(fp, encoding="utf-8").read().strip()
+                if t:
+                    return "\n" + t + "\n"
+            except Exception:
+                pass
+    fp = "outputs/消息面_latest.json"
+    if not os.path.exists(fp):
+        return ""
+    try:
+        d = json.load(open(fp, encoding="utf-8"))
+    except Exception:
+        return ""
+    if (d.get("date") or "")[:10] != today:
+        return ""
+    L = [f"\n### 📰 消息面 → 题材映射（{today}）", ""]
+    L.append(f"> 来源 {'/'.join(d.get('sources') or [])}｜当日快讯 {d.get('n_news', 0)} 条，筛选 {d.get('n_selected', 0)} 条")
+    L += ["", "| 优先级 | 时段 | 消息 | 题材标签 | 盘面验证 |", "|:---:|:---:|:---|:---|:---|"]
+    for it in (d.get("items") or []):
+        v = it.get("verify") or {}
+        vtxt = f"{v.get('level', '')} {v.get('concept', '')}({v.get('zt', 0)}家)" if v.get("concept") else v.get("level", "—")
+        txt = (it.get("text") or "").replace("|", "／")
+        txt = txt[:70] + "…" if len(txt) > 70 else txt
+        L.append(f"| {it.get('score', 0)} | {it.get('phase', '')} | {txt} | {'、'.join(it.get('concepts') or [])[:24]} | {vtxt} |")
+    L.append("")
+    L.append("> ⚠️ 公开快讯重建，非「复盘盒子」App 原文；排序为自有重要度，非其火苗标。")
+    return "\n".join(L) + "\n"
 
 
 def main():
