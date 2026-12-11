@@ -608,6 +608,13 @@ jobs:
               "outputs/消息面_$(date +%Y-%m-%d).md" outputs/消息面_latest.json \
               || echo "消息面入库失败(非致命)"
           fi
+          # 板块三口径并列（财联社概念涨幅 × 开盘啦板块强度 × 本体系涨停家数）
+          python3 quant_scripts/plate_matrix.py --date "$(date +%Y-%m-%d)" || echo "板块三口径生成失败, 复盘继续"
+          if [ -f "outputs/板块三口径_$(date +%Y-%m-%d).md" ]; then
+            python3 git_api_commit.py --msg "chore: plate matrix ($(date +%Y-%m-%d))" \
+              "outputs/板块三口径_$(date +%Y-%m-%d).md" outputs/板块三口径_latest.json \
+              || echo "板块三口径入库失败(非致命)"
+          fi
           # 西湖广度拐点过滤验证（先于复盘报告生成，供其引用）
           python3 quant_scripts/xihu_turns_check.py --json || echo "西湖拐点分析失败, 不阻断复盘"
           # ⭐2026-10-02: turns 产物此前从未提交（被 gen_review_report 消费 → 静默断链），此处补提交
