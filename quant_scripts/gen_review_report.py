@@ -1281,6 +1281,14 @@ def gen_report(today_str):
     except Exception as e:
         lines.append(f"\n### 📊 板块三口径并列\n\n> 生成失败({e})\n")
 
+    # 五.4c 涨停个股层（财联社涨停池 × 本体系：封板时间/连板/主题/涨停原因）
+    try:
+        _ds = detail_section(today)
+        if _ds:
+            lines.append(_ds)
+    except Exception as e:
+        lines.append(f"\n### 🎯 涨停个股层\n\n> 生成失败({e})\n")
+
     # 五.5 股池三阶漏斗状态（当日，pool_tracking_report.py 产出）
     lines.append(pool_status_section(today))
     # 五.5b 各体系股池速览（双弦/猛兽/鱼身/乾坤/武威）
@@ -1477,6 +1485,21 @@ def plate_section(today=""):
                 t = open(fp, encoding="utf-8").read().strip()
                 if t:
                     return "\n" + t.replace("# 板块三口径并列", "### 📊 板块三口径并列", 1) + "\n"
+            except Exception:
+                pass
+    return ""
+
+
+def detail_section(today=""):
+    """🎯 涨停个股层（limitup_detail.py 产出：封板时间/连板/主题/涨停原因）"""
+    if not today:
+        today = datetime.now().strftime("%Y-%m-%d")
+    for fp in (f"outputs/涨停明细_{today}.md", f"涨停明细_{today}.md"):
+        if os.path.exists(fp):
+            try:
+                t = open(fp, encoding="utf-8").read().strip()
+                if t:
+                    return "\n" + t.replace("# 🎯 涨停个股层", "### 🎯 涨停个股层", 1) + "\n"
             except Exception:
                 pass
     return ""
