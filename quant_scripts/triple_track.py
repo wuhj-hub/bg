@@ -326,13 +326,15 @@ def render(b, outdir, dpi=150):
              os.path.expanduser('~/.fonts/NotoSansSC-Regular.otf')]
     cands += _glob.glob(os.path.expanduser('~/.fonts/*.otf')) + _glob.glob(os.path.expanduser('~/.fonts/*.ttc'))
     cands += _glob.glob('/usr/share/fonts/**/*Noto*SC*', recursive=True)
+    cands += _glob.glob('/usr/share/fonts/**/*wqy*', recursive=True)
+    cands += _glob.glob('/usr/share/fonts/**/NotoSansCJK*', recursive=True)
     for p in cands:
         if p and os.path.exists(p):
             try:
                 fm.fontManager.addfont(p)
             except Exception:
                 pass
-    plt.rcParams['font.family'] = ['Noto Sans SC', 'Noto Sans CJK JP', 'DejaVu Sans']
+    plt.rcParams['font.family'] = ['Noto Sans SC', 'Noto Sans CJK JP', 'WenQuanYi Zen Hei', 'DejaVu Sans']
     plt.rcParams['axes.unicode_minus'] = False
 
     os.makedirs(outdir, exist_ok=True)
