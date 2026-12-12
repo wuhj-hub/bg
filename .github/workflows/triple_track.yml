@@ -68,17 +68,17 @@ jobs:
 
       - name: 安装中文字体
         run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq fonts-wqy-zenhei || true
           mkdir -p ~/.fonts
           if [ ! -s ~/.fonts/NotoSansSC-Regular.otf ]; then
-            curl -sL --max-time 120 -o ~/.fonts/NotoSansSC-Regular.otf \
-              "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf" || true
-          fi
-          if [ ! -s ~/.fonts/NotoSansSC-Regular.otf ]; then
-            curl -sL --max-time 120 -o ~/.fonts/NotoSansSC-Regular.otf \
+            curl -sL --max-time 90 -o ~/.fonts/NotoSansSC-Regular.otf \
               "https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf" || true
           fi
-          fc-cache -f ~/.fonts || true
-          ls -la ~/.fonts
+          fc-cache -f || true
+          echo "--- 中文字体清单 ---"
+          fc-list :lang=zh | head -5
+          ls -la ~/.fonts || true
 
       - name: 安装依赖
         run: pip install --quiet matplotlib
