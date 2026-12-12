@@ -369,7 +369,7 @@ def main():
     fp = os.path.join(a.outdir, f"板块四口径_{a.date}.md")
     with open(fp, "w", encoding="utf-8") as f:
         f.write(md)
-    with open(os.path.join(a.outdir, "板块三口径_latest.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(a.outdir, "板块四口径_latest.json"), "w", encoding="utf-8") as f:
         json.dump({"date": a.date, "cls": cls_rows, "kpl": kpl_rows,
                    "zt_n": len(zt_rows), "ticai_n": len(tc_rows), "matrix": M}, f, ensure_ascii=False, indent=1)
     print(md)
