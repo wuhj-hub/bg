@@ -1621,8 +1621,8 @@ def mid_signal_section(today=""):
     j = d.get("judge") or {}
     rows = d.get("indexes") or []
     core = [r for r in rows if r.get("name") in ("上证指数", "深证成指", "创业板指")]
-    L = ["\n### 🌡️ 中期信号（周线级）\n"]
-    line = (f"- **{j.get('icon', '')}{j.get('state', '')}**｜周线四周新高 {j.get('new4_n')}/{j.get('n')}"
+    L = ["\n### 🌡️ 中期信号（日线快层 + 周线慢层）\n"]
+    line = (f"- **{j.get('icon', '')} {j.get('state', '')}**｜周线四周新高 {j.get('new4_n')}/{j.get('n')}"
             f"（阈值 {j.get('thr', '-')}）｜站上10周线 {j.get('above10_n')}/{j.get('n')}")
     if j.get("red_n") is not None:
         line += f"｜日线站上EMA20 {j.get('red_n')}/{j.get('n')}"
