@@ -142,8 +142,10 @@ def _env_temp():
     原先动态 import 猛兽 check_market_safety() 再取 int() 截断 → 与 env 重复计算且引入截断差
     （曾出现「双弦 10 / 猛兽 10.5」的假差异）。SX_TEMP_SRC=self 可回退旧行为。
     """
-    for p in ("outputs/env_latest.json", "env_latest.json",
-              os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs", "env_latest.json")):
+    _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for p in (os.path.join(_ROOT, "outputs", "env_latest.json"),
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "env_latest.json"),
+              "outputs/env_latest.json", "env_latest.json"):
         try:
             if not os.path.exists(p):
                 continue

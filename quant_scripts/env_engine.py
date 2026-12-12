@@ -531,6 +531,15 @@ def main():
         print(f"  风格轴   = {out['style']['icon']} {out['style']['label']} ({out['style']['score']})")
     if out["phase"]:
         print(f"  情绪阶段 = {out['phase']['label']}")
+    _m = out.get("mid_signal") or {}
+    if _m:
+        _cut = out.get("mid_cut")
+        print(f"  中期信号 = {_m.get('icon','')} {_m.get('state')}"
+              f"（周线新高 {_m.get('new4_n')}/{_m.get('n')}"
+              f"｜10周线 {_m.get('above10_n')}/{_m.get('n')}"
+              f"｜日线EMA20 {_m.get('red_n')}/{_m.get('n')}"
+              f"｜上限 {_m.get('cap_limit')}%）"
+              + (f"  ⬇️砍 {_cut}pp" if _cut else ""))
     if out["degraded"]:
         print(f"  ⚠️ degraded=True 缺失子分: {out['missing']}（权重已按比例分摊）")
     print("=" * 60)

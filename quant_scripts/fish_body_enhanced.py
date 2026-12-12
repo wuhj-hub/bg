@@ -81,8 +81,10 @@ def _env_temp_dict():
     （鱼身原为上证单指数 base50 起算，与猛兽三指数加权语义不同，曾出现「鱼身 50 / 双弦 10」的刻度假象）。
     FISH_TEMP_SRC=self 可回退鱼身自算。
     """
-    for p in ("outputs/env_latest.json", "env_latest.json",
-              os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs", "env_latest.json")):
+    _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for p in (os.path.join(_ROOT, "outputs", "env_latest.json"),
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "env_latest.json"),
+              "outputs/env_latest.json", "env_latest.json"):
         try:
             if not os.path.exists(p):
                 continue
