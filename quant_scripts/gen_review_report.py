@@ -1265,6 +1265,14 @@ def gen_report(today_str):
             lines.append(f"| 🛡️ 猛兽安全评分 | {pm3.get('beast_score') or '—'} |")
             lines.append(f"| 🧭 双弦 | {pm3.get('shuangxian') or '—'} |")
     
+    # 五.3b 中期信号（周线级，陶博士中期指数信号）
+    try:
+        _ms = mid_signal_section(today)
+        if _ms:
+            lines.append(_ms)
+    except Exception as e:
+        lines.append(f"\n### 🌡️ 中期信号\n\n> 生成失败({e})\n")
+
     # 五.4 消息面 · 板块 · 个股（三级下钻：三个来源合成一节，报告不再并列三章）
     try:
         _dd = drilldown_section(today)
@@ -1506,6 +1514,30 @@ def drilldown_section(today=""):
         body = "\n".join(ls[1:]).strip("\n")
         L.append(f"#### {_idx} {head}\n{body}\n")
     return "" if len(L) == 1 else "\n".join(L)
+
+
+def mid_signal_section(today=""):
+    """🌡️ 中期信号（周线级，mid_signal.py 产出）"""
+    fp = "outputs/中期信号_latest.json"
+    if not os.path.exists(fp):
+        return ""
+    try:
+        d = json.load(open(fp, encoding="utf-8"))
+    except Exception:
+        return ""
+    if today and (d.get("date") or "")[:10] != today:
+        return ""
+    j = d.get("judge") or {}
+    rows = d.get("indexes") or []
+    core = [r for r in rows if r.get("name") in ("上证指数", "深证成指", "创业板指")]
+    L = ["\n### 🌡️ 中期信号（周线级）\n"]
+    line = (f"- **{j.get('icon', '')}{j.get('state', '')}**｜4周新高 {j.get('new4_n')}/{j.get('n')}"
+            f"｜站上10周线 {j.get('above10_n')}/{j.get('n')}")
+    if core:
+        line += "｜" + "、".join(f"{r['name']} 距10周线 {r.get('gap10'):+.2f}%" for r in core)
+    L.append(line)
+    L.append(f"- 周线口径（截至 {d.get('week', '?')}）；例外：≥5/{j.get('n')} 双条件才算「开」，只做仓位上限第二道上限，不选股\n")
+    return "\n".join(L)
 
 
 def main():
