@@ -358,6 +358,31 @@ def level_cap(temp):
     return "冰点", 20
 
 
+# 周线级中期信号（mid_signal.py）→ 仓位第二道上限
+#   关：熊市不重仓（封顶 30）；接近：观察期（封顶 50）；开：不额外限制
+MID_CAP = {"关": 30, "接近": 50, "开": None}
+
+
+def load_mid():
+    """读 outputs/中期信号_latest.json → {state, cap_limit, ...}；缺失返回 None（不假装中性）。"""
+    for p in ("outputs/中期信号_latest.json", "中期信号_latest.json"):
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        j = d.get("judge") or {}
+        st = j.get("state")
+        if not st:
+            continue
+        return {"state": st, "icon": j.get("icon"), "date": d.get("date"),
+                "new4_n": j.get("new4_n"), "above10_n": j.get("above10_n"), "n": j.get("n"),
+                "div_n": j.get("div_n"), "hot_ok": j.get("hot_ok"), "hot_n": j.get("hot_n"),
+                "cap_limit": MID_CAP.get(st)}
+    return None
+
+
 def gate_cap(cap, structure_mapped):
     if structure_mapped is None:
         return cap
@@ -392,6 +417,13 @@ def compose(use_gate=True):
     if temp is not None and use_gate:
         pos_cap = gate_cap(pos_cap, subs.get("structure", {}).get("mapped"))
 
+    # 第二道上限：周线级中期信号（陶博士口径）。只在"关/接近"时压，不抬高
+    mid = load_mid()
+    mid_cut = None
+    if mid and mid.get("cap_limit") is not None and pos_cap is not None and pos_cap > mid["cap_limit"]:
+        mid_cut = pos_cap - mid["cap_limit"]
+        pos_cap = mid["cap_limit"]
+
     for n in SUBS:
         if n in subs:
             detail[n] = {"raw": round(subs[n]["raw"], 2), "score": subs[n]["mapped"],
@@ -423,6 +455,8 @@ def compose(use_gate=True):
         "weights": dict(WEIGHTS),
         "method": METHOD,
         "gate_applied": bool(use_gate),
+        "mid_signal": mid,
+        "mid_cut": mid_cut,
     }
     return out
 
