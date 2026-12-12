@@ -137,13 +137,37 @@ def get_val(row: dict, *keys) -> str:
 # ============================================================
 # 1. 大盘温度计
 # ============================================================
+def _env_temp():
+    """2026-12-12 环境唯一化：优先读 env_latest（第 1 层唯一环境）。
+    原先动态 import 猛兽 check_market_safety() 再取 int() 截断 → 与 env 重复计算且引入截断差
+    （曾出现「双弦 10 / 猛兽 10.5」的假差异）。SX_TEMP_SRC=self 可回退旧行为。
+    """
+    for p in ("outputs/env_latest.json", "env_latest.json",
+              os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs", "env_latest.json")):
+        try:
+            if not os.path.exists(p):
+                continue
+            d = json.load(open(p, encoding="utf-8"))
+            t = d.get("temp")
+            if t is None:
+                continue
+            return int(round(float(t))), str(d.get("level") or "env")
+        except Exception:
+            continue
+    return None
+
+
 def thermometer() -> tuple[int, str]:
     """猛兽v3.0多指数聚合安全评分 (替代原自研温度计)
     来源: 猛兽体系 check_market_safety()
     三指数加权: 上证×0.3 + 中证全指×0.4 + 深证综指×0.3
     """
+    if os.environ.get("SX_TEMP_SRC", "env").lower() == "env":
+        _e = _env_temp()
+        if _e:
+            return _e
     try:
-        # 动态导入猛兽函数（避免启动时未安装依赖）
+        # 回退：动态导入猛兽函数（避免启动时未安装依赖）
         import importlib
         beast = importlib.import_module("beast_screener")
         safety = beast.check_market_safety()

@@ -18,6 +18,9 @@
 输出：
   outputs/market_timing.json / .md
 """
+# ⛔ 已停用（2026-12-12）：本脚本的「日线 EMA20 红绿灯 + 周线四周新高」口径已并入
+#    quant_scripts/mid_signal.py v3（唯一实现）。quant_scan 不再调用本脚本；
+#    保留仅为历史对照，产物 outputs/market_timing.json 已无消费方。
 import argparse
 import json
 import os

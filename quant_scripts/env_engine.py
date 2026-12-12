@@ -359,8 +359,8 @@ def level_cap(temp):
 
 
 # 周线级中期信号（mid_signal.py）→ 仓位第二道上限
-#   关：熊市不重仓（封顶 30）；接近：观察期（封顶 50）；开：不额外限制
-MID_CAP = {"关": 30, "接近": 50, "开": None}
+#   关：熊市不重仓（封顶 30）；转弱：周线过半创新低（等同关）；接近：观察期（封顶 50）；开：不额外限制
+MID_CAP = {"关": 30, "转弱": 30, "接近": 50, "开": None}
 
 
 def load_mid():
@@ -378,6 +378,8 @@ def load_mid():
             continue
         return {"state": st, "icon": j.get("icon"), "date": d.get("date"),
                 "new4_n": j.get("new4_n"), "above10_n": j.get("above10_n"), "n": j.get("n"),
+                "red_n": j.get("red_n"), "newlow_n": j.get("newlow_n"),
+                "weekly_ok": j.get("weekly_ok"), "daily_ok": j.get("daily_ok"),
                 "div_n": j.get("div_n"), "hot_ok": j.get("hot_ok"), "hot_n": j.get("hot_n"),
                 "cap_limit": MID_CAP.get(st)}
     return None
@@ -392,7 +394,7 @@ def gate_cap(cap, structure_mapped):
     return cap
 
 
-def compose(use_gate=True):
+def compose(use_gate=True, use_mid=True):
     subs, detail, missing = {}, {}, []
     for name, fn in LOADERS.items():
         r = fn()
@@ -417,8 +419,8 @@ def compose(use_gate=True):
     if temp is not None and use_gate:
         pos_cap = gate_cap(pos_cap, subs.get("structure", {}).get("mapped"))
 
-    # 第二道上限：周线级中期信号（陶博士口径）。只在"关/接近"时压，不抬高
-    mid = load_mid()
+    # 第二道上限：周线级中期信号（陶博士口径）。只在「关/转弱/接近」时压，不抬高
+    mid = load_mid() if use_mid else None
     mid_cut = None
     if mid and mid.get("cap_limit") is not None and pos_cap is not None and pos_cap > mid["cap_limit"]:
         mid_cut = pos_cap - mid["cap_limit"]
@@ -505,10 +507,11 @@ def main():
     ap = argparse.ArgumentParser(description="环境唯一化引擎（第1层 env）")
     ap.add_argument("--dry-run", action="store_true", help="只打印不写文件")
     ap.add_argument("--no-gate", action="store_true", help="不加 structure 硬门槛")
+    ap.add_argument("--no-mid", action="store_true", help="不用中期信号作第二道上限（回退）")
     ap.add_argument("--outdir", default="outputs")
     args = ap.parse_args()
 
-    out = compose(use_gate=not args.no_gate)
+    out = compose(use_gate=not args.no_gate, use_mid=not args.no_mid)
 
     print("=" * 60)
     print(f"  环境引擎 env · 数据日 {out['data_date']} · 方法 {out['method']}")

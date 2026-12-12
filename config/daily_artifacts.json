@@ -164,6 +164,18 @@
    "min_bytes": 50,
    "producer": "fund_snapshot.py",
    "optional": true
+  },
+  {
+   "path": "outputs/中期信号_{date}.md",
+   "min_bytes": 800,
+   "producer": "mid_signal.py",
+   "optional": true
+  },
+  {
+   "path": "outputs/中期信号_latest.json",
+   "min_bytes": 300,
+   "producer": "mid_signal.py",
+   "optional": true
   }
  ],
  "quant_report": [
@@ -287,6 +299,18 @@
    "path": "outputs/反转数值月线跟踪_{date}.md",
    "min_bytes": 200,
    "producer": "reversal_daily_screener.py"
+  },
+  {
+   "path": "outputs/中期信号_{date}.md",
+   "min_bytes": 800,
+   "producer": "mid_signal.py",
+   "optional": true
+  },
+  {
+   "path": "outputs/中期信号_latest.json",
+   "min_bytes": 300,
+   "producer": "mid_signal.py",
+   "optional": true
   }
  ],
  "premarket_report": [

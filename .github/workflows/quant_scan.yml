@@ -368,11 +368,13 @@ jobs:
         timeout-minutes: 10
         run: OUT_DIR=outputs python3 quant_scripts/sector_rsline.py
 
-      # ─── 第二步.85：指数中期信号（陶博士体系）───
-      - name: 指数中期信号（日线EMA20红绿灯+周线四周新高）
+      # ─── 第二步.85：中期信号（陶博士体系 · 日线快层 + 周线慢层 + 主流热点）───
+      # 2026-12-12：原 market_timing.py（19 指数日线 EMA20 红绿灯，产物 outputs/market_timing.json
+      #   长期无消费方）已并入 mid_signal.py v3；此步早于 env_engine，保证 env 读到当天「第二道上限」。
+      - name: 中期信号（日线EMA20 + 周线四周新高/10周线 + 主流热点）
         continue-on-error: true
         timeout-minutes: 10
-        run: python3 quant_scripts/market_timing.py --out outputs
+        run: python3 quant_scripts/mid_signal.py --no-push --outdir outputs
 
       # ─── 第二步.9：HTR 情绪（TR 广度，供猛兽环境门控）───
       - name: HTR 情绪（TR 广度 HTR10/20/40）
@@ -449,9 +451,14 @@ jobs:
           F=$(ls -1 outputs/猛兽体系报告_*.md 2>/dev/null | tail -1)
           if [ -z "$F" ]; then echo "no beast report"; exit 0; fi
           N=$(basename "$F")
-          IMA_FOLDER_ID=folder_7485264708529742 python3 upload_ima.py --file "$F" --name "$N" || true
-          python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --name "$N" --status 1 || true
-          python3 git_api_commit.py --msg "chore: beast report" "$F" || true
+          set +e
+          IMA_FOLDER_ID=folder_7485264708529742 python3 upload_ima.py --file "$F" --name "$N"; URC=$?
+          python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --name "$N" --status 1; SRC=$?
+          python3 git_api_commit.py --msg "chore: beast report" "$F"; GRC=$?
+          set -e
+          if [ "$URC" != "0" ] || [ "$SRC" != "0" ] || [ "$GRC" != "0" ]; then
+            echo "::warning::猛兽体系报告链路失败 upload=$URC set_access=$SRC commit=$GRC（此前被 || true 静默吞掉）"
+          fi
 
       - name: 上传全盘量化报告到全盘量化文件夹
         if: always()  # 防阻断：前置步骤失败仍执行
@@ -589,6 +596,7 @@ jobs:
               outputs/sector_rsline.md outputs/sector_rsline.csv \
               outputs/xunmao_em.csv outputs/xunmao_em.md \
               outputs/env_latest.json outputs/env_history.json \
+              outputs/中期信号_$(date +%Y-%m-%d).md outputs/中期信号_latest.json \
               outputs/四维共振_latest.json outputs/silent_failures_$(date +%Y-%m-%d).log
             RC=$?
             set -e

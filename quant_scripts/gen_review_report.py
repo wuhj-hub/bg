@@ -1264,7 +1264,18 @@ def gen_report(today_str):
             lines.append(f"| 🌡️ 鱼身温度 | {pm3.get('fish_temp') or '—'} |")
             lines.append(f"| 🛡️ 猛兽安全评分 | {pm3.get('beast_score') or '—'} |")
             lines.append(f"| 🧭 双弦 | {pm3.get('shuangxian') or '—'} |")
+            lines.append("")
+            lines.append("> 温度刻度统一为 env_engine（第 1 层唯一环境）；双弦/鱼身脚本已改为读 env 输出，"
+                         "不再是三套独立温度。")
     
+    # 五.3a 环境矩阵（月/周/日 × 仓位）
+    try:
+        _em = env_matrix_section(today)
+        if _em:
+            lines.append(_em)
+    except Exception as e:
+        lines.append(f"\n### 🧭 环境矩阵\n\n> 生成失败({e})\n")
+
     # 五.3b 中期信号（周线级，陶博士中期指数信号）
     try:
         _ms = mid_signal_section(today)
@@ -1516,6 +1527,86 @@ def drilldown_section(today=""):
     return "" if len(L) == 1 else "\n".join(L)
 
 
+def env_matrix_section(today=""):
+    """🧭 环境矩阵（月 / 周 / 日 × 仓位）——三层周期同框，替代原来分散在三处的口径。
+    2026-12-12 新增：env_engine 完成「唯一环境」后，把月线(入牛)、周线(中期信号)、
+    日线(市场状态)与 env 的仓位上限并列，避免各报告各说一套。
+    """
+    def _ld(names):
+        for p in names:
+            try:
+                if os.path.exists(p):
+                    return json.load(open(p, encoding="utf-8"))
+            except Exception:
+                continue
+        return None
+
+    env = _ld(["outputs/env_latest.json", "env_latest.json"])
+    reg = _ld(["outputs/market_regime_latest.json", "market_regime_latest.json"])
+    inb = _ld(["outputs/入牛时点_latest.json", "入牛时点_latest.json"])
+    mid = _ld(["outputs/中期信号_latest.json", "中期信号_latest.json"])
+    if not any([env, reg, inb, mid]):
+        return ""
+
+    L = ["\n### 🧭 环境矩阵（月 / 周 / 日 × 仓位）\n"]
+    L.append("| 层级 | 系统 | 状态 | 对仓位的含义 |")
+    L.append("|:---|:---|:---|:---|")
+
+    # 月线：入牛时点（5 根月线全向上）
+    if inb:
+        bp = inb.get("breadth_pct")
+        lv = str(inb.get("breadth_level") or "")
+        sec = inb.get("sectors_bull_l1") or []
+        L.append(f"| 月线 | 入牛时点（月线5力） | {lv} {bp}%｜行业 {inb.get('sectors_bull_l1_n', 0)}/32"
+                 f"｜个股 {inb.get('stocks_bull_n', 0)}/{inb.get('stocks_total', 0)} | "
+                 f"{'牛市结构，可做趋势' if bp and bp >= 20 else '非牛结构，只做低吸/信号内'} |")
+
+    # 周线：中期信号
+    if mid:
+        j = mid.get("judge") or {}
+        cap = {"开": "不压", "接近": "≤50%", "关": "≤30%", "转弱": "≤30%"}.get(j.get("state"), "—")
+        L.append(f"| 周线 | 中期信号（陶博士） | {j.get('icon', '')}{j.get('state', '—')}"
+                 f"｜四周新高 {j.get('new4_n')}/{j.get('n')}｜10周线 {j.get('above10_n')}/{j.get('n')}"
+                 f"｜日线EMA20 {j.get('red_n', '—')}/{j.get('n')} | 仓位上限 {cap} |")
+
+    # 日线：市场状态
+    if reg:
+        w = reg.get("width") or {}
+        a250 = w.get("above250")
+        L.append(f"| 日线 | 市场状态（三级别力量） | {reg.get('verdict', '—')}"
+                 f"｜综合 {reg.get('score', '—')}｜站上年线 "
+                 f"{(round(a250 * 100, 1) if isinstance(a250, (int, float)) else '—')}% | "
+                 f"{'破年线，轻仓' if isinstance(a250, (int, float)) and a250 < 0.3 else '年线上方，正常'} |")
+
+    # 综合：env 仓位总闸
+    if env and env.get("temp") is not None:
+        cut = ""
+        m = env.get("mid_signal") or {}
+        if env.get("mid_cut"):
+            cut = f"（周线{m.get('state', '')}砍 {env.get('mid_cut')}pp）"
+        L.append(f"| 综合 | env 环境温度 | {env.get('temp')} · {env.get('level', '')} | "
+                 f"**仓位上限 {env.get('position_cap')}%**{cut} |")
+    elif env is None:
+        L.append("| 综合 | env 环境温度 | ⏳ 未产出 | 按各系统默认仓位 |")
+
+    L.append("")
+    # 一句话结论
+    states = []
+    if inb:
+        states.append("月🟢" if (inb.get("breadth_pct") or 0) < 12 else ("月🟠" if (inb.get("breadth_pct") or 0) < 20 else "月🔴"))
+    if mid:
+        states.append("周" + str((mid.get("judge") or {}).get("icon", "")))
+    if reg:
+        _v = reg.get("verdict") or ""
+        states.append("日" + ("🐻" if "熊" in _v else ("🐂" if "牛" in _v else "↔️")))
+    concl = " / ".join(states)
+    if env and env.get("position_cap") is not None:
+        concl += f" → 仓位上限 {env.get('position_cap')}%"
+    L.append(f"> 三层同框：{concl}。三层均不在多头时只做纪律性低吸，不追突破。")
+    L.append("")
+    return "\n".join(L)
+
+
 def mid_signal_section(today=""):
     """🌡️ 中期信号（周线级，mid_signal.py 产出）"""
     fp = "outputs/中期信号_latest.json"
@@ -1531,14 +1622,22 @@ def mid_signal_section(today=""):
     rows = d.get("indexes") or []
     core = [r for r in rows if r.get("name") in ("上证指数", "深证成指", "创业板指")]
     L = ["\n### 🌡️ 中期信号（周线级）\n"]
-    line = (f"- **{j.get('icon', '')}{j.get('state', '')}**｜4周新高 {j.get('new4_n')}/{j.get('n')}"
-            f"｜站上10周线 {j.get('above10_n')}/{j.get('n')}")
-    line += (f"｜周线背离 {j.get('div_n', 0)} 个｜主流热点 "
-             + ("✅" if j.get("hot_ok") else "❌") + f"({j.get('hot_n', 0)} 个共振主题)")
+    line = (f"- **{j.get('icon', '')}{j.get('state', '')}**｜周线四周新高 {j.get('new4_n')}/{j.get('n')}"
+            f"（阈值 {j.get('thr', '-')}）｜站上10周线 {j.get('above10_n')}/{j.get('n')}")
+    if j.get("red_n") is not None:
+        line += f"｜日线站上EMA20 {j.get('red_n')}/{j.get('n')}"
+    line += f"｜周线四周新低 {j.get('newlow_n', 0)}/{j.get('n')}｜背离 {j.get('div_n', 0)} 个"
+    line += ("｜主流热点 " + ("✅" if j.get("hot_ok") else "❌")
+             + f"({j.get('hot_n', 0)} 个共振主题)")
     if core:
         line += "｜" + "、".join(f"{r['name']} 距10周线 {r.get('gap10'):+.2f}%" for r in core)
     L.append(line)
-    L.append(f"- 周线口径（截至 {d.get('week', '?')}）；例外：≥5/{j.get('n')} 双条件才算「开」，只做仓位上限第二道上限，不选股\n")
+    if j.get("hot_names"):
+        L.append("- 共振主题：" + "、".join(j.get("hot_names")[:6]))
+    _cap = {"开": "不压", "接近": "≤50%", "关": "≤30%", "转弱": "≤30%"}.get(j.get("state"), "—")
+    L.append(f"- 判定：三重确认（周线双条件≥半数 + 日线红数≥半数 + 有主流热点）才是「开」；"
+             f"当前为仓位上限第二道上限 {_cap}，不选股")
+    L.append(f"- 周线口径（截至 {d.get('week', '?')}）\n")
     return "\n".join(L)
 
 

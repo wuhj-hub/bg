@@ -76,7 +76,33 @@ def sf(v):
     except: return None
 
 # === 模块A: 大盘择时 ===
+def _env_temp_dict():
+    """2026-12-12 环境唯一化：优先读 env_latest（第 1 层唯一环境），避免鱼身与双弦/猛兽温度各算一套
+    （鱼身原为上证单指数 base50 起算，与猛兽三指数加权语义不同，曾出现「鱼身 50 / 双弦 10」的刻度假象）。
+    FISH_TEMP_SRC=self 可回退鱼身自算。
+    """
+    for p in ("outputs/env_latest.json", "env_latest.json",
+              os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs", "env_latest.json")):
+        try:
+            if not os.path.exists(p):
+                continue
+            d = json.load(open(p, encoding="utf-8"))
+            t = d.get("temp")
+            if t is None:
+                continue
+            return {"temp": int(round(float(t))), "level": str(d.get("level") or "env"),
+                    "idx": "env", "src": "env_engine", "env_date": d.get("data_date")}
+        except Exception:
+            continue
+    return None
+
+
 def get_market_temp():
+    if os.environ.get("FISH_TEMP_SRC", "env").lower() == "env":
+        _e = _env_temp_dict()
+        if _e:
+            return _e
+    # 回退：鱼身自算（上证单指数 base50）
     # ⚠️ 2026-09-15 修复：这是鱼身**第 1 个** westock 调用，runner 上首调易冷启动失败
     #    （当日 09:32 出现 temp=0/数据缺失 → 阶段1 直接退出 → 「未生成鱼身结果文件」）。
     #    加重试 + 报错重试间隔，避免单次抖动就让整个鱼身系统失效。

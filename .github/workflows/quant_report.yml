@@ -600,13 +600,6 @@ jobs:
             || echo "反转数值跟踪池入库失败(非致命)"
           export ZHIPU_API_KEY="${{ secrets.ZHIPU_API_KEY }}"
           python3 quant_scripts/glm_brief.py --out "outputs/glm_brief_review_$(date +%Y-%m-%d).md" || echo "GLM 复盘研判跳过"
-          # 中期信号（周线级：4周新高 + 10周线 + 主线热点，复盘报告「五.3b」引用）
-          python3 quant_scripts/mid_signal.py --date "$(date +%Y-%m-%d)" --no-push || echo "中期信号生成失败, 复盘继续"
-          if [ -f "outputs/中期信号_$(date +%Y-%m-%d).md" ]; then
-            python3 git_api_commit.py --msg "chore: mid signal ($(date +%Y-%m-%d))" \
-              "outputs/中期信号_$(date +%Y-%m-%d).md" outputs/中期信号_latest.json \
-              || echo "中期信号入库失败(非致命)"
-          fi
           # 消息面 → 题材映射（公开快讯重建：新浪7x24 + 东财快讯；复盘报告「五.4」引用）
           # ⚠️ 非「复盘盒子」App 数据，口径见 quant_scripts/news_board.py 文件头
           python3 quant_scripts/news_board.py --date "$(date +%Y-%m-%d)" --source cls --no-push || echo "消息面生成失败, 复盘继续"
@@ -628,6 +621,19 @@ jobs:
             python3 git_api_commit.py --msg "chore: limitup detail ($(date +%Y-%m-%d))" \
               "outputs/涨停明细_$(date +%Y-%m-%d).md" outputs/涨停明细_latest.json \
               || echo "涨停明细入库失败(非致命)"
+          fi
+          # 中期信号（日线快层 + 周线慢层 + 主流热点 → 复盘报告「五.3a 环境矩阵 / 五.3b」）
+          # 2026-12-12：从「消息面」之前移到「板块四口径 + 涨停明细」之后 ——
+          #   主流热点条件要读当天四口径，否则「开」永远不可能成立（滞后一天）。
+          python3 quant_scripts/mid_signal.py --date "$(date +%Y-%m-%d)" --no-push || echo "中期信号生成失败, 复盘继续"
+          if [ -f "outputs/中期信号_$(date +%Y-%m-%d).md" ]; then
+            python3 git_api_commit.py --msg "chore: mid signal ($(date +%Y-%m-%d))" \
+              "outputs/中期信号_$(date +%Y-%m-%d).md" outputs/中期信号_latest.json \
+              || echo "中期信号入库失败(非致命)"
+            # 用最新中期信号复算 env（热点变化会改变「开/接近/关」与仓位第二道上限）
+            python3 quant_scripts/env_engine.py --outdir outputs > /dev/null 2>&1 \
+              && python3 git_api_commit.py --msg "chore: env refresh with mid ($(date +%Y-%m-%d))" \
+                 outputs/env_latest.json || echo "env 复算失败(非致命)"
           fi
           # 西湖广度拐点过滤验证（先于复盘报告生成，供其引用）
           python3 quant_scripts/xihu_turns_check.py --json || echo "西湖拐点分析失败, 不阻断复盘"
