@@ -58,7 +58,7 @@ def fetch_m30(code):
     # 腾讯源
     for attempt in range(3):
         try:
-            url = f"https://ifzq.gtimg.cn/appstock/app/kline/mkline?param={code},m30,,320"
+            url = f"https://proxy.finance.qq.com/ifzqgtimg/appstock/app/kline/mkline?param={code},m30,,320"
             r = subprocess.run(f"curl -s -m 15 '{url}'", shell=True, capture_output=True, text=True, timeout=25)
             d = json.loads(r.stdout)
             m30 = (d.get("data") or {}).get(code, {}).get("m30") or []
