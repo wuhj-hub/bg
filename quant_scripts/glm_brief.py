@@ -30,7 +30,7 @@ def _ifzq(code, fq='qfqkline'):
             return c[-1], (c[-1] / c[-2] - 1) * 100 if len(c) > 1 else 0
     except Exception:
         pass
-    u = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,,,2,qfq'
+    u = f'https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param={code},day,,,2,qfq'
     d = json.loads(urllib.request.urlopen(u, timeout=15).read().decode())
     node = d['data'][code]
     arr = node.get('qfqday') or node.get('day')
