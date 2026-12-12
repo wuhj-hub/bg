@@ -24,7 +24,9 @@ import os, sys, time, csv, json
 from datetime import datetime
 from urllib.request import Request, urlopen
 
-KLINE = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
+KLINE = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get"  # proxy 优先（web.ifzq 实测 501）
+KLINE_FALLBACK = ["https://ifzq.gtimg.cn/appstock/app/fqkline/get",
+                  "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"]
 HEADERS = {"User-Agent": "Mozilla/5.0", "Referer": "https://gu.qq.com"}
 TOP_N = 300  # 2026-08-11 恢复：鱼身并发4workers已修复超时，扩回300提升覆盖（代表性优化B）
 RECENT = 20
