@@ -370,12 +370,18 @@ def quote(codes):
 
 
 # ── 腾讯 fqkline：长历史（单次 ≤ ~800 根；多股 `;` 批量端点已失效）──
+# 顺序即优先级：proxy 域名最稳（2026-12-12 实测 ifzq/web.ifzq 对沙箱/CI 返 501 WAF）
 FQKLINE_HOSTS = [
-    "https://ifzq.gtimg.cn/appstock/app/fqkline/get",
     "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get",
+    "https://ifzq.gtimg.cn/appstock/app/fqkline/get",
     "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
 ]
 FQKLINE_HEADERS = {"User-Agent": "Mozilla/5.0", "Referer": "https://gu.qq.com"}
+# 分钟线（mkline）主机，同样 proxy 优先
+MKLINE_HOSTS = [
+    "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/kline/mkline",
+    "https://ifzq.gtimg.cn/appstock/app/kline/mkline",
+]
 _FQK_KEYS = ("qfqday", "hfqday", "day", "qfqweek", "week", "qfqmonth", "hfqmonth", "month")
 
 
