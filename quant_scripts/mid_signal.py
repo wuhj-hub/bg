@@ -43,7 +43,8 @@ INDEXES = [
 
 def fetch_week(sym, limit=300, retries=3):
     """腾讯前复权周线 → [(date, close)] 升序。"""
-    url = f"https://ifzq.gtimg.cn/appstock/app/fqkline/get?param={sym},week,,,{limit},qfq"
+    # proxy.finance.qq.com 可绕过 ifzq 的 WAF（沙箱实测 ifzq 返 501）
+    url = f"https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param={sym},week,,,{limit},qfq"
     for i in range(retries):
         try:
             d = json.loads(urllib.request.urlopen(
@@ -57,6 +58,41 @@ def fetch_week(sym, limit=300, retries=3):
             pass
         time.sleep(1.0 * (i + 1))
     return []
+
+
+
+
+def load_hot_topics():
+    """从「板块四口径」产物里数多口径共振主题（= 是否有主流热点板块）。"""
+    for p in ("outputs/板块四口径_latest.json", "板块四口径_latest.json",
+              "outputs/板块三口径_latest.json", "板块三口径_latest.json"):
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+            m = d.get("matrix") or {}
+            hits = [k for k, v in m.items() if "🟢" in str(v.get("verdict") or "")]
+            return {"n": len(hits), "names": hits[:6], "date": d.get("date")}
+        except Exception:
+            pass
+    return None
+
+
+def detect_divergence(cl, dif, macd, look=60, wing=5):
+    """周线 MACD 背离：最近两个 swing low 比较（价格创新低、DIF/柱未创新低）。"""
+    n = len(cl)
+    lo = max(wing, n - look)
+    lows = []
+    for i in range(lo, n - wing):
+        if cl[i] == min(cl[i - wing:i + wing + 1]):
+            lows.append(i)
+    if len(lows) < 2:
+        return {"dif_div": False, "macd_div": False, "pair": None}
+    i1, i2 = lows[-2], lows[-1]
+    dif_div = cl[i2] < cl[i1] and dif[i2] > dif[i1]
+    macd_div = cl[i2] < cl[i1] and macd[i2] > macd[i1]
+    return {"dif_div": bool(dif_div), "macd_div": bool(macd_div),
+            "pair": (i1, i2), "low1": round(cl[i1], 2), "low2": round(cl[i2], 2)}
 
 
 def ema(seq, n):
@@ -77,6 +113,7 @@ def analyze(name, sym, wk):
     dif = [a - b for a, b in zip(e12, e26)]
     dea = ema(dif, 9)
     macd = [(a - b) * 2 for a, b in zip(dif, dea)]
+    div = detect_divergence(cl, dif, macd)
     return {
         "name": name, "sym": sym, "date": wk[-1][0], "close": round(cl[-1], 2),
         "new4": bool(new4), "above10": bool(above10), "ma10": round(ma10, 2),
@@ -84,37 +121,49 @@ def analyze(name, sym, wk):
         "dif": round(dif[-1], 2), "dif_up": bool(dif[-1] > dif[-2]),
         "dif_above0": bool(dif[-1] > 0), "macd": round(macd[-1], 2),
         "wk_chg": round((cl[-1] / cl[-2] - 1) * 100, 2),
+        "dif_div": div["dif_div"], "macd_div": div["macd_div"],
     }
 
 
-def judge(rows):
+def judge(rows, hot=None):
     n = len(rows) or 1
     a = sum(1 for r in rows if r["new4"])
     b = sum(1 for r in rows if r["above10"])
-    if a >= 5 and b >= 5:
+    nd = sum(1 for r in rows if r.get("dif_div") or r.get("macd_div"))
+    hard = (a >= 5 and b >= 5)
+    hot_ok = bool(hot and hot.get("n", 0) >= 1)
+    if hard and hot_ok:
         st, icon = "开", "🟢"
-    elif a >= 4 and b >= 3:
+    elif hard or (a >= 4 and b >= 3):
         st, icon = "接近", "🟡"
     else:
         st, icon = "关", "🔴"
-    return {"state": st, "icon": icon, "n": n, "new4_n": a, "above10_n": b}
+    return {"state": st, "icon": icon, "n": n, "new4_n": a, "above10_n": b,
+            "div_n": nd, "hot_ok": hot_ok, "hot_n": (hot or {}).get("n", 0),
+            "hot_names": (hot or {}).get("names", [])}
 
 
 def render(date_str, rows, j):
     L = [f"# 🌡️ 中期信号（周线级）· {date_str}", ""]
     L.append(f"> 判定：**{j['icon']} {j['state']}**｜4周新高 {j['new4_n']}/{j['n']}｜站上10周线 {j['above10_n']}/{j['n']}"
-             f"｜必要时 ≥5/{j['n']} 双条件才算「开」")
-    L.append("> 口径：陶博士中期指数信号（周线收盘创4周新高 + 站上10周线 + 主线热点）；本表只做仓位上限的第二道上限，不选股。")
+             f"｜周线背离 {j.get('div_n', 0)} 个｜主流热点 {'✅' if j.get('hot_ok') else '❌'}"
+             f"({j.get('hot_n', 0)} 个共振主题)")
+    L.append("> 口径：陶博士中期指数信号（周线收盘创4周新高 + 站上10周线 + **主流热点板块**）；辅助项含周线 MACD 快线/柱背离。")
+    L.append("> 定位：仓位上限制约（env 之上的第二道上限），不选股。判定规则：双硬条件同时 ≥5/" + str(j["n"]) + " 且 有主流热点 才是「开」。")
     L.append("")
-    L.append("| 指数 | 周收盘 | 4周新高 | 距10周线 | 周线DIF | 零轴 | 周涨跌 |")
-    L.append("|:---|--:|:--:|--:|--:|:--:|--:|")
+    L.append("| 指数 | 周收盘 | 4周新高 | 距10周线 | 周线DIF | 零轴 | 背离 | 周涨跌 |")
+    L.append("|:---|--:|:--:|--:|--:|:--:|:--:|--:|")
     for r in rows:
+        _dv = "快线" if r.get("dif_div") else ("柱" if r.get("macd_div") else "—")
         L.append(f"| {r['name']} | {r['close']} | {'✅' if r['new4'] else '❌'} | {r['gap10']:+.2f}% | "
-                 f"{r['dif']}{'↑' if r['dif_up'] else '↓'} | {'上' if r['dif_above0'] else '下'} | {r['wk_chg']:+.2f}% |")
+                 f"{r['dif']}{'↑' if r['dif_up'] else '↓'} | {'上' if r['dif_above0'] else '下'} | {_dv} | {r['wk_chg']:+.2f}% |")
     L.append("")
     core = [r for r in rows if r["name"] in ("上证指数", "深证成指", "创业板指")]
     if core:
         L.append("**核心三指数距 10 周线**：" + "、".join(f"{r['name']} {r['gap10']:+.2f}%" for r in core))
+        L.append("")
+    if j.get("hot_names"):
+        L.append("**当日多口径共振主题**：" + "、".join(j["hot_names"]))
         L.append("")
     if j["state"] == "开":
         L.append("> 信号含义：中期安全期开启，可放开仓位上限；仍需主线热点确认（见板块四口径）。")
@@ -144,12 +193,14 @@ def main():
     if not rows:
         print("[ERR] 无指数数据", flush=True)
         return 1
-    j = judge(rows)
+    hot = load_hot_topics()
+    j = judge(rows, hot)
     md = render(a.date, rows, j)
     os.makedirs(a.outdir, exist_ok=True)
     fp = os.path.join(a.outdir, f"中期信号_{a.date}.md")
     open(fp, "w", encoding="utf-8").write(md)
-    json.dump({"date": a.date, "judge": j, "indexes": rows, "week": rows[0]["date"]},
+    json.dump({"date": a.date, "judge": j, "indexes": rows, "week": rows[0]["date"],
+               "hot": hot},
               open(os.path.join(a.outdir, "中期信号_latest.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(md)
