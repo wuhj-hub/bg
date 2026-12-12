@@ -6,7 +6,11 @@ name: 三轨看板（盘后）
 on:
   repository_dispatch:
     types: [triple-track-run]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制运行（1=忽略交易日判断，用于周末补跑/验证）'
+        default: '0'
   schedule:
     - cron: "55 8 * * 1-5"   # UTC 08:55 = 北京 16:55
 
@@ -31,7 +35,13 @@ jobs:
       - name: 判断是否交易日
         id: g
         continue-on-error: true
-        run: python3 quant_scripts/trade_day_check.py --github-output
+        run: |
+          if [ "${{ inputs.force }}" = "1" ]; then
+            echo "is_trade_day=1" >> $GITHUB_OUTPUT
+            echo "::notice::force=1，跳过交易日判断"
+          else
+            python3 quant_scripts/trade_day_check.py --github-output
+          fi
 
   board:
     needs: trade_gate
