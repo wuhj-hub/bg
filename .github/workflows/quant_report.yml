@@ -635,6 +635,13 @@ jobs:
               && python3 git_api_commit.py --msg "chore: env refresh with mid ($(date +%Y-%m-%d))" \
                  outputs/env_latest.json || echo "env 复算失败(非致命)"
           fi
+          # 战绩账本（2026-12-12）：把「只有 latest 快照、不攒历史」的池当日入池 append 成 OOS 底账
+          #   覆盖 乖离低买/一统建仓/双弦观察/信号仲裁/四维共振/RSV强度/涨停龙头
+          python3 quant_scripts/perf_ledger.py || echo "战绩账本失败, 不阻断复盘"
+          if [ -f data/perf_ledger.csv ]; then
+            python3 git_api_commit.py --msg "chore: perf ledger ($(date +%Y-%m-%d))" data/perf_ledger.csv \
+              || echo "战绩账本入库失败(非致命)"
+          fi
           # 西湖广度拐点过滤验证（先于复盘报告生成，供其引用）
           python3 quant_scripts/xihu_turns_check.py --json || echo "西湖拐点分析失败, 不阻断复盘"
           # ⭐2026-10-02: turns 产物此前从未提交（被 gen_review_report 消费 → 静默断链），此处补提交

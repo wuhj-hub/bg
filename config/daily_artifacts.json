@@ -311,6 +311,12 @@
    "min_bytes": 300,
    "producer": "mid_signal.py",
    "optional": true
+  },
+  {
+   "path": "data/perf_ledger.csv",
+   "min_bytes": 20,
+   "producer": "perf_ledger.py",
+   "optional": true
   }
  ],
  "premarket_report": [

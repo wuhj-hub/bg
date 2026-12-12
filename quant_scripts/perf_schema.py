@@ -187,6 +187,24 @@ def from_liangxue(root="."):
     return out
 
 
+def from_ledger(root="."):
+    """战绩账本（perf_ledger.py 每日 append 的 data/perf_ledger.csv）。
+
+    2026-12-12 新增：乖离低买/一统建仓/双弦观察/信号仲裁/四维共振/RSV强度/涨停龙头
+    这些「只有 latest 快照、不攒历史」的池，统一从这里进战绩层。
+    source 直接取账本里的池名，便于 summary() 分池统计。
+    """
+    out = []
+    for r in read_csv(os.path.join(root, "data/perf_ledger.csv")):
+        code = norm_code(r.get("code"))
+        if not code or not r.get("date"):
+            continue
+        out.append(_rec(code=code, name=r.get("name", ""), source=r.get("source") or "账本",
+                        signal_date=r.get("date"), entry_price=_f(r.get("price")),
+                        status="open"))
+    return out
+
+
 def from_month_pool(root="."):
     """双弦月度池 pools/pool_YYYY-MM.json：无收益，待现算。"""
     out = []
@@ -218,6 +236,7 @@ def load_all(root=".", with_pools=False):
     recs += from_jingjia(root)
     recs += from_liangxue(root)
     recs += from_month_pool(root)
+    recs += from_ledger(root)
     return recs
 
 
