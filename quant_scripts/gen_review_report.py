@@ -1533,6 +1533,8 @@ def mid_signal_section(today=""):
     L = ["\n### 🌡️ 中期信号（周线级）\n"]
     line = (f"- **{j.get('icon', '')}{j.get('state', '')}**｜4周新高 {j.get('new4_n')}/{j.get('n')}"
             f"｜站上10周线 {j.get('above10_n')}/{j.get('n')}")
+    line += (f"｜周线背离 {j.get('div_n', 0)} 个｜主流热点 "
+             + ("✅" if j.get("hot_ok") else "❌") + f"({j.get('hot_n', 0)} 个共振主题)")
     if core:
         line += "｜" + "、".join(f"{r['name']} 距10周线 {r.get('gap10'):+.2f}%" for r in core)
     L.append(line)
