@@ -1,0 +1,514 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+三轨看板（趋势 / 情绪 / 资金）—— 每日盘后一键生成
+
+用法：
+  python3 triple_track.py                    # 全量在线取数，生成看板
+  python3 triple_track.py --cache ./cache    # 复用缓存（第二次起更快）
+  python3 triple_track.py --offline          # 完全离线（用缓存，调试用）
+  python3 triple_track.py --md-out xx.md --img-dir ./out
+
+产出：
+  <img-dir>/三轨看板_YYYY-MM-DD.png      一页总看板（情绪/阶段/三轨散点）
+  <img-dir>/三轨明细_YYYY-MM-DD.md       文字明细（六主题 + 个股）
+"""
+import os, sys, json, time, argparse, datetime, statistics, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+UA = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://gu.qq.com/'}
+HDR_EM = {'User-Agent': 'Mozilla/5.0'}
+
+
+def _get(url, hdr=None, timeout=25, retry=2):
+    last = None
+    for i in range(retry):
+        try:
+            req = urllib.request.Request(url, headers=hdr or HDR_EM)
+            return urllib.request.urlopen(req, timeout=timeout).read()
+        except Exception as e:
+            last = e
+            time.sleep(0.5 + i)
+    raise last
+
+
+def _getjson(url, hdr=None, timeout=25):
+    return json.loads(_get(url, hdr, timeout).decode())
+
+
+# ---------------- 1. 数据层 ----------------
+def sym(code6):
+    c = str(code6).zfill(6)
+    if c[0] == '6':
+        return 'sh' + c
+    if c[0] in '03':
+        return 'sz' + c
+    if c[0] in '48':
+        return 'bj' + c
+    return None
+
+
+def fetch_zt(days=8):
+    """近 N 个交易日涨停池（东财 push2ex，接口约保留 15 日）"""
+    out = {}
+    d = datetime.date.today()
+    probe = 0
+    while len(out) < days and probe < days * 3 + 10:
+        if d.weekday() < 5:
+            key = d.strftime('%Y%m%d')
+            u = ('https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989'
+                 '&dpt=wz.ztzt&Pageindex=0&pagesize=300&sort=fbt:asc&date=' + key)
+            try:
+                r = _getjson(u)
+                p = (r.get('data') or {}).get('pool') or []
+                if p:
+                    seen = {}
+                    for x in p:
+                        seen[x['c']] = x
+                    out[key] = list(seen.values())
+            except Exception:
+                pass
+            time.sleep(0.25)
+        d -= datetime.timedelta(days=1)
+        probe += 1
+    return dict(sorted(out.items()))
+
+
+def fetch_hot_plates():
+    u = 'https://x-quote.cls.cn/web_quote/plate/hot_plate?app=CailianpressWeb&os=web&sv=8.4.6'
+    return _getjson(u, {'User-Agent': 'Mozilla/5.0'}).get('data') or []
+
+
+def fetch_plate_members(secu_code):
+    u = ('https://x-quote.cls.cn/web_quote/plate/stocks?app=CailianpressWeb&os=web&sv=8.4.6'
+         '&secu_code=' + secu_code)
+    d = _getjson(u, {'User-Agent': 'Mozilla/5.0'}).get('data') or {}
+    return d.get('stocks') or []
+
+
+def fetch_kline(codes, limit=260, workers=4):
+    out = {}
+
+    def work(c):
+        for fq in ('qfq', ''):
+            u = ('https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param=%s,day,,,%d,%s'
+                 % (c, limit, fq))
+            try:
+                d = _getjson(u, UA, 20)
+                data = d['data'][c]
+                keys = [k for k in data if 'day' in k]
+                if not keys:
+                    continue
+                return c, data[keys[0]]
+            except Exception:
+                continue
+        try:
+            hdr = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://finance.sina.com.cn'}
+            u = ('https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/'
+                 'CN_MarketData.getKLineData?symbol=%s&scale=240&ma=no&datalen=%d' % (c, limit))
+            arr = json.loads(_get(u, hdr, 20).decode())
+            return c, [[x['day'], x['open'], x['close'], x['high'], x['low'], x['volume']] for x in arr]
+        except Exception:
+            return c, None
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for c, rows in ex.map(work, codes):
+            if rows:
+                out[c] = rows
+            time.sleep(0.03)
+    return out
+
+
+def fetch_index():
+    """指数日线：新浪 CN_MarketData（腾讯 ifzq/proxy 会间歇性 WAF 501）"""
+    out = {}
+    hdr = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://finance.sina.com.cn'}
+    for c in ('sh000001', 'sz399001', 'sh000852'):
+        u = ('https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/'
+             'CN_MarketData.getKLineData?symbol=%s&scale=240&ma=no&datalen=260' % c)
+        try:
+            arr = json.loads(_get(u, hdr, 20).decode())
+            out[c] = [[x['day'], x['open'], x['close'], x['high'], x['low'], x['volume']] for x in arr]
+        except Exception as e:
+            print('[warn] index %s: %s' % (c, e), file=sys.stderr)
+    return out
+
+
+# ---------------- 2. 计算层 ----------------
+def to_close(rows):
+    return {r[0]: float(r[2]) for r in rows}
+
+
+def to_vol(rows):
+    return {r[0]: float(r[5]) for r in rows}
+
+
+def series_on(dates, closes, n=None):
+    """在给定日期轴上取价格序列（前值填充），返回以首日=100 的归一化"""
+    out, last = [], None
+    for d in dates:
+        if d in closes:
+            last = closes[d]
+        out.append(last)
+    b = out[0]
+    return [v / b * 100 if v else None for v in out]
+
+
+def emotion_state(n_zt, max_lb, promote, blow):
+    if n_zt >= 80 and promote is not None and promote >= 25 and max_lb >= 5:
+        return '加速'
+    if n_zt >= 80:
+        return '广度扩张'
+    if n_zt <= 40 or (promote is not None and promote <= 12):
+        return '冰点'
+    if promote is not None and promote < 18 and n_zt < 70:
+        return '分歧'
+    return '修复'
+
+
+def stage_of(ex, mom3, mom5, diff_win, diff_all):
+    if ex < 0:
+        return '跑输大盘'
+    if ex < 8:
+        return '修复初期'
+    if ex < 15:
+        return '一阶段'
+    
+    if diff_win <= 1 and diff_all >= 5:
+        return '一龙独走'
+    if ex >= 30 and mom5 >= 25:
+        return '主升三阶段（加速）'
+    if mom3 >= 20:
+        return '主升二阶段（刚加速）'
+    return '主升二阶段'
+
+
+def build(zt, hot, members, klines, idxs, lookback=30):
+    # 交易日轴（用上证）
+    ic = to_close(idxs['sh000001'])
+    mk = sorted(ic)
+    ds = mk[-lookback:]
+    last_day = ds[-1]
+    sz = series_on(ds, to_close(idxs['sz399001']))
+
+    # --- 主题池 ---
+    themes = {}  # name -> {'kind':概念/板块, 'codes':[sym], 'note':str}
+    hots = sorted(hot, key=lambda h: -(h.get('main_fund_diff') or 0))[:3]
+    for h in hots:
+        name = h['secu_name']
+        st = members.get(name) or []
+        codes = []
+        for s in st:
+            sc = s['secu_code']
+            c = sym(sc[2:]) if sc[:2] in ('sh', 'sz', 'bj') else sym(sc)
+            nm = (s.get('secu_name') or '').strip()
+            if c and 'ST' not in nm and '退' not in nm:
+                codes.append(c)
+        if codes:
+            themes[name] = {'kind': '概念', 'codes': codes,
+                            'note': '财联社热点：主力净额 %.2f 亿' % ((h.get('main_fund_diff') or 0) / 1e8)}
+
+    # 板块：近 6 日涨停行业家数 Top3
+    cnt = {}
+    for d, ps in list(zt.items())[-6:]:
+        for r in ps:
+            cnt[r['hybk']] = cnt.get(r['hybk'], 0) + 1
+    for ind, n in sorted(cnt.items(), key=lambda kv: -kv[1])[:3]:
+        codes = []
+        for d, ps in zt.items():
+            for r in ps:
+                if r['hybk'] == ind:
+                    c = sym(r['c'])
+                    if c and 'ST' not in r['n'] and '退' not in r['n']:
+                        codes.append(c)
+        codes = list(dict.fromkeys(codes))
+        if len(codes) >= 3:
+            themes[ind] = {'kind': '板块', 'codes': codes, 'note': '东财行业：近 6 日 %d 家涨停' % n}
+
+    names = {}
+    for name, th in themes.items():
+        for st_ in (members.get(name) or []):
+            sc = st_['secu_code']
+            c = sym(sc[2:]) if sc[:2] in ('sh', 'sz', 'bj') else sym(sc)
+            if c:
+                names[c] = (st_.get('secu_name') or '').strip()
+    for d, ps in zt.items():
+        for r in ps:
+            c = sym(r['c'])
+            if c:
+                names[c] = r['n'].strip()
+
+    # --- 个股指标 ---
+    stat = {}
+    for name, th in themes.items():
+        for c in th['codes']:
+            if c not in klines:
+                continue
+            rows = klines[c]
+            cl = [float(r[2]) for r in rows]
+            vo = [float(r[5]) for r in rows]
+            if len(cl) < 70:
+                continue
+            ma20 = sum(cl[-20:]) / 20
+            upv = sum(vo[i] for i in range(1, 41) if cl[-41 + i] > cl[-42 + i]) if len(cl) > 41 else 0
+            totv = sum(vo[-40:][1:]) or 1
+            zt_rec = []
+            for d, ps in zt.items():
+                for r in ps:
+                    if sym(r['c']) == c:
+                        zt_rec.append((d, r['lbc']))
+            stat[c] = dict(
+                close=cl[-1], r30=(cl[-1] / cl[-31] - 1) * 100 if len(cl) > 31 else 0,
+                r5=(cl[-1] / cl[-6] - 1) * 100, dev=(cl[-1] / ma20 - 1) * 100,
+                ratio=upv / totv, vr=(statistics.mean(vo[-5:]) / statistics.mean(vo[-20:])) if statistics.mean(vo[-20:]) else 1,
+                amt=statistics.mean([float(r[2]) * float(r[5]) * 100 for r in rows[-5:]]) / 1e8,
+                lb=max([x[1] for x in zt_rec]) if zt_rec else 0, ztn=len(zt_rec))
+
+    # --- 主题层 ---
+    out_themes = {}
+    for name, th in themes.items():
+        codes = [c for c in th['codes'] if c in stat]
+        if len(codes) < 3:
+            continue
+        cs = {c: to_close(klines[c]) for c in codes}
+        cur = {}
+        for c in codes:
+            v = series_on(ds, cs[c])
+            if v[-1] is not None:
+                cur[c] = v
+        if len(cur) < 3:
+            continue
+        eq = [statistics.mean([v[i] for v in cur.values()]) for i in range(len(ds))]
+        ex = [a - b + 100 for a, b in zip(eq, sz)]
+        rank = sorted(cur, key=lambda c: -cur[c][-1])
+        win = sum(1 for c in cur if cur[c][-1] > eq[-1])
+        theme_stat = dict(
+            ex=ex[-1] - 100, mom3=ex[-1] - ex[-4], mom5=ex[-1] - ex[-6],
+            diff=[win, len(cur)], kind=th['kind'], note=th['note'],
+            stage=stage_of(ex[-1] - 100, ex[-1] - ex[-4], ex[-1] - ex[-6], win, len(cur)),
+            top=rank[:5], eq_series=ex, dates=ds)
+        out_themes[name] = theme_stat
+
+    # --- 情绪层 ---
+    zt_days = sorted(zt)
+    emo = []
+    prev = None
+    for d in zt_days:
+        ps = zt[d]
+        n = len(ps)
+        h = max(x['lbc'] for x in ps)
+        blow = 100 * sum(1 for x in ps if x.get('zbc', 0) > 0) / max(1, n)
+        promo = None
+        if prev:
+            A = {x['c'] for x in prev}
+            B = {x['c'] for x in ps}
+            promo = 100 * len(A & B) / max(1, len(A))
+        emo.append(dict(date=d, n=n, h=h, blow=round(blow, 1),
+                        promo=None if promo is None else round(promo, 1),
+                        state=emotion_state(n, h, promo, blow)))
+        prev = ps
+
+    return dict(last_day=last_day, dates=ds, themes=out_themes, stat=stat, emo=emo, names=names)
+
+
+# ---------------- 3. 渲染层 ----------------
+def render(b, outdir, dpi=150):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as mdates
+    from matplotlib import font_manager as fm
+    from datetime import datetime
+
+    import glob as _glob
+    cands = ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+             '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc',
+             os.path.expanduser('~/.fonts/NotoSansSC-Regular.otf')]
+    cands += _glob.glob(os.path.expanduser('~/.fonts/*.otf')) + _glob.glob(os.path.expanduser('~/.fonts/*.ttc'))
+    cands += _glob.glob('/usr/share/fonts/**/*Noto*SC*', recursive=True)
+    for p in cands:
+        if p and os.path.exists(p):
+            try:
+                fm.fontManager.addfont(p)
+            except Exception:
+                pass
+    plt.rcParams['font.family'] = ['Noto Sans SC', 'Noto Sans CJK JP', 'DejaVu Sans']
+    plt.rcParams['axes.unicode_minus'] = False
+
+    os.makedirs(outdir, exist_ok=True)
+    day = b['last_day']
+    ds = b['dates']
+    xs = [datetime.strptime(d, '%Y-%m-%d') for d in ds]
+    th = b['themes']
+    emo = b['emo']
+
+    fig = plt.figure(figsize=(16.5, 13), dpi=dpi)
+    gs = fig.add_gridspec(3, 2, height_ratios=[1, 1.25, 1.25], hspace=.34, wspace=.22)
+
+    # ① 情绪
+    ax = fig.add_subplot(gs[0, 0])
+    ed = [datetime.strptime(e['date'], '%Y%m%d') for e in emo]
+    ax.bar(ed, [e['n'] for e in emo], width=.6, color='#c0392b', alpha=.8)
+    ax2 = ax.twinx()
+    ax2.plot(ed, [e['h'] for e in emo], 'o-', color='#2471a3', lw=1.8)
+    ax2.plot(ed, [e['promo'] if e['promo'] is not None else None for e in emo], 's--',
+             color='#8e44ad', lw=1.5)
+    ax.set_title('① 情绪周期（涨停家数 / 最高板 / 晋级率）· 当前：%s'
+                 % (emo[-1]['state'] if emo else '—'), fontsize=12)
+    ax.tick_params(axis='x', labelrotation=45, labelsize=8)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d'))
+    ax.grid(alpha=.2)
+
+    # ② 主题超额 + 阶段
+    ax = fig.add_subplot(gs[0, 1])
+    cmap = plt.get_cmap('tab10')
+    for i, (name, v) in enumerate(sorted(th.items(), key=lambda kv: -kv[1]['ex'])):
+        ax.plot(xs, v['eq_series'], lw=2.2, color=cmap(i), label='%s %+.1f' % (name, v['ex']))
+    ax.axhline(100, color='black', lw=.7, alpha=.4)
+    ax.set_title('② 主题超额（相对深证成指，起点=100）', fontsize=12)
+    ax.legend(fontsize=8, loc='upper left')
+    ax.tick_params(axis='x', labelrotation=45, labelsize=8)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d'))
+    ax.grid(alpha=.2)
+
+    # ③ 三轨散点
+    ax = fig.add_subplot(gs[1, :])
+    for i, name in enumerate(sorted(th, key=lambda k: -th[k]['ex'])):
+        codes = th[name]['top']
+        xx = [b['stat'][c]['r30'] for c in codes if c in b['stat']]
+        yy = [b['stat'][c]['ratio'] for c in codes if c in b['stat']]
+        ss = [(b['stat'][c]['lb'] + 1) * 90 for c in codes if c in b['stat']]
+        ax.scatter(xx, yy, s=ss, color=cmap(i), alpha=.72, edgecolor='white', lw=.8, label=name)
+        for c in codes:
+            if c in b['stat']:
+                ax.annotate(b['names'].get(c, c), (b['stat'][c]['r30'], b['stat'][c]['ratio']),
+                            textcoords='offset points', xytext=(5, 4), fontsize=7.5)
+    ax.axhline(.6, color='#888', ls='--', lw=.9)
+    ax.axvline(15, color='#888', ls='--', lw=.9)
+    ax.set_xlabel('趋势：近 30 日涨幅（%）')
+    ax.set_ylabel('自身合力：上涨日量能占比')
+    ax.set_title('③ 三轨合一（点大小 = 最高连板）', fontsize=12)
+    ax.legend(fontsize=8, ncol=3)
+    ax.grid(alpha=.2)
+
+    # ④ 表格
+    ax = fig.add_subplot(gs[2, :])
+    ax.axis('off')
+    rows = []
+    for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
+        rows.append([name, v['kind'], v['stage'], '%+.1fpp' % v['ex'],
+                     '%+.0f' % v['mom3'], '%d/%d' % (v['diff'][0], v['diff'][1]),
+                     '、'.join(b['names'].get(x, x) for x in v['top'][:3])])
+    header = ['主题', '类型', '阶段', '超额', '近3日动量', '扩散', '前三名']
+    tb = ax.table(cellText=rows, colLabels=header, loc='center', cellLoc='center')
+    tb.auto_set_font_size(False)
+    tb.set_fontsize(9)
+    tb.scale(1, 1.55)
+    ax.set_title('④ 主题三轨明细（超额 = 主题等权 − 深证成指）', fontsize=12)
+
+    fig.suptitle('三轨看板 · %s（趋势 / 情绪 / 资金）' % day, fontsize=15, y=.995)
+    fn = os.path.join(outdir, '三轨看板_%s.png' % day)
+    fig.savefig(fn, bbox_inches='tight')
+    plt.close(fig)
+    return fn
+
+
+def render_md(b, path):
+    th = b['themes']
+    L = ['# 三轨看板 · %s\n' % b['last_day']]
+    L.append('## 情绪周期')
+    e = b['emo'][-1] if b['emo'] else None
+    if e:
+        L.append('- %s：涨停 %d 家、最高 %d 板、晋级率 %s、炸板率 %.0f%% → **%s**'
+                 % (e['date'], e['n'], e['h'], ('—' if e['promo'] is None else '%.0f%%' % e['promo']),
+                    e['blow'], e['state']))
+    L.append('\n## 主题三轨')
+    L.append('| 主题 | 类型 | 阶段 | 超额 | 近3日 | 扩散 | 前三名 |')
+    L.append('|---|---|---|---|---|---|---|')
+    for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
+        L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s |'
+                 % (name, v['kind'], v['stage'], v['ex'], v['mom3'], v['diff'][0], v['diff'][1],
+                    '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
+    L.append('\n## 个股三轨')
+    L.append('| 代码 | 30日 | 涨日量能 | 量比 | 距MA20 | 日均额 | 连板 |')
+    L.append('|---|---|---|---|---|---|---|')
+    for c, s in sorted(b['stat'].items(), key=lambda kv: -kv[1]['ratio']):
+        L.append('| %s | %+.0f%% | %.2f | %.2f | %+.1f%% | %.1f亿 | %d |'
+                 % (b['names'].get(c, c), s['r30'], s['ratio'], s['vr'], s['dev'], s['amt'], s['lb']))
+    open(path, 'w').write('\n'.join(L))
+    return path
+
+
+# ---------------- 4. 主流程 ----------------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--cache', default='./tt_cache')
+    ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--img-dir', default='./tt_out')
+    ap.add_argument('--md-out', default=None)
+    ap.add_argument('--lookback', type=int, default=30)
+    a = ap.parse_args()
+
+    os.makedirs(a.cache, exist_ok=True)
+    P = lambda n: os.path.join(a.cache, n)
+
+    def load_or(n, fn):
+        if a.offline and os.path.exists(P(n)):
+            return json.load(open(P(n)))
+        try:
+            v = fn()
+            json.dump(v, open(P(n), 'w'), ensure_ascii=False)
+            return v
+        except Exception as ex:
+            print('[warn] %s 取数失败：%s' % (n, ex), file=sys.stderr)
+            if os.path.exists(P(n)):
+                return json.load(open(P(n)))
+            raise
+
+    zt = load_or('zt.json', lambda: fetch_zt(8))
+    hot = load_or('hot.json', fetch_hot_plates)
+    members = {}
+    for h in sorted(hot, key=lambda x: -(x.get('main_fund_diff') or 0))[:3]:
+        try:
+            members[h['secu_name']] = load_or('members_%s.json' % h['secu_code'],
+                                             lambda c=h['secu_code']: fetch_plate_members(c))
+        except Exception:
+            members[h['secu_name']] = []
+    idxs = load_or('index.json', fetch_index)
+
+    # 候选池
+    codes = set()
+    for v in members.values():
+        for s in v:
+            sc = s['secu_code']
+            c = sym(sc[2:]) if sc[:2] in ('sh', 'sz', 'bj') else sym(sc)
+            if c:
+                codes.add(c)
+    for d, ps in list(zt.items())[-6:]:
+        for r in ps:
+            c = sym(r['c'])
+            if c:
+                codes.add(c)
+    codes = sorted(codes)
+    print('[info] 候选池 %d 只' % len(codes))
+
+    if a.offline and os.path.exists(P('kline.json')):
+        klines = json.load(open(P('kline.json')))
+    else:
+        klines = fetch_kline(codes)
+        json.dump(klines, open(P('kline.json'), 'w'))
+
+    b = build(zt, hot, members, klines, idxs, a.lookback)
+    fn = render(b, a.img_dir)
+    md = a.md_out or os.path.join(a.img_dir, '三轨明细_%s.md' % b['last_day'])
+    render_md(b, md)
+    print('[ok]', fn)
+    print('[ok]', md)
+    print('[summary]', b['emo'][-1] if b['emo'] else None)
+    for n, v in sorted(b['themes'].items(), key=lambda kv: -kv[1]['ex']):
+        print('  %-8s %s %+.1fpp %s' % (n, v['stage'], v['ex'],
+              '/'.join(b['names'].get(x, x) for x in v['top'][:3])))
+
+
+if __name__ == '__main__':
+    main()
