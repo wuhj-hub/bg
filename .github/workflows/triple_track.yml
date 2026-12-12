@@ -1,0 +1,104 @@
+name: 三轨看板（盘后）
+
+# 趋势 / 情绪 / 资金 三轨合一，每交易日盘后生成一页看板 + 明细表
+# 触发：repository_dispatch[triple-track-run] / workflow_dispatch / 原生 cron 兜底
+
+on:
+  repository_dispatch:
+    types: [triple-track-run]
+  workflow_dispatch: {}
+  schedule:
+    - cron: "55 8 * * 1-5"   # UTC 08:55 = 北京 16:55
+
+permissions:
+  contents: write
+
+concurrency:
+  group: triple-track
+  cancel-in-progress: false
+
+jobs:
+  trade_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.g.outputs.is_trade_day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判断是否交易日
+        id: g
+        continue-on-error: true
+        run: python3 quant_scripts/trade_day_check.py --github-output
+
+  board:
+    needs: trade_gate
+    if: needs.trade_gate.outputs.ok == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 缓存中文字体
+        uses: actions/cache@v4
+        with:
+          path: ~/.fonts
+          key: fonts-noto-sc-triple-v1
+
+      - name: 安装中文字体
+        run: |
+          mkdir -p ~/.fonts
+          if [ ! -s ~/.fonts/NotoSansSC-Regular.otf ]; then
+            curl -sL --max-time 120 -o ~/.fonts/NotoSansSC-Regular.otf \
+              "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf" || true
+          fi
+          if [ ! -s ~/.fonts/NotoSansSC-Regular.otf ]; then
+            curl -sL --max-time 120 -o ~/.fonts/NotoSansSC-Regular.otf \
+              "https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf" || true
+          fi
+          fc-cache -f ~/.fonts || true
+          ls -la ~/.fonts
+
+      - name: 安装依赖
+        run: pip install --quiet matplotlib
+
+      - name: 生成三轨看板
+        run: python3 quant_scripts/triple_track.py --cache .tt_cache --img-dir outputs/triple_track
+
+      - name: 提交产物
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          D=$(date +%Y-%m-%d)
+          python3 git_api_commit.py --msg "chore: triple track board ($D)" \
+            "outputs/triple_track/三轨看板_$D.png" \
+            "outputs/triple_track/三轨明细_$D.md"
+          RC=$?
+          set -e
+          if [ "$RC" != "0" ]; then echo "::warning::三轨看板提交失败(rc=$RC)"; fi
+
+      - name: 上传知识库（报告/全盘量化）
+        continue-on-error: true
+        env:
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+        run: |
+          F=$(ls outputs/triple_track/三轨明细_*.md | tail -1)
+          if [ -n "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "::warning::知识库上传失败"
+          fi
