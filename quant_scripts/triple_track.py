@@ -373,7 +373,19 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
                         state=emotion_state(n, h, promo, blow)))
         prev = ps
 
-    return dict(last_day=last_day, dates=ds, themes=out_themes, stat=stat, emo=emo, names=names)
+    # 全池每日涨停家数（决策图「跟风相对强度」的分母，同口径可跨日比）
+    pool_zt = {}
+    for c_, rr_ in klines.items():
+        pv_ = None
+        lp_ = _limit_pct(c_)
+        for r_ in rr_:
+            cc_ = float(r_[2])
+            if pv_ is not None and cc_ >= round(pv_ * (1 + lp_), 2) - 0.011:
+                pool_zt[r_[0]] = pool_zt.get(r_[0], 0) + 1
+            pv_ = cc_
+
+    return dict(last_day=last_day, dates=ds, themes=out_themes, stat=stat, emo=emo,
+                names=names, pool_zt=pool_zt)
 
 
 # ---------------- 3. 渲染层 ----------------
@@ -602,6 +614,11 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
                         fan[x['d']].append(c)
                 pv_ = x['c']
         fan_n = {d: len(cs) for d, cs in fan.items() if cs}
+        _pz = b.get('pool_zt') or {}
+        rel_n = {}
+        for d_, c_ in fan_n.items():
+            m_ = _pz.get(d_)
+            rel_n[d_] = (100.0 * c_ / m_) if m_ else None
         fan_max = max(fan_n.items(), key=lambda kv: kv[1]) if fan_n else None
 
         ax2 = ax.twinx()
@@ -651,13 +668,16 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
             if not n:
                 continue
             hh = min(n, 8) * step_
-            ax.vlines(dates[i], base_, base_ + hh, color='#e67e22', lw=2.0, alpha=.8, zorder=4)
-            ax.plot([dates[i]], [base_ + hh], marker='^', ms=3.8, color='#e67e22',
+            r_ = rel_n.get(x['d'])
+            cc_ = '#c0392b' if (r_ is not None and r_ >= 25) else ('#e67e22' if (r_ is not None and r_ >= 15) else '#f0b27a')
+            ax.vlines(dates[i], base_, base_ + hh, color=cc_, lw=2.0,
+                      alpha=.9 if (r_ or 0) >= 15 else .75, zorder=4)
+            ax.plot([dates[i]], [base_ + hh], marker='^', ms=3.8, color=cc_,
                     mec='white', mew=.3, zorder=5)
             if n >= 2:
                 ax.text(dates[i], base_ + hh + step_ * 0.25, str(n), fontsize=6.5,
                         color='#d35400', ha='center', va='bottom', zorder=6)
-        ax.text(0.006, 0.012, '▲ 同题材其他个股涨停家数（柱高=家数，上限8）', transform=ax.transAxes,
+        ax.text(0.006, 0.012, '▲ 同题材跟风涨停家数（柱高=家数，上限8；深红=占池内涨停≥25%，橙15~25%，浅<15%）', transform=ax.transAxes,
                 fontsize=8, color='#e67e22', va='bottom')
 
         axv.bar(dates, [x['v'] for x in seg], width=w,
@@ -670,7 +690,13 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         h1, l1 = ax.get_legend_handles_labels()
         h2, l2 = ax2.get_legend_handles_labels()
         ax.legend(h1 + h2, l1 + l2, fontsize=8.5, loc='upper left', framealpha=.92)
-        fan_txt = ('跟风最热 %d 只（%s）' % (fan_max[1], fan_max[0][5:])) if fan_max and fan_max[1] >= 2 else '跟风稀疏（≤1只/日）'
+        if fan_max and fan_max[1] >= 2:
+            _d0, _n0 = fan_max
+            _r0 = rel_n.get(_d0)
+            fan_txt = '跟风最热 %d 只（%s%s）' % (_n0, _d0[5:],
+                                                 '，占池内涨停 %.0f%%' % _r0 if _r0 else '')
+        else:
+            fan_txt = '跟风稀疏（≤1只/日）'
         ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n主图 %s K线 + 同题材叠加（%s）｜ %s' % (
             v['kind'], name, v['stage'], v['ex'], v['diff'][0], v['diff'][1],
             b['names'].get(main, main), '、'.join(b['names'].get(c, c) for c in codes[1:]), fan_txt),
