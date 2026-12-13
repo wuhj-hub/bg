@@ -95,9 +95,10 @@ jobs:
           D=$(date +%Y-%m-%d)
           F1=$(ls outputs/triple_track/三轨看板_*.png 2>/dev/null | tail -1)
           F2=$(ls outputs/triple_track/三轨明细_*.md 2>/dev/null | tail -1)
-          echo "产物: $F1 | $F2"
+          F3=$(ls outputs/triple_track/决策_*.png 2>/dev/null | tr '\n' ' ')
+          echo "产物: $F1 | $F2 | $F3"
           if [ -z "$F1" ]; then echo "::warning::未找到看板图片"; exit 0; fi
-          python3 git_api_commit.py --msg "chore: triple track board ($D)" "$F1" "$F2"
+          python3 git_api_commit.py --msg "chore: triple track board ($D)" "$F1" "$F2" $F3
           RC=$?
           set -e
           if [ "$RC" != "0" ]; then echo "::warning::三轨看板提交失败(rc=$RC)"; fi
