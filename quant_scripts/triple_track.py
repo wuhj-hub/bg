@@ -441,6 +441,137 @@ def render_md(b, path):
     return path
 
 
+
+
+def _limit_pct(code):
+    c6 = code[2:]
+    return 0.20 if (c6.startswith('300') or c6.startswith('301') or c6.startswith('688')) else 0.10
+
+
+def _kline_df(rows):
+    return [dict(d=r[0], o=float(r[1]), c=float(r[2]), h=float(r[3]), l=float(r[4]), v=float(r[5]))
+            for r in rows]
+
+
+def render_decision(b, klines, outdir, window=90, dpi=155):
+    """PPT 样式：主图龙头 K 线 + 均线 + 同题材 2 只叠加收盘价线 + 节点标注"""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as mdates
+    from matplotlib import font_manager as fm
+    from datetime import datetime
+    import glob as _glob
+    cands = ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+             os.path.expanduser('~/.fonts/NotoSansSC-Regular.otf')]
+    cands += _glob.glob('/usr/share/fonts/**/*wqy*', recursive=True)
+    cands += _glob.glob('/usr/share/fonts/**/NotoSansCJK*', recursive=True)
+    for p in cands:
+        if p and os.path.exists(p):
+            try:
+                fm.fontManager.addfont(p)
+            except Exception:
+                pass
+    plt.rcParams['font.family'] = ['Noto Sans SC', 'WenQuanYi Zen Hei', 'DejaVu Sans']
+    plt.rcParams['axes.unicode_minus'] = False
+
+    os.makedirs(outdir, exist_ok=True)
+    made = []
+    for name, v in b['themes'].items():
+        codes = [c for c in v['top'][:3] if c in klines]
+        if not codes:
+            continue
+        main = codes[0]
+        rows = _kline_df(klines[main])
+        if len(rows) < 80:
+            continue
+        seg = rows[-window:]
+        dates = [datetime.strptime(x['d'], '%Y-%m-%d') for x in seg]
+        closes_all = [x['c'] for x in rows]
+
+        def ma(n):
+            out = []
+            for i in range(len(rows)):
+                out.append(sum(closes_all[max(0, i - n + 1):i + 1]) / min(n, i + 1))
+            return out[-window:]
+
+        ma5, ma10, ma20, ma60 = ma(5), ma(10), ma(20), ma(60)
+
+        fig, (ax, axv) = plt.subplots(2, 1, figsize=(14, 8.4), dpi=dpi,
+                                      gridspec_kw={'height_ratios': [3.4, 1]}, sharex=True)
+        w = 0.62
+        for i, x in enumerate(seg):
+            col = '#d62728' if x['c'] >= x['o'] else '#2ca02c'
+            ax.vlines(dates[i], x['l'], x['h'], color=col, lw=.9)
+            ax.add_patch(plt.Rectangle((mdates.date2num(dates[i]) - w / 2, min(x['o'], x['c'])),
+                                       w, max(abs(x['c'] - x['o']), 1e-6), color=col,
+                                       alpha=.9 if x['c'] >= x['o'] else .8))
+        ax.plot(dates, ma5, lw=.9, color='#333', label='MA5')
+        ax.plot(dates, ma10, lw=.9, color='#8e44ad', label='MA10')
+        ax.plot(dates, ma20, lw=.9, color='#e67e22', label='MA20')
+        ax.plot(dates, ma60, lw=.9, color='#16a085', label='MA60')
+        ax.set_ylabel('%s 价格' % b['names'].get(main, main))
+
+        ax2 = ax.twinx()
+        colors = ['#2471a3', '#e67e22']
+        for k, c2 in enumerate(codes[1:]):
+            r2 = _kline_df(klines[c2])[-window:]
+            m2 = {x['d']: x['c'] for x in r2}
+            ys = [m2.get(x['d']) for x in seg]
+            ax2.plot(dates, ys, lw=1.5, ls='--', color=colors[k % 2], alpha=.9,
+                     label='%s（叠加）' % b['names'].get(c2, c2))
+        ax2.set_ylabel('叠加品种价格')
+        ax2.tick_params(axis='y', labelsize=8)
+
+        prev = None
+        run = 0
+        for i, x in enumerate(seg):
+            zt = False
+            if prev:
+                price = round(prev * (1 + _limit_pct(main)), 2)
+                zt = x['c'] >= price - 0.011
+            run = run + 1 if zt else 0
+            if zt:
+                ax.annotate('', xy=(mdates.date2num(dates[i]), x['l']),
+                            xytext=(mdates.date2num(dates[i]), x['l'] - (x['h'] - x['l']) * .3 - x['c'] * .015),
+                            arrowprops=dict(arrowstyle='-|>', color='#c0392b', lw=1.1))
+                if run >= 2:
+                    ax.text(dates[i], x['l'] - (x['h'] - x['l']) * .5 - x['c'] * .025, '%d板' % run,
+                            fontsize=7.5, color='#c0392b', ha='center')
+            prev = x['c']
+        hi_i = max(range(len(seg)), key=lambda i: seg[i]['h'])
+        ax.annotate('区间高 %.2f' % seg[hi_i]['h'], xy=(dates[hi_i], seg[hi_i]['h']),
+                    xytext=(6, 8), textcoords='offset points', fontsize=8.5, color='#c0392b')
+        for i in range(len(seg) - 1, 1, -1):
+            if seg[i]['c'] < ma10[i] <= seg[i - 1]['c']:
+                ax.axvline(dates[i], color='#7f8c8d', ls=':', lw=1)
+                ax.text(dates[i], ax.get_ylim()[1], '跌破MA10', fontsize=8, color='#7f8c8d',
+                        va='top', ha='center', backgroundcolor='white')
+                break
+
+        axv.bar(dates, [x['v'] for x in seg], width=w,
+                color=['#d62728' if x['c'] >= x['o'] else '#2ca02c' for x in seg], alpha=.75)
+        axv.set_ylabel('成交量')
+        axv.grid(alpha=.2)
+        ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d'))
+        ax.xaxis.set_major_locator(mdates.DayLocator(interval=8))
+        ax.grid(alpha=.2)
+        h1, l1 = ax.get_legend_handles_labels()
+        h2, l2 = ax2.get_legend_handles_labels()
+        ax.legend(h1 + h2, l1 + l2, fontsize=8.5, loc='upper left', framealpha=.92)
+        ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n主图 %s K线 + 同题材叠加（%s）' % (
+            v['kind'], name, v['stage'], v['ex'], v['diff'][0], v['diff'][1],
+            b['names'].get(main, main), '、'.join(b['names'].get(c, c) for c in codes[1:])),
+            fontsize=12, pad=10)
+        fig.autofmt_xdate()
+        fig.tight_layout()
+        fn = os.path.join(outdir, '决策_%s_%s.png' % (name, b['last_day']))
+        fig.savefig(fn)
+        plt.close(fig)
+        made.append(fn)
+    return made
+
+
 # ---------------- 4. 主流程 ----------------
 def main():
     ap = argparse.ArgumentParser()
@@ -502,6 +633,11 @@ def main():
 
     b = build(zt, hot, members, klines, idxs, a.lookback)
     fn = render(b, a.img_dir)
+    try:
+        made = render_decision(b, klines, a.img_dir)
+        print('[ok] 决策图 %d 张' % len(made))
+    except Exception as e:
+        print('[warn] 决策图渲染失败：%s' % e, file=sys.stderr)
     md = a.md_out or os.path.join(a.img_dir, '三轨明细_%s.md' % b['last_day'])
     render_md(b, md)
     print('[ok]', fn)
