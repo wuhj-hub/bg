@@ -15,6 +15,7 @@
 """
 import os, sys, json, time, argparse, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
 
 UA = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://gu.qq.com/'}
 HDR_EM = {'User-Agent': 'Mozilla/5.0'}
@@ -183,7 +184,67 @@ def stage_of(ex, mom3, mom5, diff_win, diff_all):
     return '主升二阶段'
 
 
-def build(zt, hot, members, klines, idxs, lookback=30):
+def top_industries(zt, k=3):
+    """近 6 日涨停行业家数 Top k"""
+    cnt = {}
+    for d, ps in list(zt.items())[-6:]:
+        for r in ps:
+            cnt[r['hybk']] = cnt.get(r['hybk'], 0) + 1
+    return sorted(cnt.items(), key=lambda kv: -kv[1])[:k]
+
+
+_IND_NAME = {}
+
+
+def load_ind_map(paths=None, per_max=110):
+    """东财行业全成分：{行业名: [sym]}；读不到返回 {}"""
+    cands = list(paths or [])
+    here = os.path.dirname(os.path.abspath(__file__))
+    cands += [os.path.join(here, 'em_industry.json'),
+              os.path.join(os.getcwd(), 'quant_scripts', 'em_industry.json'),
+              os.path.join(os.getcwd(), 'em_industry.json'),
+              os.path.expanduser('~/em_industry.json')]
+    for p in cands:
+        if not p or not os.path.exists(p):
+            continue
+        try:
+            j = json.load(open(p))
+            st = j.get('stocks') or {}
+        except Exception:
+            continue
+        out = {}
+        _IND_NAME.clear()
+        for c6, v in st.items():
+            ind = (v or {}).get('ind')
+            nm = (v or {}).get('name') or ''
+            if not ind or ind == '-' or 'ST' in nm or '退' in nm:
+                continue
+            c = sym(c6)
+            if not c or c.startswith('bj'):
+                continue
+            out.setdefault(ind, []).append(c)
+            _IND_NAME[c] = nm
+        for k in out:
+            out[k] = out[k][:per_max]
+        return out
+    return {}
+
+
+def match_ind(ind_map, name):
+    """行业名容错：精确 → 前缀互含（取最长）"""
+    if not ind_map or not name:
+        return []
+    if name in ind_map:
+        return ind_map[name]
+    best = None
+    for k in ind_map:
+        if k.startswith(name) or name.startswith(k):
+            if best is None or len(k) > len(best):
+                best = k
+    return ind_map.get(best) or [] if best else []
+
+
+def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
     # 交易日轴（用上证）
     ic = to_close(idxs['sh000001'])
     mk = sorted(ic)
@@ -209,11 +270,8 @@ def build(zt, hot, members, klines, idxs, lookback=30):
                             'note': '财联社热点：主力净额 %.2f 亿' % ((h.get('main_fund_diff') or 0) / 1e8)}
 
     # 板块：近 6 日涨停行业家数 Top3
-    cnt = {}
-    for d, ps in list(zt.items())[-6:]:
-        for r in ps:
-            cnt[r['hybk']] = cnt.get(r['hybk'], 0) + 1
-    for ind, n in sorted(cnt.items(), key=lambda kv: -kv[1])[:3]:
+    ind_map = ind_map or {}
+    for ind, n in top_industries(zt, 3):
         codes = []
         for d, ps in zt.items():
             for r in ps:
@@ -222,8 +280,11 @@ def build(zt, hot, members, klines, idxs, lookback=30):
                     if c and 'ST' not in r['n'] and '退' not in r['n']:
                         codes.append(c)
         codes = list(dict.fromkeys(codes))
-        if len(codes) >= 3:
-            themes[ind] = {'kind': '板块', 'codes': codes, 'note': '东财行业：近 6 日 %d 家涨停' % n}
+        full = match_ind(ind_map, ind)
+        pool = list(dict.fromkeys(full + codes)) if full else codes
+        if len(pool) >= 3:
+            themes[ind] = {'kind': '板块', 'codes': pool,
+                           'note': '东财行业：近 6 日 %d 家涨停%s' % (n, '，全成分 %d 只' % len(full) if full else '')}
 
     names = {}
     for name, th in themes.items():
@@ -237,6 +298,10 @@ def build(zt, hot, members, klines, idxs, lookback=30):
             c = sym(r['c'])
             if c:
                 names[c] = r['n'].strip()
+    for th_ in themes.values():
+        for c in th_['codes']:
+            if not names.get(c) and _IND_NAME.get(c):
+                names[c] = _IND_NAME[c]
 
     # --- 个股指标 ---
     stat = {}
@@ -286,7 +351,7 @@ def build(zt, hot, members, klines, idxs, lookback=30):
             ex=ex[-1] - 100, mom3=ex[-1] - ex[-4], mom5=ex[-1] - ex[-6],
             diff=[win, len(cur)], kind=th['kind'], note=th['note'],
             stage=stage_of(ex[-1] - 100, ex[-1] - ex[-4], ex[-1] - ex[-6], win, len(cur)),
-            top=rank[:5], eq_series=ex, dates=ds)
+            top=rank[:5], codes=rank, eq_series=ex, dates=ds)
         out_themes[name] = theme_stat
 
     # --- 情绪层 ---
@@ -434,9 +499,12 @@ def render_md(b, path):
     L.append('\n## 个股三轨')
     L.append('| 代码 | 30日 | 涨日量能 | 量比 | 距MA20 | 日均额 | 连板 |')
     L.append('|---|---|---|---|---|---|---|')
-    for c, s in sorted(b['stat'].items(), key=lambda kv: -kv[1]['ratio']):
+    _rows = sorted(b['stat'].items(), key=lambda kv: -kv[1]['ratio'])[:40]
+    for c, s in _rows:
         L.append('| %s | %+.0f%% | %.2f | %.2f | %+.1f%% | %.1f亿 | %d |'
                  % (b['names'].get(c, c), s['r30'], s['ratio'], s['vr'], s['dev'], s['amt'], s['lb']))
+    if len(b['stat']) > len(_rows):
+        L.append('\n> 涨日量能前 40 名（候选池共 %d 只），完整数据见缓存 kline.json' % len(b['stat']))
     open(path, 'w').write('\n'.join(L))
     return path
 
@@ -511,6 +579,30 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         ax.plot(dates, ma20, lw=.9, color='#e67e22', label='MA20')
         ax.plot(dates, ma60, lw=.9, color='#16a085', label='MA60')
         ax.set_ylabel('%s 价格' % b['names'].get(main, main))
+        # 底部留白：放「同题材其他个股涨停」标记
+        lo_ = min(x['l'] for x in seg)
+        hi_ = max(x['h'] for x in seg)
+        span_ = max(hi_ - lo_, hi_ * 0.02)
+        ax.set_ylim(lo_ - span_ * 0.46, hi_ + span_ * 0.06)
+
+        # 同题材其他个股的涨停日（跟风梯队）
+        seg_d = {x['d'] for x in seg}
+        fan = {d: [] for d in seg_d}
+        for c in v.get('codes') or []:
+            if c == main or c not in klines:
+                continue
+            rr = _kline_df(klines[c])
+            if len(rr) < 5:
+                continue
+            lp_ = _limit_pct(c)
+            pv_ = None
+            for x in rr:
+                if pv_ is not None and x['c'] >= round(pv_ * (1 + lp_), 2) - 0.011:
+                    if x['d'] in fan:
+                        fan[x['d']].append(c)
+                pv_ = x['c']
+        fan_n = {d: len(cs) for d, cs in fan.items() if cs}
+        fan_max = max(fan_n.items(), key=lambda kv: kv[1]) if fan_n else None
 
         ax2 = ax.twinx()
         colors = ['#2471a3', '#e67e22']
@@ -545,9 +637,28 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         for i in range(len(seg) - 1, 1, -1):
             if seg[i]['c'] < ma10[i] <= seg[i - 1]['c']:
                 ax.axvline(dates[i], color='#7f8c8d', ls=':', lw=1)
-                ax.text(dates[i], ax.get_ylim()[1], '跌破MA10', fontsize=8, color='#7f8c8d',
-                        va='top', ha='center', backgroundcolor='white')
+                ax.annotate('跌破MA10', xy=(dates[i], ax.get_ylim()[1]), xytext=(-5, -3),
+                            textcoords='offset points', fontsize=8, color='#7f8c8d',
+                            va='top', ha='right', annotation_clip=False,
+                            bbox=dict(fc='white', ec='none', alpha=.85))
                 break
+
+        # 跟风涨停：柱高=当日同题材其他个股涨停家数，柱顶▲
+        base_ = lo_ - span_ * 0.07
+        step_ = span_ * 0.042
+        for i, x in enumerate(seg):
+            n = fan_n.get(x['d'], 0)
+            if not n:
+                continue
+            hh = min(n, 8) * step_
+            ax.vlines(dates[i], base_, base_ + hh, color='#e67e22', lw=2.0, alpha=.8, zorder=4)
+            ax.plot([dates[i]], [base_ + hh], marker='^', ms=3.8, color='#e67e22',
+                    mec='white', mew=.3, zorder=5)
+            if n >= 2:
+                ax.text(dates[i], base_ + hh + step_ * 0.25, str(n), fontsize=6.5,
+                        color='#d35400', ha='center', va='bottom', zorder=6)
+        ax.text(0.006, 0.012, '▲ 同题材其他个股涨停家数（柱高=家数，上限8）', transform=ax.transAxes,
+                fontsize=8, color='#e67e22', va='bottom')
 
         axv.bar(dates, [x['v'] for x in seg], width=w,
                 color=['#d62728' if x['c'] >= x['o'] else '#2ca02c' for x in seg], alpha=.75)
@@ -559,9 +670,10 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         h1, l1 = ax.get_legend_handles_labels()
         h2, l2 = ax2.get_legend_handles_labels()
         ax.legend(h1 + h2, l1 + l2, fontsize=8.5, loc='upper left', framealpha=.92)
-        ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n主图 %s K线 + 同题材叠加（%s）' % (
+        fan_txt = ('跟风最热 %d 只（%s）' % (fan_max[1], fan_max[0][5:])) if fan_max and fan_max[1] >= 2 else '跟风稀疏（≤1只/日）'
+        ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n主图 %s K线 + 同题材叠加（%s）｜ %s' % (
             v['kind'], name, v['stage'], v['ex'], v['diff'][0], v['diff'][1],
-            b['names'].get(main, main), '、'.join(b['names'].get(c, c) for c in codes[1:])),
+            b['names'].get(main, main), '、'.join(b['names'].get(c, c) for c in codes[1:]), fan_txt),
             fontsize=12, pad=10)
         fig.autofmt_xdate()
         fig.tight_layout()
@@ -576,6 +688,7 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', default='./tt_cache')
+    ap.add_argument('--industry-file', default='', help='em_industry.json 路径')
     ap.add_argument('--offline', action='store_true')
     ap.add_argument('--img-dir', default='./tt_out')
     ap.add_argument('--md-out', default=None)
@@ -608,6 +721,11 @@ def main():
         except Exception:
             members[h['secu_name']] = []
     idxs = load_or('index.json', fetch_index)
+    ind_map = load_ind_map([a.industry_file] if getattr(a, 'industry_file', None) else None)
+    if ind_map:
+        print('[info] 行业全成分 %d 个行业' % len(ind_map))
+    else:
+        print('[warn] 未找到 em_industry.json，板块成员回退为涨停池集合', file=sys.stderr)
 
     # 候选池
     codes = set()
@@ -622,6 +740,9 @@ def main():
             c = sym(r['c'])
             if c:
                 codes.add(c)
+    for ind, _n in top_industries(zt, 3):
+        for c in match_ind(ind_map, ind):
+            codes.add(c)
     codes = sorted(codes)
     print('[info] 候选池 %d 只' % len(codes))
 
@@ -631,7 +752,7 @@ def main():
         klines = fetch_kline(codes)
         json.dump(klines, open(P('kline.json'), 'w'))
 
-    b = build(zt, hot, members, klines, idxs, a.lookback)
+    b = build(zt, hot, members, klines, idxs, a.lookback, ind_map)
     fn = render(b, a.img_dir)
     try:
         made = render_decision(b, klines, a.img_dir)
