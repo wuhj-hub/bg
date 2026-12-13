@@ -151,7 +151,9 @@ def series_on(dates, closes, n=None):
         if d in closes:
             last = closes[d]
         out.append(last)
-    b = out[0]
+    b = next((v for v in out if v), None)
+    if not b:
+        return [None] * len(out)
     return [v / b * 100 if v else None for v in out]
 
 
@@ -352,6 +354,61 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
             diff=[win, len(cur)], kind=th['kind'], note=th['note'],
             stage=stage_of(ex[-1] - 100, ex[-1] - ex[-4], ex[-1] - ex[-6], win, len(cur)),
             top=rank[:5], codes=rank, eq_series=ex, dates=ds)
+
+        # 阶段序列：用更长窗口回算每日阶段（供阶段带 / 时间线）
+        ds_l = mk[-min(len(mk), max(lookback, 130)):]
+        sz_l = series_on(ds_l, to_close(idxs['sz399001']))
+        cur_l = {}
+        for c in codes:
+            v_l = series_on(ds_l, cs[c])
+            if v_l and v_l[-1] is not None:
+                cur_l[c] = v_l
+        if len(cur_l) >= 3:
+            eq_l = []
+            for i in range(len(ds_l)):
+                vals = [vv[i] for vv in cur_l.values() if vv[i] is not None]
+                eq_l.append(statistics.mean(vals) if vals else None)
+            ex_l = [(a_ - b_ + 100) if (a_ is not None and b_ is not None) else None
+                    for a_, b_ in zip(eq_l, sz_l)]
+            win_l = [sum(1 for vv in cur_l.values()
+                         if vv[i] is not None and eq_l[i] is not None and vv[i] > eq_l[i])
+                     for i in range(len(ds_l))]
+            # 阶段判定用「滚动 30 日超额」（与主题表口径一致，避免窗口起点不同导致矛盾）
+            W_ = max(lookback, 30)
+            ex_r = []
+            for i in range(len(ds_l)):
+                a0, b0 = i - W_ + 1, i
+                if a0 < 0 or eq_l[b0] is None or eq_l[a0] is None or sz_l[b0] is None or sz_l[a0] is None:
+                    ex_r.append(None)
+                else:
+                    ex_r.append(((eq_l[b0] / eq_l[a0] - 1) - (sz_l[b0] / sz_l[a0] - 1)) * 100)
+            raw = []
+            for i in range(len(ds_l)):
+                if i < 6 or ex_r[i] is None or ex_r[i - 3] is None or ex_r[i - 6] is None:
+                    raw.append(None)
+                    continue
+                raw.append(stage_of(ex_r[i], ex_r[i] - ex_r[i - 3], ex_r[i] - ex_r[i - 6],
+                                    win_l[i], len(cur_l)))
+            # 平滑：阶段切换需连续 2 日确认，吸收单日抖动
+            stg_l, cur_s, pend, pn = [], None, None, 0
+            for x in raw:
+                if cur_s is None:
+                    if x:
+                        cur_s = x
+                elif x == cur_s:
+                    pend, pn = None, 0
+                else:
+                    if pend == x:
+                        pn += 1
+                    else:
+                        pend, pn = x, 1
+                    if pn >= 2:
+                        cur_s, pend, pn = x, None, 0
+                stg_l.append(cur_s)
+            theme_stat['stage_dates'] = ds_l
+            theme_stat['stage_series'] = stg_l
+            if stg_l and stg_l[-1]:
+                theme_stat['stage'] = stg_l[-1]
         out_themes[name] = theme_stat
 
     # --- 情绪层 ---
@@ -492,6 +549,29 @@ def render(b, outdir, dpi=150):
     return fn
 
 
+STAGE_COLOR = {'跑输大盘': '#95a5a6', '修复初期': '#7fb3d5', '一阶段': '#5499c7',
+               '一龙独走': '#f5b041', '主升二阶段': '#e67e22',
+               '主升二阶段（刚加速）': '#d35400', '主升三阶段（加速）': '#c0392b'}
+STAGE_SHORT = {'跑输大盘': '跑输', '修复初期': '修复', '一阶段': '一阶段', '一龙独走': '一龙独走',
+               '主升二阶段': '主升二', '主升二阶段（刚加速）': '主升二', '主升三阶段（加速）': '主升三'}
+
+
+def stage_timeline(b, name):
+    """返回 [(起始日, 结束日, 阶段)]，合并连续同阶段"""
+    v = b['themes'].get(name) or {}
+    ds = v.get('stage_dates') or []
+    st = v.get('stage_series') or []
+    segs = []
+    for d, x in zip(ds, st):
+        if x is None:
+            continue
+        if segs and segs[-1][2] == x:
+            segs[-1][1] = d
+        else:
+            segs.append([d, d, x])
+    return [(a_, b_, c_) for a_, b_, c_ in segs]
+
+
 def render_md(b, path):
     th = b['themes']
     L = ['# 三轨看板 · %s\n' % b['last_day']]
@@ -508,6 +588,14 @@ def render_md(b, path):
         L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s |'
                  % (name, v['kind'], v['stage'], v['ex'], v['mom3'], v['diff'][0], v['diff'][1],
                     '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
+    L.append('\n## 阶段时间线（主题阶段切换）')
+    L.append('| 主题 | 当前阶段 | 切换记录（起始日 → 结束日：阶段） |')
+    L.append('|---|---|---|')
+    for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
+        segs = stage_timeline(b, name)
+        txt = '；'.join('%s→%s %s' % (a_[5:], b_[5:], c_) for a_, b_, c_ in segs[-5:])
+        L.append('| %s | %s | %s |' % (name, v['stage'], txt or '—'))
+
     L.append('\n## 个股三轨')
     L.append('| 代码 | 30日 | 涨日量能 | 量比 | 距MA20 | 日均额 | 连板 |')
     L.append('|---|---|---|---|---|---|---|')
@@ -680,6 +768,23 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         ax.text(0.006, 0.012, '▲ 同题材跟风涨停家数（柱高=家数，上限8；深红=占池内涨停≥25%，橙15~25%，浅<15%）', transform=ax.transAxes,
                 fontsize=8, color='#e67e22', va='bottom')
 
+        # 顶部阶段带（按日期铺色，标阶段短名）
+        _dmin, _dmax = dates[0], dates[-1]
+        for _d0, _d1, _st in stage_timeline(b, name):
+            try:
+                _x0 = max(datetime.strptime(_d0, '%Y-%m-%d'), _dmin)
+                _x1 = min(datetime.strptime(_d1, '%Y-%m-%d'), _dmax)
+            except Exception:
+                continue
+            if _x1 < _x0:
+                continue
+            ax.axvspan(_x0, _x1, ymin=0.982, ymax=1.0, lw=0,
+                       color=STAGE_COLOR.get(_st, '#bdc3c7'), alpha=.85, zorder=3)
+            if (_x1 - _x0).days >= 7:
+                ax.text(_x0 + (_x1 - _x0) / 2, 0.991, STAGE_SHORT.get(_st, _st),
+                        transform=ax.get_xaxis_transform(), ha='center', va='center',
+                        fontsize=7.6, color='white', zorder=6)
+
         axv.bar(dates, [x['v'] for x in seg], width=w,
                 color=['#d62728' if x['c'] >= x['o'] else '#2ca02c' for x in seg], alpha=.75)
         axv.set_ylabel('成交量')
@@ -697,10 +802,13 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
                                                  '，占池内涨停 %.0f%%' % _r0 if _r0 else '')
         else:
             fan_txt = '跟风稀疏（≤1只/日）'
-        ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n主图 %s K线 + 同题材叠加（%s）｜ %s' % (
+        _tl = stage_timeline(b, name)
+        _since = _tl[-1][0][5:] if _tl else ''
+        ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n当前阶段 %s（%s 起）｜ 主图 %s + 叠加（%s）｜ %s' % (
             v['kind'], name, v['stage'], v['ex'], v['diff'][0], v['diff'][1],
-            b['names'].get(main, main), '、'.join(b['names'].get(c, c) for c in codes[1:]), fan_txt),
-            fontsize=12, pad=10)
+            v['stage'], _since, b['names'].get(main, main),
+            '、'.join(b['names'].get(c, c) for c in codes[1:]), fan_txt),
+            fontsize=12, pad=12)
         fig.autofmt_xdate()
         fig.tight_layout()
         fn = os.path.join(outdir, '决策_%s_%s.png' % (name, b['last_day']))
