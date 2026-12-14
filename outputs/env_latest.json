@@ -49,7 +49,7 @@
   }
  },
  "style": {
-  "score": 29,
+  "score": 28,
   "label": "情绪市",
   "icon": "🔥"
  },
@@ -87,8 +87,8 @@
   "weekly_ok": false,
   "daily_ok": true,
   "div_n": 2,
-  "hot_ok": false,
-  "hot_n": 0,
+  "hot_ok": true,
+  "hot_n": 1,
   "cap_limit": 50
  },
  "mid_cut": null
