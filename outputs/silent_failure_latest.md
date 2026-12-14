@@ -1,6 +1,6 @@
-# 🔍 体系自检元审计 · 2026-12-14
+# 🔍 体系自检元审计 · 2026-12-15
 
-> 扫描 31 个 workflow ｜ 待审风险项 **101** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **47** ｜ 🟢设计性豁免 **51**（以上 🟢 不计入风险项）
+> 扫描 31 个 workflow ｜ 待审风险项 **105** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **47** ｜ 🟢设计性豁免 **51**（以上 🟢 不计入风险项）
 
 > 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。
 > 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）
@@ -10,7 +10,7 @@
 
 - quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L442) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿
 
-## 🟡中危·吞错误（87）
+## 🟡中危·吞错误（90）
 
 - artifact_audit.yml :: 提交审计报告 (L84) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true
 - beast_pool.yml :: 准备候选池 (L71) — 命中 2>/dev/null（屏蔽 stderr）, || true
@@ -56,6 +56,9 @@
 - quant_report.yml :: 资金四态胜率（抢筹/进场/控盘/观望） (L703) — 命中 continue-on-error: true, || echo（吞错误）, || true
 - quant_report.yml :: 反转数值周线信号上传推送 (L761) — 命中 continue-on-error: true, || true
 - quant_report.yml :: 涨停复盘上传 (L787) — 命中 continue-on-error: true, || echo（吞错误）
+- quant_report.yml :: 生成三轨看板（趋势/情绪/资金） (L925) — 命中 continue-on-error: true
+- quant_report.yml :: 提交三轨看板产物 (L929) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e
+- quant_report.yml :: 上传三轨看板到知识库（报告/全盘量化） (L946) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: 生成沪深主板清单（失败回退缓存 all_mainboard.csv，不阻断） (L78) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: IMA 凭证早期预检（失效立即微信告警，不阻断扫描） (L86) — 命中 continue-on-error: true, || true
 - quant_scan.yml :: 全量量化扫描（盘后量化） (L147) — 命中 || echo（吞错误）
@@ -82,9 +85,9 @@
 - quant_scan.yml :: HTR 情绪（TR 广度 HTR10/20/40） (L380) — 命中 continue-on-error: true
 - quant_scan.yml :: 四维共振评分（政策/资金/筹码/关联方四维证据链） (L408) — 命中 continue-on-error: true
 - reversal_rescan.yml :: 反转数值三周期重算 + 上传知识库 + 推送 + 提交 (L33) — 命中 set +e, || echo（吞错误）
-- triple_track.yml :: 安装中文字体 (L69) — 命中 || true
-- triple_track.yml :: 提交产物 (L89) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e
-- triple_track.yml :: 上传知识库（报告/全盘量化） (L106) — 命中 continue-on-error: true, || echo（吞错误）
+- triple_track.yml :: 安装中文字体 (L71) — 命中 || true
+- triple_track.yml :: 提交产物 (L91) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e
+- triple_track.yml :: 上传知识库（报告/全盘量化） (L108) — 命中 continue-on-error: true, || echo（吞错误）
 - wangzhe_track.yml :: 涨停王者·合格标的漏斗 (L87) — 命中 continue-on-error: true
 - wangzhe_track.yml :: 合格标的上传知识库 + 推送 (L92) — 命中 continue-on-error: true, || echo（吞错误）
 - wangzhe_track.yml :: 才哥公众号文章跟踪 (L111) — 命中 continue-on-error: true
@@ -100,7 +103,7 @@
 - yao_gu_pool.yml :: 准备主板清单 (L73) — 命中 || echo（吞错误）
 - yao_gu_pool.yml :: 上传知识库（报告·全盘量化） (L89) — 命中 continue-on-error: true, || echo（吞错误）
 
-## 🟡中危·依赖外部 cron（13）
+## 🟡中危·依赖外部 cron（14）
 
 - artifact_audit.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - beast_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
@@ -112,6 +115,7 @@
 - premarket_report.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - reversal_rescan.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - selfcheck_daily.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
+- triple_track.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - wangzhe_track.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - weight_learn.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - yao_gu_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
@@ -150,7 +154,7 @@
 - probe_em.yml :: 东财板块成分拉取（行业+概念，覆盖全市场含次新） (L79) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）, || true；探针/手动工具，不进产物链路
 - probe_em.yml :: 提交东财板块映射到仓库 (L85) — 命中 continue-on-error: true；探针/手动工具，不进产物链路
 - quant_report.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
-- quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L926) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L961) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_scan.yml :: 判断是否交易日 (L35) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_scan.yml :: 🧪 产物契约自检（当日·quant_scan） (L530) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -163,7 +167,7 @@
 - selfcheck_daily.yml :: 提交自检产物到仓库 (L146) — 命中 2>/dev/null（屏蔽 stderr）, set +e；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: 上传自检报告到盘后量化文件夹 (L191) — 命中 continue-on-error: true, || echo（吞错误）；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: 🧪 产物契约自检（当日·selfcheck_daily） (L210) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
-- triple_track.yml :: 判断是否交易日 (L35) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- triple_track.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - wangzhe_track.yml :: 判断是否交易日 (L36) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - wangzhe_track.yml :: 🧪 产物契约自检（当日·wangzhe_track） (L121) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - weight_learn.yml :: 🧪 产物契约自检（当日·weight_learn） (L137) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -263,10 +267,10 @@
 | probe_em.yml | 0 | — | 5 |
 | probe_kpl.yml | 0 | — | — |
 | probe_search.yml | 0 | — | — |
-| quant_report.yml | 21 | — | 17 |
+| quant_report.yml | 24 | — | 17 |
 | reversal_rescan.yml | 2 | — | 2 |
 | selfcheck_daily.yml | 1 | — | 12 |
-| triple_track.yml | 3 | — | 1 |
+| triple_track.yml | 4 | — | 1 |
 | wangzhe_track.yml | 4 | — | 3 |
 | weekly_rsv.yml | 2 | — | — |
 | weight_learn.yml | 6 | — | 2 |
