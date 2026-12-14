@@ -31,6 +31,12 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 WESTOCK = ["npx", "-y", "westock-data-skillhub@1.0.3"]
 BENCH = "sz399106"   # 基准指数（深证综指，替代880003）
 N = 144
@@ -448,7 +454,7 @@ def main():
         md.append("| — | 当前无 | — | — | — | — | 无 |")
     md += ["", "> 说明：RSV均=(价格RSV1+相对深综指RSV2)/2，N=144；周线突破50=3年级别，70-90持有，破70离场；月线估波=ROC14+ROC11的WMA10>0；RSG=周线RS偏离52周均线(‰)，>50=强势"]
     md_path = os.path.join(args.outdir, f"rsv_strength_{date_str}.md")
-    open(md_path, "w", encoding="utf-8").write("\n".join(md))
+    open(md_path, "w", encoding="utf-8").write(_hlmd("\n".join(md)))
     print(f"[OK] {json_path}")
     print(f"[OK] {md_path}")
     print(f"信号: 启动{len(launch)} 持有{len(hold)} 离场{len(exit_sig)}")
