@@ -1,44 +1,44 @@
 {
- "data_date": "2026-12-11",
- "run_date": "2026-12-11",
- "temp": 55.3,
- "level": "中性",
+ "data_date": "2026-12-14",
+ "run_date": "2026-12-14",
+ "temp": 61.0,
+ "level": "偏暖",
  "position_cap": 30,
  "subs": {
   "index_trend": {
-   "raw": 59.2,
-   "score": 59.2,
+   "raw": 66.1,
+   "score": 66.1,
    "w": 0.28,
    "src": "beast_safety",
-   "date": "2026-12-11"
+   "date": "2026-12-14"
   },
   "emotion": {
-   "raw": 71.0,
-   "score": 71.0,
+   "raw": 79.0,
+   "score": 79.0,
    "w": 0.2,
    "src": "hot_emotion",
-   "date": "2026-12-11"
+   "date": "2026-12-14"
   },
   "width": {
-   "raw": 90.9,
-   "score": 90.9,
+   "raw": 100.0,
+   "score": 100.0,
    "w": 0.18,
    "src": "market_width",
-   "date": "2026-12-11"
+   "date": "2026-12-14"
   },
   "breadth": {
-   "raw": 5.66,
-   "score": 33.3,
+   "raw": 6.37,
+   "score": 36.0,
    "w": 0.16,
    "src": "xihu_breadth",
-   "date": "2026-12-11"
+   "date": "2026-12-14"
   },
   "structure": {
-   "raw": 14.4,
-   "score": 10.8,
+   "raw": 15.8,
+   "score": 11.8,
    "w": 0.09,
    "src": "yearline_breadth",
-   "date": "2026-12-11"
+   "date": "2026-12-14"
   },
   "inbull": {
    "raw": 6.08,
@@ -49,19 +49,19 @@
   }
  },
  "style": {
-  "score": 13,
-  "label": "均衡市",
-  "icon": "⚖️"
+  "score": 29,
+  "label": "情绪市",
+  "icon": "🔥"
  },
  "phase": {
   "label": "中性",
-  "limitup": 53,
-  "date": "2026-12-11"
+  "limitup": 47,
+  "date": "2026-12-14"
  },
  "divergence": {
-  "index_vs_emotion": -11.8,
-  "breadth_vs_width": -57.6,
-  "structure_vs_inbull": -9.5
+  "index_vs_emotion": -12.9,
+  "breadth_vs_width": -64.0,
+  "structure_vs_inbull": -8.5
  },
  "degraded": false,
  "missing": [],
@@ -74,5 +74,22 @@
   "inbull": 0.09
  },
  "method": "linear+anchors(stage1)",
- "gate_applied": true
+ "gate_applied": true,
+ "mid_signal": {
+  "state": "接近",
+  "icon": "🟡",
+  "date": "2026-12-14",
+  "new4_n": 8,
+  "above10_n": 6,
+  "n": 16,
+  "red_n": 8,
+  "newlow_n": 0,
+  "weekly_ok": false,
+  "daily_ok": true,
+  "div_n": 2,
+  "hot_ok": false,
+  "hot_n": 0,
+  "cap_limit": 50
+ },
+ "mid_cut": null
 }
