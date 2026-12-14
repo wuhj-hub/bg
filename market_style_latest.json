@@ -1,70 +1,76 @@
 {
- "date": "2026-12-11",
- "data_date": "2026-12-11",
+ "date": "2026-12-14",
+ "data_date": "2026-12-14",
  "style": "情绪市",
  "icon": "🔥",
- "score": 29,
+ "score": 28,
  "score_detail": {
-  "size_style": 8,
+  "size_style": 12,
   "limitup_structure": 21,
-  "volume_structure": -8,
-  "sector_fund": 8
+  "volume_structure": 0,
+  "sector_fund": -5
  },
  "size_style": {
-  "hs300_5d": -0.4,
-  "hs300_10d": -1.8,
-  "zz1000_5d": 1.09,
-  "zz1000_10d": 2.56,
-  "rel_5d": 1.49,
-  "rel_10d": 4.36,
-  "rel_20d": -2.82,
-  "zz500_5d": 1.12
+  "hs300_5d": 0.1,
+  "hs300_10d": -2.82,
+  "zz1000_5d": 3.24,
+  "zz1000_10d": -1.46,
+  "rel_5d": 3.13,
+  "rel_10d": 1.36,
+  "rel_20d": -0.32,
+  "zz500_5d": 2.64
  },
  "limitup_structure": {
-  "limitup": 53,
-  "strong": 106,
-  "width_score": 90.9,
-  "level": "🔥 结构性偏强（涨多跌少·赚钱效应强）",
+  "limitup": 47,
+  "strong": 125,
+  "width_score": 100,
+  "level": "🔥 强势（普涨格局）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 3.5,
-  "zhaban_rate": 41.8,
-  "lianban": 15
+  "strong_ratio": 4.1,
+  "zhaban_rate": 60.5,
+  "lianban": 14
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.669,
-  "small_big_ratio_5d": 0.748,
-  "vol_shift": "资金回流大盘"
+  "small_big_ratio_now": 0.697,
+  "small_big_ratio_5d": 0.73
  },
  "sector_fund": {
   "sectors": [
    {
     "name": "电力",
-    "zdf": "0.91",
-    "main_net5d": -17.3,
-    "retail_net": -17.7,
+    "zdf": "1.03",
+    "main_net5d": 8.8,
+    "retail_net": -9.1,
+    "tag": "机构型"
+   },
+   {
+    "name": "乘用车",
+    "zdf": "4.35",
+    "main_net5d": -8.8,
+    "retail_net": -14.2,
     "tag": "游资型"
    },
    {
-    "name": "旅游及景区",
-    "zdf": "2.98",
-    "main_net5d": 6.3,
-    "retail_net": 1.4,
-    "tag": "混合"
+    "name": "电网设备",
+    "zdf": "1.90",
+    "main_net5d": 9.3,
+    "retail_net": -13.1,
+    "tag": "机构型"
    },
    {
     "name": "半导体",
-    "zdf": "-3.35",
-    "main_net5d": 78.6,
-    "retail_net": 3.8,
+    "zdf": "-1.23",
+    "main_net5d": 117.4,
+    "retail_net": 43.2,
     "tag": "混合"
    },
    {
-    "name": "一般零售",
-    "zdf": "1.89",
-    "main_net5d": -1.8,
-    "retail_net": -5.3,
-    "tag": "游资型"
+    "name": "汽车零部件",
+    "zdf": "1.88",
+    "main_net5d": 19.4,
+    "retail_net": -16.3,
+    "tag": "机构型"
    }
   ]
  },
