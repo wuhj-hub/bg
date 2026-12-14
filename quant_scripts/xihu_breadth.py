@@ -41,6 +41,12 @@ import time
 from datetime import datetime
 
 import shutil as _shutil
+
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
 WESTOCK = ([_shutil.which("westock-data-skillhub")] if _shutil.which("westock-data-skillhub")
            else ["npx", "-y", "westock-data-skillhub@1.0.3"])   # ⭐2026-09-30 优先直调已装 bin（免 npx ~2.8s/次），未装回退 npx
 GAP_PERSTOCK_CAP = 10   # ⭐2026-09-30: 缺口逐只补齐上限（退市票无数据，逐只=空耗 npx 启动）
@@ -702,7 +708,7 @@ def main():
         jd = judge(agg)
         md = build_report(agg, result, jd, date_str, p)
         md_path = os.path.join(args.outdir, f"xihu_breadth_{date_str}.md")
-        open(md_path, "w", encoding="utf-8").write(md)
+        open(md_path, "w", encoding="utf-8").write(_hlmd(md))
         print(f"[OK] {md_path}")
         return
 
@@ -744,8 +750,7 @@ def main():
 
     md = build_report(agg, result, jd, bar_str, p, panel=panel, erp=erp)
     md_path = os.path.join(args.outdir, f"xihu_breadth_{bar_str}.md")
-    open(md_path, "w", encoding="utf-8").write(md)
-
+    open(md_path, "w", encoding="utf-8").write(_hlmd(md))
     js = {
         "date": bar_str,
         "run_date": date_str,
