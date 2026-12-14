@@ -14,6 +14,12 @@ import json, os, re, sys, time, pickle, argparse, subprocess
 import numpy as np
 import pandas as pd
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 
@@ -339,7 +345,7 @@ def main():
     L.append("4. 现价 <15 元标红；领先个股只是跟踪池，不是买入信号。")
     md = "\n".join(L)
     fp = os.path.join(a.outdir, f"入牛时点_融合领先_{cur}{_suffix}.md")
-    open(fp, "w", encoding="utf-8").write(md)
+    open(fp, "w", encoding="utf-8").write(_hlmd(md))
     json.dump(dict(date=cur, r32=R32, r128=R128, n32=len(R32)),
               open(os.path.join(a.outdir, f"入牛时点_融合领先{_suffix}_latest.json"), "w"),
               ensure_ascii=False, default=str)
