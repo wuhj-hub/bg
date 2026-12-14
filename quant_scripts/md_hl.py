@@ -71,6 +71,41 @@ def _hl_row(line, cols, th):
     return "|" + "|".join(cells) + "|"
 
 
+# ── 2026-12-14 新增：正文/复合单元格里的「股票名称+价格」也要标红 ──────────────
+# 形如「证通电子9.39(83)」「保利联合8.24(71)」「双杰电气9.80元」；
+# 只匹配「2~8 个汉字 + 1~3 位整数.2位小数」且后面紧跟 ( 或 元，避免误伤评分/代码/百分比
+_NAME_PRICE_BRACKET = re.compile(r"([\u4e00-\u9fa5]{2,8})(\d{1,3}\.\d{2})(?=[\(（])")
+_NAME_PRICE_YUAN = re.compile(r"([\u4e00-\u9fa5]{2,8})(\d{1,3}\.\d{2})(元)")
+
+
+def hl_name_price_in_text(text, th=LOW_PRICE_TH):
+    """正文/复合文本里「名称+价格」的低价标红（幂等，跳过已含 <span> 的片段）"""
+    if not text:
+        return text
+    parts = re.split(r"(<span[^>]*>.*?</span>)", str(text))
+
+    def _sub(m):
+        pre, num = m.group(1), m.group(2)
+        try:
+            v = float(num)
+        except ValueError:
+            return m.group(0)
+        return pre + (RED.format(num) if 0 < v < th else num)
+
+    def _sub_y(m):
+        pre, num, tail = m.group(1), m.group(2), m.group(3)
+        try:
+            v = float(num)
+        except ValueError:
+            return m.group(0)
+        return pre + (RED.format(num) if 0 < v < th else num) + tail
+
+    for i in range(0, len(parts), 2):
+        parts[i] = _NAME_PRICE_BRACKET.sub(_sub, parts[i])
+        parts[i] = _NAME_PRICE_YUAN.sub(_sub_y, parts[i])
+    return "".join(parts)
+
+
 def hl_prices_in_md(text, th=LOW_PRICE_TH):
     """对整个 markdown 文本做「低价标红」，返回新文本。"""
     if not text or "|" not in text:
@@ -92,7 +127,7 @@ def hl_prices_in_md(text, th=LOW_PRICE_TH):
             continue
         out.append(line)
         i += 1
-    return "\n".join(out)
+    return hl_name_price_in_text("\n".join(out), th)
 
 
 def hl_price(v, digits=None, th=LOW_PRICE_TH):
