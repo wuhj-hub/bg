@@ -107,8 +107,8 @@ def parse_batch_month(txt):
 
 
 def load_universe():
-    """all_mainboard.csv (code,name) -> [sh/sz+code]"""
-    codes = []
+    """all_mainboard.csv (code,name) -> ([sh/sz+code], {code6: name})"""
+    codes, names = [], {}
     fp = os.path.join(ROOT, "all_mainboard.csv")
     with open(fp, encoding="utf-8-sig") as f:
         for ln in f:
@@ -116,7 +116,9 @@ def load_universe():
             if len(p) >= 1 and re.match(r"^\d{6}$", p[0].strip()):
                 c = p[0].strip()
                 codes.append(("sh" if c.startswith("6") else "sz") + c)
-    return codes
+                if len(p) >= 2 and p[1].strip():
+                    names[c] = p[1].strip()
+    return codes, names
 
 
 def load_industry():
@@ -211,7 +213,7 @@ def main():
             sample = int(a[i + 1])
 
     import pandas as pd
-    codes = load_universe()
+    codes, names = load_universe()
     if sample:
         codes = codes[:sample]
     ind6 = load_industry()
@@ -239,9 +241,10 @@ def main():
     print(f"[入牛时点] 数据月={cur}, 有效标的={df['code'].nunique()}", flush=True)
 
     # 个股
-    st_bull, st_enter = {}, {}
+    st_bull, st_enter, st_close = {}, {}, {}
     for code, g in df.groupby("code"):
         s = g.set_index("ym")["close"].sort_index()
+        st_close[code] = s
         gg = gg_of(s)
         st_bull[code] = bool(gg.iloc[-1])
         st_enter[code] = [gg.index[k] for k in range(1, len(gg)) if gg.iloc[k] and not gg.iloc[k - 1]]
@@ -259,9 +262,28 @@ def main():
 
     sectors_bull = sorted([k for k, v in ind_bull.items() if v])
     sectors_bull_l1 = sorted([k for k, v in l1_bull.items() if v])
-    stocks_bull = [{"code": c, "ind": ind6.get(c[2:], ""),
-                    "entry": (st_enter[c][-1] if st_enter[c] else "")}
-                   for c in st_bull if st_bull[c]]
+    stocks_bull = []
+    for c in st_bull:
+        if not st_bull[c]:
+            continue
+        entry = st_enter[c][-1] if st_enter[c] else ""
+        ec = lc = ret = None
+        try:
+            ss = st_close.get(c)
+            if ss is not None and len(ss):
+                lc = float(ss.iloc[-1])
+                if entry and entry in ss.index:
+                    ec = float(ss.loc[entry])
+                    if ec > 0:
+                        ret = (lc / ec - 1) * 100
+        except Exception:
+            pass
+        stocks_bull.append({
+            "code": c, "name": names.get(c[2:], ""), "ind": ind6.get(c[2:], ""),
+            "entry": entry,
+            "entry_close": round(ec, 2) if ec is not None else None,
+            "close": round(lc, 2) if lc is not None else None,
+            "ret_pct": round(ret, 1) if ret is not None else None})
     total = int(df["code"].nunique())
     breadth = round(len(stocks_bull) / total * 100, 2) if total else 0.0
     blevel, brange = breadth_level(breadth)
@@ -314,10 +336,23 @@ def main():
     L.append("")
     L.append("## 入牛个股清单")
     L.append("")
-    L.append("| 代码 | 行业 | 入牛月 |")
-    L.append("|---|---|---|")
+    _rets = [x["ret_pct"] for x in stocks_bull if x.get("ret_pct") is not None]
+    if _rets:
+        _srt = sorted(_rets)
+        L.append("> **入牛后收益累积**（入牛月收盘 → %s 收盘，%d 只有数据）：平均 **%+.1f%%**｜中位 %+.1f%%｜正收益 %.0f%%｜最强 %+.1f%% / 最弱 %+.1f%%" % (
+            cur, len(_rets), sum(_rets) / len(_rets), _srt[len(_srt) // 2],
+            100 * sum(1 for r in _rets if r > 0) / len(_rets), _srt[-1], _srt[0]))
+        L.append("> 价格 <15 元标红")
+        L.append("")
+    L.append("| 代码 | 名称 | 行业 | 入牛月 | 入牛收盘 | 现价 | 入牛后收益 |")
+    L.append("|---|---|---|---|---|---|---|")
     for x in sorted(stocks_bull, key=lambda z: (z["ind"], z["entry"])):
-        L.append(f"| {x['code']} | {x['ind']} | {x['entry']} |")
+        ec = x.get("entry_close"); lc = x.get("close"); rp = x.get("ret_pct")
+        L.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+            (x["code"][2:] if len(x["code"]) > 2 else x["code"]), x.get("name") or "—", x["ind"], x["entry"],
+            ("%.2f" % ec) if ec is not None else "—",
+            ("%.2f" % lc) if lc is not None else "—",
+            ("%+.1f%%" % rp) if rp is not None else "—"))
     L.append("")
     L.append("> 回测口径：Q4(板块入牛>6月后个股才入牛)+大盘牛 最优；Q1(板块当月同步)最差；「个股领先板块」无超额。止盈=周线顶背离后破周线黄金线。")
     open(os.path.join(OUT, f"入牛时点扫描_{date_str}.md"), "w", encoding="utf-8").write(_hlmd("\n".join(L)))
@@ -341,6 +376,8 @@ def main():
          f"- 入牛行业(32大类): **{len(sectors_bull_l1)}/{len(l1_bull)}** → {'、'.join(sectors_bull_l1) or '无'}",
          f"- 入牛行业(细分): **{len(sectors_bull)}/{len(ind_bull)}**",
          f"- 数据月: {cur}"]
+    if _rets:
+        P.append(f"- 入牛后收益累积: 平均 **{sum(_rets)/len(_rets):+.1f}%** · 中位 {sorted(_rets)[len(_rets)//2]:+.1f}% · 正收益 {100*sum(1 for r in _rets if r>0)/len(_rets):.0f}%")
     if alert:
         P.append("")
         P.append("> 🚨 **大盘入牛预警**：全市场等权月线 5 线转牛！")
