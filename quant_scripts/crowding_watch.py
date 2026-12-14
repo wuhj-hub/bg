@@ -37,6 +37,12 @@ import statistics as st
 import collections
 import datetime
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from fetch import ext_em_margin, ext_em_report
@@ -326,7 +332,7 @@ def main():
     md = render(res, args)
     p_md = os.path.join(args.outdir, "拥挤度监控_%s.md" % today)
     p_js = os.path.join(args.outdir, "拥挤度监控_%s.json" % today)
-    open(p_md, "w", encoding="utf-8").write(md)
+    open(p_md, "w", encoding="utf-8").write(_hlmd(md))
     open(p_js, "w", encoding="utf-8").write(json.dumps(res, ensure_ascii=False, indent=1, default=str))
     print(md)
     print("\n[saved] %s\n[saved] %s" % (p_md, p_js))
