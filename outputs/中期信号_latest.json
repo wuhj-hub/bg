@@ -11,10 +11,12 @@
   "div_n": 2,
   "weekly_ok": false,
   "daily_ok": true,
-  "hot_ok": false,
-  "hot_n": 0,
-  "hot_names": [],
-  "hot_src": "missing",
+  "hot_ok": true,
+  "hot_n": 1,
+  "hot_names": [
+   "电力新能源"
+  ],
+  "hot_src": "板块四口径_latest.json",
   "thr": 8
  },
  "indexes": [
@@ -373,10 +375,12 @@
  ],
  "week": "2026-12-14",
  "hot": {
-  "n": 0,
-  "names": [],
-  "date": null,
-  "src": "missing"
+  "n": 1,
+  "names": [
+   "电力新能源"
+  ],
+  "date": "2026-12-14",
+  "src": "板块四口径_latest.json"
  },
  "fail": [],
  "ver": 3
