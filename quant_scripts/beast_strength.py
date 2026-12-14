@@ -31,6 +31,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import numpy as np
 import pandas as pd
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 THS = "https://d.10jqka.com.cn/v6/line/hs_{code}/02/all.js"
 SINA_LIST = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
@@ -473,7 +479,7 @@ def write_report(snap, outdir, N, n_total, n_fail, asof=None, fwd=None):
 
     if snap.empty:
         lines.append("无有效样本。")
-        open(os.path.join(outdir, "strength_report.md"), "w", encoding="utf-8").write("\n".join(lines))
+        open(os.path.join(outdir, "strength_report.md"), "w", encoding="utf-8").write(_hlmd("\n".join(lines)))
         return csv_f
 
     lines.append("## 一、分布")
@@ -613,7 +619,7 @@ def write_report(snap, outdir, N, n_total, n_fail, asof=None, fwd=None):
     lines.append("- STDD 采用逐日 VWAP 序列的平方和，与通达信 `SUM(POW((C-VWAP),2),N)` 一致。")
     lines.append("- 趋势模板的 `SLOPE(VWA200,2)>0` 用 2 日差分近似。")
     lines.append("- 价格后复权，绝对价位不可直接与行情软件对照。")
-    open(os.path.join(outdir, "strength_report.md"), "w", encoding="utf-8").write("\n".join(lines))
+    open(os.path.join(outdir, "strength_report.md"), "w", encoding="utf-8").write(_hlmd("\n".join(lines)))
     return csv_f
 
 
