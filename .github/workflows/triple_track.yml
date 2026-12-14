@@ -11,8 +11,10 @@ on:
       force:
         description: '强制运行（1=忽略交易日判断，用于周末补跑/验证）'
         default: '0'
-  schedule:
-    - cron: "55 8 * * 1-5"   # UTC 08:55 = 北京 16:55
+  # 2026-12-15：已并入 quant_report.yml 末尾（方案B，避免「看板先跑、数据还是旧的」的竞态）
+  # 本 workflow 仅保留手动/外部 dispatch 触发；原生 cron 不再使用
+  # schedule:
+  #   - cron: "55 8 * * 1-5"   # UTC 08:55 = 北京 16:55
 
 permissions:
   contents: write
