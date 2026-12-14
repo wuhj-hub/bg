@@ -29,6 +29,12 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch import ext_ths_kline, kline  # noqa
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -226,7 +232,7 @@ def main():
     L.append("- 日线入牛对 DIF 转向敏感，当日 ✓ 次日可能 ❌")
     L.append("")
     p = os.path.join(args.out, "入牛三重滤网_%s.md" % d0)
-    open(p, "w", encoding="utf-8").write("\n".join(L))
+    open(p, "w", encoding="utf-8").write(_hlmd("\n".join(L)))
     print("[OK] %s" % p)
     try:
         print(A.head(20)[["code", "name", "close", "em", "ew"]].to_string(index=False))
