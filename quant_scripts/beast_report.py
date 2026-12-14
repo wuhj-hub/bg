@@ -21,6 +21,12 @@ import re
 
 import pandas as pd
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 
 def read_text(p):
     try:
@@ -462,7 +468,7 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     path = os.path.join(args.out, "猛兽体系报告_%s.md" % date)
-    open(path, "w", encoding="utf-8").write("\n".join(L))
+    open(path, "w", encoding="utf-8").write(_hlmd("\n".join(L)))
     print("猛兽体系报告 → %s（%d 字）" % (path, len("\n".join(L))))
 
 
