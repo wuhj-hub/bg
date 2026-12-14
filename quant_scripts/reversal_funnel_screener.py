@@ -16,6 +16,12 @@
 import os, sys, re, json, subprocess, argparse
 from datetime import datetime
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 WESTOCK = "npx -y westock-data-skillhub@1.0.3"
 
@@ -233,7 +239,7 @@ def main():
     os.makedirs("outputs", exist_ok=True)
     fp = os.path.join("outputs", f"反转数值周线信号_{today}.md")
     with open(fp, "w", encoding="utf-8") as f:
-        f.write("\n".join(L))
+        f.write(_hlmd("\n".join(L)))
     print(f"\n✅ 信号总数: {total} | 报告: {fp}")
 
     # PushPlus推送
