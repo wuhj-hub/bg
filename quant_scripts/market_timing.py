@@ -30,6 +30,12 @@ import urllib.request
 import numpy as np
 import pandas as pd
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 THS = "https://d.10jqka.com.cn/v6/line/hs_{}/01/all.js"
 
@@ -187,8 +193,7 @@ def main():
                     "🔴红" if r["red"] else "🟢绿",
                     "新高" if r["newhigh"] else "—",
                     "新低" if r["newlow"] else "—", r.get("src", "")))
-    open(os.path.join(args.out, "market_timing.md"), "w", encoding="utf-8").write("\n".join(L))
-
+    open(os.path.join(args.out, "market_timing.md"), "w", encoding="utf-8").write(_hlmd("\n".join(L)))
     print("中期信号：日线 %d/%d、周线新高 %d/%d、周线新低 %d/%d → %s"
           % (red_n, n, nh_n, n, nl_n, n, state))
     print("→ %s" % os.path.join(args.out, "market_timing.md"))
