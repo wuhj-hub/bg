@@ -921,6 +921,41 @@ jobs:
               outputs/kb_health_latest.md outputs/kb_health_latest.json || echo "kb_health 产物提交失败(非致命)"
           fi
 
+      # ─── 三轨看板（2026-12-15：从独立 workflow 并入 quant_report，避免「看板先跑、数据还是旧的」）───
+      - name: 生成三轨看板（趋势/情绪/资金）
+        continue-on-error: true
+        run: python3 quant_scripts/triple_track.py --cache .tt_cache --img-dir outputs/triple_track
+
+      - name: 提交三轨看板产物
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          D=$(date +%Y-%m-%d)
+          F1=$(ls outputs/triple_track/三轨看板_*.png 2>/dev/null | tail -1)
+          F2=$(ls outputs/triple_track/三轨明细_*.md 2>/dev/null | tail -1)
+          F3=$(ls outputs/triple_track/决策_*.png 2>/dev/null | tr '\n' ' ')
+          echo "产物: $F1 | $F2 | $F3"
+          if [ -z "$F1" ]; then echo "::warning::未找到三轨看板图片"; exit 0; fi
+          python3 git_api_commit.py --msg "chore: triple track board ($D)" "$F1" "$F2" $F3
+          RC=$?
+          set -e
+          if [ "$RC" != "0" ]; then echo "::warning::三轨看板提交失败(rc=$RC)"; fi
+
+      - name: 上传三轨看板到知识库（报告/全盘量化）
+        continue-on-error: true
+        env:
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+        run: |
+          F=$(ls outputs/triple_track/三轨明细_*.md 2>/dev/null | tail -1)
+          if [ -n "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "::warning::三轨看板知识库上传失败"
+          fi
+
       # ─── 产物契约自检（2026-10-15 · 11.2/11.3：清单集中在 config/daily_artifacts.json）───
       # 置于作业末尾：确保「复盘之后」产出的产物（如 四态胜率_当日.md）也已就位，避免误报
       - name: 🧪 产物契约自检（当日·quant_report）
