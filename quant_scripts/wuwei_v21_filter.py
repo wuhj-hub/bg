@@ -310,6 +310,13 @@ def main():
             f.write(f"\n> 这 {len(over)} 只形态/评分均达标，仅因股价超 {a.max_price:g} 元未入池，可作放宽价格上限时的备选。\n")
         f.write("\n> 本精选池为量化历史规律总结，非投资建议；实战需结合实时行情、大盘温度计动态调整，并严格按 SOP 执行 MA20 止盈与硬止损。\n")
 
+    try:
+        from md_hl import hl_prices_in_md as _hlmd
+        _s = open(md_path, encoding="utf-8").read()
+        open(md_path, "w", encoding="utf-8").write(_hlmd(_s))
+    except Exception:
+        pass
+
     print(f"[v21] done -> {csv_path} + {md_path}  (重仓{n_heavy}/轻仓{n_light}/观望{n_obs}/否决{n_veto}/超价{n_over})", file=sys.stderr)
 
 
