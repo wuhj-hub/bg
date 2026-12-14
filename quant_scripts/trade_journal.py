@@ -24,6 +24,12 @@ trade_journal.py —— 实盘执行纪律跟踪（P1-3 · 2026-08-26）
 import csv, json, os, sys, re, argparse
 from datetime import datetime, date
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 JOURNAL = os.path.join(BASE, "outputs", "trade_journal.csv")
 ARB_JSON = os.path.join(BASE, "outputs", "信号仲裁_latest.json")
@@ -204,7 +210,7 @@ def report(days=30):
     L.append("*规则：买入执行率=★及以上信号日实盘买入比例；卖出执行率=离场信号实盘卖出比例；≥70%纪律良好*")
     md = "\n".join(L)
     md_path = os.path.join(BASE, "outputs", f"执行纪律_{today}.md")
-    open(md_path, "w", encoding="utf-8").write(md)
+    open(md_path, "w", encoding="utf-8").write(_hlmd(md))
     print(md)
     print(f"\n[OK] {md_path}")
 
