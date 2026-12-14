@@ -667,13 +667,13 @@ def read_fish_signals():
 
 
 def hl_price(v, digits=2):
-    """低价高亮：现价 <10 元 → 红色加粗（Markdown 内联 HTML）"""
+    """低价高亮：现价 <15 元 → 红色加粗（Markdown 内联 HTML；2026-12-14 由 10 提到 15，与盘前/统一后处理一致）"""
     try:
         p = float(v)
     except (TypeError, ValueError):
         return str(v)
     s = f"{p:.{digits}f}"
-    if p < 10:
+    if p < 15:
         return f'<span style="color:#e60012"><b>{s}</b></span>'
     return s
 
