@@ -34,6 +34,12 @@ import sys
 import time
 from datetime import datetime
 
+try:
+    from md_hl import hl_prices_in_md as _hlmd
+except Exception:
+    def _hlmd(x):
+        return x
+
 WESTOCK = ["npx", "-y", "westock-data-skillhub@1.0.3"]
 
 
@@ -264,8 +270,7 @@ def main():
 
     md_path = os.path.join(args.outdir, f"年线广度_{date_str}.md")
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write(md)
-
+        f.write(_hlmd(md))
     # 结构化JSON
     above_list = []
     for code, v in results.items():
