@@ -9,7 +9,7 @@ gen_review_report.py —— 复盘报告生成器 v2.0
 完整闭环：「盘前预判 → 交易时段 → 盘后量化 → 验证 → 明日展望」
 """
 import subprocess, json, os, sys, time, re, csv, io, urllib.request, urllib.parse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from report_io import load_latest as _ri_load
@@ -679,17 +679,20 @@ def hl_price(v, digits=2):
 
 
 def pool_overview_section(today):
-    """③.6 各体系股池速览：双弦/猛兽/鱼身/乾坤/武威"""
+    """五.2 各体系股池速览：双弦/猛兽/鱼身/乾坤/武威"""
     L = []
     A = L.append
-    A("\n### ③.6 各体系股池速览\n")
+    A("\n### 五.2 各体系股池速览\n")
     A("| 体系 | 股池 | 标的数 | 当日标的（价格/评分） |")
     A("|---|---|---|---|")
 
     # 双弦月度池
     sx = read_shuangxian_pool(today)
     if sx:
-        detail = "、".join(f"{n}{hl_price(p)}({s})" for n, p, s in sx)
+        _top = sx[:10]
+        detail = "、".join(f"{n}{hl_price(p)}({s})" for n, p, s in _top)
+        if len(sx) > len(_top):
+            detail += f" …共{len(sx)}只（前10按评分）"
         A(f"| 🔗 双弦 | 月度共振池(≤10元) | {len(sx)} | {detail} |")
     else:
         A("| 🔗 双弦 | 月度共振池 | ⏳ 数据缺失 | quant_results 未产出 |")
@@ -754,16 +757,16 @@ def pool_overview_section(today):
 
 
 def quad_resonance_section(today):
-    """③.7 四维共振速览：政策/资金/筹码/关联方 四维评分（quad_resonance.py 产出）"""
+    """五.3 四维共振速览：政策/资金/筹码/关联方 四维评分（quad_resonance.py 产出）"""
     j = _ri_load((f"outputs/四维共振_{today}.json", "outputs/四维共振_latest.json",
               "四维共振_latest.json", "../outputs/四维共振_latest.json",
               "/sandbox/workspace/github_bg/outputs/四维共振_latest.json"))
     if not j:
-        return "\n### ③.7 四维共振评分\n\n> ⏳ 当日四维共振评分缺失（quad_resonance.py 未产出）。可运行 `python3 quad_resonance.py --pool panhou_lianghua.csv` 补生成后重新生成复盘。\n"
+        return "\n### 五.3 四维共振评分\n\n> ⏳ 当日四维共振评分缺失（quad_resonance.py 未产出）。可运行 `python3 quad_resonance.py --pool panhou_lianghua.csv` 补生成后重新生成复盘。\n"
     L = []
     A = L.append
     lv = j.get("levels", {})
-    A("\n### ③.7 四维共振评分（政策/资金/筹码/关联方）\n")
+    A("\n### 五.3 四维共振评分（政策/资金/筹码/关联方）\n")
     A(f"> 池子 {j.get('pool_size', '—')} 只 | 政策维度={j.get('policy', 0)}({'人工研判' if j.get('policy') == 0 else '已赋值'}) | 判定：≥10★★★ / 7-9★★ / 4-6★ / ≤3无")
     A("")
     A(f"**共振级分布**：★★★必然级 {lv.get('必然级', 0)} | ★★高置信 {lv.get('高置信', 0)} | ★弱共振 {lv.get('弱共振', 0)} | 无共振 {lv.get('无共振', 0)} | 否决 {lv.get('否决', 0)}")
@@ -789,16 +792,16 @@ def quad_resonance_section(today):
 
 
 def signal_arbiter_section(today):
-    """③.8 六套信号仲裁速览：四维/猛兽/鱼身/双弦/乾坤统一打分排序（signal_arbiter.py 产出）"""
+    """五.4 六套信号仲裁速览：四维/猛兽/鱼身/双弦/乾坤统一打分排序（signal_arbiter.py 产出）"""
     j = _ri_load((f"outputs/信号仲裁_{today}.json", "outputs/信号仲裁_latest.json",
               "信号仲裁_latest.json", "../outputs/信号仲裁_latest.json"))
     if not j:
-        return "\n### ③.8 六套信号仲裁\n\n> ⏳ 当日信号仲裁缺失（signal_arbiter.py 未产出）。可运行 `python3 signal_arbiter.py` 补生成后重新生成复盘。\n"
+        return "\n### 五.4 六套信号仲裁\n\n> ⏳ 当日信号仲裁缺失（signal_arbiter.py 未产出）。可运行 `python3 signal_arbiter.py` 补生成后重新生成复盘。\n"
     L = []
     A = L.append
     src = j.get("sources", {})
     cnt = j.get("counts", {})
-    A("\n### ③.8 六套信号仲裁（统一优先级排序）\n")
+    A("\n### 五.4 六套信号仲裁（统一优先级排序）\n")
     A(f"> 信号源：四维{src.get('四维', 0)} / 鱼身{src.get('鱼身', 0)} / 猛兽{src.get('猛兽', 0)} / 双弦{src.get('双弦', 0)} / 乾坤{src.get('乾坤', 0)}")
     A(f"**分级分布**：★★★全信号共振 {cnt.get('★★★', 0)} | ★★多信号 {cnt.get('★★', 0)} | ★双信号 {cnt.get('★', 0)} | 观察 {cnt.get('观察', 0)}")
     A("")
@@ -832,7 +835,7 @@ def read_signal_arbiter_cp():
 
 def ai_chokepoint_section(today):
     """
-    ③.9 宁静卡位·主线尾声监测（Serenity bearish 4信号数据化判定·多池）
+    五.5 宁静卡位·主线尾声监测（Serenity bearish 4信号数据化判定·多池）
     信号1 relabel完成: 池内120日涨幅≥80%的标的多=主线定价过半
     信号2 卡位分整体走低: 池内平均卡位<65 或 顶部标的卡位被摊薄
     信号3 有信号标的全部中性自决: cp_logs无±1=资金已不在卡位链做多
@@ -843,10 +846,10 @@ def ai_chokepoint_section(today):
     L = []
     A = L.append
     if not watch:
-        return "\n### ③.9 🔗 宁静AI卡位·主线尾声监测\n\n> ⏳ AI卡位观察清单缺失（盘后流水线未产出）。运行 `python3 ai_chokepoint_guard.py --daily` 补生成。\n"
+        return "\n### 五.5 🔗 宁静AI卡位·主线尾声监测\n\n> ⏳ AI卡位观察清单缺失（盘后流水线未产出）。运行 `python3 ai_chokepoint_guard.py --daily` 补生成。\n"
     rows = watch.get("rows", [])
     date_src = watch.get("date", "?")
-    A("\n### ③.9 🔗 宁静卡位·主线尾声监测（bearish信号）")
+    A("\n### 五.5 🔗 宁静卡位·主线尾声监测（bearish信号）")
     A(f"> 数据源：ai_chokepoint_watch_{date_src}（池内{len(rows)}只主板卡位链标的·多池）")
     # 信号1: relabel 完成度
     relabel = []
@@ -885,8 +888,17 @@ def ai_chokepoint_section(today):
     A("")
     if cp_logs:
         A("**今日宁静守护裁决**：")
+        _order, _agg = [], {}
         for lg in cp_logs[:8]:
-            A(f"- {lg}")
+            _m = re.search(r"\((\d{6})\)", lg)
+            _k = _m.group(1) if _m else lg
+            if _k not in _agg:
+                _order.append(_k)
+                _agg[_k] = lg
+            else:
+                _agg[_k] += "；" + re.sub(r"^.*?\(\d{6}\)\s*", "", lg)
+        for _k in _order:
+            A(f"- {_agg[_k]}")
         A("")
     A("- **解读**：relabel完成=市场已按AI卡位股定价（alpha被吃）；平均卡位走低=上游供给瓶颈叙事弱化；无题材确认=资金未在卡位链做多。三者齐备即 bearish 主线尾声，对应操作=AI链持仓降级、不追高、等待替代设计/扩产扎堆信号确认离场。")
     L.append("")
@@ -898,13 +910,13 @@ def pool_status_section(today):
     """生成复盘报告中的「股池三阶漏斗状态」章节"""
     text, stars, passes, src_date = read_pool_status(today)
     if not text:
-        return "\n### ③.5 股池三阶漏斗状态（当日）\n\n> ⏳ 当日股池跟踪报告缺失（pool_tracking_report 未产出）。可运行 `pool_tracking_report.py --date {today}` 补生成后重新生成复盘。\n".format(today=today)
+        return "\n### 五.1 股池三阶漏斗状态（当日）\n\n> ⏳ 当日股池跟踪报告缺失（pool_tracking_report 未产出）。可运行 `pool_tracking_report.py --date {today}` 补生成后重新生成复盘。\n".format(today=today)
     L = []
     A = L.append
     if src_date and src_date != today:
-        A(f"\n### ③.5 股池三阶漏斗状态（当日·沿用{src_date}数据）\n")
+        A(f"\n### 五.1 股池三阶漏斗状态（当日·沿用{src_date}数据）\n")
     else:
-        A("\n### ③.5 股池三阶漏斗状态（当日）\n")
+        A("\n### 五.1 股池三阶漏斗状态（当日）\n")
     if stars:
         A("**★ 三阶共振标的（可执行）**\n")
         A("| 代码 | 名称 | 建议 |")
@@ -917,17 +929,19 @@ def pool_status_section(today):
     A("| 代码 | 名称 | 月线状态 |")
     A("|:----|:----|:----|")
     n = 0
+    _seen_ps = set()
     for s in passes:
         parts = [p.strip() for p in s.strip("|").split("|")]
-        if len(parts) >= 4 and re.match(r"^(sh|sz)\d{6}$", parts[0]):
+        if len(parts) >= 4 and re.match(r"^(sh|sz)\d{6}$", parts[0]) and parts[0] not in _seen_ps:
+            _seen_ps.add(parts[0])
             nm = parts[1]
             # 名称列异常值（空/市值格式）→ 显示"—"
             if not nm or re.match(r"^\d+\.?\d*\s*亿?$", nm) or len(nm) > 12:
                 nm = "—"
             A(f"| {parts[0]} | {nm} | {parts[2]} |")
             n += 1
-        if n >= 15:
-            A(f"| ... | 其余{n if n < len(passes) else len(passes)}只见股池跟踪报告 | — |")
+        if n >= 5:
+            A(f"| ... | 其余 {max(len(passes) - n, 0)} 只见股池跟踪报告 | — |")
             break
     if not stars and not passes:
         A("> 股池跟踪报告已生成（见全盘量化文件夹），当前无三阶共振/信号标的\n")
@@ -985,7 +999,11 @@ def gen_report(today_str):
     
     lines = []
     lines.append(f"# 📊 复盘报告（{today}）\n")
-    lines.append(f"生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}")
+    try:
+        _bj = datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M')
+    except Exception:
+        _bj = datetime.now().strftime('%Y-%m-%d %H:%M')
+    lines.append(f"生成时间：{_bj}（北京时间）")
     lines.append("数据源：全盘量化扫描 + 盘前市场报告\n")
     
     # ════════════════════════════════════════
@@ -1097,7 +1115,7 @@ def gen_report(today_str):
             lines.append(f"**年线广度**（V纪元方法论·沪深主板收盘≥MA250）：站上年线 **{yl.get('above','—')}/{yl.get('total','—')}** = {yl.get('ratio_pct','—')}% {yl_icon} {yl_label}")
             stocks = yl.get("above_stocks") or []
             if stocks:
-                near = stocks[:5]
+                near = stocks[:3]
                 nlist = "、".join(f"{s['name']}({s['code']}+{s['dist_pct']}%)" for s in near)
                 lines.append(f"→ 临界站上年线（距年线最近）：{nlist}")
         # 西湖广度温度计（西湖区的孩纸：下雨图 + 大盘量化）
@@ -1107,7 +1125,7 @@ def gen_report(today_str):
             lines.append(f"**西湖广度 · 下雨图**（西湖区的孩纸·大盘量化）：强势股占比 **{xb.get('qsg_pct','—')}%** · 第二阶段占比 **{xb.get('ejd_pct','—')}%** · 创250日新高 **{xb.get('new_high','—')}** 家 / 创新低 **{xb.get('new_low','—')}** 家 → 下雨图净值 **{xb.get('net_high',0):+d}** {xb.get('rain','')}")
             nh = xb.get("new_high_list") or []
             if nh:
-                nlist = "、".join(f"{s['name']}({s['code']})" for s in nh[:8])
+                nlist = "、".join(f"{s['name']}({s['code']})" for s in nh[:3])
                 lines.append(f"→ ☀️ 创250日新高：{nlist}")
             hist = read_xihu_breadth_history()
             if hist and len(hist) >= 5:
@@ -1134,10 +1152,10 @@ def gen_report(today_str):
             lines.append("")
             lines.append(f"**RSV相对强度**（腰缠万贯144日·基准深综指）：启动 **{len(launch)}** / 持有 **{len(hold)}** / 离场 **{len(exit_sig)}**")
             if launch:
-                lnames = "、".join(f"{r['name'] or r['code']}({r['rsv_week']})" for r in launch[:5])
+                lnames = "、".join(f"{r['name'] or r['code']}({r['rsv_week']})" for r in launch[:3])
                 lines.append(f"→ 🟢 启动候选（周RSV突破50/日线<20拐头）：{lnames}")
             if exit_sig:
-                enames = "、".join(f"{r['name'] or r['code']}({r['rsv_week']})" for r in exit_sig[:5])
+                enames = "、".join(f"{r['name'] or r['code']}({r['rsv_week']})" for r in exit_sig[:3])
                 lines.append(f"→ 🔴 离场信号（周RSV破70/日线>80拐头）：{enames}")
             # 量价时空四维检查（2026-08-12落地，源自OPPO笔记）
             try:
@@ -1172,7 +1190,7 @@ def gen_report(today_str):
     lines.append("\n## 四、💰 主力信号专表\n")
     lines.append("> 来源：全量量化扫描 · 按信号强度排序\n")
     stocks = read_lianghua_csv()
-    # 2026-12-11：TOP30 与 ③.8 仲裁重复、低价精选与 RSR池/入牛三周期重复 → 明细移出，只留分布
+    # 2026-12-11：TOP30 与 五.4 仲裁重复、低价精选与 RSR池/入牛三周期重复 → 明细移出，只留分布
     if stocks:
         from collections import Counter as _C
         _cnt = _C(s["sig"] for s in stocks)
@@ -1300,17 +1318,17 @@ def gen_report(today_str):
     lines.append(quad_resonance_section(today))
     # 五.5d 六套信号仲裁速览（signal_arbiter.py 产出，B1）
     lines.append(signal_arbiter_section(today))
-    # 五.5e 宁静AI卡位·主线尾声监测（③.9，Serenity bearish信号；依赖watch+cp_logs，缺数据自降级为提示行）
+    # 五.5e 宁静AI卡位·主线尾声监测（五.5，Serenity bearish信号；依赖watch+cp_logs，缺数据自降级为提示行）
     try:
         lines.append(ai_chokepoint_section(today))
     except Exception as e:
-        lines.append(f"\n### ③.9 🔗 宁静AI卡位\n\n> 监测生成失败({e})\n")
+        lines.append(f"\n### 五.5 🔗 宁静AI卡位\n\n> 监测生成失败({e})\n")
 
-    # 五.5f 热板作战面板（③.10 板块分级·龙头·中军，limitup_concept_rank.py 产出）
+    # 五.5f 热板作战面板（五.6 板块分级·龙头·中军，limitup_concept_rank.py 产出）
     try:
         lines.append(limitup_panel_section(today))
     except Exception as e:
-        lines.append(f"\n### ③.10 🔥 热板作战面板\n\n> 生成失败({e})\n")
+        lines.append(f"\n### 五.6 🔥 热板作战面板\n\n> 生成失败({e})\n")
 
     # ════════════════════════════════════════
     # 六、明日展望（新增！闭环收口）
@@ -1401,6 +1419,31 @@ def gen_report(today_str):
     lines.append("\n---\n")
     lines.append("⚠️ 本报告基于公开市场数据整理，不构成投资建议。\n")
     
+    # 结论前置（2026-12-14 精简）：操作基调 / 明日预判 / 三系统 提到标题下
+    try:
+        _txt = "\n".join(lines)
+        _kv = re.search(r"^\|\s*操作基调\s*\|\s*(.+?)\s*\|\s*$", _txt, re.M)
+        _np = re.search(r"^\|\s*明日预判\s*\|\s*(.+?)\s*\|\s*$", _txt, re.M)
+        _y1 = re.search(r"^\|\s*🌡️ 鱼身温度\s*\|\s*(.+?)\s*\|\s*$", _txt, re.M)
+        _y2 = re.search(r"^\|\s*🛡️ 猛兽安全评分\s*\|\s*(.+?)\s*\|\s*$", _txt, re.M)
+        _y3 = re.search(r"^\|\s*🧭 双弦\s*\|\s*(.+?)\s*\|\s*$", _txt, re.M)
+        _parts = []
+        if _kv:
+            _parts.append("**操作基调**：" + _kv.group(1).strip())
+        if _np:
+            _parts.append("**明日预判**：" + _np.group(1).strip())
+        if _parts:
+            _blk = "\n> **⚡ 结论速览**　" + " ｜ ".join(_parts)
+            _sys = " · ".join(x for x in [
+                ("鱼身 " + _y1.group(1).strip()) if _y1 else "",
+                ("猛兽 " + _y2.group(1).strip()) if _y2 else "",
+                ("双弦 " + _y3.group(1).strip()) if _y3 else ""] if x)
+            if _sys:
+                _blk += "\n> **三系统**　" + _sys
+            lines.insert(3, _blk + "\n")
+    except Exception:
+        pass
+
     return "\n".join(lines)
 
 def read_limitup_panel():
@@ -1412,10 +1455,10 @@ def read_limitup_panel():
 
 
 def limitup_panel_section(today=""):
-    """③.10 热板作战面板：板块分级 + 龙头榜 + 中军榜（limitup_concept_rank.py 产出）"""
+    """五.6 热板作战面板：板块分级 + 龙头榜 + 中军榜（limitup_concept_rank.py 产出）"""
     d = read_limitup_panel()
     if not d or not d.get("concept_rank"):
-        return ("\n### ③.10 🔥 热板作战面板\n\n> ⏳ 当日热板面板缺失（limitup_concept_rank.py 未产出）。"
+        return ("\n### 五.6 🔥 热板作战面板\n\n> ⏳ 当日热板面板缺失（limitup_concept_rank.py 未产出）。"
                 "可运行 `python3 quant_scripts/limitup_concept_rank.py` 补生成。\n")
     mkt = d.get("market") or {}
     cr = d.get("concept_rank") or []
@@ -1424,7 +1467,7 @@ def limitup_panel_section(today=""):
     for x in (d.get("zhongjun") or []):
         zj.setdefault(x.get("concept"), x)
     fj = mkt.get("first_jinji_rate")
-    L = ["\n### ③.10 🔥 热板作战面板（板块分级 · 龙头 · 中军）", ""]
+    L = ["\n### 五.6 🔥 热板作战面板（板块分级 · 龙头 · 中军）", ""]
     head = f"- 情绪刻度：首板晋级率 {fj}%（{mkt.get('mood', '—')}）" if fj is not None else "- 情绪刻度：—"
     L.append(head + f" · 涨停{d.get('limitup_total', '—')} · 连板{d.get('lianban_total', '—')}")
     rows = [c for c in cr if c.get("grade") in ("主线", "支线")][:8] or cr[:6]
