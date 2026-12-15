@@ -10,12 +10,12 @@
   · 只处理 **表格**（表头 + |---| 分隔线 + 连续数据行），不动正文；
   · 只处理「价格类列」：列名命中 KEEP_WORDS，且不命中 DROP_WORDS；
   · 单元格为纯数字（可带 ** 加粗 或前后空格）且 0 < 值 < 阈值（默认 15 元）→ 标红；
-  · 已含 <span> 的单元格跳过（幂等，可重复调用）。
+  · 已含 <span> / 🔴 的单元格跳过（幂等，可重复调用）；2026-12-15 起标红样式 = 🔴**数值**（KB 不渲染 HTML span）
 """
 import re
 
 LOW_PRICE_TH = 15.0
-RED = '<span style="color:#e60012"><b>{}</b></span>'
+RED = '🔴**{}**'   # 2026-12-15：KB 不渲染 <span>（会被原样显示成源码），改用 emoji+粗体
 
 # 列名含以下关键词 → 视为价格列
 KEEP_WORDS = ("现价", "最新价", "今开", "昨收", "收盘", "开盘", "买入", "卖出", "止损",
@@ -46,7 +46,7 @@ def _cells(line):
 
 
 def _hl_cell(cell, th):
-    if "<span" in cell:
+    if "<span" in cell or "🔴" in cell:
         return cell
     m = _CELLNUM.match(cell)
     if not m:
