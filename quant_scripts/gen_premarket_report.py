@@ -1769,7 +1769,7 @@ def hl_price(v, digits=None):
         digits = len(raw.split(".")[1]) if "." in raw else 2
     s = f"{p:.{digits}f}"
     if p < LOW_PRICE_TH:
-        return f'<span style="color:#e60012"><b>{s}</b></span>'
+        return f'🔴**{s}**'   # 2026-12-15：KB 不渲染 HTML span，改 emoji+粗体
     return s
 
 
