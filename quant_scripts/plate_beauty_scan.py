@@ -40,9 +40,15 @@ def get_universe(mainboard_only=False):
             u = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
                  "Market_Center.getHQNodeData?page=%d&num=100&sort=symbol&asc=1&node=%s&symbol=&_s_r_a=page"
                  % (page, node))
-            try:
-                rows = K.http_json(u, headers=SINA_UA, timeout=20)
-            except Exception:
+            rows = None
+            for _try in range(3):
+                try:
+                    rows = K.http_json(u, headers=SINA_UA, timeout=20)
+                    break
+                except Exception:
+                    time.sleep(0.5 * (_try + 1))
+            if rows is None:
+                print("universe 分页失败(重试3次) node=%s page=%d" % (node, page), flush=True)
                 break
             if not rows:
                 break
@@ -62,7 +68,7 @@ def get_universe(mainboard_only=False):
     return out
 
 
-HOSTS = ["web.ifzq.gtimg.cn", "proxy.finance.qq.com/ifzqgtimg", "ifzq.gtimg.cn"]
+HOSTS = ["proxy.finance.qq.com/ifzqgtimg", "web.ifzq.gtimg.cn", "ifzq.gtimg.cn"]
 _HOST = {"cur": 0}
 
 
@@ -119,12 +125,19 @@ def fetch_day_sina(sym):
 
 
 def fetch_day_tx(sym):
-    u = ("https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,600,qfq" % sym)
-    try:
-        d = K.http_json(u, headers=TX_UA)["data"][sym]
-        return d.get("qfqday") or d.get("day") or []
-    except Exception:
-        return []
+    """日线 600 根前复权：多域名轮换（2026-12-15 实测 ifzq/web 会 WAF 501，proxy 可用）"""
+    for _ in range(3):
+        host = HOSTS[_HOST["cur"] % len(HOSTS)]
+        u = ("https://%s/appstock/app/fqkline/get?param=%s,day,,,600,qfq" % (host, sym))
+        try:
+            d = K.http_json(u, headers=TX_UA)["data"][sym]
+            k = d.get("qfqday") or d.get("day") or []
+            if k:
+                return k
+        except Exception:
+            _HOST["cur"] += 1
+            time.sleep(0.15)
+    return []
 
 
 def analyze_day(item, asof_date=None, valid_bars=10):
@@ -235,17 +248,18 @@ def _write_summary(hits, ranked, date, tag, n_uni, outdir):
     nb = {}
     for h in hits:
         nb[h.get("batches", 0)] = nb.get(h.get("batches", 0), 0) + 1
+    utag = "日" if tag == "日线" else "周"
     S = ["# 板块美女度·%s扫描 %s（摘要）" % (tag, date), "",
          "> 覆盖 %d 只 ｜ 命中未转空 %d 只 ｜ 3批 %d ｜ 2批 %d ｜ 1批 %d ｜ 不做 %d" % (
              n_uni or 5032, len(hits), nb.get(3, 0), nb.get(2, 0), nb.get(1, 0), nb.get(0, 0)),
          "", "## 3批 / 2批名单（底分型成立 + 板块美女度≥60，最多列 40 只）", "",
-         "| 代码 | 名称 | 信号周 | 距今 | 周线底分型 | 板块 | 美女度 | 现价 | 建议 |",
+         "| 代码 | 名称 | 信号%s | 距今 | %s底分型 | 板块 | 美女度 | 现价 | 建议 |" % (utag, tag),
          "|---|---|---|---|---|---|---|---|---|"]
     top = [h for h in hits if h.get("batches", 0) >= 2][:40]
     for h in top:
         fr = ("%s %s" % (h.get("fractal"), h.get("kind", ""))) if h.get("fractal") else "未成立"
-        S.append("| %s | %s | %s | %d周 | %s | %s | %.1f | %.2f | **%s** |" % (
-            h["code"], h["name"], h.get("signal", ""), h.get("weeks_ago", 0), fr,
+        S.append("| %s | %s | %s | %d%s | %s | %s | %.1f | %.2f | **%s** |" % (
+            h["code"], h["name"], h.get("signal", ""), h.get("weeks_ago", 0), utag, fr,
             h.get("board") or "—", h.get("bscore", 0.0), h.get("close", 0.0), h.get("advice", "")))
     S += ["", "## 板块美女度 Top10", "", "| # | 板块 | 美女度 |", "|---|---|---|"]
     for i, (sc, nm) in enumerate(ranked[:10], 1):
@@ -309,18 +323,20 @@ def _report(hits, args, n_uni):
     os.makedirs(args.outdir, exist_ok=True)
     date = args.asof or K.bj_now().strftime("%Y-%m-%d")
     tag = "日线" if args.period == "day" else "周线"
+    utag = "日" if args.period == "day" else "周"
+    maxago = "10日" if args.period == "day" else "13周"
     md = os.path.join(args.outdir, "全市场一统扫描_%s_%s.md" % (tag, date))
     L = ["# 全市场一统天下扫描（%s指导）%s" % (tag, date), "",
-         "> 覆盖 %d 只（%s），命中「周线波段买点未转空」%d 只（信号距今≤13周）。板块数据=%s，涨停池=%s。" % (
-             n_uni or 5032, "主板" if args.mainboard else "全A剔北交所/ST", len(hits),
+         "> 覆盖 %d 只（%s），命中「%s波段买点未转空」%d 只（信号距今≤%s）。板块数据=%s，涨停池=%s。" % (
+             n_uni or 5032, "主板" if args.mainboard else "全A剔北交所/ST", tag, len(hits), maxago,
              K.bj_now().strftime("%Y-%m-%d"), ztdate), "",
          "## 一、可执行名单（按建议批数排序）", "",
-         "| 代码 | 名称 | 信号周 | 距今 | 周线底分型 | 板块 | 美女度 | 现价 | 建议 |",
+         "| 代码 | 名称 | 信号%s | 距今 | %s底分型 | 板块 | 美女度 | 现价 | 建议 |" % (utag, tag),
          "|---|---|---|---|---|---|---|---|---|"]
     for h in hits:
         fr = ("%s✅%s" % (h["fractal"], h["kind"])) if h["fractal"] else "❌未成立"
-        L.append("| %s | %s | %s | %d周 | %s | %s | %.1f | %.2f | **%s** |" % (
-            h["code"], h["name"], h["signal"], h.get("weeks_ago", 0), fr, h["board"] or "—",
+        L.append("| %s | %s | %s | %d%s | %s | %s | %.1f | %.2f | **%s** |" % (
+            h["code"], h["name"], h["signal"], h.get("weeks_ago", 0), utag, fr, h["board"] or "—",
             h["bscore"], h["close"], h["advice"]))
     L += ["", "## 二、板块美女度 Top15", "", "| # | 板块 | 美女度 |", "|---|---|---|"]
     for i, (sc, nm) in enumerate(ranked[:15], 1):
