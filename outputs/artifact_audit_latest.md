@@ -1,7 +1,7 @@
-# 🔍 产物入库审计 · 2026-12-15
+# 🔍 产物入库审计 · 2026-12-16
 
-> 扫描 147 个产出路径 / 156 个提交路径 / 34 个消费读取路径
-> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **28** ｜ ✅ 已提交 **119** ｜ ❔ 提交但未见生成 50 ｜ 🧬 陈旧副本 **0**
+> 扫描 151 个产出路径 / 156 个提交路径 / 34 个消费读取路径
+> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **32** ｜ ✅ 已提交 **119** ｜ ❔ 提交但未见生成 50 ｜ 🧬 陈旧副本 **0**
 
 ## 🟡 写而未提交（其余，多为研究/一次性产物）
 
@@ -29,9 +29,13 @@
 | `入牛时点_融合领先_{var}{var}.md` | quant_scripts/lead_merged.py |
 | `入牛时点_融合领先{var}_latest.json` | quant_scripts/lead_merged.py |
 | `入牛阈值漂移_{var}.md` | quant_scripts/inbull_threshold_monitor.py |
+| `全市场一统扫描_{var}_{var}.json` | quant_scripts/plate_beauty_scan.py |
+| `全市场一统扫描_{var}_{var}.md` | quant_scripts/plate_beauty_scan.py |
+| `全市场一统扫描_{var}_{var}_摘要.md` | quant_scripts/plate_beauty_scan.py |
 | `拥挤度监控_{var}.json` | quant_scripts/crowding_watch.py |
 | `拥挤度监控_{var}.md` | quant_scripts/crowding_watch.py |
 | `权重提案_{var}.json` | quant_scripts/learn_weights.py |
+| `板块美女度_{var}.md` | quant_scripts/plate_beauty_kpl.py |
 | `涨停复盘_{var}.md` | quant_scripts/limitup_concept_rank.py |
 | `猛兽体系报告_{var}.md` | quant_scripts/beast_report.py |
 | `衔接_{var}.md` | quant_scripts/month_screen.py, quant_scripts/month_screen_period.py |
@@ -100,5 +104,5 @@
 | 产物 | 根日期 | outputs日期 | 判定 |
 |---|---|---|---|
 | `limitup_history.json` | 2026-11-30 | 2026-11-30 | 同步 |
-| `sector_component_em.json` | 2026-12-14 | 2026-12-14 | 同步 |
+| `sector_component_em.json` | 2026-12-15 | 2026-12-15 | 同步 |
 | `xihu_breadth_history.json` | 2024-06-11 | 2024-06-11 | 同步 |
