@@ -74,7 +74,7 @@ jobs:
           IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
           IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
         run: |
-          F=$(ls -t outputs/全市场一统扫描_周线_[0-9]*-[0-9]*-[0-9]*.md 2>/dev/null | head -1)
+          F=$(ls -t outputs/全市场一统扫描_周线_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md 2>/dev/null | head -1)
           if [ -n "$F" ]; then
             python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "上传知识库失败(非致命)"
           else
@@ -89,7 +89,7 @@ jobs:
         run: |
           F=$(ls -t outputs/全市场一统扫描_周线_*_摘要.md 2>/dev/null | head -1)
           if [ -z "$F" ]; then
-            F=$(ls -t outputs/全市场一统扫描_周线_[0-9]*-[0-9]*-[0-9]*.md 2>/dev/null | head -1)
+            F=$(ls -t outputs/全市场一统扫描_周线_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md 2>/dev/null | head -1)
           fi
           if [ -n "$F" ]; then
             python3 quant_scripts/push_md.py --file "$F" --max 18000 \
