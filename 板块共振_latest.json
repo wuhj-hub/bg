@@ -1,12 +1,12 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "source": "local(westock独立口径·无外部依赖)",
- "pool_size": 48,
+ "pool_size": 45,
  "resonance_boards": [
   {
-   "name": "乘用车",
-   "code": "pt01801095",
-   "zdf": 4.35,
+   "name": "电机Ⅱ",
+   "code": "pt01801731",
+   "zdf": 2.49,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -15,9 +15,9 @@
    ]
   },
   {
-   "name": "基础建设",
-   "code": "pt01801723",
-   "zdf": 2.82,
+   "name": "半导体",
+   "code": "pt01801081",
+   "zdf": 1.77,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -26,12 +26,22 @@
    ]
   },
   {
-   "name": "饰品",
-   "code": "pt01801133",
-   "zdf": 2.68,
+   "name": "自动化设备",
+   "code": "pt01801078",
+   "zdf": 1.49,
    "strength": 7,
    "factors": [
     "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "通信设备",
+   "code": "pt01801102",
+   "zdf": 0.63,
+   "strength": 5,
+   "factors": [
     "进场",
     "吸筹"
    ]
@@ -39,83 +49,7 @@
   {
    "name": "汽车零部件",
    "code": "pt01801093",
-   "zdf": 1.88,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "电网设备",
-   "code": "pt01801738",
-   "zdf": 1.9,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "电力",
-   "code": "pt01801161",
-   "zdf": 1.03,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "汽车",
-   "code": "pt01801880",
-   "zdf": 2.27,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "游戏Ⅱ",
-   "code": "pt01801764",
-   "zdf": 1.09,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "电力设备",
-   "code": "pt01801730",
-   "zdf": 1.23,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "酒店餐饮",
-   "code": "pt01801219",
-   "zdf": 0.44,
-   "strength": 6,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "服装家纺",
-   "code": "pt01801132",
-   "zdf": 2.47,
+   "zdf": 1.47,
    "strength": 5,
    "factors": [
     "进场",
@@ -123,18 +57,8 @@
    ]
   },
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "zdf": 0.83,
-   "strength": 5,
-   "factors": [
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "通用设备",
-   "code": "pt01801072",
+   "name": "固态电池",
+   "code": "pt02081407",
    "zdf": 1.0,
    "strength": 5,
    "factors": [
@@ -143,9 +67,19 @@
    ]
   },
   {
-   "name": "公用事业",
-   "code": "pt01801160",
-   "zdf": 0.97,
+   "name": "汽车",
+   "code": "pt01801880",
+   "zdf": 1.21,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "煤炭开采",
+   "code": "pt01801951",
+   "zdf": 0.27,
    "strength": 5,
    "factors": [
     "进场",
@@ -155,180 +89,115 @@
  ],
  "grab_top": [
   {
-   "name": "乘用车",
-   "code": "pt01801095",
+   "name": "电机Ⅱ",
+   "code": "pt01801731",
    "value": 7
   },
   {
-   "name": "基础建设",
-   "code": "pt01801723",
+   "name": "半导体",
+   "code": "pt01801081",
    "value": 7
   },
   {
-   "name": "饰品",
-   "code": "pt01801133",
-   "value": 7
-  },
-  {
-   "name": "汽车零部件",
-   "code": "pt01801093",
-   "value": 7
-  },
-  {
-   "name": "电网设备",
-   "code": "pt01801738",
-   "value": 7
-  },
-  {
-   "name": "电力",
-   "code": "pt01801161",
-   "value": 7
-  },
-  {
-   "name": "汽车",
-   "code": "pt01801880",
-   "value": 7
-  },
-  {
-   "name": "游戏Ⅱ",
-   "code": "pt01801764",
-   "value": 7
-  },
-  {
-   "name": "电力设备",
-   "code": "pt01801730",
+   "name": "自动化设备",
+   "code": "pt01801078",
    "value": 7
   }
  ],
  "entry_top": [
   {
-   "name": "汽车零部件",
-   "code": "pt01801093",
-   "value": 40.4
-  },
-  {
-   "name": "电网设备",
-   "code": "pt01801738",
-   "value": 24.6
-  },
-  {
-   "name": "通用设备",
-   "code": "pt01801072",
-   "value": 19.4
-  },
-  {
-   "name": "电力设备",
-   "code": "pt01801730",
-   "value": 15.0
+   "name": "半导体",
+   "code": "pt01801081",
+   "value": 89.9
   },
   {
    "name": "汽车",
    "code": "pt01801880",
-   "value": 14.3
-  },
-  {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 13.6
-  },
-  {
-   "name": "电力",
-   "code": "pt01801161",
-   "value": 8.8
-  },
-  {
-   "name": "服装家纺",
-   "code": "pt01801132",
-   "value": 6.9
-  },
-  {
-   "name": "公用事业",
-   "code": "pt01801160",
-   "value": 6.4
-  },
-  {
-   "name": "基础建设",
-   "code": "pt01801723",
-   "value": 4.9
-  }
- ],
- "absorption_top": [
-  {
-   "name": "酒店餐饮",
-   "code": "pt01801219",
-   "value": 3.28
-  },
-  {
-   "name": "服装家纺",
-   "code": "pt01801132",
-   "value": 1.86
-  },
-  {
-   "name": "电网设备",
-   "code": "pt01801738",
-   "value": 1.84
-  },
-  {
-   "name": "基础建设",
-   "code": "pt01801723",
-   "value": 1.57
+   "value": 48.8
   },
   {
    "name": "汽车零部件",
    "code": "pt01801093",
-   "value": 1.54
+   "value": 36.4
+  },
+  {
+   "name": "通信设备",
+   "code": "pt01801102",
+   "value": 22.3
+  },
+  {
+   "name": "固态电池",
+   "code": "pt02081407",
+   "value": 14.3
+  },
+  {
+   "name": "自动化设备",
+   "code": "pt01801078",
+   "value": 12.5
+  },
+  {
+   "name": "电机Ⅱ",
+   "code": "pt01801731",
+   "value": 7.9
   },
   {
    "name": "乘用车",
    "code": "pt01801095",
-   "value": 0.87
+   "value": 2.8
   },
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 0.69
+   "name": "煤炭开采",
+   "code": "pt01801951",
+   "value": 0.1
+  }
+ ],
+ "absorption_top": [
+  {
+   "name": "电机Ⅱ",
+   "code": "pt01801731",
+   "value": 2.63
   },
   {
-   "name": "通用设备",
-   "code": "pt01801072",
-   "value": 0.61
+   "name": "汽车",
+   "code": "pt01801880",
+   "value": 1.38
   },
   {
-   "name": "电力",
-   "code": "pt01801161",
-   "value": 0.57
+   "name": "汽车零部件",
+   "code": "pt01801093",
+   "value": 1.33
   },
   {
-   "name": "游戏Ⅱ",
-   "code": "pt01801764",
-   "value": 0.55
+   "name": "乘用车",
+   "code": "pt01801095",
+   "value": 0.77
+  },
+  {
+   "name": "半导体",
+   "code": "pt01801081",
+   "value": 0.67
+  },
+  {
+   "name": "自动化设备",
+   "code": "pt01801078",
+   "value": 0.65
+  },
+  {
+   "name": "通信设备",
+   "code": "pt01801102",
+   "value": 0.41
+  },
+  {
+   "name": "固态电池",
+   "code": "pt02081407",
+   "value": 0.25
+  },
+  {
+   "name": "煤炭开采",
+   "code": "pt01801951",
+   "value": 0.01
   }
  ],
  "control_top": [],
- "zhongjun_candidates": [
-  {
-   "board": "基础建设",
-   "stock": "中国电建",
-   "code": "sh601669",
-   "zdf": "5.17",
-   "main1": 3.05,
-   "main5": 1.38
-  },
-  {
-   "board": "饰品",
-   "stock": "周大生",
-   "code": "sz002867",
-   "zdf": "5.38",
-   "main1": -0.41,
-   "main5": -0.37
-  },
-  {
-   "board": "乘用车",
-   "stock": "长城汽车",
-   "code": "sh601633",
-   "zdf": "9.98",
-   "main1": 2.5,
-   "main5": -3.28
-  }
- ]
+ "zhongjun_candidates": []
 }
