@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -238,6 +238,18 @@
   ],
   "xihu_turns_latest.json": [
    "quant_scripts/xihu_turns_check.py"
+  ],
+  "板块美女度_{var}.md": [
+   "quant_scripts/plate_beauty_kpl.py"
+  ],
+  "全市场一统扫描_{var}_{var}_摘要.md": [
+   "quant_scripts/plate_beauty_scan.py"
+  ],
+  "全市场一统扫描_{var}_{var}.md": [
+   "quant_scripts/plate_beauty_scan.py"
+  ],
+  "全市场一统扫描_{var}_{var}.json": [
+   "quant_scripts/plate_beauty_scan.py"
   ],
   "em_concept_map.json": [
    "quant_scripts/fetch_concepts.py"
@@ -1197,9 +1209,13 @@
   "入牛时点_融合领先_{var}{var}.md",
   "入牛时点_融合领先{var}_latest.json",
   "入牛阈值漂移_{var}.md",
+  "全市场一统扫描_{var}_{var}.json",
+  "全市场一统扫描_{var}_{var}.md",
+  "全市场一统扫描_{var}_{var}_摘要.md",
   "拥挤度监控_{var}.json",
   "拥挤度监控_{var}.md",
   "权重提案_{var}.json",
+  "板块美女度_{var}.md",
   "涨停复盘_{var}.md",
   "猛兽体系报告_{var}.md",
   "衔接_{var}.md"
@@ -1386,8 +1402,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-14",
-   "outputs": "2026-12-14",
+   "root": "2026-12-15",
+   "outputs": "2026-12-15",
    "status": "同步"
   },
   {
