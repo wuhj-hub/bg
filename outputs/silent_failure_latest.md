@@ -1,6 +1,6 @@
-# 🔍 体系自检元审计 · 2026-12-15
+# 🔍 体系自检元审计 · 2026-12-16
 
-> 扫描 31 个 workflow ｜ 待审风险项 **105** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **47** ｜ 🟢设计性豁免 **51**（以上 🟢 不计入风险项）
+> 扫描 33 个 workflow ｜ 待审风险项 **114** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **49** ｜ 🟢设计性豁免 **53**（以上 🟢 不计入风险项）
 
 > 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。
 > 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）
@@ -10,7 +10,7 @@
 
 - quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L442) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿
 
-## 🟡中危·吞错误（90）
+## 🟡中危·吞错误（99）
 
 - artifact_audit.yml :: 提交审计报告 (L84) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true
 - beast_pool.yml :: 准备候选池 (L71) — 命中 2>/dev/null（屏蔽 stderr）, || true
@@ -33,6 +33,15 @@
 - lead_merged.yml :: 融合扫描·月末正式版（只用已收完的月） (L81) — 命中 continue-on-error: true
 - lead_merged.yml :: 上传知识库（月末正式版） (L88) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）
 - lead_merged.yml :: 提交产物入库 (L101) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）
+- plate_beauty_day.yml :: 全市场日线扫描（一统天下波段买点→日线底分型→板块美女度→批数） (L55) — 命中 continue-on-error: true
+- plate_beauty_day.yml :: 上传知识库（报告·全盘量化） (L63) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
+- plate_beauty_day.yml :: 微信推送摘要（精简版，PushPlus 2万字上限） (L79) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true
+- plate_beauty_day.yml :: 提交产物 (L96) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）
+- plate_beauty_week.yml :: 判断是否本周最后一个交易日 (L37) — 命中 continue-on-error: true
+- plate_beauty_week.yml :: 全市场周线扫描（一统天下波段买点→周线底分型→板块美女度→批数） (L60) — 命中 continue-on-error: true
+- plate_beauty_week.yml :: 上传知识库（报告·全盘量化） (L68) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
+- plate_beauty_week.yml :: 微信推送摘要（精简版，PushPlus 2万字上限） (L84) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true
+- plate_beauty_week.yml :: 提交产物 (L101) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）
 - pool_winrate_biweekly.yml :: 提交总览到仓库 (L79) — 命中 continue-on-error: true, || echo（吞错误）
 - pool_winrate_biweekly.yml :: 上传知识库「报告 / 全盘量化」 (L94) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_report.yml :: 猛兽本月股池同步（主池/观察池分层 + 剔除不符合） (L161) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
@@ -120,7 +129,7 @@
 - weight_learn.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - yao_gu_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 
-## 🟢信息·设计性豁免（51）
+## 🟢信息·设计性豁免（53）
 
 - artifact_audit.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - artifact_audit.yml :: 🧪 产物契约自检（当日·artifact_audit） (L101) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -144,6 +153,8 @@
 - lead_merged.yml :: 判断是否交易日 (L31) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - market_regime.yml :: 判断是否交易日 (L36) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - market_regime.yml :: 🧪 产物契约自检（当日·market_regime） (L112) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- plate_beauty_day.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- plate_beauty_week.yml :: 判断是否交易日 (L33) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - pool_winrate_biweekly.yml :: 判断是否交易日 (L40) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - pool_winrate_biweekly.yml :: 🧪 产物契约自检（当日·pool_winrate_biweekly） (L111) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - premarket_report.yml :: 判断是否交易日 (L44) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -174,7 +185,7 @@
 - yao_gu_pool.yml :: 判断是否交易日 (L30) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - yao_gu_pool.yml :: 🧪 产物契约自检（当日·yao_gu_pool） (L124) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 
-## 🟢信息·受控捕获（47）
+## 🟢信息·受控捕获（49）
 
 - artifact_audit.yml :: 运行产物入库审计 (L62) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - beast_pool.yml :: 提交产物 (L87) — 命中 set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
@@ -189,6 +200,8 @@
 - market_regime.yml :: 提交判定结果到仓库 (L68) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - month_screen.yml :: 衔接月线扫描 + 上传知识库 + 提交产物 (L77) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（::error::），失败对人可见
 - month_screen.yml :: 产物校验 (L103) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
+- plate_beauty_day.yml :: 异常告警 (L105) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- plate_beauty_week.yml :: 异常告警 (L110) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - premarket_report.yml :: 生成盘前市场报告 (L74) — 命中 || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - premarket_report.yml :: 提交盘前预判到仓库（供复盘报告真实验证） (L87) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_report.yml :: 安装中文字体（Noto Sans SC · 免 apt） (L88) — 命中 || true；但步骤内已有告警通道（::error::），失败对人可见
@@ -262,6 +275,8 @@
 | lead_merged.yml | 6 | — | 2 |
 | market_regime.yml | 1 | — | 3 |
 | month_screen.yml | 0 | — | 2 |
+| plate_beauty_day.yml | 4 | — | 2 |
+| plate_beauty_week.yml | 5 | — | 2 |
 | pool_winrate_biweekly.yml | 2 | — | 3 |
 | premarket_report.yml | 1 | — | 4 |
 | probe_em.yml | 0 | — | 5 |
