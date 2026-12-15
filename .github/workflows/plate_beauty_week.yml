@@ -81,15 +81,19 @@ jobs:
             echo "::warning::未找到周线扫描报告"
           fi
 
-      - name: 微信推送摘要
+      - name: 微信推送摘要（精简版，PushPlus 2万字上限）
         if: always() && steps.scan.outcome == 'success'
         continue-on-error: true
         env:
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
         run: |
-          F=$(ls -t outputs/全市场一统扫描_周线_[0-9]*-[0-9]*-[0-9]*.md 2>/dev/null | head -1)
+          F=$(ls -t outputs/全市场一统扫描_周线_*_摘要.md 2>/dev/null | head -1)
+          if [ -z "$F" ]; then
+            F=$(ls -t outputs/全市场一统扫描_周线_[0-9]*-[0-9]*-[0-9]*.md 2>/dev/null | head -1)
+          fi
           if [ -n "$F" ]; then
-            python3 quant_scripts/push_md.py --file "$F" --title "板块美女度·周线扫描 $(date +%Y-%m-%d)" || true
+            python3 quant_scripts/push_md.py --file "$F" --max 18000 \
+              --title "板块美女度·周线扫描 $(date +%Y-%m-%d)" || true
           else
             echo "::warning::未找到周线扫描报告（跳过推送）"
           fi
