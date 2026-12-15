@@ -279,7 +279,8 @@ def main():
         except Exception:
             pass
         stocks_bull.append({
-            "code": c, "name": names.get(c[2:], ""), "ind": ind6.get(c[2:], ""),
+            "code": c, "name": names.get(c[2:], ""),
+            "ind": ind6.get(c[2:], "") or (l1map or {}).get(c[2:], "") or "—",
             "entry": entry,
             "entry_close": round(ec, 2) if ec is not None else None,
             "close": round(lc, 2) if lc is not None else None,
@@ -324,7 +325,7 @@ def main():
         for s in sectors_bull:
             mem = [c for c in stocks_bull if c["ind"] == s]
             L.append(f"| {s} | {res['sector_entry'].get(s,'')} | " +
-                     "、".join(f"{x['code'][2:]}({x['entry']})" for x in mem[:12]) + " |")
+                     "、".join(f"{x['code'][2:]} {x.get('name','')}({x['entry']})" for x in mem[:12]) + " |")
         L.append("")
     from collections import Counter
     L.append("## 入牛个股行业分布")
