@@ -49,9 +49,9 @@
   }
  },
  "style": {
-  "score": 28,
-  "label": "情绪市",
-  "icon": "🔥"
+  "score": 10,
+  "label": "均衡市",
+  "icon": "⚖️"
  },
  "phase": {
   "label": "偏弱",
@@ -88,7 +88,7 @@
   "daily_ok": true,
   "div_n": 2,
   "hot_ok": true,
-  "hot_n": 1,
+  "hot_n": 2,
   "cap_limit": 50
  },
  "mid_cut": null
