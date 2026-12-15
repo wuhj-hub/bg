@@ -70,6 +70,7 @@ def get_universe(mainboard_only=False):
 
 HOSTS = ["proxy.finance.qq.com/ifzqgtimg", "web.ifzq.gtimg.cn", "ifzq.gtimg.cn"]
 _HOST = {"cur": 0}
+_BAR_DATES = []   # 各股最后一根K线日期，用来把报告日期绑到「数据日」而不是运行日（跨零点跑不错日期）
 
 
 SINA_DAY = ("https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData"
@@ -155,6 +156,10 @@ def analyze_day(item, asof_date=None, valid_bars=10):
         df = df[df.index <= pd.Timestamp(asof_date)]
         if len(df) < 90:
             return None
+    try:
+        _BAR_DATES.append(str(df.index[-1].date()))
+    except Exception:
+        pass
     r = K.yt_compute(df)
     sig_idx = [i for i in range(len(df)) if r.boduandi.iloc[i] > 10]
     if not sig_idx:
@@ -197,6 +202,10 @@ def analyze_one(item, asof_week_end=None):
         df = df[df.index <= asof_week_end]
         if len(df) < 70:
             return None
+    try:
+        _BAR_DATES.append(str(df.index[-1].date()))
+    except Exception:
+        pass
     r = K.yt_compute(df)
     sig_idx = [i for i in range(len(df)) if r.boduandi.iloc[i] > 10]
     if not sig_idx:
@@ -321,7 +330,7 @@ def _report(hits, args, n_uni):
             h["advice"] = "%d批（%d万）" % (n, n * unit) if n > 1 else "1批（%d万）" % unit
     hits.sort(key=lambda x: (-x["batches"], -x["bscore"]))
     os.makedirs(args.outdir, exist_ok=True)
-    date = args.asof or K.bj_now().strftime("%Y-%m-%d")
+    date = args.asof or getattr(args, "data_date", "") or K.bj_now().strftime("%Y-%m-%d")
     tag = "日线" if args.period == "day" else "周线"
     utag = "日" if args.period == "day" else "周"
     maxago = "10日" if args.period == "day" else "13周"
@@ -416,6 +425,13 @@ def main():
                 _save_db(dbp, hits)      # 增量落盘，防超时丢结果
 
     print("扫描完成 %d 只，有信号未转空 %d 只，用时 %.0fs" % (len(uni), len(hits), time.time() - t0))
+    try:
+        from collections import Counter as _C
+        if _BAR_DATES:
+            args.data_date = _C(_BAR_DATES).most_common(1)[0][0]
+            print("数据日(bar_date)", args.data_date)
+    except Exception:
+        pass
     # 累积进 db（按 code 去重，保留最新）
     if args.asof:
         dbp = args.db.replace(".json", "_%s.json" % args.asof)
