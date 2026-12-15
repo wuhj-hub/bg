@@ -1,0 +1,115 @@
+name: 板块美女度·周线扫描（每周一次）
+
+# 张穗鸿「一统天下」周线模式全市场扫描：
+#   周线波段买点(准入) → 信号未转空 → 周线底分型(定仓位档) → 板块美女度(定批数)
+# 运行节奏：每周最后一个交易日 16:40 跑一次（周线一周只收一根，周一至周四的周线是未完成K，不跑）
+# 产物：outputs/全市场一统扫描_周线_{date}.md + .json + outputs/plate_beauty_hits_week.json
+# 上传：知识库「报告/全盘量化」(folder_7485264708529742) + 微信摘要推送(PushPlus)
+
+on:
+  schedule:
+    - cron: '40 8 * * 1-5'   # 北京 16:40（周一至周五；仅「本周最后一个交易日」真跑，节假日由 trade_gate 拦截）
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plate-beauty-week
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.t.outputs.is_trade_day }}
+      wend: ${{ steps.w.outputs.is_week_end }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判断是否交易日
+        id: t
+        continue-on-error: true
+        run: python3 quant_scripts/trade_day_check.py --github-output
+      - name: 判断是否本周最后一个交易日
+        id: w
+        continue-on-error: true
+        run: python3 quant_scripts/week_end_check.py --github-output
+
+  scan:
+    needs: gate
+    if: (needs.gate.outputs.ok == '1' && needs.gate.outputs.wend == '1') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install pandas numpy
+
+      - name: 全市场周线扫描（一统天下波段买点→周线底分型→板块美女度→批数）
+        id: scan
+        continue-on-error: true
+        run: |
+          mkdir -p outputs
+          python3 quant_scripts/plate_beauty_scan.py --period week --workers 8 \
+            --db outputs/plate_beauty_hits_week.json --outdir outputs
+
+      - name: 上传知识库（报告·全盘量化）
+        if: always() && steps.scan.outcome == 'success'
+        continue-on-error: true
+        env:
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+        run: |
+          F=$(ls -t outputs/全市场一统扫描_周线_[0-9]*-[0-9]*-[0-9]*.md 2>/dev/null | head -1)
+          if [ -n "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "上传知识库失败(非致命)"
+          else
+            echo "::warning::未找到周线扫描报告"
+          fi
+
+      - name: 微信推送摘要
+        if: always() && steps.scan.outcome == 'success'
+        continue-on-error: true
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          F=$(ls -t outputs/全市场一统扫描_周线_[0-9]*-[0-9]*-[0-9]*.md 2>/dev/null | head -1)
+          if [ -n "$F" ]; then
+            python3 quant_scripts/push_md.py --file "$F" --title "板块美女度·周线扫描 $(date +%Y-%m-%d)" || true
+          else
+            echo "::warning::未找到周线扫描报告（跳过推送）"
+          fi
+
+      - name: 提交产物
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          FILES=$(ls -1 outputs/全市场一统扫描_周线_*.md outputs/全市场一统扫描_周线_*.json outputs/plate_beauty_hits_week.json 2>/dev/null | tr '\n' ' ')
+          if [ -n "$FILES" ]; then
+            python3 git_api_commit.py --msg "chore: 板块美女度周线扫描 $(date +%Y-%m-%d)" $FILES || echo "产物提交失败(非致命)"
+          fi
+
+      - name: 异常告警
+        if: always() && steps.scan.outcome == 'failure'
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          if [ -n "$PUSH_TOKEN" ]; then
+            curl -s -X POST "https://www.pushplus.plus/send" \
+              -H "Content-Type: application/json" \
+              -d "{\"token\":\"$PUSH_TOKEN\",\"title\":\"⚠️ 板块美女度周线扫描失败\",\"content\":\"$(date +%Y-%m-%d) 周线扫描未完成，请查看 Actions 日志\"}" > /dev/null || true
+          fi
