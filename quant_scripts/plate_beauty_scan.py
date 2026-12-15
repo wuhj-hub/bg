@@ -230,6 +230,38 @@ def _save_db(dbp, hits):
         pass
 
 
+def _write_summary(hits, ranked, date, tag, n_uni, outdir):
+    """推送摘要（PushPlus 有 2 万字上限，完整名单 1000+ 行放不下 → 单独出一份精简版）"""
+    nb = {}
+    for h in hits:
+        nb[h.get("batches", 0)] = nb.get(h.get("batches", 0), 0) + 1
+    S = ["# 板块美女度·%s扫描 %s（摘要）" % (tag, date), "",
+         "> 覆盖 %d 只 ｜ 命中未转空 %d 只 ｜ 3批 %d ｜ 2批 %d ｜ 1批 %d ｜ 不做 %d" % (
+             n_uni or 5032, len(hits), nb.get(3, 0), nb.get(2, 0), nb.get(1, 0), nb.get(0, 0)),
+         "", "## 3批 / 2批名单（底分型成立 + 板块美女度≥60，最多列 40 只）", "",
+         "| 代码 | 名称 | 信号周 | 距今 | 周线底分型 | 板块 | 美女度 | 现价 | 建议 |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    top = [h for h in hits if h.get("batches", 0) >= 2][:40]
+    for h in top:
+        fr = ("%s %s" % (h.get("fractal"), h.get("kind", ""))) if h.get("fractal") else "未成立"
+        S.append("| %s | %s | %s | %d周 | %s | %s | %.1f | %.2f | **%s** |" % (
+            h["code"], h["name"], h.get("signal", ""), h.get("weeks_ago", 0), fr,
+            h.get("board") or "—", h.get("bscore", 0.0), h.get("close", 0.0), h.get("advice", "")))
+    S += ["", "## 板块美女度 Top10", "", "| # | 板块 | 美女度 |", "|---|---|---|"]
+    for i, (sc, nm) in enumerate(ranked[:10], 1):
+        S.append("| %d | %s | %.1f |" % (i, nm, sc))
+    S += ["", "完整名单（%d 只）见知识库「报告/全盘量化」《全市场一统扫描_%s_%s.md》。" % (len(hits), tag, date)]
+    txt = "\n".join(S) + "\n"
+    try:
+        from md_hl import hl_prices_in_md as _hlmd
+        txt = _hlmd(txt)
+    except Exception:
+        pass
+    smd = os.path.join(outdir, "全市场一统扫描_%s_%s_摘要.md" % (tag, date))
+    open(smd, "w", encoding="utf-8").write(txt)
+    print("saved:", smd, len(txt))
+
+
 def _report(hits, args, n_uni):
     import os
     # 板块美女度
@@ -304,6 +336,10 @@ def _report(hits, args, n_uni):
               ensure_ascii=False, indent=1)
     print(open(md).read()[:1500])
     print("saved:", md)
+    try:
+        _write_summary(hits, ranked, date, tag, n_uni, args.outdir)
+    except Exception as e:
+        print("摘要生成失败(非致命):", e)
 
 
 def main():
