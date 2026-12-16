@@ -87,6 +87,16 @@ def fetch_plate_members(secu_code):
     return d.get('stocks') or []
 
 
+def _nvol(rows, div):
+    """成交量单位统一到「手」：腾讯 fqkline 对创业板/科创板(30/68)返回「股」=手×100；新浪返回「股」"""
+    if div == 1 or not rows:
+        return rows
+    try:
+        return [[r[0], r[1], r[2], r[3], r[4], str(float(r[5]) / div)] + list(r[6:]) for r in rows]
+    except Exception:
+        return rows
+
+
 def fetch_kline(codes, limit=260, workers=4):
     out = {}
 
@@ -100,7 +110,7 @@ def fetch_kline(codes, limit=260, workers=4):
                 keys = [k for k in data if 'day' in k]
                 if not keys:
                     continue
-                return c, data[keys[0]]
+                return c, _nvol(data[keys[0]], 100 if c[2:4] in ('30', '68') else 1)
             except Exception:
                 continue
         try:
@@ -108,7 +118,7 @@ def fetch_kline(codes, limit=260, workers=4):
             u = ('https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/'
                  'CN_MarketData.getKLineData?symbol=%s&scale=240&ma=no&datalen=%d' % (c, limit))
             arr = json.loads(_get(u, hdr, 20).decode())
-            return c, [[x['day'], x['open'], x['close'], x['high'], x['low'], x['volume']] for x in arr]
+            return c, _nvol([[x['day'], x['open'], x['close'], x['high'], x['low'], x['volume']] for x in arr], 100)
         except Exception:
             return c, None
 
@@ -142,6 +152,35 @@ def to_close(rows):
 
 def to_vol(rows):
     return {r[0]: float(r[5]) for r in rows}
+
+
+def calc_rsva20(rows, ic, n=20):
+    """RSVA(20日) 相对强度 = (RSV1 + RSV2)/2（猛兽体系「免扩展数据版 RSVA」同公式，窗口取 20 日）
+      RSV1 = (C - LLV(L,n)) / (HHV(H,n) - LLV(L,n)) * 100        # 自身 20 日区间位置
+      RSV2 = (RS - LLV(RS,n)) / (HHV(RS,n) - LLV(RS,n)) * 100     # RS 线（个股/上证）20 日区间位置
+      RS = 个股收盘 / 上证收盘（ic = {date: close}）
+    返回 0~100，数据不足返回 None。
+    """
+    try:
+        pts = []
+        for r in rows:
+            x = ic.get(r[0])
+            if x:
+                pts.append((float(r[2]), float(r[3]), float(r[4]), x))
+        if len(pts) < n:
+            return None
+        pts = pts[-n:]
+        C = [p[0] for p in pts]
+        H = [p[1] for p in pts]
+        L = [p[2] for p in pts]
+        RS = [p[0] / p[3] for p in pts]
+        lo, hi = min(L), max(H)
+        rsv1 = (C[-1] - lo) / (hi - lo) * 100 if hi > lo else 50.0
+        rlo, rhi = min(RS), max(RS)
+        rsv2 = (RS[-1] - rlo) / (rhi - rlo) * 100 if rhi > rlo else 50.0
+        return round((rsv1 + rsv2) / 2.0, 1)
+    except Exception:
+        return None
 
 
 def series_on(dates, closes, n=None):
@@ -317,8 +356,9 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
             if len(cl) < 70:
                 continue
             ma20 = sum(cl[-20:]) / 20
-            upv = sum(vo[i] for i in range(1, 41) if cl[-41 + i] > cl[-42 + i]) if len(cl) > 41 else 0
-            totv = sum(vo[-40:][1:]) or 1
+            # 2026-12-16 修复索引错位：原判涨跌用 cl[-41+i]（近40根）却取 vo[i]（最早那40根的量）
+            upv = sum(vo[-41 + i] for i in range(1, 41) if cl[-41 + i] > cl[-42 + i]) if len(cl) > 41 else 0
+            totv = sum(vo[-40:]) or 1
             zt_rec = []
             for d, ps in zt.items():
                 for r in ps:
@@ -329,7 +369,8 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
                 r5=(cl[-1] / cl[-6] - 1) * 100, dev=(cl[-1] / ma20 - 1) * 100,
                 ratio=upv / totv, vr=(statistics.mean(vo[-5:]) / statistics.mean(vo[-20:])) if statistics.mean(vo[-20:]) else 1,
                 amt=statistics.mean([float(r[2]) * float(r[5]) * 100 for r in rows[-5:]]) / 1e8,
-                lb=max([x[1] for x in zt_rec]) if zt_rec else 0, ztn=len(zt_rec))
+                lb=max([x[1] for x in zt_rec]) if zt_rec else 0, ztn=len(zt_rec),
+                rsva20=calc_rsva20(rows, ic))
 
     # --- 主题层 ---
     out_themes = {}
@@ -588,6 +629,18 @@ def render_md(b, path):
         L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s |'
                  % (name, v['kind'], v['stage'], v['ex'], v['mom3'], v['diff'][0], v['diff'][1],
                     '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
+    L.append('\n## 主题前三对比（RSVA20 = 20日相对强度 (RSV1+RSV2)/2，基准上证）')
+    L.append('| 主题 | 前三名 | RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 |')
+    L.append('|---|---|---|---|---|---|---|---|---|')
+    for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
+        for c in v['top'][:3]:
+            s_ = b['stat'].get(c)
+            if not s_:
+                continue
+            L.append('| %s | %s | %s | %+.1f%% | %+.1f%% | %.2f | %.2f | %.1f亿 | %d |'
+                     % (name, b['names'].get(c, c),
+                        ('%.1f' % s_['rsva20']) if s_.get('rsva20') is not None else '—',
+                        s_['r30'], s_['dev'], s_['ratio'], s_['vr'], s_['amt'], s_['lb']))
     L.append('\n## 阶段时间线（主题阶段切换）')
     L.append('| 主题 | 当前阶段 | 切换记录（起始日 → 结束日：阶段） |')
     L.append('|---|---|---|')
@@ -597,7 +650,7 @@ def render_md(b, path):
         L.append('| %s | %s | %s |' % (name, v['stage'], txt or '—'))
 
     L.append('\n## 个股三轨')
-    L.append('| 代码 | 30日 | 涨日量能 | 量比 | 距MA20 | 日均额 | 连板 |')
+    L.append('| 名称 | 30日 | 涨日量能 | 量比 | 距MA20 | 日均额 | 连板 |')
     L.append('|---|---|---|---|---|---|---|')
     _rows = sorted(b['stat'].items(), key=lambda kv: -kv[1]['ratio'])[:40]
     for c, s in _rows:
@@ -809,6 +862,22 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
             v['stage'], _since, b['names'].get(main, main),
             '、'.join(b['names'].get(c, c) for c in codes[1:]), fan_txt),
             fontsize=12, pad=12)
+        # ── 三股对比卡（2026-12-16）：RSVA(20日) + 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 ──
+        try:
+            _st = b.get('stat') or {}
+            _lines = ['三股对比   RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板']
+            for _c in codes[:3]:
+                _s = _st.get(_c) or {}
+                _v = _s.get('rsva20')
+                _lines.append('%-5s %s | %+6.1f%% | %+6.1f%% | %.2f | %.2f | %5.1f亿 | %d板'
+                              % (b['names'].get(_c, _c), ('%5.1f' % _v) if _v is not None else '  —  ',
+                                 _s.get('r30', 0), _s.get('dev', 0), _s.get('ratio', 0),
+                                 _s.get('vr', 0), _s.get('amt', 0), int(_s.get('lb', 0) or 0)))
+            ax.text(0.993, 0.960, '\n'.join(_lines), transform=ax.transAxes, ha='right', va='top',
+                    fontsize=7.3, zorder=9, linespacing=1.45, color='#1b2631',
+                    bbox=dict(boxstyle='round,pad=0.35', fc='white', ec='#95a5a6', alpha=.93))
+        except Exception as _e:
+            print('[warn] 三股对比卡渲染失败：%s' % _e, file=sys.stderr)
         fig.autofmt_xdate()
         fig.tight_layout()
         fn = os.path.join(outdir, '决策_%s_%s.png' % (name, b['last_day']))
