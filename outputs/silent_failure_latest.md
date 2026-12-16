@@ -1,4 +1,4 @@
-# 🔍 体系自检元审计 · 2026-12-16
+# 🔍 体系自检元审计 · 2026-12-17
 
 > 扫描 33 个 workflow ｜ 待审风险项 **114** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **49** ｜ 🟢设计性豁免 **53**（以上 🟢 不计入风险项）
 
@@ -67,7 +67,7 @@
 - quant_report.yml :: 涨停复盘上传 (L787) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_report.yml :: 生成三轨看板（趋势/情绪/资金） (L925) — 命中 continue-on-error: true
 - quant_report.yml :: 提交三轨看板产物 (L929) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e
-- quant_report.yml :: 上传三轨看板到知识库（报告/全盘量化） (L946) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
+- quant_report.yml :: 上传三轨看板到知识库（报告/全盘量化·明细+看板图+决策图） (L946) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: 生成沪深主板清单（失败回退缓存 all_mainboard.csv，不阻断） (L78) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: IMA 凭证早期预检（失效立即微信告警，不阻断扫描） (L86) — 命中 continue-on-error: true, || true
 - quant_scan.yml :: 全量量化扫描（盘后量化） (L147) — 命中 || echo（吞错误）
@@ -165,7 +165,7 @@
 - probe_em.yml :: 东财板块成分拉取（行业+概念，覆盖全市场含次新） (L79) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）, || true；探针/手动工具，不进产物链路
 - probe_em.yml :: 提交东财板块映射到仓库 (L85) — 命中 continue-on-error: true；探针/手动工具，不进产物链路
 - quant_report.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
-- quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L961) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L969) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_scan.yml :: 判断是否交易日 (L35) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_scan.yml :: 🧪 产物契约自检（当日·quant_scan） (L530) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
