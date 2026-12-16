@@ -49,7 +49,7 @@
   }
  },
  "style": {
-  "score": 10,
+  "score": 14,
   "label": "均衡市",
   "icon": "⚖️"
  },
@@ -87,8 +87,8 @@
   "weekly_ok": false,
   "daily_ok": true,
   "div_n": 2,
-  "hot_ok": true,
-  "hot_n": 2,
+  "hot_ok": false,
+  "hot_n": 0,
   "cap_limit": 50
  },
  "mid_cut": null
