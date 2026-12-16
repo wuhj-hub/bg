@@ -97,11 +97,18 @@ def _nvol(rows, div):
         return rows
 
 
+_PROXY_ST = {'fail': 0, 'off': False}   # 腾讯 proxy 被 WAF 时连续失败 12 次 → 本次全部转新浪，省掉每只 2 次空转
+
+
 def fetch_kline(codes, limit=260, workers=4):
     out = {}
+    _PROXY_ST['fail'] = 0
+    _PROXY_ST['off'] = False
 
     def work(c):
         for fq in ('qfq', ''):
+            if _PROXY_ST['off']:
+                break
             u = ('https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param=%s,day,,,%d,%s'
                  % (c, limit, fq))
             try:
@@ -109,9 +116,15 @@ def fetch_kline(codes, limit=260, workers=4):
                 data = d['data'][c]
                 keys = [k for k in data if 'day' in k]
                 if not keys:
+                    _PROXY_ST['fail'] += 1
                     continue
+                _PROXY_ST['fail'] = 0
                 return c, _nvol(data[keys[0]], 100 if c[2:4] in ('30', '68') else 1)
             except Exception:
+                _PROXY_ST['fail'] += 1
+                if _PROXY_ST['fail'] >= 12:
+                    _PROXY_ST['off'] = True
+                    print('[warn] 腾讯 proxy 连续失败 12 次（疑 WAF），本次剩余全部走新浪', file=sys.stderr)
                 continue
         try:
             hdr = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://finance.sina.com.cn'}
