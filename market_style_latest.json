@@ -1,69 +1,76 @@
 {
- "date": "2026-12-15",
- "data_date": "2026-12-15",
+ "date": "2026-12-16",
+ "data_date": "2026-12-16",
  "style": "均衡市",
  "icon": "⚖️",
- "score": 10,
+ "score": 14,
  "score_detail": {
   "size_style": 0,
-  "limitup_structure": 12,
+  "limitup_structure": 9,
   "volume_structure": 0,
-  "sector_fund": -2
+  "sector_fund": 5
  },
  "size_style": {
-  "hs300_5d": -0.56,
-  "hs300_10d": -2.23,
-  "zz1000_5d": 0.33,
-  "zz1000_10d": 0.0,
-  "rel_5d": 0.89,
-  "rel_10d": 2.23,
-  "rel_20d": 1.32,
-  "zz500_5d": 0.51
+  "hs300_5d": -0.02,
+  "hs300_10d": -1.98,
+  "zz1000_5d": 1.25,
+  "zz1000_10d": -1.42,
+  "rel_5d": 1.27,
+  "rel_10d": 0.57,
+  "rel_20d": 2.02,
+  "zz500_5d": 1.05
  },
  "limitup_structure": {
-  "limitup": 38,
-  "strong": 75,
-  "width_score": 64.4,
-  "level": "结构性偏强（涨停潮·涨少跌多分化）",
+  "limitup": 29,
+  "strong": 63,
+  "width_score": 51.1,
+  "level": "结构分化（涨少跌多·资金抱团）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 2.5,
-  "zhaban_rate": 53.1,
-  "lianban": 8
+  "strong_ratio": 2.1,
+  "zhaban_rate": 56.7,
+  "lianban": 5
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.753,
-  "small_big_ratio_5d": 0.729
+  "small_big_ratio_now": 0.689,
+  "small_big_ratio_5d": 0.724
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "半导体",
-    "zdf": "1.77",
-    "main_net5d": 151.9,
-    "retail_net": -40.3,
+    "name": "通信设备",
+    "zdf": "3.44",
+    "main_net5d": 22.3,
+    "retail_net": -59.4,
     "tag": "机构型"
    },
    {
     "name": "电力",
-    "zdf": "-0.29",
-    "main_net5d": 15.4,
-    "retail_net": 12.8,
+    "zdf": "-0.78",
+    "main_net5d": 7.0,
+    "retail_net": 10.8,
     "tag": "混合"
    },
    {
-    "name": "昨日涨停",
-    "zdf": "0.25",
-    "main_net5d": -71.9,
-    "retail_net": 25.0,
+    "name": "半导体",
+    "zdf": "0.13",
+    "main_net5d": 89.9,
+    "retail_net": 5.8,
+    "tag": "混合"
+   },
+   {
+    "name": "元件",
+    "zdf": "1.35",
+    "main_net5d": -58.1,
+    "retail_net": -22.3,
     "tag": "游资型"
    },
    {
-    "name": "汽车零部件",
-    "zdf": "1.47",
-    "main_net5d": 40.4,
-    "retail_net": -10.8,
-    "tag": "机构型"
+    "name": "昨日涨停",
+    "zdf": "0.44",
+    "main_net5d": -84.7,
+    "retail_net": 18.4,
+    "tag": "游资型"
    }
   ]
  },
