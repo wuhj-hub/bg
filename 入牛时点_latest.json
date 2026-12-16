@@ -14,9 +14,9 @@
  ],
  "sectors_bull_l1_n": 1,
  "sectors_total_l1": 32,
- "stocks_bull_n": 188,
+ "stocks_bull_n": 176,
  "stocks_total": 3075,
- "breadth_pct": 6.11,
+ "breadth_pct": 5.72,
  "breadth_level": "🟢 退潮/非牛",
  "breadth_range": "<12%",
  "sector_entry": {
@@ -34,8 +34,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-11",
    "entry_close": 10.23,
-   "close": 10.34,
-   "ret_pct": 1.1
+   "close": 10.4,
+   "ret_pct": 1.7
   },
   {
    "code": "sh600007",
@@ -43,8 +43,8 @@
    "ind": "房地产开发",
    "entry": "2026-10",
    "entry_close": 22.22,
-   "close": 21.94,
-   "ret_pct": -1.3
+   "close": 21.65,
+   "ret_pct": -2.6
   },
   {
    "code": "sh600012",
@@ -52,8 +52,8 @@
    "ind": "铁路公路",
    "entry": "2026-10",
    "entry_close": 17.87,
-   "close": 18.29,
-   "ret_pct": 2.4
+   "close": 17.97,
+   "ret_pct": 0.6
   },
   {
    "code": "sh600018",
@@ -61,8 +61,8 @@
    "ind": "航运港口",
    "entry": "2026-10",
    "entry_close": 5.8,
-   "close": 5.97,
-   "ret_pct": 2.9
+   "close": 5.9,
+   "ret_pct": 1.7
   },
   {
    "code": "sh600025",
@@ -70,8 +70,8 @@
    "ind": "电力",
    "entry": "2026-09",
    "entry_close": 9.89,
-   "close": 11.7,
-   "ret_pct": 18.3
+   "close": 11.71,
+   "ret_pct": 18.4
   },
   {
    "code": "sh600036",
@@ -79,8 +79,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 39.62,
-   "close": 42.16,
-   "ret_pct": 6.4
+   "close": 42.11,
+   "ret_pct": 6.3
   },
   {
    "code": "sh600060",
@@ -88,17 +88,8 @@
    "ind": "黑色家电",
    "entry": "2026-11",
    "entry_close": 27.23,
-   "close": 29.77,
-   "ret_pct": 9.3
-  },
-  {
-   "code": "sh600094",
-   "name": "大名城",
-   "ind": "房地产开发",
-   "entry": "2026-12",
-   "entry_close": 4.84,
-   "close": 4.84,
-   "ret_pct": 0.0
+   "close": 29.85,
+   "ret_pct": 9.6
   },
   {
    "code": "sh600177",
@@ -106,8 +97,8 @@
    "ind": "纺织服饰",
    "entry": "2026-09",
    "entry_close": 8.38,
-   "close": 9.83,
-   "ret_pct": 17.3
+   "close": 9.68,
+   "ret_pct": 15.5
   },
   {
    "code": "sh600189",
@@ -115,25 +106,16 @@
    "ind": "饮料乳品",
    "entry": "2026-10",
    "entry_close": 8.84,
-   "close": 8.84,
-   "ret_pct": 0.0
-  },
-  {
-   "code": "sh600233",
-   "name": "圆通速递",
-   "ind": "物流",
-   "entry": "2026-11",
-   "entry_close": 18.65,
-   "close": 19.51,
-   "ret_pct": 4.6
+   "close": 8.76,
+   "ret_pct": -0.9
   },
   {
    "code": "sh600256",
    "name": "广汇能源",
    "ind": "煤炭开采",
    "entry": "2026-12",
-   "entry_close": 7.83,
-   "close": 7.83,
+   "entry_close": 7.84,
+   "close": 7.84,
    "ret_pct": 0.0
   },
   {
@@ -142,8 +124,8 @@
    "ind": "医药生物",
    "entry": "2026-07",
    "entry_close": 11.58,
-   "close": 12.65,
-   "ret_pct": 9.2
+   "close": 12.61,
+   "ret_pct": 8.9
   },
   {
    "code": "sh600285",
@@ -151,8 +133,8 @@
    "ind": "中药Ⅱ",
    "entry": "2026-11",
    "entry_close": 23.59,
-   "close": 26.9,
-   "ret_pct": 14.0
+   "close": 26.81,
+   "ret_pct": 13.6
   },
   {
    "code": "sh600312",
@@ -160,16 +142,16 @@
    "ind": "电网设备",
    "entry": "2026-11",
    "entry_close": 22.52,
-   "close": 24.51,
-   "ret_pct": 8.8
+   "close": 24.42,
+   "ret_pct": 8.4
   },
   {
    "code": "sh600323",
    "name": "瀚蓝环境",
    "ind": "环境治理",
    "entry": "2026-12",
-   "entry_close": 34.15,
-   "close": 34.15,
+   "entry_close": 34.06,
+   "close": 34.06,
    "ret_pct": 0.0
   },
   {
@@ -177,8 +159,8 @@
    "name": "敦煌种业",
    "ind": "种植业",
    "entry": "2026-12",
-   "entry_close": 7.35,
-   "close": 7.35,
+   "entry_close": 7.36,
+   "close": 7.36,
    "ret_pct": 0.0
   },
   {
@@ -186,8 +168,8 @@
    "name": "恒丰纸业",
    "ind": "轻工制造",
    "entry": "2026-12",
-   "entry_close": 11.32,
-   "close": 11.32,
+   "entry_close": 11.42,
+   "close": 11.42,
    "ret_pct": 0.0
   },
   {
@@ -196,16 +178,16 @@
    "ind": "种植业",
    "entry": "2026-11",
    "entry_close": 12.28,
-   "close": 11.81,
-   "ret_pct": -3.8
+   "close": 12.19,
+   "ret_pct": -0.7
   },
   {
    "code": "sh600377",
    "name": "宁沪高速",
    "ind": "铁路公路",
    "entry": "2026-12",
-   "entry_close": 14.24,
-   "close": 14.24,
+   "entry_close": 14.14,
+   "close": 14.14,
    "ret_pct": 0.0
   },
   {
@@ -213,8 +195,8 @@
    "name": "健康元",
    "ind": "化学制药",
    "entry": "2026-12",
-   "entry_close": 10.3,
-   "close": 10.3,
+   "entry_close": 10.2,
+   "close": 10.2,
    "ret_pct": 0.0
   },
   {
@@ -222,8 +204,8 @@
    "name": "青海春天",
    "ind": "食品加工",
    "entry": "2026-12",
-   "entry_close": 5.03,
-   "close": 5.03,
+   "entry_close": 5.01,
+   "close": 5.01,
    "ret_pct": 0.0
   },
   {
@@ -241,8 +223,8 @@
    "ind": "航运港口",
    "entry": "2026-07",
    "entry_close": 11.31,
-   "close": 12.18,
-   "ret_pct": 7.7
+   "close": 12.01,
+   "ret_pct": 6.2
   },
   {
    "code": "sh600467",
@@ -250,16 +232,16 @@
    "ind": "渔业",
    "entry": "2026-11",
    "entry_close": 4.18,
-   "close": 3.37,
-   "ret_pct": -19.4
+   "close": 3.36,
+   "ret_pct": -19.6
   },
   {
    "code": "sh600479",
    "name": "千金药业",
    "ind": "中药Ⅱ",
    "entry": "2026-12",
-   "entry_close": 11.29,
-   "close": 11.29,
+   "entry_close": 11.22,
+   "close": 11.22,
    "ret_pct": 0.0
   },
   {
@@ -268,34 +250,16 @@
    "ind": "公用事业",
    "entry": "2026-11",
    "entry_close": 12.15,
-   "close": 11.68,
-   "ret_pct": -3.9
-  },
-  {
-   "code": "sh600511",
-   "name": "国药股份",
-   "ind": "医药商业",
-   "entry": "2026-12",
-   "entry_close": 29.33,
-   "close": 29.33,
-   "ret_pct": 0.0
+   "close": 11.66,
+   "ret_pct": -4.0
   },
   {
    "code": "sh600519",
    "name": "贵州茅台",
    "ind": "白酒Ⅱ",
    "entry": "2026-12",
-   "entry_close": 1508.98,
-   "close": 1508.98,
-   "ret_pct": 0.0
-  },
-  {
-   "code": "sh600521",
-   "name": "华海药业",
-   "ind": "医药生物",
-   "entry": "2026-12",
-   "entry_close": 16.72,
-   "close": 16.72,
+   "entry_close": 1514.02,
+   "close": 1514.02,
    "ret_pct": 0.0
   },
   {
@@ -303,8 +267,8 @@
    "name": "济川药业",
    "ind": "中药Ⅱ",
    "entry": "2026-12",
-   "entry_close": 33.18,
-   "close": 33.18,
+   "entry_close": 32.71,
+   "close": 32.71,
    "ret_pct": 0.0
   },
   {
@@ -312,8 +276,8 @@
    "name": "海油工程",
    "ind": "油服工程",
    "entry": "2026-12",
-   "entry_close": 7.33,
-   "close": 7.33,
+   "entry_close": 7.25,
+   "close": 7.25,
    "ret_pct": 0.0
   },
   {
@@ -322,8 +286,8 @@
    "ind": "公用事业",
    "entry": "2026-11",
    "entry_close": 9.43,
-   "close": 10.02,
-   "ret_pct": 6.3
+   "close": 9.99,
+   "ret_pct": 5.9
   },
   {
    "code": "sh600674",
@@ -331,8 +295,8 @@
    "ind": "电力",
    "entry": "2026-09",
    "entry_close": 16.62,
-   "close": 18.77,
-   "ret_pct": 12.9
+   "close": 18.88,
+   "ret_pct": 13.6
   },
   {
    "code": "sh600801",
@@ -340,8 +304,8 @@
    "ind": "水泥",
    "entry": "2026-11",
    "entry_close": 27.01,
-   "close": 27.43,
-   "ret_pct": 1.6
+   "close": 27.25,
+   "ret_pct": 0.9
   },
   {
    "code": "sh600803",
@@ -349,8 +313,8 @@
    "ind": "燃气Ⅱ",
    "entry": "2026-10",
    "entry_close": 20.72,
-   "close": 21.38,
-   "ret_pct": 3.2
+   "close": 21.31,
+   "ret_pct": 2.8
   },
   {
    "code": "sh600863",
@@ -363,12 +327,12 @@
   },
   {
    "code": "sh600887",
-   "name": "伊利股份",
+   "name": "XD伊利股",
    "ind": "饮料乳品",
    "entry": "2026-10",
-   "entry_close": 30.15,
-   "close": 33.75,
-   "ret_pct": 11.9
+   "entry_close": 29.73,
+   "close": 34.06,
+   "ret_pct": 14.6
   },
   {
    "code": "sh600892",
@@ -376,8 +340,8 @@
    "ind": "游戏Ⅱ",
    "entry": "2026-11",
    "entry_close": 4.78,
-   "close": 4.59,
-   "ret_pct": -4.0
+   "close": 4.54,
+   "ret_pct": -5.0
   },
   {
    "code": "sh600900",
@@ -385,8 +349,8 @@
    "ind": "电力",
    "entry": "2026-07",
    "entry_close": 29.09,
-   "close": 30.64,
-   "ret_pct": 5.3
+   "close": 30.67,
+   "ret_pct": 5.4
   },
   {
    "code": "sh600901",
@@ -394,8 +358,8 @@
    "ind": "多元金融",
    "entry": "2026-09",
    "entry_close": 6.8,
-   "close": 8.14,
-   "ret_pct": 19.7
+   "close": 8.01,
+   "ret_pct": 17.8
   },
   {
    "code": "sh600908",
@@ -403,8 +367,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-10",
    "entry_close": 5.88,
-   "close": 5.85,
-   "ret_pct": -0.5
+   "close": 5.78,
+   "ret_pct": -1.7
   },
   {
    "code": "sh600919",
@@ -412,8 +376,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 11.83,
-   "close": 13.57,
-   "ret_pct": 14.7
+   "close": 13.54,
+   "ret_pct": 14.5
   },
   {
    "code": "sh600926",
@@ -421,17 +385,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 15.99,
-   "close": 17.77,
+   "close": 17.76,
    "ret_pct": 11.1
-  },
-  {
-   "code": "sh600928",
-   "name": "西安银行",
-   "ind": "银行Ⅱ",
-   "entry": "2026-10",
-   "entry_close": 3.9,
-   "close": 3.69,
-   "ret_pct": -5.4
   },
   {
    "code": "sh600941",
@@ -439,16 +394,16 @@
    "ind": "通信服务",
    "entry": "2026-10",
    "entry_close": 102.13,
-   "close": 104.39,
-   "ret_pct": 2.2
+   "close": 103.85,
+   "ret_pct": 1.7
   },
   {
    "code": "sh600968",
    "name": "海油发展",
    "ind": "石油石化",
    "entry": "2026-12",
-   "entry_close": 4.5,
-   "close": 4.5,
+   "entry_close": 4.48,
+   "close": 4.48,
    "ret_pct": 0.0
   },
   {
@@ -456,8 +411,8 @@
    "name": "马应龙",
    "ind": "医药生物",
    "entry": "2026-12",
-   "entry_close": 27.39,
-   "close": 27.39,
+   "entry_close": 27.32,
+   "close": 27.32,
    "ret_pct": 0.0
   },
   {
@@ -466,8 +421,8 @@
    "ind": "医药商业",
    "entry": "2026-11",
    "entry_close": 5.3,
-   "close": 5.19,
-   "ret_pct": -2.1
+   "close": 5.12,
+   "ret_pct": -3.4
   },
   {
    "code": "sh601000",
@@ -475,8 +430,8 @@
    "ind": "航运港口",
    "entry": "2026-07",
    "entry_close": 4.85,
-   "close": 5.27,
-   "ret_pct": 8.7
+   "close": 5.19,
+   "ret_pct": 7.0
   },
   {
    "code": "sh601009",
@@ -484,8 +439,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 11.3,
-   "close": 12.98,
-   "ret_pct": 14.9
+   "close": 12.93,
+   "ret_pct": 14.4
   },
   {
    "code": "sh601033",
@@ -493,8 +448,8 @@
    "ind": "环境治理",
    "entry": "2026-10",
    "entry_close": 15.06,
-   "close": 16.43,
-   "ret_pct": 9.1
+   "close": 16.39,
+   "ret_pct": 8.8
   },
   {
    "code": "sh601083",
@@ -502,8 +457,8 @@
    "ind": "航运港口",
    "entry": "2026-08",
    "entry_close": 13.02,
-   "close": 14.91,
-   "ret_pct": 14.5
+   "close": 14.8,
+   "ret_pct": 13.7
   },
   {
    "code": "sh601088",
@@ -511,16 +466,16 @@
    "ind": "煤炭开采",
    "entry": "2026-07",
    "entry_close": 44.71,
-   "close": 50.49,
-   "ret_pct": 12.9
+   "close": 50.36,
+   "ret_pct": 12.6
   },
   {
    "code": "sh601100",
    "name": "恒立液压",
    "ind": "工程机械",
    "entry": "2026-12",
-   "entry_close": 113.2,
-   "close": 113.2,
+   "entry_close": 112.89,
+   "close": 112.89,
    "ret_pct": 0.0
   },
   {
@@ -529,8 +484,8 @@
    "ind": "交通运输",
    "entry": "2026-07",
    "entry_close": 6.01,
-   "close": 6.87,
-   "ret_pct": 14.3
+   "close": 6.83,
+   "ret_pct": 13.6
   },
   {
    "code": "sh601156",
@@ -538,8 +493,8 @@
    "ind": "物流",
    "entry": "2026-08",
    "entry_close": 19.04,
-   "close": 21.49,
-   "ret_pct": 12.9
+   "close": 21.26,
+   "ret_pct": 11.7
   },
   {
    "code": "sh601166",
@@ -556,8 +511,8 @@
    "ind": "银行",
    "entry": "2026-09",
    "entry_close": 5.57,
-   "close": 6.12,
-   "ret_pct": 9.9
+   "close": 6.09,
+   "ret_pct": 9.3
   },
   {
    "code": "sh601225",
@@ -565,8 +520,8 @@
    "ind": "煤炭开采",
    "entry": "2026-07",
    "entry_close": 24.74,
-   "close": 29.03,
-   "ret_pct": 17.3
+   "close": 28.98,
+   "ret_pct": 17.1
   },
   {
    "code": "sh601298",
@@ -574,8 +529,8 @@
    "ind": "航运港口",
    "entry": "2026-08",
    "entry_close": 9.01,
-   "close": 10.74,
-   "ret_pct": 19.2
+   "close": 10.62,
+   "ret_pct": 17.9
   },
   {
    "code": "sh601328",
@@ -583,8 +538,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 7.01,
-   "close": 8.5,
-   "ret_pct": 21.3
+   "close": 8.52,
+   "ret_pct": 21.5
   },
   {
    "code": "sh601330",
@@ -592,8 +547,8 @@
    "ind": "环境治理",
    "entry": "2026-11",
    "entry_close": 7.98,
-   "close": 8.24,
-   "ret_pct": 3.3
+   "close": 8.22,
+   "ret_pct": 3.0
   },
   {
    "code": "sh601333",
@@ -601,16 +556,16 @@
    "ind": "铁路公路",
    "entry": "2026-10",
    "entry_close": 3.05,
-   "close": 3.28,
-   "ret_pct": 7.5
+   "close": 3.23,
+   "ret_pct": 5.9
   },
   {
    "code": "sh601339",
    "name": "百隆东方",
    "ind": "纺织制造",
    "entry": "2026-12",
-   "entry_close": 8.0,
-   "close": 8.0,
+   "entry_close": 7.84,
+   "close": 7.84,
    "ret_pct": 0.0
   },
   {
@@ -619,8 +574,8 @@
    "ind": "银行",
    "entry": "2026-07",
    "entry_close": 7.84,
-   "close": 8.71,
-   "ret_pct": 11.1
+   "close": 8.77,
+   "ret_pct": 11.9
   },
   {
    "code": "sh601528",
@@ -628,8 +583,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-10",
    "entry_close": 5.44,
-   "close": 5.56,
-   "ret_pct": 2.2
+   "close": 5.47,
+   "ret_pct": 0.6
   },
   {
    "code": "sh601577",
@@ -637,16 +592,16 @@
    "ind": "银行Ⅱ",
    "entry": "2026-08",
    "entry_close": 9.47,
-   "close": 10.32,
-   "ret_pct": 9.0
+   "close": 10.21,
+   "ret_pct": 7.8
   },
   {
    "code": "sh601579",
    "name": "会稽山",
    "ind": "非白酒",
    "entry": "2026-12",
-   "entry_close": 23.9,
-   "close": 23.9,
+   "entry_close": 23.96,
+   "close": 23.96,
    "ret_pct": 0.0
   },
   {
@@ -655,8 +610,8 @@
    "ind": "物流",
    "entry": "2026-07",
    "entry_close": 6.4,
-   "close": 7.46,
-   "ret_pct": 16.6
+   "close": 7.35,
+   "ret_pct": 14.8
   },
   {
    "code": "sh601658",
@@ -664,17 +619,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-09",
    "entry_close": 5.33,
-   "close": 5.54,
-   "ret_pct": 3.9
-  },
-  {
-   "code": "sh601665",
-   "name": "齐鲁银行",
-   "ind": "银行Ⅱ",
-   "entry": "2026-12",
-   "entry_close": 7.0,
-   "close": 7.0,
-   "ret_pct": 0.0
+   "close": 5.55,
+   "ret_pct": 4.1
   },
   {
    "code": "sh601766",
@@ -691,8 +637,8 @@
    "ind": "银行",
    "entry": "2026-10",
    "entry_close": 8.99,
-   "close": 9.78,
-   "ret_pct": 8.8
+   "close": 9.72,
+   "ret_pct": 8.1
   },
   {
    "code": "sh601838",
@@ -700,8 +646,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 18.01,
-   "close": 20.87,
-   "ret_pct": 15.9
+   "close": 20.76,
+   "ret_pct": 15.3
   },
   {
    "code": "sh601886",
@@ -709,16 +655,16 @@
    "ind": "装修装饰Ⅱ",
    "entry": "2026-08",
    "entry_close": 13.46,
-   "close": 15.81,
-   "ret_pct": 17.5
+   "close": 15.77,
+   "ret_pct": 17.2
   },
   {
    "code": "sh601900",
    "name": "南方传媒",
    "ind": "出版",
    "entry": "2026-12",
-   "entry_close": 15.97,
-   "close": 15.97,
+   "entry_close": 15.95,
+   "close": 15.95,
    "ret_pct": 0.0
   },
   {
@@ -726,8 +672,8 @@
    "name": "新集能源",
    "ind": "煤炭开采",
    "entry": "2026-12",
-   "entry_close": 10.75,
-   "close": 10.75,
+   "entry_close": 10.73,
+   "close": 10.73,
    "ret_pct": 0.0
   },
   {
@@ -736,8 +682,8 @@
    "ind": "航运港口",
    "entry": "2026-07",
    "entry_close": 15.2,
-   "close": 17.28,
-   "ret_pct": 13.7
+   "close": 17.26,
+   "ret_pct": 13.6
   },
   {
    "code": "sh601988",
@@ -763,8 +709,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-10",
    "entry_close": 5.8,
-   "close": 5.93,
-   "ret_pct": 2.2
+   "close": 5.87,
+   "ret_pct": 1.2
   },
   {
    "code": "sh601998",
@@ -780,8 +726,8 @@
    "name": "北特科技",
    "ind": "汽车零部件",
    "entry": "2026-12",
-   "entry_close": 70.21,
-   "close": 70.21,
+   "entry_close": 72.6,
+   "close": 72.6,
    "ret_pct": 0.0
   },
   {
@@ -790,16 +736,16 @@
    "ind": "化学制品",
    "entry": "2026-09",
    "entry_close": 24.26,
-   "close": 29.44,
-   "ret_pct": 21.4
+   "close": 29.4,
+   "ret_pct": 21.2
   },
   {
    "code": "sh603080",
    "name": "新疆火炬",
    "ind": "燃气Ⅱ",
    "entry": "2026-12",
-   "entry_close": 27.0,
-   "close": 27.0,
+   "entry_close": 27.16,
+   "close": 27.16,
    "ret_pct": 0.0
   },
   {
@@ -807,8 +753,8 @@
    "name": "华翔股份",
    "ind": "家电零部件Ⅱ",
    "entry": "2026-12",
-   "entry_close": 23.59,
-   "close": 23.59,
+   "entry_close": 23.36,
+   "close": 23.36,
    "ret_pct": 0.0
   },
   {
@@ -817,16 +763,16 @@
    "ind": "汽车",
    "entry": "2026-11",
    "entry_close": 326.3,
-   "close": 337.92,
-   "ret_pct": 3.6
+   "close": 340.07,
+   "ret_pct": 4.2
   },
   {
    "code": "sh603151",
    "name": "邦基科技",
    "ind": "饲料",
    "entry": "2026-12",
-   "entry_close": 20.46,
-   "close": 20.46,
+   "entry_close": 19.45,
+   "close": 19.45,
    "ret_pct": 0.0
   },
   {
@@ -834,8 +780,8 @@
    "name": "宝立食品",
    "ind": "食品饮料",
    "entry": "2026-12",
-   "entry_close": 14.2,
-   "close": 14.2,
+   "entry_close": 14.37,
+   "close": 14.37,
    "ret_pct": 0.0
   },
   {
@@ -853,8 +799,8 @@
    "ind": "医药商业",
    "entry": "2026-10",
    "entry_close": 20.26,
-   "close": 23.96,
-   "ret_pct": 18.3
+   "close": 23.9,
+   "ret_pct": 18.0
   },
   {
    "code": "sh603236",
@@ -862,8 +808,8 @@
    "ind": "通信设备",
    "entry": "2026-11",
    "entry_close": 94.22,
-   "close": 84.8,
-   "ret_pct": -10.0
+   "close": 84.51,
+   "ret_pct": -10.3
   },
   {
    "code": "sh603261",
@@ -871,25 +817,16 @@
    "ind": "航空装备Ⅱ",
    "entry": "2026-11",
    "entry_close": 57.95,
-   "close": 57.44,
-   "ret_pct": -0.9
-  },
-  {
-   "code": "sh603268",
-   "name": "恒力重工",
-   "ind": "航海装备Ⅱ",
-   "entry": "2026-11",
-   "entry_close": 193.69,
-   "close": 191.99,
-   "ret_pct": -0.9
+   "close": 56.26,
+   "ret_pct": -2.9
   },
   {
    "code": "sh603270",
    "name": "金帝股份",
    "ind": "通用设备",
    "entry": "2026-12",
-   "entry_close": 31.99,
-   "close": 31.99,
+   "entry_close": 31.88,
+   "close": 31.88,
    "ret_pct": 0.0
   },
   {
@@ -898,8 +835,8 @@
    "ind": "调味发酵品Ⅱ",
    "entry": "2026-11",
    "entry_close": 14.4,
-   "close": 15.89,
-   "ret_pct": 10.3
+   "close": 15.79,
+   "ret_pct": 9.7
   },
   {
    "code": "sh603323",
@@ -907,16 +844,16 @@
    "ind": "银行Ⅱ",
    "entry": "2026-10",
    "entry_close": 4.43,
-   "close": 4.5,
-   "ret_pct": 1.6
+   "close": 4.47,
+   "ret_pct": 0.9
   },
   {
    "code": "sh603337",
    "name": "杰克科技",
    "ind": "机械设备",
    "entry": "2026-12",
-   "entry_close": 45.48,
-   "close": 45.48,
+   "entry_close": 44.6,
+   "close": 44.6,
    "ret_pct": 0.0
   },
   {
@@ -924,18 +861,9 @@
    "name": "浙江鼎力",
    "ind": "工程机械",
    "entry": "2026-12",
-   "entry_close": 66.01,
-   "close": 66.01,
+   "entry_close": 65.71,
+   "close": 65.71,
    "ret_pct": 0.0
-  },
-  {
-   "code": "sh603345",
-   "name": "安井食品",
-   "ind": "食品加工",
-   "entry": "2026-11",
-   "entry_close": 88.77,
-   "close": 92.94,
-   "ret_pct": 4.7
   },
   {
    "code": "sh603355",
@@ -943,8 +871,8 @@
    "ind": "小家电",
    "entry": "2026-10",
    "entry_close": 32.8,
-   "close": 38.66,
-   "ret_pct": 17.9
+   "close": 38.79,
+   "ret_pct": 18.3
   },
   {
    "code": "sh603466",
@@ -952,8 +880,8 @@
    "ind": "数字媒体",
    "entry": "2026-10",
    "entry_close": 12.02,
-   "close": 14.92,
-   "ret_pct": 24.1
+   "close": 14.85,
+   "ret_pct": 23.5
   },
   {
    "code": "sh603565",
@@ -961,8 +889,8 @@
    "ind": "航运港口",
    "entry": "2026-07",
    "entry_close": 10.78,
-   "close": 13.16,
-   "ret_pct": 22.1
+   "close": 12.92,
+   "ret_pct": 19.9
   },
   {
    "code": "sh603587",
@@ -970,16 +898,16 @@
    "ind": "服装家纺",
    "entry": "2026-11",
    "entry_close": 15.66,
-   "close": 16.02,
-   "ret_pct": 2.3
+   "close": 15.89,
+   "ret_pct": 1.5
   },
   {
    "code": "sh603595",
    "name": "东尼电子",
    "ind": "消费电子",
    "entry": "2026-12",
-   "entry_close": 30.92,
-   "close": 30.92,
+   "entry_close": 30.82,
+   "close": 30.82,
    "ret_pct": 0.0
   },
   {
@@ -987,8 +915,8 @@
    "name": "永艺股份",
    "ind": "家居用品",
    "entry": "2026-12",
-   "entry_close": 12.15,
-   "close": 12.15,
+   "entry_close": 12.11,
+   "close": 12.11,
    "ret_pct": 0.0
   },
   {
@@ -996,8 +924,8 @@
    "name": "天创股份",
    "ind": "服装家纺",
    "entry": "2026-12",
-   "entry_close": 23.69,
-   "close": 23.69,
+   "entry_close": 23.55,
+   "close": 23.55,
    "ret_pct": 0.0
   },
   {
@@ -1006,16 +934,16 @@
    "ind": "消费电子",
    "entry": "2026-10",
    "entry_close": 25.84,
-   "close": 30.74,
-   "ret_pct": 19.0
+   "close": 30.89,
+   "ret_pct": 19.5
   },
   {
    "code": "sh603713",
    "name": "密尔克卫",
    "ind": "物流",
    "entry": "2026-12",
-   "entry_close": 70.77,
-   "close": 70.77,
+   "entry_close": 70.32,
+   "close": 70.32,
    "ret_pct": 0.0
   },
   {
@@ -1024,16 +952,16 @@
    "ind": "摩托车及其他",
    "entry": "2026-11",
    "entry_close": 16.43,
-   "close": 17.74,
-   "ret_pct": 8.0
+   "close": 17.72,
+   "ret_pct": 7.9
   },
   {
    "code": "sh603868",
    "name": "飞科电器",
    "ind": "小家电",
    "entry": "2026-12",
-   "entry_close": 37.9,
-   "close": 37.9,
+   "entry_close": 37.3,
+   "close": 37.3,
    "ret_pct": 0.0
   },
   {
@@ -1041,8 +969,8 @@
    "name": "南卫股份",
    "ind": "医疗器械",
    "entry": "2026-12",
-   "entry_close": 8.65,
-   "close": 8.65,
+   "entry_close": 8.72,
+   "close": 8.72,
    "ret_pct": 0.0
   },
   {
@@ -1050,8 +978,8 @@
    "name": "元祖股份",
    "ind": "休闲食品",
    "entry": "2026-12",
-   "entry_close": 13.48,
-   "close": 13.48,
+   "entry_close": 13.37,
+   "close": 13.37,
    "ret_pct": 0.0
   },
   {
@@ -1059,8 +987,8 @@
    "name": "新澳股份",
    "ind": "纺织制造",
    "entry": "2026-12",
-   "entry_close": 7.38,
-   "close": 7.38,
+   "entry_close": 7.3,
+   "close": 7.3,
    "ret_pct": 0.0
   },
   {
@@ -1069,16 +997,16 @@
    "ind": "半导体",
    "entry": "2026-11",
    "entry_close": 232.89,
-   "close": 226.29,
-   "ret_pct": -2.8
+   "close": 223.45,
+   "ret_pct": -4.1
   },
   {
    "code": "sh603915",
    "name": "国茂股份",
    "ind": "通用设备",
    "entry": "2026-12",
-   "entry_close": 18.4,
-   "close": 18.4,
+   "entry_close": 18.65,
+   "close": 18.65,
    "ret_pct": 0.0
   },
   {
@@ -1095,8 +1023,8 @@
    "name": "益丰药房",
    "ind": "医药商业",
    "entry": "2026-12",
-   "entry_close": 28.88,
-   "close": 28.88,
+   "entry_close": 28.86,
+   "close": 28.86,
    "ret_pct": 0.0
   },
   {
@@ -1105,8 +1033,8 @@
    "ind": "基础建设",
    "entry": "2026-11",
    "entry_close": 31.0,
-   "close": 32.28,
-   "ret_pct": 4.1
+   "close": 32.59,
+   "ret_pct": 5.1
   },
   {
    "code": "sh603956",
@@ -1114,25 +1042,16 @@
    "ind": "专用设备",
    "entry": "2026-11",
    "entry_close": 7.1,
-   "close": 7.44,
-   "ret_pct": 4.8
+   "close": 7.28,
+   "ret_pct": 2.5
   },
   {
    "code": "sh603990",
    "name": "麦迪科技",
    "ind": "计算机",
    "entry": "2026-12",
-   "entry_close": 21.21,
-   "close": 21.21,
-   "ret_pct": 0.0
-  },
-  {
-   "code": "sh603991",
-   "name": "领先股份",
-   "ind": "半导体",
-   "entry": "2026-12",
-   "entry_close": 136.57,
-   "close": 136.57,
+   "entry_close": 20.91,
+   "close": 20.91,
    "ret_pct": 0.0
   },
   {
@@ -1140,8 +1059,8 @@
    "name": "行动教育",
    "ind": "教育",
    "entry": "2026-12",
-   "entry_close": 60.74,
-   "close": 60.74,
+   "entry_close": 60.08,
+   "close": 60.08,
    "ret_pct": 0.0
   },
   {
@@ -1149,8 +1068,8 @@
    "name": "协和电子",
    "ind": "电子",
    "entry": "2026-12",
-   "entry_close": 42.38,
-   "close": 42.38,
+   "entry_close": 41.57,
+   "close": 41.57,
    "ret_pct": 0.0
   },
   {
@@ -1158,8 +1077,8 @@
    "name": "法狮龙",
    "ind": "装修建材",
    "entry": "2026-12",
-   "entry_close": 92.51,
-   "close": 92.51,
+   "entry_close": 92.93,
+   "close": 92.93,
    "ret_pct": 0.0
   },
   {
@@ -1168,8 +1087,8 @@
    "ind": "塑料",
    "entry": "2026-10",
    "entry_close": 46.8,
-   "close": 52.95,
-   "ret_pct": 13.1
+   "close": 53.05,
+   "ret_pct": 13.4
   },
   {
    "code": "sh605577",
@@ -1177,8 +1096,8 @@
    "ind": "出版",
    "entry": "2026-11",
    "entry_close": 21.24,
-   "close": 16.11,
-   "ret_pct": -24.2
+   "close": 15.9,
+   "ret_pct": -25.1
   },
   {
    "code": "sz000001",
@@ -1186,8 +1105,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 11.38,
-   "close": 11.87,
-   "ret_pct": 4.3
+   "close": 11.85,
+   "ret_pct": 4.1
   },
   {
    "code": "sz000026",
@@ -1195,16 +1114,16 @@
    "ind": "饰品",
    "entry": "2026-11",
    "entry_close": 24.05,
-   "close": 27.35,
-   "ret_pct": 13.7
+   "close": 27.13,
+   "ret_pct": 12.8
   },
   {
    "code": "sz000088",
    "name": "盐 田 港",
    "ind": "航运港口",
    "entry": "2026-12",
-   "entry_close": 4.78,
-   "close": 4.78,
+   "entry_close": 4.74,
+   "close": 4.74,
    "ret_pct": 0.0
   },
   {
@@ -1213,8 +1132,8 @@
    "ind": "白色家电",
    "entry": "2026-10",
    "entry_close": 88.7,
-   "close": 93.0,
-   "ret_pct": 4.8
+   "close": 92.62,
+   "ret_pct": 4.4
   },
   {
    "code": "sz000429",
@@ -1222,17 +1141,8 @@
    "ind": "铁路公路",
    "entry": "2026-10",
    "entry_close": 13.78,
-   "close": 14.19,
-   "ret_pct": 3.0
-  },
-  {
-   "code": "sz000498",
-   "name": "山东路桥",
-   "ind": "建筑装饰",
-   "entry": "2026-12",
-   "entry_close": 6.12,
-   "close": 6.12,
-   "ret_pct": 0.0
+   "close": 14.06,
+   "ret_pct": 2.0
   },
   {
    "code": "sz000530",
@@ -1249,8 +1159,8 @@
    "ind": "中药Ⅱ",
    "entry": "2026-11",
    "entry_close": 54.0,
-   "close": 57.93,
-   "ret_pct": 7.3
+   "close": 57.88,
+   "ret_pct": 7.2
   },
   {
    "code": "sz000598",
@@ -1258,8 +1168,8 @@
    "ind": "环境治理",
    "entry": "2026-10",
    "entry_close": 7.2,
-   "close": 7.67,
-   "ret_pct": 6.5
+   "close": 7.66,
+   "ret_pct": 6.4
   },
   {
    "code": "sz000678",
@@ -1267,8 +1177,8 @@
    "ind": "汽车零部件",
    "entry": "2026-10",
    "entry_close": 18.08,
-   "close": 16.69,
-   "ret_pct": -7.7
+   "close": 16.78,
+   "ret_pct": -7.2
   },
   {
    "code": "sz000690",
@@ -1276,8 +1186,8 @@
    "ind": "电力",
    "entry": "2026-11",
    "entry_close": 5.78,
-   "close": 5.84,
-   "ret_pct": 1.0
+   "close": 5.83,
+   "ret_pct": 0.9
   },
   {
    "code": "sz000700",
@@ -1285,16 +1195,16 @@
    "ind": "汽车零部件",
    "entry": "2026-11",
    "entry_close": 16.32,
-   "close": 17.71,
-   "ret_pct": 8.5
+   "close": 17.84,
+   "ret_pct": 9.3
   },
   {
    "code": "sz000719",
    "name": "中原传媒",
    "ind": "出版",
    "entry": "2026-12",
-   "entry_close": 13.46,
-   "close": 13.46,
+   "entry_close": 13.34,
+   "close": 13.34,
    "ret_pct": 0.0
   },
   {
@@ -1311,8 +1221,8 @@
    "name": "超声电子",
    "ind": "元件",
    "entry": "2026-12",
-   "entry_close": 21.58,
-   "close": 21.58,
+   "entry_close": 20.8,
+   "close": 20.8,
    "ret_pct": 0.0
   },
   {
@@ -1330,16 +1240,16 @@
    "ind": "食品加工",
    "entry": "2026-11",
    "entry_close": 25.74,
-   "close": 27.25,
-   "ret_pct": 5.9
+   "close": 27.05,
+   "ret_pct": 5.1
   },
   {
    "code": "sz001201",
    "name": "东瑞股份",
    "ind": "养殖业",
    "entry": "2026-12",
-   "entry_close": 20.68,
-   "close": 20.68,
+   "entry_close": 20.13,
+   "close": 20.13,
    "ret_pct": 0.0
   },
   {
@@ -1348,7 +1258,7 @@
    "ind": "家居用品",
    "entry": "2026-11",
    "entry_close": 27.74,
-   "close": 27.72,
+   "close": 27.7,
    "ret_pct": -0.1
   },
   {
@@ -1357,8 +1267,8 @@
    "ind": "航运港口",
    "entry": "2026-07",
    "entry_close": 21.94,
-   "close": 27.43,
-   "ret_pct": 25.0
+   "close": 27.12,
+   "ret_pct": 23.6
   },
   {
    "code": "sz002003",
@@ -1366,16 +1276,16 @@
    "ind": "纺织制造",
    "entry": "2026-10",
    "entry_close": 12.52,
-   "close": 13.28,
-   "ret_pct": 6.1
+   "close": 13.26,
+   "ret_pct": 5.9
   },
   {
    "code": "sz002014",
    "name": "永新股份",
    "ind": "包装印刷",
    "entry": "2026-12",
-   "entry_close": 12.75,
-   "close": 12.75,
+   "entry_close": 12.78,
+   "close": 12.78,
    "ret_pct": 0.0
   },
   {
@@ -1383,8 +1293,8 @@
    "name": "苏 泊 尔",
    "ind": "小家电",
    "entry": "2026-12",
-   "entry_close": 56.38,
-   "close": 56.38,
+   "entry_close": 56.16,
+   "close": 56.16,
    "ret_pct": 0.0
   },
   {
@@ -1393,16 +1303,16 @@
    "ind": "农产品加工",
    "entry": "2026-10",
    "entry_close": 2.83,
-   "close": 6.92,
-   "ret_pct": 144.5
+   "close": 6.98,
+   "ret_pct": 146.6
   },
   {
    "code": "sz002100",
    "name": "天康生物",
    "ind": "养殖业",
    "entry": "2026-12",
-   "entry_close": 8.23,
-   "close": 8.23,
+   "entry_close": 8.13,
+   "close": 8.13,
    "ret_pct": 0.0
   },
   {
@@ -1411,8 +1321,8 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 31.48,
-   "close": 35.3,
-   "ret_pct": 12.1
+   "close": 35.38,
+   "ret_pct": 12.4
   },
   {
    "code": "sz002164",
@@ -1420,8 +1330,8 @@
    "ind": "通用设备",
    "entry": "2026-10",
    "entry_close": 19.03,
-   "close": 25.15,
-   "ret_pct": 32.2
+   "close": 25.3,
+   "ret_pct": 32.9
   },
   {
    "code": "sz002242",
@@ -1429,16 +1339,16 @@
    "ind": "小家电",
    "entry": "2026-09",
    "entry_close": 12.5,
-   "close": 32.97,
-   "ret_pct": 163.8
+   "close": 32.0,
+   "ret_pct": 156.0
   },
   {
    "code": "sz002262",
    "name": "恩华药业",
    "ind": "化学制药",
    "entry": "2026-12",
-   "entry_close": 23.75,
-   "close": 23.75,
+   "entry_close": 23.64,
+   "close": 23.64,
    "ret_pct": 0.0
   },
   {
@@ -1446,8 +1356,8 @@
    "name": "电科网安",
    "ind": "计算机设备",
    "entry": "2026-12",
-   "entry_close": 22.97,
-   "close": 22.97,
+   "entry_close": 23.65,
+   "close": 23.65,
    "ret_pct": 0.0
   },
   {
@@ -1456,8 +1366,8 @@
    "ind": "服装家纺",
    "entry": "2026-07",
    "entry_close": 10.86,
-   "close": 13.67,
-   "ret_pct": 25.9
+   "close": 13.5,
+   "ret_pct": 24.3
   },
   {
    "code": "sz002422",
@@ -1465,7 +1375,7 @@
    "ind": "化学制药",
    "entry": "2026-06",
    "entry_close": 38.39,
-   "close": 43.93,
+   "close": 43.9,
    "ret_pct": 14.4
   },
   {
@@ -1473,17 +1383,8 @@
    "name": "长高电气",
    "ind": "电网设备",
    "entry": "2026-12",
-   "entry_close": 11.88,
-   "close": 11.88,
-   "ret_pct": 0.0
-  },
-  {
-   "code": "sz002468",
-   "name": "申通快递",
-   "ind": "物流",
-   "entry": "2026-12",
-   "entry_close": 15.11,
-   "close": 15.11,
+   "entry_close": 11.75,
+   "close": 11.75,
    "ret_pct": 0.0
   },
   {
@@ -1492,16 +1393,16 @@
    "ind": "汽车零部件",
    "entry": "2026-11",
    "entry_close": 42.14,
-   "close": 49.63,
-   "ret_pct": 17.8
+   "close": 49.78,
+   "ret_pct": 18.1
   },
   {
    "code": "sz002520",
    "name": "日发精机",
    "ind": "通用设备",
    "entry": "2026-12",
-   "entry_close": 7.2,
-   "close": 7.2,
+   "entry_close": 7.21,
+   "close": 7.21,
    "ret_pct": 0.0
   },
   {
@@ -1510,16 +1411,16 @@
    "ind": "服装家纺",
    "entry": "2026-10",
    "entry_close": 5.62,
-   "close": 6.45,
-   "ret_pct": 14.8
+   "close": 6.37,
+   "ret_pct": 13.3
   },
   {
    "code": "sz002612",
    "name": "朗姿股份",
    "ind": "服装家纺",
    "entry": "2026-12",
-   "entry_close": 18.08,
-   "close": 18.08,
+   "entry_close": 17.86,
+   "close": 17.86,
    "ret_pct": 0.0
   },
   {
@@ -1546,17 +1447,8 @@
    "ind": "服装家纺",
    "entry": "2026-10",
    "entry_close": 6.05,
-   "close": 6.89,
-   "ret_pct": 13.9
-  },
-  {
-   "code": "sz002690",
-   "name": "美亚光电",
-   "ind": "专用设备",
-   "entry": "2026-12",
-   "entry_close": 19.45,
-   "close": 19.45,
-   "ret_pct": 0.0
+   "close": 6.83,
+   "ret_pct": 12.9
   },
   {
    "code": "sz002708",
@@ -1564,16 +1456,16 @@
    "ind": "汽车零部件",
    "entry": "2026-09",
    "entry_close": 17.43,
-   "close": 29.35,
-   "ret_pct": 68.4
+   "close": 29.67,
+   "ret_pct": 70.2
   },
   {
    "code": "sz002718",
    "name": "友邦吊顶",
    "ind": "装修建材",
    "entry": "2026-12",
-   "entry_close": 98.19,
-   "close": 98.19,
+   "entry_close": 97.83,
+   "close": 97.83,
    "ret_pct": 0.0
   },
   {
@@ -1582,16 +1474,16 @@
    "ind": "照明设备Ⅱ",
    "entry": "2026-09",
    "entry_close": 6.98,
-   "close": 9.54,
-   "ret_pct": 36.7
+   "close": 9.58,
+   "ret_pct": 37.2
   },
   {
    "code": "sz002746",
    "name": "仙坛股份",
    "ind": "养殖业",
    "entry": "2026-12",
-   "entry_close": 6.24,
-   "close": 6.24,
+   "entry_close": 6.18,
+   "close": 6.18,
    "ret_pct": 0.0
   },
   {
@@ -1599,8 +1491,8 @@
    "name": "国恩股份",
    "ind": "塑料",
    "entry": "2026-12",
-   "entry_close": 61.63,
-   "close": 61.63,
+   "entry_close": 60.6,
+   "close": 60.6,
    "ret_pct": 0.0
   },
   {
@@ -1609,16 +1501,16 @@
    "ind": "银行Ⅱ",
    "entry": "2026-09",
    "entry_close": 4.1,
-   "close": 4.32,
-   "ret_pct": 5.4
+   "close": 4.28,
+   "ret_pct": 4.4
   },
   {
    "code": "sz002832",
    "name": "比音勒芬",
    "ind": "服装家纺",
    "entry": "2026-12",
-   "entry_close": 31.43,
-   "close": 31.43,
+   "entry_close": 31.2,
+   "close": 31.2,
    "ret_pct": 0.0
   },
   {
@@ -1626,17 +1518,8 @@
    "name": "周大生",
    "ind": "纺织服饰",
    "entry": "2026-12",
-   "entry_close": 13.18,
-   "close": 13.18,
-   "ret_pct": 0.0
-  },
-  {
-   "code": "sz002946",
-   "name": "新乳业",
-   "ind": "饮料乳品",
-   "entry": "2026-12",
-   "entry_close": 18.73,
-   "close": 18.73,
+   "entry_close": 13.19,
+   "close": 13.19,
    "ret_pct": 0.0
   },
   {
@@ -1645,16 +1528,16 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 5.85,
-   "close": 6.8,
-   "ret_pct": 16.2
+   "close": 6.75,
+   "ret_pct": 15.4
   },
   {
    "code": "sz002956",
    "name": "西麦食品",
    "ind": "休闲食品",
    "entry": "2026-12",
-   "entry_close": 21.3,
-   "close": 21.3,
+   "entry_close": 21.27,
+   "close": 21.27,
    "ret_pct": 0.0
   },
   {
@@ -1663,16 +1546,25 @@
    "ind": "银行Ⅱ",
    "entry": "2026-07",
    "entry_close": 8.26,
-   "close": 9.59,
-   "ret_pct": 16.1
+   "close": 9.52,
+   "ret_pct": 15.3
+  },
+  {
+   "code": "sz002979",
+   "name": "雷赛智能",
+   "ind": "自动化设备",
+   "entry": "2026-12",
+   "entry_close": 57.99,
+   "close": 57.99,
+   "ret_pct": 0.0
   },
   {
    "code": "sz003010",
    "name": "若羽臣",
    "ind": "互联网电商",
    "entry": "2026-12",
-   "entry_close": 32.8,
-   "close": 32.8,
+   "entry_close": 32.91,
+   "close": 32.91,
    "ret_pct": 0.0
   },
   {
@@ -1681,16 +1573,16 @@
    "ind": "工程咨询服务Ⅱ",
    "entry": "2026-07",
    "entry_close": 17.28,
-   "close": 25.92,
-   "ret_pct": 50.0
+   "close": 26.35,
+   "ret_pct": 52.5
   },
   {
    "code": "sz003023",
    "name": "彩虹集团",
    "ind": "小家电",
    "entry": "2026-12",
-   "entry_close": 25.15,
-   "close": 25.15,
+   "entry_close": 25.24,
+   "close": 25.24,
    "ret_pct": 0.0
   },
   {
@@ -1698,8 +1590,8 @@
    "name": "祖名股份",
    "ind": "农产品加工",
    "entry": "2026-12",
-   "entry_close": 23.74,
-   "close": 23.74,
+   "entry_close": 24.06,
+   "close": 24.06,
    "ret_pct": 0.0
   },
   {
@@ -1708,8 +1600,8 @@
    "ind": "汽车",
    "entry": "2026-11",
    "entry_close": 76.93,
-   "close": 91.3,
-   "ret_pct": 18.7
+   "close": 89.91,
+   "ret_pct": 16.9
   },
   {
    "code": "sz003816",
@@ -1717,8 +1609,8 @@
    "ind": "电力",
    "entry": "2026-10",
    "entry_close": 4.79,
-   "close": 4.84,
-   "ret_pct": 1.0
+   "close": 4.83,
+   "ret_pct": 0.8
   }
  ]
 }
