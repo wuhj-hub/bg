@@ -943,7 +943,7 @@ jobs:
           set -e
           if [ "$RC" != "0" ]; then echo "::warning::三轨看板提交失败(rc=$RC)"; fi
 
-      - name: 上传三轨看板到知识库（报告/全盘量化）
+      - name: 上传三轨看板到知识库（报告/全盘量化·明细+看板图+决策图）
         continue-on-error: true
         env:
           IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
@@ -951,10 +951,18 @@ jobs:
           IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
           IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
         run: |
-          F=$(ls outputs/triple_track/三轨明细_*.md 2>/dev/null | tail -1)
-          if [ -n "$F" ]; then
-            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "::warning::三轨看板知识库上传失败"
+          # 1) 文字明细
+          MD=$(ls -t outputs/triple_track/三轨明细_*.md 2>/dev/null | head -1)
+          if [ -z "$MD" ]; then
+            echo "::warning::未找到三轨明细 md"; exit 0
           fi
+          python3 upload_ima.py --file "$MD" --name "$(basename "$MD")" || echo "::warning::三轨明细知识库上传失败"
+          # 2) 看板图 + 当日各主题决策图（2026-12-16 新增；png media_type=9；日期取自明细文件名，跨零点也不跑偏）
+          D=$(basename "$MD" .md | sed 's/^三轨明细_//')
+          for G in "outputs/triple_track/三轨看板_${D}.png" outputs/triple_track/决策_*_${D}.png; do
+            [ -f "$G" ] || continue
+            python3 upload_ima.py --file "$G" --name "$(basename "$G")" || echo "::warning::三轨图上传失败 $G"
+          done
 
       # ─── 产物契约自检（2026-10-15 · 11.2/11.3：清单集中在 config/daily_artifacts.json）───
       # 置于作业末尾：确保「复盘之后」产出的产物（如 四态胜率_当日.md）也已就位，避免误报
