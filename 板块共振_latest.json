@@ -1,56 +1,12 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "source": "local(westock独立口径·无外部依赖)",
  "pool_size": 45,
  "resonance_boards": [
   {
-   "name": "通信设备",
-   "code": "pt01801102",
-   "zdf": 3.44,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "电机Ⅱ",
-   "code": "pt01801731",
-   "zdf": 2.46,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "自动化设备",
-   "code": "pt01801078",
-   "zdf": 2.18,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "家电零部件Ⅱ",
-   "code": "pt01801116",
-   "zdf": 2.05,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "能源金属",
-   "code": "pt01801056",
-   "zdf": 1.72,
+   "name": "元件",
+   "code": "pt01801083",
+   "zdf": 2.4,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -61,7 +17,7 @@
   {
    "name": "消费电子",
    "code": "pt01801085",
-   "zdf": 1.59,
+   "zdf": 1.68,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -70,9 +26,9 @@
    ]
   },
   {
-   "name": "元件",
-   "code": "pt01801083",
-   "zdf": 1.35,
+   "name": "5G概念",
+   "code": "pt02003714",
+   "zdf": 1.12,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -81,31 +37,19 @@
    ]
   },
   {
-   "name": "煤炭开采",
-   "code": "pt01801951",
-   "zdf": 1.4,
-   "strength": 7,
+   "name": "电机Ⅱ",
+   "code": "pt01801731",
+   "zdf": 1.47,
+   "strength": 6,
    "factors": [
-    "抢筹",
     "进场",
     "吸筹"
    ]
   },
   {
-   "name": "煤炭",
-   "code": "pt01801950",
-   "zdf": 1.27,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "汽车零部件",
-   "code": "pt01801093",
-   "zdf": 0.9,
+   "name": "通信设备",
+   "code": "pt01801102",
+   "zdf": 1.77,
    "strength": 5,
    "factors": [
     "进场",
@@ -113,9 +57,59 @@
    ]
   },
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "zdf": 0.8,
+   "name": "汽车零部件",
+   "code": "pt01801093",
+   "zdf": 0.48,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "机器人概念",
+   "code": "pt02003640",
+   "zdf": 0.74,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "通信服务",
+   "code": "pt01801223",
+   "zdf": 0.52,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "芯片概念",
+   "code": "pt02003891",
+   "zdf": 0.49,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "通用设备",
+   "code": "pt01801072",
+   "zdf": 0.46,
+   "strength": 5,
+   "factors": [
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "电子",
+   "code": "pt01801080",
+   "zdf": 0.48,
    "strength": 5,
    "factors": [
     "进场",
@@ -125,28 +119,8 @@
  ],
  "grab_top": [
   {
-   "name": "通信设备",
-   "code": "pt01801102",
-   "value": 7
-  },
-  {
-   "name": "电机Ⅱ",
-   "code": "pt01801731",
-   "value": 7
-  },
-  {
-   "name": "自动化设备",
-   "code": "pt01801078",
-   "value": 7
-  },
-  {
-   "name": "家电零部件Ⅱ",
-   "code": "pt01801116",
-   "value": 7
-  },
-  {
-   "name": "能源金属",
-   "code": "pt01801056",
+   "name": "元件",
+   "code": "pt01801083",
    "value": 7
   },
   {
@@ -155,18 +129,8 @@
    "value": 7
   },
   {
-   "name": "元件",
-   "code": "pt01801083",
-   "value": 7
-  },
-  {
-   "name": "煤炭开采",
-   "code": "pt01801951",
-   "value": 7
-  },
-  {
-   "name": "煤炭",
-   "code": "pt01801950",
+   "name": "5G概念",
+   "code": "pt02003714",
    "value": 7
   }
  ],
@@ -174,123 +138,121 @@
   {
    "name": "通信设备",
    "code": "pt01801102",
-   "value": 107.8
+   "value": 121.4
+  },
+  {
+   "name": "5G概念",
+   "code": "pt02003714",
+   "value": 90.7
+  },
+  {
+   "name": "电子",
+   "code": "pt01801080",
+   "value": 71.7
+  },
+  {
+   "name": "芯片概念",
+   "code": "pt02003891",
+   "value": 65.3
+  },
+  {
+   "name": "机器人概念",
+   "code": "pt02003640",
+   "value": 40.7
   },
   {
    "name": "汽车零部件",
    "code": "pt01801093",
-   "value": 36.4
-  },
-  {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 24.5
+   "value": 36.0
   },
   {
    "name": "消费电子",
    "code": "pt01801085",
-   "value": 14.4
-  },
-  {
-   "name": "电机Ⅱ",
-   "code": "pt01801731",
-   "value": 10.5
-  },
-  {
-   "name": "自动化设备",
-   "code": "pt01801078",
-   "value": 9.3
-  },
-  {
-   "name": "家电零部件Ⅱ",
-   "code": "pt01801116",
-   "value": 8.2
+   "value": 29.4
   },
   {
    "name": "元件",
    "code": "pt01801083",
-   "value": 4.2
+   "value": 20.6
   },
   {
-   "name": "煤炭",
-   "code": "pt01801950",
-   "value": 2.3
+   "name": "通用设备",
+   "code": "pt01801072",
+   "value": 19.7
   },
   {
-   "name": "能源金属",
-   "code": "pt01801056",
-   "value": 1.4
+   "name": "电机Ⅱ",
+   "code": "pt01801731",
+   "value": 12.9
   }
  ],
  "absorption_top": [
   {
    "name": "电机Ⅱ",
    "code": "pt01801731",
-   "value": 2.95
+   "value": 3.19
   },
   {
    "name": "通信设备",
    "code": "pt01801102",
-   "value": 1.97
-  },
-  {
-   "name": "家电零部件Ⅱ",
-   "code": "pt01801116",
-   "value": 1.91
-  },
-  {
-   "name": "汽车零部件",
-   "code": "pt01801093",
-   "value": 1.26
-  },
-  {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 1.19
+   "value": 2.14
   },
   {
    "name": "消费电子",
    "code": "pt01801085",
-   "value": 0.64
+   "value": 1.24
   },
   {
-   "name": "自动化设备",
-   "code": "pt01801078",
-   "value": 0.46
+   "name": "汽车零部件",
+   "code": "pt01801093",
+   "value": 1.2
   },
   {
-   "name": "能源金属",
-   "code": "pt01801056",
-   "value": 0.42
+   "name": "通用设备",
+   "code": "pt01801072",
+   "value": 0.6
   },
   {
-   "name": "煤炭",
-   "code": "pt01801950",
-   "value": 0.36
+   "name": "元件",
+   "code": "pt01801083",
+   "value": 0.59
   },
   {
-   "name": "煤炭开采",
-   "code": "pt01801951",
-   "value": 0.18
+   "name": "5G概念",
+   "code": "pt02003714",
+   "value": 0.53
+  },
+  {
+   "name": "电子",
+   "code": "pt01801080",
+   "value": 0.33
+  },
+  {
+   "name": "芯片概念",
+   "code": "pt02003891",
+   "value": 0.19
+  },
+  {
+   "name": "机器人概念",
+   "code": "pt02003640",
+   "value": 0.16
   }
  ],
- "control_top": [],
+ "control_top": [
+  {
+   "name": "乘用车",
+   "code": "pt01801095",
+   "value": 3.96
+  }
+ ],
  "zhongjun_candidates": [
   {
    "board": "电机Ⅱ",
    "stock": "鸣志电器",
    "code": "sh603728",
    "zdf": "10.01",
-   "main1": 2.8,
-   "main5": 0.71
-  },
-  {
-   "board": "能源金属",
-   "stock": "永杉锂业",
-   "code": "sh603399",
-   "zdf": "10.04",
-   "main1": 1.62,
-   "main5": 0.04
+   "main1": 2.15,
+   "main5": 3.49
   }
  ]
 }
