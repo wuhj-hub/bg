@@ -1,76 +1,62 @@
 {
- "date": "2026-12-16",
- "data_date": "2026-12-16",
+ "date": "2026-12-17",
+ "data_date": "2026-12-17",
  "style": "均衡市",
  "icon": "⚖️",
- "score": 14,
+ "score": 16,
  "score_detail": {
   "size_style": 0,
-  "limitup_structure": 9,
+  "limitup_structure": 21,
   "volume_structure": 0,
-  "sector_fund": 5
+  "sector_fund": -5
  },
  "size_style": {
-  "hs300_5d": -0.02,
-  "hs300_10d": -1.98,
-  "zz1000_5d": 1.25,
-  "zz1000_10d": -1.42,
-  "rel_5d": 1.27,
-  "rel_10d": 0.57,
-  "rel_20d": 2.02,
-  "zz500_5d": 1.05
+  "hs300_5d": -0.61,
+  "hs300_10d": -1.66,
+  "zz1000_5d": 0.24,
+  "zz1000_10d": -1.78,
+  "rel_5d": 0.85,
+  "rel_10d": -0.12,
+  "rel_20d": 4.26,
+  "zz500_5d": -0.38
  },
  "limitup_structure": {
-  "limitup": 29,
-  "strong": 63,
-  "width_score": 51.1,
-  "level": "结构分化（涨少跌多·资金抱团）",
+  "limitup": 43,
+  "strong": 81,
+  "width_score": 71.1,
+  "level": "🔥 结构性强（涨停潮·涨少跌多分化）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 2.1,
-  "zhaban_rate": 56.7,
-  "lianban": 5
+  "strong_ratio": 2.7,
+  "zhaban_rate": 50.0,
+  "lianban": 7
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.689,
-  "small_big_ratio_5d": 0.724
+  "small_big_ratio_now": 0.676,
+  "small_big_ratio_5d": 0.712
  },
  "sector_fund": {
   "sectors": [
    {
     "name": "通信设备",
-    "zdf": "3.44",
-    "main_net5d": 22.3,
-    "retail_net": -59.4,
+    "zdf": "1.77",
+    "main_net5d": 107.8,
+    "retail_net": -34.4,
     "tag": "机构型"
    },
    {
-    "name": "电力",
-    "zdf": "-0.78",
-    "main_net5d": 7.0,
-    "retail_net": 10.8,
-    "tag": "混合"
+    "name": "元件",
+    "zdf": "2.40",
+    "main_net5d": 4.2,
+    "retail_net": -25.5,
+    "tag": "机构型"
    },
    {
     "name": "半导体",
-    "zdf": "0.13",
-    "main_net5d": 89.9,
-    "retail_net": 5.8,
+    "zdf": "-0.04",
+    "main_net5d": 84.8,
+    "retail_net": 12.7,
     "tag": "混合"
-   },
-   {
-    "name": "元件",
-    "zdf": "1.35",
-    "main_net5d": -58.1,
-    "retail_net": -22.3,
-    "tag": "游资型"
-   },
-   {
-    "name": "昨日涨停",
-    "zdf": "0.44",
-    "main_net5d": -84.7,
-    "retail_net": 18.4,
-    "tag": "游资型"
    }
   ]
  },
