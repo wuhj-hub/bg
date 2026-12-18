@@ -11,9 +11,11 @@
   "div_n": 2,
   "weekly_ok": false,
   "daily_ok": false,
-  "hot_ok": false,
-  "hot_n": 0,
-  "hot_names": [],
+  "hot_ok": true,
+  "hot_n": 1,
+  "hot_names": [
+   "旅游酒店"
+  ],
   "hot_src": "板块四口径_latest.json",
   "thr": 8
  },
@@ -373,9 +375,11 @@
  ],
  "week": "2026-12-18",
  "hot": {
-  "n": 0,
-  "names": [],
-  "date": "2026-12-17",
+  "n": 1,
+  "names": [
+   "旅游酒店"
+  ],
+  "date": "2026-12-18",
   "src": "板块四口径_latest.json"
  },
  "fail": [],
