@@ -1,7 +1,7 @@
 {
   "year_month": "2026-12",
-  "updated_at": "2026-12-17 09:37:07",
-  "total_count": 205,
+  "updated_at": "2026-12-18 09:28:50",
+  "total_count": 221,
   "entries": [
     {
       "code": "sz002197",
@@ -244,6 +244,30 @@
       "is_new": false
     },
     {
+      "code": "sz000572",
+      "name": "海马汽车",
+      "price": 3.5,
+      "signal_type": "共振",
+      "date_str": "2026-12-14",
+      "score": 78,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": false
+    },
+    {
+      "code": "sz002031",
+      "name": "巨轮智能",
+      "price": 5.57,
+      "signal_type": "共振",
+      "date_str": "2026-12-15",
+      "score": 78,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过",
+      "is_new": false
+    },
+    {
       "code": "sz002148",
       "name": "北纬科技",
       "price": 8.87,
@@ -318,7 +342,7 @@
     {
       "code": "sz000409",
       "name": "云鼎科技",
-      "price": 9.45,
+      "price": 9.61,
       "signal_type": "共振",
       "date_str": "2026-12-02",
       "score": 73,
@@ -426,13 +450,13 @@
     {
       "code": "sz000545",
       "name": "金浦钛业",
-      "price": 2.23,
+      "price": 2.06,
       "signal_type": "共振",
       "date_str": "2026-12-04",
       "score": 73,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 [堆量模式]",
+      "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 [欧马模式]",
       "is_new": false
     },
     {
@@ -522,7 +546,7 @@
     {
       "code": "sh600256",
       "name": "广汇能源",
-      "price": 7.84,
+      "price": 7.89,
       "signal_type": "共振",
       "date_str": "2026-12-09",
       "score": 73,
@@ -534,13 +558,13 @@
     {
       "code": "sh600381",
       "name": "青海春天",
-      "price": 5.51,
+      "price": 5.71,
       "signal_type": "共振",
       "date_str": "2026-12-09",
       "score": 73,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过 | 猛兽: RS_D背离 [欧马模式]",
+      "reason": "双弦门控通过",
       "is_new": false
     },
     {
@@ -652,18 +676,6 @@
       "is_new": false
     },
     {
-      "code": "sz000572",
-      "name": "海马汽车",
-      "price": 3.18,
-      "signal_type": "共振",
-      "date_str": "2026-12-14",
-      "score": 73,
-      "resonance_label": "中性",
-      "sector": "",
-      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
-      "is_new": false
-    },
-    {
       "code": "sz002010",
       "name": "传化智联",
       "price": 4.73,
@@ -700,18 +712,6 @@
       "is_new": false
     },
     {
-      "code": "sz002031",
-      "name": "巨轮智能",
-      "price": 5.1,
-      "signal_type": "共振",
-      "date_str": "2026-12-15",
-      "score": 73,
-      "resonance_label": "中性",
-      "sector": "",
-      "reason": "双弦门控通过",
-      "is_new": false
-    },
-    {
       "code": "sz002692",
       "name": "远程股份",
       "price": 4.17,
@@ -726,19 +726,19 @@
     {
       "code": "sh600375",
       "name": "汉马科技",
-      "price": 3.23,
+      "price": 3.29,
       "signal_type": "共振",
       "date_str": "2026-12-16",
       "score": 73,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过",
+      "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 [堆量模式]",
       "is_new": false
     },
     {
       "code": "sz000573",
       "name": "粤宏远Ａ",
-      "price": 4.61,
+      "price": 5.07,
       "signal_type": "共振",
       "date_str": "2026-12-08",
       "score": 73,
@@ -762,9 +762,45 @@
     {
       "code": "sz000710",
       "name": "贝瑞基因",
-      "price": 8.55,
+      "price": 9.01,
       "signal_type": "共振",
       "date_str": "2026-12-17",
+      "score": 73,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过",
+      "is_new": false
+    },
+    {
+      "code": "sz002687",
+      "name": "乔治白",
+      "price": 7.2,
+      "signal_type": "共振",
+      "date_str": "2026-12-17",
+      "score": 73,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: SSV>100 [堆量模式]",
+      "is_new": false
+    },
+    {
+      "code": "sz002693",
+      "name": "双成药业",
+      "price": 8.09,
+      "signal_type": "共振",
+      "date_str": "2026-12-01",
+      "score": 73,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": false
+    },
+    {
+      "code": "sz000566",
+      "name": "海南海药",
+      "price": 3.78,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
       "score": 73,
       "resonance_label": "中性",
       "sector": "",
@@ -772,15 +808,39 @@
       "is_new": true
     },
     {
-      "code": "sz002687",
-      "name": "乔治白",
-      "price": 7.33,
+      "code": "sz002255",
+      "name": "海陆重工",
+      "price": 7.08,
       "signal_type": "共振",
-      "date_str": "2026-12-17",
+      "date_str": "2026-12-18",
       "score": 73,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过 | 猛兽: SSV>100 | RS_D背离 [堆量模式]",
+      "reason": "双弦门控通过",
+      "is_new": true
+    },
+    {
+      "code": "sz002320",
+      "name": "海峡股份",
+      "price": 5.69,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 73,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz002617",
+      "name": "露笑科技",
+      "price": 5.7,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 73,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过",
       "is_new": true
     },
     {
@@ -810,13 +870,13 @@
     {
       "code": "sz000598",
       "name": "兴蓉环境",
-      "price": 7.6,
+      "price": 7.72,
       "signal_type": "共振",
       "date_str": "2026-12-01",
       "score": 71,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 [堆量模式]",
+      "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 | 伏击线 [堆量模式]",
       "is_new": false
     },
     {
@@ -912,7 +972,7 @@
       "score": 71,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 | 伏击线 [堆量模式]",
+      "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 | 伏击线 [欧马模式]",
       "is_new": false
     },
     {
@@ -973,6 +1033,18 @@
       "resonance_label": "中性",
       "sector": "",
       "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": false
+    },
+    {
+      "code": "sz000690",
+      "name": "宝新能源",
+      "price": 5.8,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 71,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 | 伏击线 [堆量模式]",
       "is_new": true
     },
     {
@@ -1072,6 +1144,30 @@
       "is_new": false
     },
     {
+      "code": "sz002660",
+      "name": "茂硕电源",
+      "price": 8.02,
+      "signal_type": "共振",
+      "date_str": "2026-12-17",
+      "score": 69,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过",
+      "is_new": false
+    },
+    {
+      "code": "sz002609",
+      "name": "捷顺科技",
+      "price": 8.2,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 69,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过",
+      "is_new": true
+    },
+    {
       "code": "sz000859",
       "name": "国风新材",
       "price": 8.39,
@@ -1105,18 +1201,6 @@
       "resonance_label": "中性",
       "sector": "",
       "reason": "双弦门控通过",
-      "is_new": false
-    },
-    {
-      "code": "sz002693",
-      "name": "双成药业",
-      "price": 7.78,
-      "signal_type": "共振",
-      "date_str": "2026-12-01",
-      "score": 68,
-      "resonance_label": "中性",
-      "sector": "",
-      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
       "is_new": false
     },
     {
@@ -1770,13 +1854,13 @@
     {
       "code": "sz000407",
       "name": "胜利股份",
-      "price": 4.09,
+      "price": 3.91,
       "signal_type": "共振",
       "date_str": "2026-12-15",
       "score": 68,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过",
+      "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 [堆量模式]",
       "is_new": false
     },
     {
@@ -1914,7 +1998,7 @@
     {
       "code": "sz000546",
       "name": "金圆股份",
-      "price": 4.04,
+      "price": 4.19,
       "signal_type": "共振",
       "date_str": "2026-12-16",
       "score": 68,
@@ -1926,14 +2010,14 @@
     {
       "code": "sz000881",
       "name": "中广核技",
-      "price": 6.25,
+      "price": 6.88,
       "signal_type": "共振",
       "date_str": "2026-12-17",
       "score": 68,
       "resonance_label": "中性",
       "sector": "",
-      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
-      "is_new": true
+      "reason": "双弦门控通过",
+      "is_new": false
     },
     {
       "code": "sz002426",
@@ -1941,6 +2025,66 @@
       "price": 2.07,
       "signal_type": "共振",
       "date_str": "2026-12-17",
+      "score": 68,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": false
+    },
+    {
+      "code": "sz002369",
+      "name": "卓翼科技",
+      "price": 5.4,
+      "signal_type": "共振",
+      "date_str": "2026-12-17",
+      "score": 68,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过",
+      "is_new": false
+    },
+    {
+      "code": "sz000886",
+      "name": "海南高速",
+      "price": 4.08,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 68,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz000955",
+      "name": "欣龙控股",
+      "price": 3.4,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 68,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz002005",
+      "name": "德豪润达",
+      "price": 2.01,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 68,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz002256",
+      "name": "兆新股份",
+      "price": 2.44,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
       "score": 68,
       "resonance_label": "中性",
       "sector": "",
@@ -2413,7 +2557,7 @@
       "resonance_label": "中性",
       "sector": "",
       "reason": "双弦门控通过",
-      "is_new": true
+      "is_new": false
     },
     {
       "code": "sz002313",
@@ -2425,31 +2569,7 @@
       "resonance_label": "中性",
       "sector": "",
       "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
-      "is_new": true
-    },
-    {
-      "code": "sz002369",
-      "name": "卓翼科技",
-      "price": 5.09,
-      "signal_type": "共振",
-      "date_str": "2026-12-17",
-      "score": 66,
-      "resonance_label": "中性",
-      "sector": "",
-      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
-      "is_new": true
-    },
-    {
-      "code": "sz002660",
-      "name": "茂硕电源",
-      "price": 7.29,
-      "signal_type": "共振",
-      "date_str": "2026-12-17",
-      "score": 66,
-      "resonance_label": "中性",
-      "sector": "",
-      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
-      "is_new": true
+      "is_new": false
     },
     {
       "code": "sz002968",
@@ -2457,6 +2577,78 @@
       "price": 9.17,
       "signal_type": "共振",
       "date_str": "2026-12-17",
+      "score": 66,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": false
+    },
+    {
+      "code": "sz000045",
+      "name": "深纺织Ａ",
+      "price": 9.22,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 66,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz000567",
+      "name": "海德股份",
+      "price": 4.23,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 66,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz002145",
+      "name": "钛能化学",
+      "price": 4.11,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 66,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz002163",
+      "name": "海南发展",
+      "price": 6.75,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 66,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+      "is_new": true
+    },
+    {
+      "code": "sz002174",
+      "name": "游族网络",
+      "price": 9.74,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
+      "score": 66,
+      "resonance_label": "中性",
+      "sector": "",
+      "reason": "双弦门控通过",
+      "is_new": true
+    },
+    {
+      "code": "sz002682",
+      "name": "龙洲股份",
+      "price": 4.15,
+      "signal_type": "共振",
+      "date_str": "2026-12-18",
       "score": 66,
       "resonance_label": "中性",
       "sector": "",
