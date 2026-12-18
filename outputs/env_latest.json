@@ -1,44 +1,44 @@
 {
- "data_date": "2026-12-17",
- "run_date": "2026-12-17",
- "temp": 47.9,
+ "data_date": "2026-12-18",
+ "run_date": "2026-12-18",
+ "temp": 45.9,
  "level": "中性",
  "position_cap": 30,
  "subs": {
   "index_trend": {
-   "raw": 67.0,
-   "score": 67.0,
+   "raw": 66.4,
+   "score": 66.4,
    "w": 0.28,
    "src": "beast_safety",
-   "date": "2026-12-17"
+   "date": "2026-12-18"
   },
   "emotion": {
-   "raw": 50.0,
-   "score": 50.0,
+   "raw": 48.0,
+   "score": 48.0,
    "w": 0.2,
    "src": "hot_emotion",
-   "date": "2026-12-17"
+   "date": "2026-12-18"
   },
   "width": {
-   "raw": 71.1,
-   "score": 71.1,
+   "raw": 65.2,
+   "score": 63.6,
    "w": 0.18,
    "src": "market_width",
-   "date": "2026-12-17"
+   "date": "2026-12-18"
   },
   "breadth": {
-   "raw": 5.75,
-   "score": 23.8,
+   "raw": 5.56,
+   "score": 22.8,
    "w": 0.16,
    "src": "xihu_breadth",
-   "date": "2026-12-17"
+   "date": "2026-12-18"
   },
   "structure": {
-   "raw": 13.9,
-   "score": 10.4,
+   "raw": 14.1,
+   "score": 10.6,
    "w": 0.09,
    "src": "yearline_breadth",
-   "date": "2026-12-17"
+   "date": "2026-12-18"
   },
   "inbull": {
    "raw": 5.5,
@@ -55,13 +55,13 @@
  },
  "phase": {
   "label": "中性",
-  "limitup": 43,
-  "date": "2026-12-17"
+  "limitup": 46,
+  "date": "2026-12-18"
  },
  "divergence": {
-  "index_vs_emotion": 17.0,
-  "breadth_vs_width": -47.3,
-  "structure_vs_inbull": -7.9
+  "index_vs_emotion": 18.4,
+  "breadth_vs_width": -40.8,
+  "structure_vs_inbull": -7.7
  },
  "degraded": false,
  "missing": [],
@@ -76,20 +76,20 @@
  "method": "linear+anchors(stage1)",
  "gate_applied": true,
  "mid_signal": {
-  "state": "接近",
-  "icon": "🟡",
-  "date": "2026-12-17",
-  "new4_n": 7,
-  "above10_n": 5,
+  "state": "关",
+  "icon": "🔴",
+  "date": "2026-12-18",
+  "new4_n": 3,
+  "above10_n": 3,
   "n": 16,
-  "red_n": 11,
+  "red_n": 4,
   "newlow_n": 1,
   "weekly_ok": false,
-  "daily_ok": true,
+  "daily_ok": false,
   "div_n": 2,
   "hot_ok": false,
   "hot_n": 0,
-  "cap_limit": 50
+  "cap_limit": 30
  },
  "mid_cut": null
 }
