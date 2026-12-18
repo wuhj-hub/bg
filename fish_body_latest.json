@@ -1,63 +1,31 @@
 {
   "market_temp": {
-    "temp": 48,
+    "temp": 46,
     "level": "中性",
     "idx": "env",
     "src": "env_engine",
-    "env_date": "2026-12-17"
+    "env_date": "2026-12-18"
   },
   "signals": [
     {
-      "code": "sz000026",
-      "name": "飞亚达",
+      "code": "sh600171",
+      "name": "上海贝岭",
       "pattern": "MACD空中加油",
-      "raw_score": 100,
-      "final_score": 90,
-      "multi_score": 84,
+      "raw_score": 85,
+      "final_score": 75,
+      "multi_score": 74,
       "resonance": "部分共振",
-      "price": 27.2,
+      "price": 25.01,
       "reasons": [
         "DIF/DEA在0轴上方",
-        "DIF(1.68)>=DEA(1.65)金叉",
-        "MACD柱0.070刚翻红加油成功",
-        "收盘27.2>MA526.95",
+        "DIF(1.27)>=DEA(0.83)金叉",
+        "MACD柱0.89>0但已走高",
+        "收盘25.01>MA524.53",
         "MA20>MA60多头排列",
-        "KDJ_J=57未超买"
+        "KDJ_J=53未超买"
       ],
-      "stop_loss": "25.60",
-      "target": "31.28",
-      "mode": 1,
-      "tag": "",
-      "resonance_detail": {
-        "index": "大盘震荡",
-        "stock": "个股强势",
-        "resonance": "部分共振",
-        "score": 70
-      },
-      "month_trend": "多头",
-      "month_gate": "PASS",
-      "month_reversal": "趋势确立(MA6上行)",
-      "rsg_dev": null,
-      "rsg_strong": false
-    },
-    {
-      "code": "sz002077",
-      "name": "大港股份",
-      "pattern": "MACD空中加油",
-      "raw_score": 95,
-      "final_score": 85,
-      "multi_score": 79,
-      "resonance": "部分共振",
-      "price": 14.63,
-      "reasons": [
-        "DIF/DEA在0轴上方",
-        "DIF(0.49)>=DEA(0.42)金叉",
-        "MACD柱0.140刚翻红加油成功",
-        "收盘14.63>MA513.98",
-        "MA20>MA60多头排列"
-      ],
-      "stop_loss": "13.28",
-      "target": "16.82",
+      "stop_loss": "23.30",
+      "target": "28.76",
       "mode": 1,
       "tag": "",
       "resonance_detail": {
@@ -105,6 +73,39 @@
       "rsg_strong": false
     },
     {
+      "code": "sz002027",
+      "name": "分众传媒",
+      "pattern": "MACD空中加油",
+      "raw_score": 100,
+      "final_score": 72,
+      "multi_score": 44,
+      "resonance": "共振向下",
+      "price": 5.64,
+      "reasons": [
+        "DIF/DEA在0轴上方",
+        "DIF(0.07)>=DEA(0.06)金叉",
+        "MACD柱0.020刚翻红加油成功",
+        "收盘5.64>MA55.63",
+        "MA20>MA60多头排列",
+        "KDJ_J=56未超买"
+      ],
+      "stop_loss": "5.35",
+      "target": "6.49",
+      "mode": 1,
+      "tag": "",
+      "resonance_detail": {
+        "index": "大盘震荡",
+        "stock": "个股弱势",
+        "resonance": "共振向下",
+        "score": 20
+      },
+      "month_trend": "纠缠",
+      "month_gate": "WARN",
+      "month_reversal": null,
+      "rsg_dev": null,
+      "rsg_strong": false
+    },
+    {
       "code": "sz002119",
       "name": "康强电子",
       "pattern": "MACD空中加油",
@@ -137,43 +138,58 @@
       "rsg_strong": false
     },
     {
-      "code": "sz002077",
-      "name": "大港股份",
-      "pattern": "箱体突破",
-      "raw_score": 80,
-      "final_score": 71,
-      "multi_score": 79,
-      "resonance": "部分共振",
-      "price": 14.63,
+      "code": "sh600570",
+      "name": "恒生电子",
+      "pattern": "MACD空中加油",
+      "raw_score": 85,
+      "final_score": 67,
+      "multi_score": 58,
+      "resonance": "无共振",
+      "price": 22.94,
       "reasons": [
-        "MA20(13.50)>MA60(12.72)",
-        "MACD金叉(DIF=0.49)",
-        "KDJ向上(J=95)",
-        "收盘14.63>MA513.98",
-        "突破验证通过：量1.6倍/回踩待确认/位置-18%"
+        "DIF/DEA在0轴上方",
+        "DIF(0.77)>=DEA(0.66)金叉",
+        "MACD柱0.23>0但已走高",
+        "收盘22.94>MA522.9",
+        "MA20>MA60多头排列",
+        "KDJ_J=36未超买"
       ],
-      "stop_loss": "13.00",
-      "target": "16.82",
-      "mode": 3,
-      "tag": "突破待回踩确认",
-      "breakout": {
-        "valid": true,
-        "reason": "量1.6倍/回踩待确认/位置-18%",
-        "checks": {
-          "volume": true,
-          "pullback": true,
-          "position": true,
-          "pullback_state": "pending"
-        },
-        "box": {
-          "top": 14.37,
-          "bottom": 10.88,
-          "height": 32.1,
-          "break_date": "2026-12-18",
-          "vol_ratio": 1.61,
-          "pos_dev": -17.9
-        }
+      "stop_loss": "21.75",
+      "target": "26.38",
+      "mode": 1,
+      "tag": "",
+      "resonance_detail": {
+        "index": "大盘震荡",
+        "stock": "个股中性",
+        "resonance": "无共振",
+        "score": 40
       },
+      "month_trend": "纠缠",
+      "month_gate": "WARN",
+      "month_reversal": null,
+      "rsg_dev": null,
+      "rsg_strong": false
+    },
+    {
+      "code": "sh600797",
+      "name": "浙大网新",
+      "pattern": "MACD空中加油",
+      "raw_score": 75,
+      "final_score": 66,
+      "multi_score": 70,
+      "resonance": "部分共振",
+      "price": 8.59,
+      "reasons": [
+        "DIF/DEA在0轴上方",
+        "DIF(0.68)>=DEA(0.47)金叉",
+        "MACD柱0.43>0但已走高",
+        "MA20>MA60多头排列",
+        "KDJ_J=60未超买"
+      ],
+      "stop_loss": "8.41",
+      "target": "9.88",
+      "mode": 1,
+      "tag": "",
       "resonance_detail": {
         "index": "大盘震荡",
         "stock": "个股强势",
@@ -183,38 +199,6 @@
       "month_trend": "纠缠",
       "month_gate": "WARN",
       "month_reversal": null,
-      "rsg_dev": null,
-      "rsg_strong": false
-    },
-    {
-      "code": "sz000026",
-      "name": "飞亚达",
-      "pattern": "均线回踩支撑",
-      "raw_score": 75,
-      "final_score": 68,
-      "multi_score": 84,
-      "resonance": "部分共振",
-      "price": 27.2,
-      "reasons": [
-        "MA20(24.96)>MA60(20.90)多头",
-        "MACD在0轴上方",
-        "在MA10附近(偏离3.0%)",
-        "收盘27.2>MA526.95",
-        "站在布林中轨上方"
-      ],
-      "stop_loss": "23.71",
-      "target": "30.46",
-      "mode": 2,
-      "tag": "",
-      "resonance_detail": {
-        "index": "大盘震荡",
-        "stock": "个股强势",
-        "resonance": "部分共振",
-        "score": 70
-      },
-      "month_trend": "多头",
-      "month_gate": "PASS",
-      "month_reversal": "趋势确立(MA6上行)",
       "rsg_dev": null,
       "rsg_strong": false
     },
@@ -251,30 +235,30 @@
       "rsg_strong": false
     },
     {
-      "code": "sh603662",
-      "name": "柯力传感",
+      "code": "sz002352",
+      "name": "顺丰控股",
       "pattern": "MACD空中加油",
-      "raw_score": 75,
+      "raw_score": 90,
       "final_score": 65,
-      "multi_score": 67,
-      "resonance": "部分共振",
-      "price": 62.48,
+      "multi_score": 44,
+      "resonance": "共振向下",
+      "price": 33.47,
       "reasons": [
         "DIF/DEA在0轴上方",
-        "DIF(3.17)>=DEA(2.36)金叉",
-        "MACD柱1.62>0但已走高",
+        "DIF(0.18)>=DEA(0.15)金叉",
+        "MACD柱0.060刚翻红加油成功",
         "MA20>MA60多头排列",
-        "KDJ_J=82未超买"
+        "KDJ_J=34未超买"
       ],
-      "stop_loss": "59.77",
-      "target": "71.85",
+      "stop_loss": "31.84",
+      "target": "38.49",
       "mode": 1,
       "tag": "",
       "resonance_detail": {
         "index": "大盘震荡",
-        "stock": "个股强势",
-        "resonance": "部分共振",
-        "score": 70
+        "stock": "个股弱势",
+        "resonance": "共振向下",
+        "score": 20
       },
       "month_trend": "纠缠",
       "month_gate": "WARN",
@@ -283,23 +267,23 @@
       "rsg_strong": false
     },
     {
-      "code": "sz002979",
-      "name": "雷赛智能",
+      "code": "sh600256",
+      "name": "广汇能源",
       "pattern": "MACD空中加油",
       "raw_score": 80,
       "final_score": 64,
-      "multi_score": 62,
+      "multi_score": 60,
       "resonance": "无共振",
-      "price": 55.38,
+      "price": 7.89,
       "reasons": [
         "DIF/DEA在0轴上方",
-        "DIF(1.47)>=DEA(0.47)金叉",
-        "MACD柱2.01>0但已走高",
-        "收盘55.38>MA554.87",
-        "KDJ_J=80未超买"
+        "DIF(0.31)>=DEA(0.18)金叉",
+        "MACD柱0.27>0但已走高",
+        "收盘7.89>MA57.69",
+        "MA20>MA60多头排列"
       ],
-      "stop_loss": "52.13",
-      "target": "63.69",
+      "stop_loss": "7.31",
+      "target": "9.07",
       "mode": 1,
       "tag": "",
       "resonance_detail": {
@@ -310,28 +294,28 @@
       },
       "month_trend": "多头",
       "month_gate": "PASS",
-      "month_reversal": null,
+      "month_reversal": "平台突破(12月新高)",
       "rsg_dev": null,
       "rsg_strong": false
     },
     {
-      "code": "sh600660",
-      "name": "福耀玻璃",
+      "code": "sh601225",
+      "name": "陕西煤业",
       "pattern": "MACD空中加油",
       "raw_score": 80,
-      "final_score": 62,
-      "multi_score": 51,
+      "final_score": 63,
+      "multi_score": 54,
       "resonance": "无共振",
-      "price": 57.0,
+      "price": 29.44,
       "reasons": [
         "DIF/DEA在0轴上方",
-        "DIF(0.31)>=DEA(0.13)金叉",
-        "MACD柱0.36>0但已走高",
-        "收盘57.0>MA556.83",
+        "DIF(0.56)>=DEA(0.47)金叉",
+        "MACD柱0.19>0但已走高",
+        "收盘29.44>MA529.08",
         "MA20>MA60多头排列"
       ],
-      "stop_loss": "53.99",
-      "target": "65.55",
+      "stop_loss": "27.63",
+      "target": "33.86",
       "mode": 1,
       "tag": "",
       "resonance_detail": {
@@ -342,7 +326,39 @@
       },
       "month_trend": "多头",
       "month_gate": "PASS",
-      "month_reversal": "均线金叉(MA6上穿MA12)",
+      "month_reversal": "平台突破(12月新高)",
+      "rsg_dev": null,
+      "rsg_strong": false
+    },
+    {
+      "code": "sh603011",
+      "name": "合锻智能",
+      "pattern": "MACD空中加油",
+      "raw_score": 80,
+      "final_score": 63,
+      "multi_score": 57,
+      "resonance": "无共振",
+      "price": 19.93,
+      "reasons": [
+        "DIF/DEA在0轴上方",
+        "DIF(0.74)>=DEA(0.27)金叉",
+        "MACD柱0.94>0但已走高",
+        "收盘19.93>MA519.79",
+        "KDJ_J=80未超买"
+      ],
+      "stop_loss": "18.80",
+      "target": "22.92",
+      "mode": 1,
+      "tag": "",
+      "resonance_detail": {
+        "index": "大盘震荡",
+        "stock": "个股中性",
+        "resonance": "无共振",
+        "score": 40
+      },
+      "month_trend": "空头",
+      "month_gate": "BLOCK",
+      "month_reversal": null,
       "rsg_dev": null,
       "rsg_strong": false
     },
@@ -370,37 +386,6 @@
         "stock": "个股强势",
         "resonance": "部分共振",
         "score": 70
-      },
-      "month_trend": "空头",
-      "month_gate": "BLOCK",
-      "month_reversal": null,
-      "rsg_dev": null,
-      "rsg_strong": false
-    },
-    {
-      "code": "sh601360",
-      "name": "三六零",
-      "pattern": "MACD空中加油",
-      "raw_score": 85,
-      "final_score": 60,
-      "multi_score": 38,
-      "resonance": "共振向下",
-      "price": 7.96,
-      "reasons": [
-        "DIF/DEA在0轴上方",
-        "DIF(0.03)>=DEA(0.02)金叉",
-        "MACD柱0.020刚翻红加油成功",
-        "KDJ_J=7未超买"
-      ],
-      "stop_loss": "7.69",
-      "target": "9.15",
-      "mode": 1,
-      "tag": "",
-      "resonance_detail": {
-        "index": "大盘震荡",
-        "stock": "个股弱势",
-        "resonance": "共振向下",
-        "score": 20
       },
       "month_trend": "空头",
       "month_gate": "BLOCK",
@@ -441,6 +426,70 @@
       "rsg_strong": false
     },
     {
+      "code": "sh601225",
+      "name": "陕西煤业",
+      "pattern": "均线回踩支撑",
+      "raw_score": 75,
+      "final_score": 59,
+      "multi_score": 54,
+      "resonance": "无共振",
+      "price": 29.44,
+      "reasons": [
+        "MA20(28.20)>MA60(27.31)多头",
+        "MACD在0轴上方",
+        "在MA10附近(偏离1.6%)",
+        "收盘29.44>MA529.08",
+        "站在布林中轨上方"
+      ],
+      "stop_loss": "26.79",
+      "target": "32.97",
+      "mode": 2,
+      "tag": "",
+      "resonance_detail": {
+        "index": "大盘震荡",
+        "stock": "个股中性",
+        "resonance": "无共振",
+        "score": 40
+      },
+      "month_trend": "多头",
+      "month_gate": "PASS",
+      "month_reversal": "平台突破(12月新高)",
+      "rsg_dev": null,
+      "rsg_strong": false
+    },
+    {
+      "code": "sh600570",
+      "name": "恒生电子",
+      "pattern": "均线回踩支撑",
+      "raw_score": 75,
+      "final_score": 59,
+      "multi_score": 58,
+      "resonance": "无共振",
+      "price": 22.94,
+      "reasons": [
+        "MA20(21.48)>MA60(20.63)多头",
+        "MACD在0轴上方",
+        "在MA10附近(偏离0.9%)",
+        "收盘22.94>MA522.9",
+        "站在布林中轨上方"
+      ],
+      "stop_loss": "20.41",
+      "target": "25.69",
+      "mode": 2,
+      "tag": "",
+      "resonance_detail": {
+        "index": "大盘震荡",
+        "stock": "个股中性",
+        "resonance": "无共振",
+        "score": 40
+      },
+      "month_trend": "纠缠",
+      "month_gate": "WARN",
+      "month_reversal": null,
+      "rsg_dev": null,
+      "rsg_strong": false
+    },
+    {
       "code": "sz000792",
       "name": "盐湖股份",
       "pattern": "MACD空中加油",
@@ -469,70 +518,6 @@
       "month_trend": "空头",
       "month_gate": "BLOCK",
       "month_reversal": null,
-      "rsg_dev": null,
-      "rsg_strong": false
-    },
-    {
-      "code": "sz002077",
-      "name": "大港股份",
-      "pattern": "均线回踩支撑",
-      "raw_score": 65,
-      "final_score": 58,
-      "multi_score": 79,
-      "resonance": "部分共振",
-      "price": 14.63,
-      "reasons": [
-        "MA20(13.50)>MA60(12.72)多头",
-        "MACD在0轴上方",
-        "偏离MA10约6.2%",
-        "收盘14.63>MA513.98",
-        "站在布林中轨上方"
-      ],
-      "stop_loss": "12.82",
-      "target": "16.39",
-      "mode": 2,
-      "tag": "",
-      "resonance_detail": {
-        "index": "大盘震荡",
-        "stock": "个股强势",
-        "resonance": "部分共振",
-        "score": 70
-      },
-      "month_trend": "纠缠",
-      "month_gate": "WARN",
-      "month_reversal": null,
-      "rsg_dev": null,
-      "rsg_strong": false
-    },
-    {
-      "code": "sh600660",
-      "name": "福耀玻璃",
-      "pattern": "均线回踩支撑",
-      "raw_score": 75,
-      "final_score": 58,
-      "multi_score": 51,
-      "resonance": "无共振",
-      "price": 57.0,
-      "reasons": [
-        "MA20(55.51)>MA60(54.84)多头",
-        "MACD在0轴上方",
-        "在MA10附近(偏离2.1%)",
-        "收盘57.0>MA556.83",
-        "站在布林中轨上方"
-      ],
-      "stop_loss": "52.73",
-      "target": "63.84",
-      "mode": 2,
-      "tag": "",
-      "resonance_detail": {
-        "index": "大盘震荡",
-        "stock": "个股中性",
-        "resonance": "无共振",
-        "score": 40
-      },
-      "month_trend": "多头",
-      "month_gate": "PASS",
-      "month_reversal": "均线金叉(MA6上穿MA12)",
       "rsg_dev": null,
       "rsg_strong": false
     },
@@ -600,22 +585,23 @@
       "rsg_strong": false
     },
     {
-      "code": "sh603662",
-      "name": "柯力传感",
+      "code": "sh600171",
+      "name": "上海贝岭",
       "pattern": "均线回踩支撑",
       "raw_score": 65,
-      "final_score": 56,
-      "multi_score": 67,
+      "final_score": 57,
+      "multi_score": 74,
       "resonance": "部分共振",
-      "price": 62.48,
+      "price": 25.01,
       "reasons": [
-        "MA20(56.53)>MA60(51.60)多头",
+        "MA20(21.33)>MA60(20.90)多头",
         "MACD在0轴上方",
-        "在MA10附近(偏离4.7%)",
+        "偏离MA10约6.2%",
+        "收盘25.01>MA524.53",
         "站在布林中轨上方"
       ],
-      "stop_loss": "53.70",
-      "target": "69.98",
+      "stop_loss": "20.26",
+      "target": "28.01",
       "mode": 2,
       "tag": "",
       "resonance_detail": {
