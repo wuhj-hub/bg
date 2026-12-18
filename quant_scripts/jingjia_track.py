@@ -862,6 +862,20 @@ def main():
         with open(outmd, "w", encoding="utf-8") as f:
             f.write(_hlmd("\n".join(md)))
         print("[report]", outmd)
+        # 2026-12-18：合并当日盘前《竞价快报》到统计末尾（知识库只留一份「竞价统计」）
+        try:
+            bf = os.path.join(OUT_DIR, f"竞价快报_{args.date}.md")
+            if os.path.exists(bf):
+                bt = open(bf, encoding="utf-8").read().strip().splitlines()
+                if bt and bt[0].startswith("# "):
+                    bt = bt[1:]
+                bt = [("### " + x[3:]) if x.startswith("## ") else x for x in bt]
+                with open(outmd, "a", encoding="utf-8") as f:
+                    f.write("\n\n---\n\n## 七、附：盘前竞价快报（09:27 存档）\n\n")
+                    f.write("\n".join(bt).strip() + "\n")
+                print("[report] 已并入盘前快报", bf)
+        except Exception as e:
+            print("[report] 并入快报失败（不影响统计）:", e, file=sys.stderr)
 
     summary = {st: sum(1 for v in sig.values() if v["strategy"] == st) for st in ORDER}
     print(json.dumps({"signals": summary, "days": len(dates)}, ensure_ascii=False))
