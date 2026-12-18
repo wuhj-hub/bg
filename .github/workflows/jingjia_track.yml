@@ -139,7 +139,7 @@ jobs:
           fi
           exit 1
  
-      - name: 上传竞价报告/快报到知识库「报告/竞价」
+      - name: 上传《竞价统计》到知识库「报告/竞价」（快报已并入统计，只传一份）
         if: always()
         continue-on-error: true
         env:
@@ -147,16 +147,17 @@ jobs:
           IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
           IMA_KB_ID: ima_kb_b5qpEC7v
           IMA_FOLDER_ID: folder_7511006091703733
-          # 2026-10-15（11.4）：移除显式查重开关 —— 上传名含日期时默认「同日覆盖+旧版归档」
+          # 2026-12-18：两份报告合并为一份 —— 早盘快报由 jingjia_track.py 在写统计时
+          #   并入统计末尾「七、附：盘前竞价快报（09:27 存档）」；KB 只传 竞价统计_{D}.md
+          #   （原先 for 两份都传导致快报每天被重传多次、_prev_ 归档刷屏）
         run: |
           D=$(TZ=Asia/Shanghai date +%Y-%m-%d)
-          for F in "outputs/竞价快报_${D}.md" "outputs/竞价统计_${D}.md"; do
-            if [ -f "$F" ]; then
-              python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "⚠️ $F 上传失败(非致命)"
-            else
-              echo "未找到 $F，跳过上传（另一模式产物）"
-            fi
-          done
+          ST="outputs/竞价统计_${D}.md"
+          if [ -f "$ST" ]; then
+            python3 upload_ima.py --file "$ST" --name "$(basename "$ST")" || echo "⚠️ $ST 上传失败(非致命)"
+          else
+            echo "今日尚无完整统计（盘前快报仅推送微信），不上传知识库"
+          fi
 
       - name: 🧪 产物契约自检（当日·jingjia_track）
         if: always()
