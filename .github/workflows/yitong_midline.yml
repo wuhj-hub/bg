@@ -1,0 +1,99 @@
+name: 一统天下·中线极品底扫描（每交易日）
+
+# 张穗鸿「一统天下」官方副图（2026-12-19 源码为准）：
+#   中线：极品底 (MA5-C)/C>0.04 且 (MA10-MA5)/MA5>0.04 → 3K 底分型 → 收盘站上 MA5
+#         + 禁用过滤：翻倍后回落不足 1 月 / 未创 60 日新低
+#   长线：周线 波段买点>10（13 周内、未出高出）→ 周线底分型 → 30 分钟确认
+# 运行节奏：每交易日盘后 17:10（错开 17:30 板块美女度日线扫描；节假日 trade_gate 拦截）
+# 产物：outputs/一统天下中线扫描_{date}.md + outputs/一统天下中线扫描_latest.json
+# 上传：知识库「报告/全盘量化」(folder_7485264708529742)
+
+on:
+  schedule:
+    - cron: '10 9 * * 1-5'   # 北京 17:10
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yitong-midline
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.t.outputs.is_trade_day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判断是否交易日
+        id: t
+        continue-on-error: true
+        run: python3 quant_scripts/trade_day_check.py --github-output
+
+  scan:
+    needs: gate
+    if: needs.gate.outputs.ok == '1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install pandas numpy requests
+
+      - name: 全市场扫描（中线极品底→底分型→站上MA5 ｜ 长线周线波段买点→底分型→30分钟）
+        id: scan
+        continue-on-error: true
+        run: |
+          mkdir -p outputs
+          python3 quant_scripts/yitong_midline_scan.py --pool all_mainboard.csv --outdir outputs --workers 12
+
+      - name: 上传知识库（报告·全盘量化）
+        if: always() && steps.scan.outcome == 'success'
+        continue-on-error: true
+        env:
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+        run: |
+          F=$(ls -t outputs/一统天下中线扫描_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md 2>/dev/null | head -1)
+          if [ -n "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "上传知识库失败(非致命)"
+          else
+            echo "::warning::未找到一统天下中线扫描报告"
+          fi
+
+      - name: 提交产物（md + latest json）
+        if: always() && steps.scan.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          FILES=$(ls -1 outputs/一统天下中线扫描_*.md outputs/一统天下中线扫描_latest.json 2>/dev/null | tr '\n' ' ')
+          if [ -n "$FILES" ]; then
+            python3 git_api_commit.py --msg "chore: 一统天下中线扫描 $(date +%Y-%m-%d)" $FILES || echo "产物提交失败(非致命)"
+          fi
+
+      - name: 异常告警
+        if: always() && steps.scan.outcome == 'failure'
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          if [ -n "$PUSH_TOKEN" ]; then
+            curl -s -X POST "https://www.pushplus.plus/send" \
+              -H "Content-Type: application/json" \
+              -d "{\"token\":\"$PUSH_TOKEN\",\"title\":\"⚠️ 一统天下中线扫描失败\",\"content\":\"$(date +%Y-%m-%d) 中线扫描未完成，请查看 Actions 日志\"}" > /dev/null || true
+          fi

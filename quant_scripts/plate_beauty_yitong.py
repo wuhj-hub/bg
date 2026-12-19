@@ -71,7 +71,7 @@ def compute(df):
     VAR4 = EMA(VAR3 * 13, 13)          # IF(CLOSE*1.2, VAR3*13, VAR3/13) 恒真
     VAR5 = LLV(L, 34)
     VAR6 = HHV(VAR4, 34)
-    VAR8 = EMA(pd.Series(np.where(L <= VAR5, (VAR4 + VAR6 * 2) / 2, 0.0), index=df.index), 3) / 6.18
+    VAR8 = EMA(pd.Series(np.where(L <= VAR5, (VAR4 + VAR6 * 2) / 2, 0.0), index=df.index), 3) / 618
 
     # 启动（底部异动）
     XL1 = L.rolling(2, min_periods=1).mean() * 0.96
@@ -86,7 +86,7 @@ def compute(df):
     QVAR1D = SMA_CN(QVAR1A, 21, 8)
     jihui = SMA_CN(QVAR1C, 13, 8)
     AAS = FILTER((jihui - QVAR1D < -65).astype(float).rolling(3, min_periods=1).sum() == 3, 34)
-    r['boduandi'] = np.where(AAS, 15.0, 0.0)
+    r['boduandi'] = np.where(AAS, 25.0, 0.0)
 
     # 哨 / 龙
     ma4, ma8, ma20 = C.rolling(4, min_periods=1).mean(), C.rolling(8, min_periods=1).mean(), C.rolling(20, min_periods=1).mean()
