@@ -98,6 +98,7 @@ def compute(df):
     XL2 = L.rolling(26, min_periods=1).mean() * 0.85
     XL3 = (REF(XL1, 1) < XL2) & (REF(XL1, 1) < XL1) & (REF(XL1, 1) < REF(XL1, 2))
     r['qidong'] = np.where(XL3, 0.0, VAR8 * 3)
+    r['qidong_sig'] = XL3.astype(int)   # 官方 STICKLINE(XL3,0,VAR8*3) 的红柱=启动信号
     # 散户/庄家
     V4 = (2 * C + H + L) / 4
     retail = EMA((V4 - LLV(L, 5)) / (HHV(H, 4) - LLV(L, 5)) * 100, 4)
@@ -287,29 +288,44 @@ def longline_scan(code, name, df):
 
 
 def confirm30(code, workers=8):
+    """30 分钟确认层（官方顺序）：
+       30分钟买入信号（波段买点>10 白柱 或 启动红柱 XL3）→ 3K 底分型（需在信号之后）
+       → 破分型首根高点 → 回抽 MA5 不破且收盘站上（扣扳机）"""
     loc = threading.local()
     rows = fetch_sina(code, 30, 300, loc) or []
     if len(rows) < 60:
         return {"status": "30m数据不足"}
-    df = pd.DataFrame([(x["day"], float(x["high"]), float(x["low"]), float(x["close"])) for x in rows],
-                      columns=["day", "high", "low", "close"])
+    df = pd.DataFrame([(x["day"], float(x["open"]), float(x["high"]), float(x["low"]), float(x["close"])) for x in rows],
+                      columns=["day", "open", "high", "low", "close"])
     n = len(df); H = df.high.values; L = df.low.values; C = df.close.values
+    r = compute(df.set_index(pd.to_datetime(df["day"])))
+    bd = r["boduandi"].values; qd = r["qidong_sig"].values
+    sigs = [(i, "波段买点" if bd[i] > 10 else "启动") for i in range(max(0, n - 40), n) if bd[i] > 10 or qd[i]]
+    if not sigs:
+        return {"status": "30分钟无买入信号"}
     ma5 = pd.Series(C).rolling(5).mean().values
     fr = [k for k in range(max(1, n - 21), n - 1)
           if L[k] < L[k - 1] and L[k] < L[k + 1] and H[k] < H[k - 1] and H[k] < H[k + 1]]
     if not fr:
-        return {"status": "30分钟无底分型"}
-    k = fr[-1]; ref = H[k - 1]; br = None
+        return {"status": "30分钟有信号·无底分型", "sig_type": sigs[-1][1], "sig_day": df.day[sigs[-1][0]]}
+    k = None; sg = None
+    for kk in reversed(fr):
+        cand = [x for x in sigs if kk - 20 <= x[0] <= kk + 1]
+        if cand:
+            k = kk; sg = cand[-1]; break
+    if k is None:
+        return {"status": "30分钟有信号·底分型在先(不计)", "sig_type": sigs[-1][1], "sig_day": df.day[sigs[-1][0]]}
+    ref = H[k - 1]; br = None
     for i in range(k + 1, n):
         if C[i] > ref:
             br = i; break
+    base = {"sig_type": sg[1], "sig_day": df.day[sg[0]], "fr_day": df.day[k], "ref_high": round(ref, 2)}
     if br is None:
-        return {"status": "30分钟底分型未突破", "ref_high": round(ref, 2), "fr_day": df.day[k]}
+        return dict(status="30分钟底分型未突破", **base)
     for i in range(br, n):
         if L[i] <= ma5[i] * 1.005 and C[i] > ma5[i]:
-            return {"status": "30分钟已触发", "day": df.day[i], "close": float(C[i]),
-                    "ref_high": round(ref, 2), "fr_day": df.day[k]}
-    return {"status": "已突破待回抽", "brk_day": df.day[br], "ref_high": round(ref, 2), "fr_day": df.day[k]}
+            return dict(status="30分钟已触发", day=df.day[i], close=float(C[i]), **base)
+    return dict(status="已突破待回抽", brk_day=df.day[br], **base)
 
 # ---------------------------------------------------------------- 报告
 
@@ -343,15 +359,18 @@ def render(date_str, universe, M, L, meta30):
     out.append("## 二、长线（周线波段买点>10 → 周线底分型 → 30 分钟）\n")
     out.append("漏斗：波段买点(13周内,未出高出) **%d** → 周线底分型 %d → ≤6周 %d → 30分钟：%s\n"
                % (len(L), len(Lf), len(L6), " / ".join("%s %d" % (k, v) for k, v in c30.most_common())))
+    out.append("- 30分钟门槛（第34/35节口径）：先有 30 分钟「波段买点>10（白柱）」或「启动红柱(XL3)」→ 其后 3K 底分型 → 破分型首根高 → 回抽 5 周期均线站上（扣扳机）。低进/极品底不计入买入信号。")
+    out.append("")
     trig = [x for x in L6 if meta30.get(x["code"], {}).get("status") == "30分钟已触发"]
     if trig:
-        out.append("| 代码 | 名称 | 周线信号 | 距今 | 周线底分型 | 收盘 | 30分钟触发 | 突破位 |")
-        out.append("|---|---|---|---|---|---|---|---|")
+        out.append("| 代码 | 名称 | 周线信号 | 距今 | 周线底分型 | 收盘 | 30分钟信号 | 30分钟触发 | 突破位 |")
+        out.append("|---|---|---|---|---|---|---|---|---|")
         for x in sorted(trig, key=lambda z: z["weeks_ago"]):
             m = meta30[x["code"]]
-            out.append("| %s | %s | %s | %d周 | %s(%s) | %s | %s | %s |"
+            out.append("| %s | %s | %s | %d周 | %s(%s) | %s | %s %s | %s | %s |"
                        % (x["code"][2:], x["name"], x["signal"], x["weeks_ago"], x["fractal"],
-                          x["kind"], x["close"], str(m.get("day"))[:16], m.get("ref_high")))
+                          x["kind"], x["close"], m.get("sig_type", ""), str(m.get("sig_day", ""))[:16],
+                          str(m.get("day"))[:16], m.get("ref_high")))
     out.append("")
     plain = [x for x in L6 if meta30.get(x["code"], {}).get("status") == "已突破待回抽"]
     if plain:
