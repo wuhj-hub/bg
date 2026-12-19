@@ -319,7 +319,8 @@ def confirm30(code, workers=8):
     for i in range(k + 1, n):
         if C[i] > ref:
             br = i; break
-    base = {"sig_type": sg[1], "sig_day": df.day[sg[0]], "fr_day": df.day[k], "ref_high": round(ref, 2)}
+    base = {"sig_type": sg[1], "sig_day": df.day[sg[0]], "fr_day": df.day[k], "ref_high": round(ref, 2),
+            "fr_low": round(float(L[k]), 2), "ma5_now": round(float(ma5[-1]), 2)}
     if br is None:
         return dict(status="30分钟底分型未突破", **base)
     for i in range(br, n):
@@ -336,8 +337,8 @@ def render(date_str, universe, M, L, meta30):
     fresh = [x for x in M if x["stage"] == "信号" and x["ago"] <= 5 and x["above_ma5"] and x.get("room") is not None]
     top = sorted([x for x in fresh if x["room"] >= 10], key=lambda z: -z["room"])
     Lf = [x for x in L if x["fractal"]]
-    L6 = [x for x in Lf if x["weeks_ago"] <= 6]
-    c30 = Counter(meta30.get(x["code"], {}).get("status", "未查") for x in L6)
+    L6a = [x for x in L if x["weeks_ago"] <= 6]
+    c30 = Counter(meta30.get(x["code"], {}).get("status", "未查") for x in L6a)
     out = []
     out.append("# 一统天下 · 中线/长线扫描 %s\n" % date_str)
     out.append("> 公式=2026-12-19 官方副图源码；日线 新浪 OHLCV 500 根；周线=日线 ISO 聚合；30 分钟=新浪 scale=30。\n")
@@ -357,24 +358,40 @@ def render(date_str, universe, M, L, meta30):
     out.append("- 触禁用被剔除 %d 只（未创60日新低 / 翻倍后回落不足1月）；未站上MA5 %d 只、无底分型 %d 只。\n"
                % (st["信号·触禁用"], st["底分型成立·未站上MA5"], st["仅极品底·无底分型"]))
     out.append("## 二、长线（周线波段买点>10 → 周线底分型 → 30 分钟）\n")
-    out.append("漏斗：波段买点(13周内,未出高出) **%d** → 周线底分型 %d → ≤6周 %d → 30分钟：%s\n"
-               % (len(L), len(Lf), len(L6), " / ".join("%s %d" % (k, v) for k, v in c30.most_common())))
-    out.append("- 30分钟门槛（第34/35节口径）：先有 30 分钟「波段买点>10（白柱）」或「启动红柱(XL3)」→ 其后 3K 底分型 → 破分型首根高 → 回抽 5 周期均线站上（扣扳机）。低进/极品底不计入买入信号。")
-    out.append("")
-    trig = [x for x in L6 if meta30.get(x["code"], {}).get("status") == "30分钟已触发"]
-    if trig:
-        out.append("| 代码 | 名称 | 周线信号 | 距今 | 周线底分型 | 收盘 | 30分钟信号 | 30分钟触发 | 突破位 |")
-        out.append("|---|---|---|---|---|---|---|---|---|")
-        for x in sorted(trig, key=lambda z: z["weeks_ago"]):
+    out.append("漏斗：波段买点(13周内,未出高出) **%d** → 周线底分型 %d → 近 6 周内 %d（含底分型 %d / 无底分型 %d）→ 30分钟：%s\n"
+               % (len(L), len(Lf), len(L6a), sum(1 for x in L6a if x["fractal"]),
+                  sum(1 for x in L6a if not x["fractal"]),
+                  " / ".join("%s %d" % (k, v) for k, v in c30.most_common())))
+    out.append("- 30分钟门槛（第34/35节）：30 分钟「波段买点>10（白柱）」或「启动红柱(XL3)」→ 其后 3K 底分型 → 破分型首根高 → 回抽 5 周期均线站上（扣扳机）。低进/极品底不计买入信号。")
+    out.append("- 额度（A 机：周线→30分钟，100万本金，单只≤30万）：**周线底分型成立 = 3 批（15万，每批5万）；周线无底分型 = 1 批试仓（5万）**。退出在 30 分钟做：收盘跌破 30 分钟 MA5 / 30 分钟顶分型 / 高出 → 卖一批（1 批即清零），周线出「高出」才作废，卖后可等新买点重来。\n")
+    trig3 = [x for x in L6a if x["fractal"] and meta30.get(x["code"], {}).get("status") == "30分钟已触发"]
+    if trig3:
+        out.append("### 2.1 三周期齐备（周线底分型成立 → 3 批 / 15 万）\n")
+        out.append("| 代码 | 名称 | 周线信号 | 距今 | 周线底分型 | 收盘 | 30分钟信号 | 30分钟触发 | 突破位 | 30分MA5(跌破止损) | 分型低点 |")
+        out.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        for x in sorted(trig3, key=lambda z: z["weeks_ago"]):
             m = meta30[x["code"]]
-            out.append("| %s | %s | %s | %d周 | %s(%s) | %s | %s %s | %s | %s |"
+            out.append("| %s | %s | %s | %d周 | %s(%s) | %s | %s %s | %s | %s | %s | %s |"
                        % (x["code"][2:], x["name"], x["signal"], x["weeks_ago"], x["fractal"],
                           x["kind"], x["close"], m.get("sig_type", ""), str(m.get("sig_day", ""))[:16],
-                          str(m.get("day"))[:16], m.get("ref_high")))
-    out.append("")
-    plain = [x for x in L6 if meta30.get(x["code"], {}).get("status") == "已突破待回抽"]
+                          str(m.get("day"))[:16], m.get("ref_high"), m.get("ma5_now"), m.get("fr_low")))
+        out.append("")
+    trig1 = [x for x in L6a if (not x["fractal"]) and meta30.get(x["code"], {}).get("status") == "30分钟已触发"]
+    if trig1:
+        out.append("### 2.2 周线无底分型 · 30分钟已触发 → **1 批试仓 / 5 万**（跌破 30 分 MA5 就卖，不加仓）\n")
+        out.append("| 代码 | 名称 | 周线信号 | 距今 | 收盘 | 30分钟信号 | 30分钟触发 | 突破位 | 30分MA5(跌破止损) | 分型低点 |")
+        out.append("|---|---|---|---|---|---|---|---|---|---|")
+        for x in sorted(trig1, key=lambda z: z["weeks_ago"]):
+            m = meta30[x["code"]]
+            out.append("| %s | %s | %s | %d周 | %s | %s %s | %s | %s | %s | %s |"
+                       % (x["code"][2:], x["name"], x["signal"], x["weeks_ago"], x["close"],
+                          m.get("sig_type", ""), str(m.get("sig_day", ""))[:16],
+                          str(m.get("day"))[:16], m.get("ref_high"), m.get("ma5_now"), m.get("fr_low")))
+        out.append("")
+    plain = [x for x in L6a if meta30.get(x["code"], {}).get("status") == "已突破待回抽"]
     if plain:
-        out.append("已突破 30 分钟分型、等回抽 MA5：" + "、".join("%s(%s)" % (x["name"], x["code"][2:]) for x in plain))
+        out.append("已突破 30 分钟分型、等回抽 MA5：" + "、".join("%s(%s)" % (x["name"], x["code"][2:]) for x in plain) + "\n")
+    out.append("> 中线段为 B 机（日线指导→5分钟操作，3 成 = 9 万，3 批 × 3 万），30/5 分钟扣扳机需盘中人工确认，本表不自动给触发。")
     return "\n".join(out)
 
 
@@ -415,7 +432,7 @@ def main():
     date_str = a.date or Counter(lo_dates.values()).most_common(1)[0][0]
     universe = sum(1 for v in lo_dates.values() if v == date_str)
     if not a.no_30m:
-        L6 = [x for x in L if x["fractal"] and x["weeks_ago"] <= 6]
+        L6 = [x for x in L if x["weeks_ago"] <= 6]
         with ThreadPoolExecutor(8) as ex:
             futs = {ex.submit(confirm30, x["code"]): x for x in L6}
             for f in as_completed(futs):
