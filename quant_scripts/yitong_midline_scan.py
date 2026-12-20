@@ -272,19 +272,21 @@ def longline_scan(code, name, df):
         return None
     if (r["gaochu"].iloc[i0 + 1:] > 0).any():
         return None
-    lo0 = float(w["low"].iloc[i0]); fractal, kind = None, ""
+    lo0 = float(w["low"].iloc[i0]); fractal, kind, brk = None, "", None
     for i in range(i0 + 2, len(w)):
         if i - 2 >= i0:
+            # 标准 3K 底分型（缠论）：中间K 的低点、高点 均为三根中最低（不要求确认周突破）
             a, b, c = w.iloc[i - 2], w.iloc[i - 1], w.iloc[i]
-            if b.low <= a.low and b.low <= c.low and c.close > a.high:
-                fractal, kind = str(w.index[i].date()), "标准"; break
+            if b.low <= a.low and b.low <= c.low and b.high <= a.high and b.high <= c.high:
+                fractal, kind = str(w.index[i].date()), "标准"
+                brk = bool(c.close > a.high); break
         if i - i0 >= 3:
             seg_low = float(w["low"].iloc[i0 + 1:i].min())
             pre_high = float(w["high"].iloc[i0 + 1:i].max())
             if seg_low >= lo0 and float(w["close"].iloc[i]) > pre_high * 1.02:
                 fractal, kind = str(w.index[i].date()), "突破型"; break
     return {"code": code, "name": name, "signal": str(w.index[i0].date()), "weeks_ago": ago_w,
-            "fractal": fractal, "kind": kind, "close": float(df["close"].iloc[-1])}
+            "fractal": fractal, "kind": kind, "brk": brk, "close": float(df["close"].iloc[-1])}
 
 
 def confirm30(code, workers=8):
@@ -362,7 +364,7 @@ def render(date_str, universe, M, L, meta30):
                % (len(L), len(Lf), len(L6a), sum(1 for x in L6a if x["fractal"]),
                   sum(1 for x in L6a if not x["fractal"]),
                   " / ".join("%s %d" % (k, v) for k, v in c30.most_common())))
-    out.append("- 30分钟门槛（第34/35节）：30 分钟「波段买点>10（白柱）」或「启动红柱(XL3)」→ 其后 3K 底分型 → 破分型首根高 → 回抽 5 周期均线站上（扣扳机）。低进/极品底不计买入信号。")
+    out.append("- 30分钟门槛（第34/35节）：30 分钟「波段买点>10（白柱）」或「启动红柱(XL3)」→ 其后 3K 底分型 → 破分型首根高 → 回抽 5 周期均线站上（扣扳机）。低进/极品底不计买入信号。周线底分型「标准」= 缠论 3K（中间K 低点、高点均为三根最低，不要求确认周突破）；「突破型」= 收盘破整理区高 2%。")
     out.append("- 额度（A 机：周线→30分钟，100万本金，单只≤30万）：**周线底分型成立 = 3 批（15万，每批5万）；周线无底分型 = 1 批试仓（5万）**。退出在 30 分钟做：收盘跌破 30 分钟 MA5 / 30 分钟顶分型 / 高出 → 卖一批（1 批即清零），周线出「高出」才作废，卖后可等新买点重来。\n")
     trig3 = [x for x in L6a if x["fractal"] and meta30.get(x["code"], {}).get("status") == "30分钟已触发"]
     if trig3:
