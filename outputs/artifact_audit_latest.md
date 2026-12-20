@@ -1,7 +1,7 @@
-# 🔍 产物入库审计 · 2026-12-18
+# 🔍 产物入库审计 · 2026-12-21
 
-> 扫描 151 个产出路径 / 156 个提交路径 / 34 个消费读取路径
-> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **32** ｜ ✅ 已提交 **119** ｜ ❔ 提交但未见生成 50 ｜ 🧬 陈旧副本 **0**
+> 扫描 153 个产出路径 / 156 个提交路径 / 34 个消费读取路径
+> 🔴 高危（被读取且未提交）**0** ｜ 🟡 未提交 **34** ｜ ✅ 已提交 **119** ｜ ❔ 提交但未见生成 50 ｜ 🧬 陈旧副本 **0**
 
 ## 🟡 写而未提交（其余，多为研究/一次性产物）
 
@@ -24,6 +24,8 @@
 | `ww_period_{var}_full.csv` | quant_scripts/wuwei_scan_month.py, quant_scripts/wuwei_v21_filter.py |
 | `ww_period_{var}_v21.csv` | quant_scripts/wuwei_v21_filter.py |
 | `ww_period_{var}_v21.md` | quant_scripts/wuwei_v21_filter.py |
+| `一统天下中线扫描_latest.json` | quant_scripts/yitong_midline_scan.py |
+| `一统天下中线扫描_{var}.md` | quant_scripts/yitong_midline_scan.py |
 | `三轨明细_yyyy-mm-dd.md` | quant_scripts/triple_track.py |
 | `三轨明细_{var}.md` | quant_scripts/triple_track.py |
 | `入牛时点_融合领先_{var}{var}.md` | quant_scripts/lead_merged.py |
@@ -104,5 +106,5 @@
 | 产物 | 根日期 | outputs日期 | 判定 |
 |---|---|---|---|
 | `limitup_history.json` | 2026-11-30 | 2026-11-30 | 同步 |
-| `sector_component_em.json` | 2026-12-17 | 2026-12-17 | 同步 |
+| `sector_component_em.json` | 2026-12-18 | 2026-12-18 | 同步 |
 | `xihu_breadth_history.json` | 2024-06-11 | 2024-06-11 | 同步 |
