@@ -1,10 +1,10 @@
 {
- "date": "2026-12-18",
- "workflows": 33,
+ "date": "2026-12-21",
+ "workflows": 34,
  "high_risk": 1,
- "risk_total": 114,
- "info_controlled": 116,
- "info_exempt_design": 53,
+ "risk_total": 117,
+ "info_controlled": 118,
+ "info_exempt_design": 54,
  "issues": {
   "🟢信息·设计性豁免": [
    "artifact_audit.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
@@ -25,7 +25,7 @@
    "inbull_triple.yml :: 判断是否交易日 (L28) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "intraday_monitor.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "jingjia_track.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
-   "jingjia_track.yml :: 🧪 产物契约自检（当日·jingjia_track） (L161) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
+   "jingjia_track.yml :: 🧪 产物契约自检（当日·jingjia_track） (L162) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "lead_merged.yml :: 判断是否交易日 (L31) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "market_regime.yml :: 判断是否交易日 (L36) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "market_regime.yml :: 🧪 产物契约自检（当日·market_regime） (L112) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
@@ -59,7 +59,8 @@
    "wangzhe_track.yml :: 🧪 产物契约自检（当日·wangzhe_track） (L121) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "weight_learn.yml :: 🧪 产物契约自检（当日·weight_learn） (L137) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "yao_gu_pool.yml :: 判断是否交易日 (L30) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
-   "yao_gu_pool.yml :: 🧪 产物契约自检（当日·yao_gu_pool） (L124) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送"
+   "yao_gu_pool.yml :: 🧪 产物契约自检（当日·yao_gu_pool） (L124) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
+   "yitong_midline.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送"
   ],
   "🟢信息·受控捕获": [
    "artifact_audit.yml :: 运行产物入库审计 (L62) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
@@ -110,7 +111,8 @@
    "reversal_rescan.yml :: 产物校验 (L61) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
    "selfcheck_daily.yml :: 异常告警到微信 (L169) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
-   "yao_gu_pool.yml :: 提交产物 (L105) — 命中 set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
+   "yao_gu_pool.yml :: 提交产物 (L105) — 命中 set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "yitong_midline.yml :: 异常告警 (L90) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
   ],
   "🟡中危·吞错误": [
    "artifact_audit.yml :: 提交审计报告 (L84) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true",
@@ -127,7 +129,7 @@
    "inbull_scan.yml :: 入牛时点扫描 + 上传知识库 + 推送 + 提交 (L50) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true",
    "inbull_threshold_monitor.yml :: 季度复算 + 漂移对比 + 上传知识库 + 推送 + 提交 (L35) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
    "inbull_triple.yml :: 入牛三周期扫描 + 上传 + 推送 + 提交 (L49) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
-   "jingjia_track.yml :: 上传竞价报告/快报到知识库「报告/竞价」 (L142) — 命中 continue-on-error: true, || echo（吞错误）",
+   "jingjia_track.yml :: 上传《竞价统计》到知识库「报告/竞价」（快报已并入统计，只传一份） (L142) — 命中 continue-on-error: true, || echo（吞错误）",
    "lead_merged.yml :: 判断是否本月最后一个交易日 (L54) — 命中 continue-on-error: true",
    "lead_merged.yml :: 融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） (L59) — 命中 continue-on-error: true",
    "lead_merged.yml :: 上传知识库（日频） (L66) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）",
@@ -211,7 +213,10 @@
    "wuwei_monthly.yml :: 上传精选池到「武威」知识库 (L124) — 命中 continue-on-error: true, || echo（吞错误）",
    "wuwei_monthly.yml :: 提交产物 (L133) — 命中 continue-on-error: true, || echo（吞错误）",
    "yao_gu_pool.yml :: 准备主板清单 (L73) — 命中 || echo（吞错误）",
-   "yao_gu_pool.yml :: 上传知识库（报告·全盘量化） (L89) — 命中 continue-on-error: true, || echo（吞错误）"
+   "yao_gu_pool.yml :: 上传知识库（报告·全盘量化） (L89) — 命中 continue-on-error: true, || echo（吞错误）",
+   "yitong_midline.yml :: 全市场扫描（中线极品底→底分型→站上MA5 ｜ 长线周线波段买点→底分型→30分钟） (L57) — 命中 continue-on-error: true",
+   "yitong_midline.yml :: 上传知识库（报告·全盘量化） (L64) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
+   "yitong_midline.yml :: 提交产物（md + latest json） (L80) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）"
   ],
   "🟡中危·依赖外部 cron": [
    "artifact_audit.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆",
@@ -542,12 +547,12 @@
    },
    {
     "level": "🟡中危·吞错误",
-    "step": "上传竞价报告/快报到知识库「报告/竞价」 (L142)",
+    "step": "上传《竞价统计》到知识库「报告/竞价」（快报已并入统计，只传一份） (L142)",
     "detail": "命中 continue-on-error: true, || echo（吞错误）"
    },
    {
     "level": "🟢信息·设计性豁免",
-    "step": "🧪 产物契约自检（当日·jingjia_track） (L161)",
+    "step": "🧪 产物契约自检（当日·jingjia_track） (L162)",
     "detail": "命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送"
    }
   ],
@@ -1462,6 +1467,33 @@
     "level": "🟡中危·依赖外部 cron",
     "step": "on: 段",
     "detail": "原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆"
+   }
+  ],
+  "yitong_midline.yml": [
+   {
+    "level": "🟢信息·设计性豁免",
+    "step": "判断是否交易日 (L34)",
+    "detail": "命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送"
+   },
+   {
+    "level": "🟡中危·吞错误",
+    "step": "全市场扫描（中线极品底→底分型→站上MA5 ｜ 长线周线波段买点→底分型→30分钟） (L57)",
+    "detail": "命中 continue-on-error: true"
+   },
+   {
+    "level": "🟡中危·吞错误",
+    "step": "上传知识库（报告·全盘量化） (L64)",
+    "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）"
+   },
+   {
+    "level": "🟡中危·吞错误",
+    "step": "提交产物（md + latest json） (L80)",
+    "detail": "命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）"
+   },
+   {
+    "level": "🟢信息·受控捕获",
+    "step": "异常告警 (L90)",
+    "detail": "命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    }
   ]
  }
