@@ -446,6 +446,7 @@ jobs:
           IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
           IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
           IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 quant_scripts/beast_report.py --out outputs
           F=$(ls -1 outputs/猛兽体系报告_*.md 2>/dev/null | tail -1)
@@ -453,7 +454,7 @@ jobs:
           N=$(basename "$F")
           set +e
           IMA_FOLDER_ID=folder_7485264708529742 python3 upload_ima.py --file "$F" --name "$N"; URC=$?
-          python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --name "$N" --status 1; SRC=$?
+          python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --folder folder_7485264708529742 --name "$N" --status 1; SRC=$?
           python3 git_api_commit.py --msg "chore: beast report" "$F"; GRC=$?
           set -e
           if [ "$URC" != "0" ] || [ "$SRC" != "0" ] || [ "$GRC" != "0" ]; then
@@ -588,7 +589,7 @@ jobs:
               outputs/strength_snapshot.csv \
               outputs/price_base.csv data/price_base_history.csv quant_scripts/bench_880003.json \
               outputs/industry_strength.csv \
-              outputs/beast_latest.json outputs/snapshot_meta.json \
+              outputs/beast_results.txt outputs/beast_pool_latest.json outputs/snapshot_meta.json \
               outputs/market_timing.json outputs/market_timing.md \
               outputs/industry_rsr_ths.csv outputs/industry_rsr_ths.md \
               outputs/industry_rsr_self.csv \
@@ -614,7 +615,7 @@ jobs:
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
         run: |
           MISSING=""
-          for f in panhou_lianghua.csv market_width_latest.json yearline_breadth_latest.json sector_component_em.json 123_2b_latest.json rsv_strength_latest.json monthly_macd_latest.json 板块共振_latest.json liangxue_latest.json liangxue_month_join_latest.json hot_emotion_latest.json hot_emotion_history.json; do
+          for f in panhou_lianghua.csv market_width_latest.json yearline_breadth_latest.json sector_component_em.json 123_2b_latest.json rsv_strength_latest.json monthly_macd_latest.json 板块共振_latest.json liangxue_latest.json liangxue_month_join_latest.json hot_emotion_latest.json hot_emotion_history.json outputs/beast_results.txt outputs/strength_snapshot.csv outputs/htr_latest.json outputs/xunmao_em.csv; do
             if [ ! -f "$f" ] && [ ! -f "outputs/$f" ]; then
               MISSING="$MISSING $f"
             fi

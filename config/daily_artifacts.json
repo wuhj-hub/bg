@@ -176,6 +176,30 @@
    "min_bytes": 300,
    "producer": "mid_signal.py",
    "optional": true
+  },
+  {
+   "path": "outputs/beast_results.txt",
+   "min_bytes": 1000,
+   "producer": "beast_screener.py",
+   "optional": true
+  },
+  {
+   "path": "outputs/strength_snapshot.csv",
+   "min_bytes": 1000,
+   "producer": "beast_snapshot_ci.py",
+   "optional": true
+  },
+  {
+   "path": "outputs/htr_latest.json",
+   "min_bytes": 50,
+   "producer": "htr_sentiment.py",
+   "optional": true
+  },
+  {
+   "path": "outputs/xunmao_em.csv",
+   "min_bytes": 50,
+   "producer": "xunmao_em.py",
+   "optional": true
   }
  ],
  "quant_report": [
