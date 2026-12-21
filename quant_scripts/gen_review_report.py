@@ -674,7 +674,7 @@ def hl_price(v, digits=2):
         return str(v)
     s = f"{p:.{digits}f}"
     if p < 15:
-        return f'<span style="color:#e60012"><b>{s}</b></span>'
+        return f"🔴**{s}**"   # 2026-12-21 简化：统一为 🔴**x**（KB 不渲染 HTML）
     return s
 
 
@@ -689,10 +689,10 @@ def pool_overview_section(today):
     # 双弦月度池
     sx = read_shuangxian_pool(today)
     if sx:
-        _top = sx[:10]
+        _top = sx[:3]
         detail = "、".join(f"{n}{hl_price(p)}({s})" for n, p, s in _top)
         if len(sx) > len(_top):
-            detail += f" …共{len(sx)}只（前10按评分）"
+            detail += f" …共{len(sx)}只（前3）"
         A(f"| 🔗 双弦 | 月度共振池(≤10元) | {len(sx)} | {detail} |")
     else:
         A("| 🔗 双弦 | 月度共振池 | ⏳ 数据缺失 | quant_results 未产出 |")
@@ -724,8 +724,8 @@ def pool_overview_section(today):
         except (TypeError, ValueError):
             pass
         if sigs:
-            names = [s.get("name", "") if isinstance(s, dict) else str(s) for s in sigs][:6]
-            A(f"| 🐟 鱼身 | 当日信号 | {len(sigs)} | 温度{tmp} · {'、'.join(names)}{'…' if len(sigs) > 6 else ''} |")
+            names = [s.get("name", "") if isinstance(s, dict) else str(s) for s in sigs][:3]
+            A(f"| 🐟 鱼身 | 当日信号 | {len(sigs)} | 温度{tmp} · {'、'.join(names)}{'…' if len(sigs) > 3 else ''} |")
         else:
             A(f"| 🐟 鱼身 | 当日信号 | 0 | 温度{tmp} · 无信号 |")
     else:
@@ -734,8 +734,8 @@ def pool_overview_section(today):
     # 乾坤A级
     qa = read_qiankun_a()
     if qa and qa.get("stocks"):
-        names = [f"{s.get('name','')}({s.get('score','')})" for s in qa["stocks"][:5]]
-        A(f"| 👑 乾坤 | A级金股 | {qa.get('count', len(qa['stocks']))} | {'、'.join(names)}{'…' if qa.get('count',0) > 5 else ''} |")
+        names = [f"{s.get('name','')}({s.get('score','')})" for s in qa["stocks"][:3]]
+        A(f"| 👑 乾坤 | A级金股 | {qa.get('count', len(qa['stocks']))} | {'、'.join(names)}{'…' if qa.get('count',0) > 3 else ''} |")
     else:
         A("| 👑 乾坤 | A级金股 | 0 | 当日无A级（分级严格，属正常） |")
 
@@ -775,12 +775,9 @@ def quad_resonance_section(today):
     if not top:
         top = j.get("stocks", [])[:5]
     if top:
-        A("**TOP 共振标的**（总分≥7，最多10只；证据链明细见独立报告《四维共振》与 CSV）：")
-        A("| 代码 | 名称 | 资金 | 筹码 | 关联方 | 政策 | 总分 | 共振级 |")
-        A("|---|---|---|---|---|---|---|---|")
-        for r in top[:10]:
-            v = f" ⚠️{r['veto']}" if r.get("veto") else ""
-            A(f"| {r['code']} | {r['name']} | {r['fund']} | {r['chip']} | {r['related']} | {r['policy']} | {r['total']} | {r['level']}{v} |")
+        # 2026-12-21 简化：总分≥7 多为同分并列（政策维度恒 0）→ 不列表，只给计数与名单，明细见独立报告
+        _names = "、".join(r["name"] for r in top[:6])
+        A(f"> 总分≥7 共 {len(top)} 只（{_names}{'…' if len(top) > 6 else ''}）→ 明细表见独立报告《四维共振_%s.md》" % (j.get("date", today)))
         A("")
     veto = [r for r in j.get("stocks", []) if r.get("veto")]
     if veto:
@@ -805,9 +802,9 @@ def signal_arbiter_section(today):
     A(f"> 信号源：四维{src.get('四维', 0)} / 鱼身{src.get('鱼身', 0)} / 猛兽{src.get('猛兽', 0)} / 双弦{src.get('双弦', 0)} / 乾坤{src.get('乾坤', 0)}")
     A(f"**分级分布**：★★★全信号共振 {cnt.get('★★★', 0)} | ★★多信号 {cnt.get('★★', 0)} | ★双信号 {cnt.get('★', 0)} | 观察 {cnt.get('观察', 0)}")
     A("")
-    ranked = j.get("ranked", [])[:10]
+    ranked = j.get("ranked", [])[:3]
     if ranked:
-        A("**仲裁 TOP10**（总分=多信号加权，月线BLOCK强制降级）：")
+        A("**仲裁 TOP3**（总分=多信号加权，月线BLOCK强制降级；完整见独立报告）：")
         A("| 排名 | 代码 | 总分 | 分级 | 月线 | 信号来源 |")
         A("|:----|:----|:----:|:----|:----:|:----|")
         for i, r in enumerate(ranked, 1):
@@ -897,8 +894,12 @@ def ai_chokepoint_section(today):
                 _agg[_k] = lg
             else:
                 _agg[_k] += "；" + re.sub(r"^.*?\(\d{6}\)\s*", "", lg)
-        for _k in _order:
-            A(f"- {_agg[_k]}")
+        _ls = [_agg[_k] for _k in _order]
+        if _ls and all("中性" in x for x in _ls):
+            A(f"- 在持 {len(_ls)} 只，全部「中性·信号自决」（无 ±1 裁决）→ 略")
+        else:
+            for _x in _ls:
+                A(f"- {_x}")
         A("")
     A("- **解读**：relabel完成=市场已按AI卡位股定价（alpha被吃）；平均卡位走低=上游供给瓶颈叙事弱化；无题材确认=资金未在卡位链做多。三者齐备即 bearish 主线尾声，对应操作=AI链持仓降级、不追高、等待替代设计/扩产扎堆信号确认离场。")
     L.append("")
@@ -907,49 +908,30 @@ def ai_chokepoint_section(today):
 
 
 def pool_status_section(today):
-    """生成复盘报告中的「股池三阶漏斗状态」章节"""
+    """五.1 股池三阶漏斗状态（2026-12-21 简化：长表 → 一行摘要，明细留股池跟踪报告）"""
     text, stars, passes, src_date = read_pool_status(today)
     if not text:
         return "\n### 五.1 股池三阶漏斗状态（当日）\n\n> ⏳ 当日股池跟踪报告缺失（pool_tracking_report 未产出）。可运行 `pool_tracking_report.py --date {today}` 补生成后重新生成复盘。\n".format(today=today)
-    L = []
-    A = L.append
-    if src_date and src_date != today:
-        A(f"\n### 五.1 股池三阶漏斗状态（当日·沿用{src_date}数据）\n")
-    else:
-        A("\n### 五.1 股池三阶漏斗状态（当日）\n")
-    if stars:
-        A("**★ 三阶共振标的（可执行）**\n")
-        A("| 代码 | 名称 | 建议 |")
-        A("|:----|:----|:----|")
-        for s in stars:
-            parts = [p.strip() for p in s.strip("|").split("|")]
-            if len(parts) >= 4:
-                A(f"| {parts[0]} | {parts[1]} | {parts[-2] if len(parts) > 4 else '关注'} |")
-    A("**一阶通过 / 信号标的（观察）**\n")
-    A("| 代码 | 名称 | 月线状态 |")
-    A("|:----|:----|:----|")
-    n = 0
-    _seen_ps = set()
-    for s in passes:
-        parts = [p.strip() for p in s.strip("|").split("|")]
-        if len(parts) >= 4 and re.match(r"^(sh|sz)\d{6}$", parts[0]) and parts[0] not in _seen_ps:
-            _seen_ps.add(parts[0])
+    names, seen = [], set()
+    for row in (passes or []):
+        parts = [x.strip() for x in row.strip("|").split("|")]
+        if len(parts) >= 4 and re.match(r"^(sh|sz)\d{6}$", parts[0]) and parts[0] not in seen:
+            seen.add(parts[0])
             nm = parts[1]
-            # 名称列异常值（空/市值格式）→ 显示"—"
             if not nm or re.match(r"^\d+\.?\d*\s*亿?$", nm) or len(nm) > 12:
-                nm = "—"
-            A(f"| {parts[0]} | {nm} | {parts[2]} |")
-            n += 1
-        if n >= 5:
-            A(f"| ... | 其余 {max(len(passes) - n, 0)} 只见股池跟踪报告 | — |")
-            break
-    if not stars and not passes:
-        A("> 股池跟踪报告已生成（见全盘量化文件夹），当前无三阶共振/信号标的\n")
+                nm = parts[0]
+            names.append(nm)
+    tag = ("（当日·沿用%s数据）" % src_date) if (src_date and src_date != today) else "（当日）"
+    L = ["\n### 五.1 股池三阶漏斗状态" + tag + "\n"]
+    L.append("- ★三阶共振 %d 只 ｜ 一阶通过/信号 %d 只%s → 明细见《股池标的跟踪报告》"
+             % (len(stars or []), len(passes or []),
+                ("：" + "、".join(names[:6]) + ("…" if len(names) > 6 else "")) if names else ""))
     m_dd = re.search(r"[^\n]*组合回撤[^\n]*", text)
     if m_dd:
-        A(f"**📉 组合回撤（R1）**：{m_dd.group(0).strip()}\n")
-    A("\n> 📌 三阶漏斗=月线反转(趋势)→武威G1(低吸)→v2.1质量否决(支撑≥5%+盈利)，详见股池标的跟踪报告\n")
+        L.append("- **📉 组合回撤（R1）**：%s" % m_dd.group(0).strip())
+    L.append("\n> 📌 三阶漏斗=月线反转(趋势)→武威G1(低吸)→v2.1质量否决(支撑≥5%+盈利)\n")
     return "\n".join(L)
+
 
 OVERSEAS = [("usDJI", "道琼斯", "🇺🇸"), ("usIXIC", "纳斯达克", "🇺🇸"), ("usINX", "标普500", "🇺🇸"),
             ("hkHSI", "恒生指数", "🇭🇰"), ("hkHSCEI", "国企指数", "🇭🇰")]
@@ -1159,9 +1141,9 @@ def gen_report(today_str):
                 lines.append(f"→ 🔴 离场信号（周RSV破70/日线>80拐头）：{enames}")
             # 量价时空四维检查（2026-08-12落地，源自OPPO笔记）
             try:
-                lines.append("")
-                lines.append("**量价时空四维检查**")
-                lines.append(render_ljsk())
+                # 2026-12-21 简化：上面已给宽度/成本线/年线，这里只留一行结论
+                _lj = render_ljsk().strip().split("\n")
+                lines.append(_lj[-1].replace("- ", "").replace("**", "") if _lj else "")
             except Exception as e:
                 lines.append(f"- 量价时空：计算失败({e})")
         # 市场风格轴（指数市/均衡/情绪市：机构主导 vs 游资主导）
@@ -1187,19 +1169,10 @@ def gen_report(today_str):
     # ════════════════════════════════════════
     # 四、💰 主力信号专表
     # ════════════════════════════════════════
-    lines.append("\n## 四、💰 主力信号专表\n")
-    lines.append("> 来源：全量量化扫描 · 按信号强度排序\n")
+    lines.append("\n## 四、💰 主力信号专表（乾坤A级金股）\n")
+    # 2026-12-21 简化：主力信号分布与「三、盘后量化分析」重复（两处口径数字还不一致）→ 删掉本节分布表，只留乾坤A级
     stocks = read_lianghua_csv()
-    # 2026-12-11：TOP30 与 五.4 仲裁重复、低价精选与 RSR池/入牛三周期重复 → 明细移出，只留分布
-    if stocks:
-        from collections import Counter as _C
-        _cnt = _C(s["sig"] for s in stocks)
-        lines.append("> 全量 %d 只主力信号｜明细见《全量量化报告》，此处只留分布\n" % len(stocks))
-        lines.append("| 信号类型 | 只数 |")
-        lines.append("|---|---:|")
-        for _k, _v in _cnt.most_common():
-            lines.append("| %s | %d |" % (_k, _v))
-        lines.append("")
+    lines.append("> 全量 %d 只主力信号的分布见「三、盘后量化分析」信号表；明细见《全量量化报告》\n" % (len(stocks) if stocks else 0))
     ALL_STOCKS = []
     cheap = []
     if False and ALL_STOCKS:
@@ -1470,7 +1443,8 @@ def limitup_panel_section(today=""):
     L = ["\n### 五.6 🔥 热板作战面板（板块分级 · 龙头 · 中军）", ""]
     head = f"- 情绪刻度：首板晋级率 {fj}%（{mkt.get('mood', '—')}）" if fj is not None else "- 情绪刻度：—"
     L.append(head + f" · 涨停{d.get('limitup_total', '—')} · 连板{d.get('lianban_total', '—')}")
-    rows = [c for c in cr if c.get("grade") in ("主线", "支线")][:8] or cr[:6]
+    # 2026-12-21 简化：只留主线（无主线时退到支线前 4）
+    rows = [c for c in cr if c.get("grade") == "主线"][:4] or [c for c in cr if c.get("grade") == "支线"][:4] or cr[:4]
     if rows:
         icon = {"主线": "🔴", "支线": "🟡", "一日游": "⚪"}
         L += ["", "| 级别 | 板块 | 涨停 | 晋级率 | 龙头(分) | 中军 |", "|---|---|---|---|---|---|"]
@@ -1553,8 +1527,103 @@ def detail_section(today=""):
     return ""
 
 
+def _md_drop_empty_cols(md):
+    """表格里「整列都是 —」的列删掉（2026-12-21 简化：② 板块四口径的「财联社涨幅%」整天为 —）"""
+    lines = md.split("\n")
+    out, i = [], 0
+    while i < len(lines):
+        l = lines[i]
+        if (l.strip().startswith("|") and i + 1 < len(lines)
+                and re.match(r"^\s*\|[\s:\-|]+\|\s*$", lines[i + 1])):
+            j = i + 2
+            while j < len(lines) and lines[j].strip().startswith("|"):
+                j += 1
+            head = [c.strip() for c in l.strip().strip("|").split("|")]
+            rows = [[c.strip() for c in x.strip().strip("|").split("|")] for x in lines[i + 2:j]]
+            keep = []
+            for k in range(len(head)):
+                col = [r[k] if k < len(r) else "" for r in rows]
+                if col and all(c in ("—", "-", "", "— ") for c in col):
+                    continue
+                keep.append(k)
+            if rows and len(keep) < len(head):
+                out.append("| " + " | ".join(head[k] for k in keep) + " |")
+                out.append("|" + "|".join(["---"] * len(keep)) + "|")
+                for r in rows:
+                    out.append("| " + " | ".join((r[k] if k < len(r) else "") for k in keep) + " |")
+                i = j
+                continue
+        out.append(l)
+        i += 1
+    return "\n".join(out)
+
+
+def _md_filter_news(md):
+    """① 消息面：只保留「有题材标签或有盘面验证」的行，其余计数一行（2026-12-21 简化：12 条里 9 条是 ○ + — + —）"""
+    out, drop = [], 0
+    for l in md.split("\n"):
+        s0 = l.strip()
+        if (s0.startswith("|") and s0.count("|") >= 5
+                and not re.match(r"^\|[\s:\-|]+\|$", s0) and "优先级" not in s0):
+            cells = [c.strip() for c in s0.strip("|").split("|")]
+            if len(cells) >= 5 and cells[-2] in ("—", "", "-") and cells[-1] in ("—", "", "-"):
+                drop += 1
+                continue
+        out.append(l)
+    if drop:
+        out.append("")
+        out.append("> 其余 %d 条快讯无题材标签 / 盘面验证，从略（原文见 outputs/消息面_*.md）" % drop)
+    return "\n".join(out)
+
+
+def _md_slim_detail(md):
+    """③ 涨停个股层：删「主题标签聚合」节（与 ② 主题桶重复）+ 子报告自带的 ## 一、… 标题降级为 #####"""
+    lines, out, skip = md.split("\n"), [], False
+    for l in lines:
+        if skip:
+            if l.startswith("## "):
+                skip = False
+            else:
+                continue
+        if l.startswith("## ") and "主题标签聚合" in l:
+            skip = True
+            continue
+        out.append(l)
+    out2 = []
+    for l in out:
+        if l.startswith("### "):
+            out2.append("###### " + l[4:])
+        elif l.startswith("## "):
+            out2.append("##### " + l[3:])
+        else:
+            out2.append(l)
+    return "\n".join(out2)
+
+
+def _md_trim_tgb(md, topn=5):
+    """② 里的「题材淘金 热度榜 Top12」→ TopN（与 ② 板块四口径表重复，只留前 5 行）"""
+    out, in_tgb, k = [], False, 0
+    for l in md.split("\n"):
+        if l.startswith("#") and "题材淘金" in l:
+            in_tgb = True
+            out.append(l.replace("Top12", "Top%d" % topn))
+            continue
+        if in_tgb and l.startswith("#"):
+            in_tgb = False
+        if in_tgb and l.strip().startswith("|"):
+            cells = [c.strip() for c in l.strip().strip("|").split("|")]
+            if cells and cells[0].isdigit():
+                k += 1
+                if k > topn:
+                    continue
+        out.append(l)
+    return "\n".join(out)
+
+
 def drilldown_section(today=""):
-    """🧭 消息面 · 板块 · 个股 三级下钻（合成一节，避免报告出现三个并列长章节）"""
+    """🧭 消息面 · 板块 · 个股 三级下钻（合成一节，避免报告出现三个并列长章节）
+    2026-12-21 简化：① 消息面只留有题材/盘面验证的行；② 删「全空列」+ 题材淘金 Top12→Top5；
+                  ③ 删「主题标签聚合」+ 子报告 H2 降级为 #####（修掉全文两套「一、二、三、四」）"""
     L = ["\n### 🧭 消息面 · 板块 · 个股（三级下钻）\n"]
     for _fn, _idx in ((news_section, "①"), (plate_section, "②"), (detail_section, "③")):
         try:
@@ -1563,6 +1632,15 @@ def drilldown_section(today=""):
             t = ""
         if not t:
             continue
+        try:
+            if _idx == "①":
+                t = _md_filter_news(t)
+            elif _idx == "②":
+                t = _md_trim_tgb(_md_drop_empty_cols(t))
+            elif _idx == "③":
+                t = _md_slim_detail(t)
+        except Exception:
+            pass
         ls = t.split("\n")
         head = ls[0].lstrip("# ").strip()
         body = "\n".join(ls[1:]).strip("\n")
