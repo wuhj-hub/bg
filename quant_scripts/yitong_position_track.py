@@ -48,6 +48,15 @@ def to_sym(c):
     return ("sh" if c[0] in "69" else "sz") + c
 
 
+def scan_fp(scan):
+    """扫描数据指纹（longline + m30 关键字段）→ 数据变了允许同日重跑，数据没变则幂等跳过"""
+    import hashlib
+    L = [(x.get("code"), x.get("fractal"), x.get("weeks_ago"), x.get("close")) for x in scan.get("longline", [])]
+    m = {k: (v.get("status"), v.get("day"), v.get("ma5_now")) for k, v in (scan.get("m30") or {}).items()}
+    s = json.dumps([L, m], sort_keys=True, ensure_ascii=False)
+    return hashlib.md5(s.encode()).hexdigest()[:12]
+
+
 def jload(p, default=None):
     try:
         return json.load(open(p, encoding="utf-8"))
@@ -146,10 +155,11 @@ def main():
         print("[SKIP] 未找到 一统天下中线扫描_latest.json")
         return 0
     date = scan.get("date") or datetime.now(BJ).strftime("%Y-%m-%d")
+    fp = scan_fp(scan)
     _prev = jload(a.state) or {}
-    if (not a.force) and _prev.get("updated") == date and _prev.get("scan_date") == scan.get("date") \
+    if (not a.force) and _prev.get("updated") == date and _prev.get("scan_fp") == fp \
             and _prev.get("positions") is not None:
-        print("[SKIP] 状态库已处理过数据日 %s（--force 可强制重跑）" % date)
+        print("[SKIP] 状态库已处理过数据日 %s（数据未变化；--force 可强制重跑）" % date)
         return 0
     Lmap = {x["code"]: x for x in scan.get("longline", []) if x.get("code")}
     m30 = scan.get("m30", {}) or {}
@@ -342,6 +352,7 @@ def main():
     # ── 3) 落库 ────────────────────────────────────────────────────
     st["updated"] = date
     st["scan_date"] = scan.get("date")
+    st["scan_fp"] = fp
     st["week_file"] = os.path.basename(wp) if wp else None
     st["positions"] = pos
     st["closed"] = closed[-400:]
