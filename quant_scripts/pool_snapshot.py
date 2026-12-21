@@ -92,12 +92,42 @@ def _ex_123abc(d):
     return [r.get("code") for r in d.get("abc", [])]
 
 
+def _ex_yitong_week3_obs(d):
+    """观察池：batches==3 但 美女度 75~79.9（"80 左右"，不计入主池统计口径）"""
+    out = []
+    for r in d:
+        try:
+            if int(r.get("batches") or 0) == 3 and 75 <= float(r.get("bscore") or 0) < 80:
+                out.append(r.get("code"))
+        except Exception:
+            continue
+    return out
+
+
+def _ex_yitong_week3(d):
+    """一统天下·周线 3 批：batches==3（周线波段买点+周线底分型+美女度≥75）且 美女度≥80
+
+    数据源 outputs/全市场一统扫描_周线_latest.json（plate_beauty_week.yml 每周五 16:40 写）
+    2026-12-21 新增；口径见 docs 或设计草案：美女度≥80 硬门槛，79~79.9 属观察池不纳入。
+    """
+    out = []
+    for r in d:
+        try:
+            if int(r.get("batches") or 0) == 3 and float(r.get("bscore") or 0) >= 80:
+                out.append(r.get("code"))
+        except Exception:
+            continue
+    return out
+
+
 EXTRA_POOLS = [
     ("四维共振", ("outputs/四维共振_latest.json", "四维共振_latest.json"), _ex_quad),
     ("信号仲裁", ("outputs/信号仲裁_latest.json", "信号仲裁_latest.json"), _ex_arbiter),
     ("乖离低买", ("outputs/乖离低买_latest.json", "乖离低买_latest.json"), _ex_guaili),
     ("RSV强度",  ("outputs/rsv_strength_latest.json", "rsv_strength_latest.json"), _ex_rsv),
     ("123ABC",  ("outputs/123_2b_latest.json", "123_2b_latest.json"), _ex_123abc),
+    ("一统周线3批", ("outputs/全市场一统扫描_周线_latest.json", "全市场一统扫描_周线_latest.json"), _ex_yitong_week3),
+    ("一统周线3批观察", ("outputs/全市场一统扫描_周线_latest.json", "全市场一统扫描_周线_latest.json"), _ex_yitong_week3_obs),
 ]
 
 
@@ -163,6 +193,21 @@ def collect():
     return out
 
 
+WEEK_POOLS = ("一统周线3批", "一统周线3批观察")
+
+
+def week_pool_date():
+    """周线池的数据日：取 outputs/全市场一统扫描_周线_YYYY-MM-DD.json 里最新的日期。
+    周线扫描每周五才跑、pool_snapshot 每天跑 → entry_date 要用「数据日」而不是「今天」
+    （否则周一第一次读到周线文件，会被记成周一入池，OOS 收益少算 1 个交易日）。"""
+    import glob
+    fs = sorted(glob.glob("outputs/全市场一统扫描_周线_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json"))
+    if not fs:
+        return None
+    m = re.search(r"(\d{4}-\d{2}-\d{2})\.json$", fs[-1])
+    return m.group(1) if m else None
+
+
 def load_entries():
     rows = {}
     if os.path.exists(ENTRY):
@@ -197,8 +242,10 @@ def main():
 
     # ② 累计入池表（首次出现 = entry_date）
     ent = load_entries()
+    wdate = week_pool_date()      # 周线池用数据日（周五）作 entry_date；其余池用今天
     new_n, upd = 0, 0
     for pool, codes in pools.items():
+        ed = wdate if (pool in WEEK_POOLS and wdate) else today
         for c in sorted(codes):
             k = (pool, c)
             if k in ent:
@@ -206,7 +253,7 @@ def main():
                 ent[k]["times_seen"] = str(int(ent[k].get("times_seen") or 0) + 1)
                 upd += 1
             else:
-                ent[k] = {"entry_date": today, "pool": pool, "code": c, "last_seen": today, "times_seen": "1"}
+                ent[k] = {"entry_date": ed, "pool": pool, "code": c, "last_seen": today, "times_seen": "1"}
                 new_n += 1
     with open(ENTRY, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
