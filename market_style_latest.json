@@ -1,68 +1,69 @@
 {
- "date": "2026-12-18",
- "data_date": "2026-12-18",
+ "date": "2026-12-21",
+ "data_date": "2026-12-21",
  "style": "情绪市",
  "icon": "🔥",
- "score": 31,
+ "score": 64,
  "score_detail": {
-  "size_style": 5,
-  "limitup_structure": 16,
-  "volume_structure": 0,
+  "size_style": 13,
+  "limitup_structure": 33,
+  "volume_structure": 8,
   "sector_fund": 10
  },
  "size_style": {
-  "hs300_5d": 0.02,
-  "hs300_10d": -0.38,
-  "zz1000_5d": -0.09,
-  "zz1000_10d": 0.99,
-  "rel_5d": -0.12,
-  "rel_10d": 1.37,
-  "rel_20d": 7.61,
-  "zz500_5d": -0.14
+  "hs300_5d": -0.27,
+  "hs300_10d": -0.17,
+  "zz1000_5d": 1.38,
+  "zz1000_10d": 4.66,
+  "rel_5d": 1.65,
+  "rel_10d": 4.83,
+  "rel_20d": 6.95,
+  "zz500_5d": 0.76
  },
  "limitup_structure": {
-  "limitup": 46,
-  "strong": 82,
-  "width_score": 65.2,
-  "level": "结构性偏强（涨停潮·涨少跌多分化）",
+  "limitup": 74,
+  "strong": 222,
+  "width_score": 100,
+  "level": "🔥 强势（普涨格局）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 2.7,
-  "zhaban_rate": 43.2,
-  "lianban": 10
+  "strong_ratio": 7.3,
+  "zhaban_rate": 38.3,
+  "lianban": 9
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.748,
-  "small_big_ratio_5d": 0.695
+  "small_big_ratio_now": 0.845,
+  "small_big_ratio_5d": 0.711,
+  "vol_shift": "资金流向中小盘"
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "电力",
-    "zdf": "0.44",
-    "main_net5d": -4.0,
-    "retail_net": -11.5,
+    "name": "软件开发",
+    "zdf": "6.34",
+    "main_net5d": -40.7,
+    "retail_net": -52.2,
     "tag": "游资型"
    },
    {
-    "name": "半导体",
-    "zdf": "-0.09",
-    "main_net5d": -25.1,
-    "retail_net": 6.8,
+    "name": "网络安全",
+    "zdf": "5.83",
+    "main_net5d": -126.3,
+    "retail_net": -87.1,
     "tag": "游资型"
    },
    {
     "name": "房地产开发",
-    "zdf": "-1.31",
-    "main_net5d": -18.5,
-    "retail_net": 2.4,
+    "zdf": "0.60",
+    "main_net5d": -15.1,
+    "retail_net": 0.9,
     "tag": "游资型"
    },
    {
-    "name": "旅游及景区",
-    "zdf": "2.66",
-    "main_net5d": -10.3,
-    "retail_net": -3.6,
+    "name": "IT服务Ⅱ",
+    "zdf": "4.66",
+    "main_net5d": -94.3,
+    "retail_net": -27.9,
     "tag": "游资型"
    }
   ]
