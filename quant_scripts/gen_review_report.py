@@ -1527,6 +1527,19 @@ def detail_section(today=""):
     return ""
 
 
+def _md_demote(md):
+    """子报告自带的 ## / ### 标题一律降级为 ##### / ######（2026-12-21：避免与全文「一、二、三、四」撞号）"""
+    out = []
+    for l in md.split("\n"):
+        if l.startswith("### "):
+            out.append("###### " + l[4:])
+        elif l.startswith("## "):
+            out.append("##### " + l[3:])
+        else:
+            out.append(l)
+    return "\n".join(out)
+
+
 def _md_drop_empty_cols(md):
     """表格里「整列都是 —」的列删掉（2026-12-21 简化：② 板块四口径的「财联社涨幅%」整天为 —）"""
     lines = md.split("\n")
@@ -1589,15 +1602,7 @@ def _md_slim_detail(md):
             skip = True
             continue
         out.append(l)
-    out2 = []
-    for l in out:
-        if l.startswith("### "):
-            out2.append("###### " + l[4:])
-        elif l.startswith("## "):
-            out2.append("##### " + l[3:])
-        else:
-            out2.append(l)
-    return "\n".join(out2)
+    return "\n".join(out)
 
 
 def _md_trim_tgb(md, topn=5):
@@ -1639,6 +1644,7 @@ def drilldown_section(today=""):
                 t = _md_trim_tgb(_md_drop_empty_cols(t))
             elif _idx == "③":
                 t = _md_slim_detail(t)
+            t = _md_demote(t)
         except Exception:
             pass
         ls = t.split("\n")
