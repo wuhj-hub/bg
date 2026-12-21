@@ -176,7 +176,7 @@ def analyze_day(item, asof_date=None, valid_bars=10):
     for i in range(i0 + 2, len(df)):
         if i - 2 >= i0:
             a, b, c = df.iloc[i - 2], df.iloc[i - 1], df.iloc[i]
-            if b.low <= a.low and b.low <= c.low and c.close > a.high:
+            if b.low <= a.low and b.low <= c.low and b.high <= a.high and b.high <= c.high:  # 缠论3K（2026-12-21 统一口径，与 yitong_midline_scan 一致）
                 fractal, kind = str(df.index[i].date()), "标准"
                 break
         if i - i0 >= 3:
@@ -223,7 +223,7 @@ def analyze_one(item, asof_week_end=None):
     for i in range(i0 + 2, len(df)):
         if i - 2 >= i0:
             a, b, c = df.iloc[i - 2], df.iloc[i - 1], df.iloc[i]
-            if b.low <= a.low and b.low <= c.low and c.close > a.high:
+            if b.low <= a.low and b.low <= c.low and b.high <= a.high and b.high <= c.high:  # 缠论3K（2026-12-21 统一口径，与 yitong_midline_scan 一致）
                 fractal, kind = str(df.index[i].date()), "标准"
                 break
         if i - i0 >= 3:
