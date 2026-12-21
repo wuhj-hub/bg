@@ -116,8 +116,13 @@ def fetch_weekly_state(code, signal_date):
         return None
 
 
-def eval_30m_sell(code):
-    """持仓股 30 分钟卖信号：破 MA5 / 顶分型 / 高出；失败返回 {}"""
+def eval_30m_sell(code, since=None):
+    """持仓股 30 分钟卖信号：破 MA5 / 顶分型 / 高出；失败返回 {}
+    since：上次评估到的 30 分钟 bar 时间（"YYYY-MM-DD HH:MM:SS"）。
+      给了 since → 只看 since 之后的 bar 里出现的顶分型/高出（避免「盘中形成的顶分型到盘后才评估」漏掉；
+      2026-12-21 华电辽能 10:00 那根冲高 10.18、10:30 已确认顶分型，只看最后3根会漏）。
+      不给 since → 只看最后 3 根（兼容旧行为）。
+    返回还带 last_bar（最新 30 分钟 bar 时间）供调用方推进 since。"""
     try:
         rows = ym.fetch_sina(code, 30, 300, threading.local())
         if not rows or len(rows) < 70:
@@ -129,12 +134,23 @@ def eval_30m_sell(code):
         C = df["close"].values
         H = df["high"].values
         Lo = df["low"].values
+        days = list(df["day"])
         ma5 = pd.Series(C).rolling(5).mean().values
         ok = ma5[-1] == ma5[-1]
-        top = bool(H[-2] > H[-3] and H[-2] > H[-1] and Lo[-2] > Lo[-3] and Lo[-2] > Lo[-1])
+        # 顶分型：中间K 高、低点均为三根最高 → 确认日 = 右K 的 day
+        tops = [days[i + 1] for i in range(1, len(days) - 1)
+                if H[i] > H[i - 1] and H[i] > H[i + 1] and Lo[i] > Lo[i - 1] and Lo[i] > Lo[i + 1]]
+        gc = [days[i] for i, v in enumerate(list(r["gaochu"])) if v and v > 0]
+        if since:
+            tops = [d for d in tops if d > since]
+            gc = [d for d in gc if d > since]
+        else:
+            tops = [d for d in tops if d in days[-3:]]
+            gc = [d for d in gc if d in days[-3:]]
         return {"close": float(C[-1]), "ma5": round(float(ma5[-1]), 3) if ok else None,
-                "break_ma5": bool(ok and C[-1] < ma5[-1]), "top": top,
-                "gaochu": bool(r["gaochu"].iloc[-3:].sum() > 0)}
+                "break_ma5": bool(ok and C[-1] < ma5[-1]), "top": bool(tops),
+                "top_days": tops[-3:], "gaochu": bool(gc), "gaochu_days": gc[-3:],
+                "last_bar": days[-1]}
     except Exception:
         return {}
 
@@ -248,14 +264,16 @@ def main():
         # (b) 30 分钟卖信号 → 减 1 批（周线仍在 / 周线已高出但未减完）
         s30 = {}
         if not a.no_30m:
-            s30 = eval_30m_sell(code)
+            s30 = eval_30m_sell(code, since=p.get("last_30m_bar"))
+            if s30.get("last_bar"):
+                p["last_30m_bar"] = s30["last_bar"]
         sell_reason = None
         if s30.get("break_ma5") or (ma5_30 is not None and px < float(ma5_30)):
             sell_reason = "30分收盘破MA5(%.2f)" % (s30.get("ma5") or ma5_30)
         elif s30.get("top"):
-            sell_reason = "30分顶分型"
+            sell_reason = "30分顶分型(%s)" % (s30.get("top_days") or [""])[0]
         elif s30.get("gaochu"):
-            sell_reason = "30分高出"
+            sell_reason = "30分高出(%s)" % (s30.get("gaochu_days") or [""])[0]
         elif p.get("target") and px >= float(p["target"]):
             sell_reason = "到目标位T=%.2f" % float(p["target"])
 
@@ -344,7 +362,7 @@ def main():
                          fractal=x.get("fractal"), kind=x.get("kind"),
                          bscore=bs, board=w.get("board"), target=target,
                          ma5_30=m.get("ma5_now"), trig_day=trig, sig_type=m.get("sig_type"),
-                         gaochu_handled=False)
+                         gaochu_handled=False, last_30m_bar="%s 15:00:00" % date)
         log(code, nm, "BUY", batches, px, batches, pos[code]["state"],
             "触发(%s %s) + 美女度 %.1f + %s → %d 批" % (m.get("sig_type", ""), trig, bs,
                                                    "周线底分型成立" if fx else "无周线底分型·试仓", batches))
@@ -440,8 +458,9 @@ def main():
                "每批 5 万（100 万本金，单只≤30 万 × 5 成 ÷ 3 批）")
     out.append("- 建仓：`2.1 三周期齐备`（周线底分型成立）→ 3 批；`2.2 周线无底分型·30分钟已触发` → 1 批试仓，"
                "周线底分型成立后下次触发补 2 批")
-    out.append("- 退出：30 分 破 MA5 / 顶分型 / 高出 → 减 1 批；到目标 T（箱顶=中枢高点）→ 减 1 批；"
-               "周线「高出」→ 先减 1 批；周线收盘破周线 MA5 / 信号过期 → 全清作废")
+    out.append("- 退出：30 分 破 MA5 / 顶分型 / 高出（顶分型·高出按「上次评估之后的 bar」窗口扫描，不只看最后 3 根）"
+               " → 减 1 批；到目标 T（箱顶=中枢高点）→ 减 1 批；周线「高出」→ 先减 1 批；"
+               "周线收盘破周线 MA5 / 信号过期 → 全清作废")
     out.append("- 决策记录（2026-12-21）：① R1「底分型确认过程中先买」不采纳（保持破首根高+回抽MA5 右侧）；"
                "② 周线底分型口径 = 缠论 3K；③ 周线高出不再一次全清，先减 1 批；④ 本状态机落库；"
                "⑤ 大样本验证交 周线3批池（pool_entries 口径 A）+ 本表触发记录（口径 B）逐周累积")
