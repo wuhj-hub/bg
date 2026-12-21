@@ -7,12 +7,12 @@
  },
  "updated": "2026-12-18",
  "scan_date": "2026-12-18",
- "scan_fp": "63b6f313bb1c",
+ "scan_fp": "seed",
  "positions": {
   "sh600396": {
    "name": "华电辽能",
-   "state": "S4",
-   "held": 2,
+   "state": "S3",
+   "held": 3,
    "batches0": 3,
    "entry_date": "2026-12-18",
    "entry_price": 9.81,
@@ -28,31 +28,9 @@
    "trig_day": "2026-12-18 11:00:00",
    "sig_type": "波段买点",
    "gaochu_handled": false,
-   "last_30m_bar": "2026-12-21 13:30:00"
-  },
-  "sz000430": {
-   "name": "张家界",
-   "state": "S2",
-   "held": 1,
-   "batches0": 1,
-   "entry_date": "2026-12-18",
-   "entry_price": 5.76,
-   "last_price": 5.76,
-   "week_signal": "2026-11-27",
-   "weeks_ago": 3,
-   "fractal": null,
-   "kind": "",
-   "bscore": 87.2,
-   "board": "旅游",
-   "target": 6.22,
-   "ma5_30": 5.78,
-   "trig_day": "2026-12-18 10:00:00",
-   "sig_type": "波段买点",
-   "gaochu_handled": false,
    "last_30m_bar": "2026-12-18 15:00:00"
   }
  },
  "closed": [],
- "recent_exit": {},
- "week_file": "全市场一统扫描_周线_2026-12-18.json"
+ "recent_exit": {}
 }
