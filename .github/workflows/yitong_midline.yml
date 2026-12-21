@@ -6,6 +6,8 @@ name: 一统天下·中线极品底扫描（每交易日）
 #   长线：周线 波段买点>10（13 周内、未出高出）→ 周线底分型 → 30 分钟确认
 # 运行节奏：每交易日盘后 17:10（错开 17:30 板块美女度日线扫描；节假日 trade_gate 拦截）
 # 产物：outputs/一统天下中线扫描_{date}.md + outputs/一统天下中线扫描_latest.json
+#       + 分层仓位模型 v1.1 状态机（2026-12-21）：data/yitong_position_state.json
+#         outputs/一统天下_仓位状态_{date}.md + outputs/一统天下_触发记录.csv（口径 B 样本）
 # 上传：知识库「报告/全盘量化」(folder_7485264708529742)
 
 on:
@@ -61,6 +63,13 @@ jobs:
           mkdir -p outputs
           python3 quant_scripts/yitong_midline_scan.py --pool all_mainboard.csv --outdir outputs --workers 12
 
+      - name: 仓位状态机（分层仓位模型 v1.1 · 落库 · 2026-12-21）
+        id: pos
+        if: always() && steps.scan.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python3 quant_scripts/yitong_position_track.py --outdir outputs --state data/yitong_position_state.json || echo "仓位状态机失败(非致命)"
+
       - name: 上传知识库（报告·全盘量化）
         if: always() && steps.scan.outcome == 'success'
         continue-on-error: true
@@ -76,13 +85,17 @@ jobs:
           else
             echo "::warning::未找到一统天下中线扫描报告"
           fi
+          P=$(ls -t outputs/一统天下_仓位状态_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md 2>/dev/null | head -1)
+          if [ -n "$P" ]; then
+            python3 upload_ima.py --file "$P" --name "$(basename "$P")" || echo "仓位状态上传失败(非致命)"
+          fi
 
       - name: 提交产物（md + latest json）
         if: always() && steps.scan.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          FILES=$(ls -1 outputs/一统天下中线扫描_*.md outputs/一统天下中线扫描_latest.json 2>/dev/null | tr '\n' ' ')
+          FILES=$(ls -1 outputs/一统天下中线扫描_*.md outputs/一统天下中线扫描_latest.json outputs/一统天下_仓位状态_*.md outputs/一统天下_触发记录.csv data/yitong_position_state.json 2>/dev/null | tr '\n' ' ')
           if [ -n "$FILES" ]; then
             python3 git_api_commit.py --msg "chore: 一统天下中线扫描 $(date +%Y-%m-%d)" $FILES || echo "产物提交失败(非致命)"
           fi
