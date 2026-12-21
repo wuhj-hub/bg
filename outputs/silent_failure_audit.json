@@ -1,8 +1,8 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "workflows": 34,
  "high_risk": 1,
- "risk_total": 117,
+ "risk_total": 119,
  "info_controlled": 118,
  "info_exempt_design": 54,
  "issues": {
@@ -60,7 +60,7 @@
    "weight_learn.yml :: 🧪 产物契约自检（当日·weight_learn） (L137) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "yao_gu_pool.yml :: 判断是否交易日 (L30) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "yao_gu_pool.yml :: 🧪 产物契约自检（当日·yao_gu_pool） (L124) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
-   "yitong_midline.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送"
+   "yitong_midline.yml :: 判断是否交易日 (L36) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送"
   ],
   "🟢信息·受控捕获": [
    "artifact_audit.yml :: 运行产物入库审计 (L62) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
@@ -77,7 +77,7 @@
    "month_screen.yml :: 衔接月线扫描 + 上传知识库 + 提交产物 (L77) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（::error::），失败对人可见",
    "month_screen.yml :: 产物校验 (L103) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
    "plate_beauty_day.yml :: 异常告警 (L105) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "plate_beauty_week.yml :: 异常告警 (L110) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "plate_beauty_week.yml :: 异常告警 (L121) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "premarket_report.yml :: 生成盘前市场报告 (L74) — 命中 || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "premarket_report.yml :: 提交盘前预判到仓库（供复盘报告真实验证） (L87) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_report.yml :: 安装中文字体（Noto Sans SC · 免 apt） (L88) — 命中 || true；但步骤内已有告警通道（::error::），失败对人可见",
@@ -112,7 +112,7 @@
    "selfcheck_daily.yml :: 异常告警到微信 (L169) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
    "yao_gu_pool.yml :: 提交产物 (L105) — 命中 set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "yitong_midline.yml :: 异常告警 (L90) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
+   "yitong_midline.yml :: 异常告警 (L103) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
   ],
   "🟡中危·吞错误": [
    "artifact_audit.yml :: 提交审计报告 (L84) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true",
@@ -142,9 +142,10 @@
    "plate_beauty_day.yml :: 提交产物 (L96) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）",
    "plate_beauty_week.yml :: 判断是否本周最后一个交易日 (L37) — 命中 continue-on-error: true",
    "plate_beauty_week.yml :: 全市场周线扫描（一统天下波段买点→周线底分型→板块美女度→批数） (L60) — 命中 continue-on-error: true",
-   "plate_beauty_week.yml :: 上传知识库（报告·全盘量化） (L68) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
-   "plate_beauty_week.yml :: 微信推送摘要（精简版，PushPlus 2万字上限） (L84) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true",
-   "plate_beauty_week.yml :: 提交产物 (L101) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）",
+   "plate_beauty_week.yml :: 写 latest 快照（供股池提取器读） (L68) — 命中 2>/dev/null（屏蔽 stderr）",
+   "plate_beauty_week.yml :: 上传知识库（报告·全盘量化） (L79) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
+   "plate_beauty_week.yml :: 微信推送摘要（精简版，PushPlus 2万字上限） (L95) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true",
+   "plate_beauty_week.yml :: 提交产物 (L112) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）",
    "pool_winrate_biweekly.yml :: 提交总览到仓库 (L79) — 命中 continue-on-error: true, || echo（吞错误）",
    "pool_winrate_biweekly.yml :: 上传知识库「报告 / 全盘量化」 (L94) — 命中 continue-on-error: true, || echo（吞错误）",
    "quant_report.yml :: 猛兽本月股池同步（主池/观察池分层 + 剔除不符合） (L161) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
@@ -214,9 +215,10 @@
    "wuwei_monthly.yml :: 提交产物 (L133) — 命中 continue-on-error: true, || echo（吞错误）",
    "yao_gu_pool.yml :: 准备主板清单 (L73) — 命中 || echo（吞错误）",
    "yao_gu_pool.yml :: 上传知识库（报告·全盘量化） (L89) — 命中 continue-on-error: true, || echo（吞错误）",
-   "yitong_midline.yml :: 全市场扫描（中线极品底→底分型→站上MA5 ｜ 长线周线波段买点→底分型→30分钟） (L57) — 命中 continue-on-error: true",
-   "yitong_midline.yml :: 上传知识库（报告·全盘量化） (L64) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
-   "yitong_midline.yml :: 提交产物（md + latest json） (L80) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）"
+   "yitong_midline.yml :: 全市场扫描（中线极品底→底分型→站上MA5 ｜ 长线周线波段买点→底分型→30分钟） (L59) — 命中 continue-on-error: true",
+   "yitong_midline.yml :: 仓位状态机（分层仓位模型 v1.1 · 落库 · 2026-12-21） (L66) — 命中 continue-on-error: true, || echo（吞错误）",
+   "yitong_midline.yml :: 上传知识库（报告·全盘量化） (L73) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）",
+   "yitong_midline.yml :: 提交产物（md + latest json） (L93) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）"
   ],
   "🟡中危·依赖外部 cron": [
    "artifact_audit.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆",
@@ -682,22 +684,27 @@
    },
    {
     "level": "🟡中危·吞错误",
-    "step": "上传知识库（报告·全盘量化） (L68)",
+    "step": "写 latest 快照（供股池提取器读） (L68)",
+    "detail": "命中 2>/dev/null（屏蔽 stderr）"
+   },
+   {
+    "level": "🟡中危·吞错误",
+    "step": "上传知识库（报告·全盘量化） (L79)",
     "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）"
    },
    {
     "level": "🟡中危·吞错误",
-    "step": "微信推送摘要（精简版，PushPlus 2万字上限） (L84)",
+    "step": "微信推送摘要（精简版，PushPlus 2万字上限） (L95)",
     "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true"
    },
    {
     "level": "🟡中危·吞错误",
-    "step": "提交产物 (L101)",
+    "step": "提交产物 (L112)",
     "detail": "命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）"
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "异常告警 (L110)",
+    "step": "异常告警 (L121)",
     "detail": "命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    }
   ],
@@ -1472,27 +1479,32 @@
   "yitong_midline.yml": [
    {
     "level": "🟢信息·设计性豁免",
-    "step": "判断是否交易日 (L34)",
+    "step": "判断是否交易日 (L36)",
     "detail": "命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送"
    },
    {
     "level": "🟡中危·吞错误",
-    "step": "全市场扫描（中线极品底→底分型→站上MA5 ｜ 长线周线波段买点→底分型→30分钟） (L57)",
+    "step": "全市场扫描（中线极品底→底分型→站上MA5 ｜ 长线周线波段买点→底分型→30分钟） (L59)",
     "detail": "命中 continue-on-error: true"
    },
    {
     "level": "🟡中危·吞错误",
-    "step": "上传知识库（报告·全盘量化） (L64)",
+    "step": "仓位状态机（分层仓位模型 v1.1 · 落库 · 2026-12-21） (L66)",
+    "detail": "命中 continue-on-error: true, || echo（吞错误）"
+   },
+   {
+    "level": "🟡中危·吞错误",
+    "step": "上传知识库（报告·全盘量化） (L73)",
     "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）"
    },
    {
     "level": "🟡中危·吞错误",
-    "step": "提交产物（md + latest json） (L80)",
+    "step": "提交产物（md + latest json） (L93)",
     "detail": "命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）"
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "异常告警 (L90)",
+    "step": "异常告警 (L103)",
     "detail": "命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    }
   ]
