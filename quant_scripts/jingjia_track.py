@@ -179,6 +179,22 @@ def save_signals(sig):
 
 # ---------------- 报告：紫霞牛 / 一进二 明细（2026-09-30 新增） ----------------
 # ---------------- 当日竞价回顾（2026-11-26 新增） ----------------
+def close_pct_of(daily, code, date):
+    """当日收盘价 + 当日涨跌幅（相对前一交易日收盘）→ (close, pct)；缺数据返回 (None, None)。
+
+    2026-12-22 新增：竞价统计「当日新增信号」补收盘价与涨跌幅（daily 为日线升序，键=带市场前缀代码）。
+    """
+    bars = daily.get(wcode(code)) or []
+    for i, b in enumerate(bars):
+        if b.get("date") == date:
+            c = b.get("close")
+            if i == 0:
+                return c, None
+            pc = bars[i - 1].get("close") or 0
+            return c, ((c / pc - 1) if (c and pc) else None)
+    return None, None
+
+
 def review_section(sig, store, daily, date, names=None):
     """当日竞价回顾：今日信号当场表现 / 昨日信号今日承接 / 今日竞价情绪 / 最差案例。
 
@@ -842,11 +858,14 @@ def main():
             today = [r for r in by_strat.get(st, []) if r["date"] == args.date]
             if today:
                 md.append(f"### {st}（{len(today)}）")
-                md.append("| 代码 | 名称 | 竞价开盘 | R0 |")
-                md.append("|---|---|---|---|")
+                md.append("| 代码 | 名称 | 竞价开盘 | R0 | 收盘 | 涨跌幅 |")
+                md.append("|---|---|---|---|---|---|")
                 for r in today:
                     r0 = f"{float(r['R0']):+.2%}" if r.get("R0") else "-"
-                    md.append(f"| {r['code']} | {r['name']} | {r['buy_open']} | {r0} |")
+                    _cl, _pct = close_pct_of(daily, r["code"], args.date)
+                    _cl_s = f"{_cl:.2f}" if _cl else "-"
+                    _pct_s = f"{_pct:+.2%}" if _pct is not None else "-"
+                    md.append(f"| {r['code']} | {r['name']} | {r['buy_open']} | {r0} | {_cl_s} | {_pct_s} |")
                 md.append("")
         md += review_section(sig, store, daily, args.date, name_of)
         md += limitup_section(store, daily, args.date)
