@@ -1,4 +1,4 @@
-# 🔍 体系自检元审计 · 2026-12-22
+# 🔍 体系自检元审计 · 2026-12-23
 
 > 扫描 34 个 workflow ｜ 待审风险项 **119** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **50** ｜ 🟢设计性豁免 **54**（以上 🟢 不计入风险项）
 
@@ -8,7 +8,7 @@
 
 ## 🔴高危·静默失败（1）
 
-- quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L442) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿
+- quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L445) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿
 
 ## 🟡中危·吞错误（104）
 
@@ -62,13 +62,13 @@
 - quant_report.yml :: 入牛时点扫描（板块入牛/个股入牛·月线5线） (L420) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）
 - quant_report.yml :: 股池守护（数据源故障则不覆盖历史股池） (L482) — 命中 continue-on-error: true
 - quant_report.yml :: 🌡️ 环境唯一化引擎补跑（盘后链路末尾·消除子分滞后） (L514) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true
-- quant_report.yml :: env 对照三系统温度（观察期） (L689) — 命中 continue-on-error: true, || echo（吞错误）
-- quant_report.yml :: 资金四态胜率（抢筹/进场/控盘/观望） (L703) — 命中 continue-on-error: true, || echo（吞错误）, || true
-- quant_report.yml :: 反转数值周线信号上传推送 (L761) — 命中 continue-on-error: true, || true
-- quant_report.yml :: 涨停复盘上传 (L787) — 命中 continue-on-error: true, || echo（吞错误）
-- quant_report.yml :: 生成三轨看板（趋势/情绪/资金） (L925) — 命中 continue-on-error: true
-- quant_report.yml :: 提交三轨看板产物 (L929) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e
-- quant_report.yml :: 上传三轨看板到知识库（报告/全盘量化·明细+看板图+决策图） (L946) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
+- quant_report.yml :: env 对照三系统温度（观察期） (L690) — 命中 continue-on-error: true, || echo（吞错误）
+- quant_report.yml :: 资金四态胜率（抢筹/进场/控盘/观望） (L704) — 命中 continue-on-error: true, || echo（吞错误）, || true
+- quant_report.yml :: 反转数值周线信号上传推送 (L757) — 命中 continue-on-error: true, || true
+- quant_report.yml :: 涨停复盘上传 (L783) — 命中 continue-on-error: true, || echo（吞错误）
+- quant_report.yml :: 生成三轨看板（趋势/情绪/资金） (L921) — 命中 continue-on-error: true
+- quant_report.yml :: 提交三轨看板产物 (L925) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e
+- quant_report.yml :: 上传三轨看板到知识库（报告/全盘量化·明细+看板图+决策图） (L942) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: 生成沪深主板清单（失败回退缓存 all_mainboard.csv，不阻断） (L78) — 命中 continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: IMA 凭证早期预检（失效立即微信告警，不阻断扫描） (L86) — 命中 continue-on-error: true, || true
 - quant_scan.yml :: 全量量化扫描（盘后量化） (L147) — 命中 || echo（吞错误）
@@ -77,23 +77,23 @@
 - quant_scan.yml :: 股债性价比 ERP（沪深300近似/全A） (L209) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
 - quant_scan.yml :: 断档分歧板块择时信号 (L231) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true
 - quant_scan.yml :: 123/2B/ABC反转信号扫描 (L256) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
-- quant_scan.yml :: RSV相对强度扫描 (L264) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
-- quant_scan.yml :: 西湖-RSV 多周期相对强度扫描（全市场） (L272) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
-- quant_scan.yml :: 月线MACD监控 (L283) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true
-- quant_scan.yml :: 市场见顶五维监测（top_signal） (L290) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
-- quant_scan.yml :: 量学扫描（黑马王子体系，与曾星智月线闸门同级） (L299) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
-- quant_scan.yml :: 量学×月线联合输出（月线多头∩量学PASS） (L307) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
-- quant_scan.yml :: 量学PASS分时量波验证（人线偏离检测） (L315) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
-- quant_scan.yml :: 分时强度分析（信号股分时MACD） (L323) — 命中 continue-on-error: true
-- quant_scan.yml :: 板块资金共振（本地复算·无外部依赖） (L328) — 命中 continue-on-error: true
-- quant_scan.yml :: 全市场强度快照（RSR / RSVA / 趋势模板） (L337) — 命中 continue-on-error: true
-- quant_scan.yml :: 池内寻锚（MAO · 东财扣非） (L343) — 命中 continue-on-error: true
-- quant_scan.yml :: 行业RSR（指数口径） (L349) — 命中 continue-on-error: true
-- quant_scan.yml :: 板块领涨集群（RPS95集群 + 个股买点标签） (L355) — 命中 continue-on-error: true
-- quant_scan.yml :: 板块RSLine（行业相对强度比值线） (L366) — 命中 continue-on-error: true
-- quant_scan.yml :: 中期信号（日线EMA20 + 周线四周新高/10周线 + 主流热点） (L374) — 命中 continue-on-error: true
-- quant_scan.yml :: HTR 情绪（TR 广度 HTR10/20/40） (L380) — 命中 continue-on-error: true
-- quant_scan.yml :: 四维共振评分（政策/资金/筹码/关联方四维证据链） (L408) — 命中 continue-on-error: true
+- quant_scan.yml :: 西湖-RSV 多周期相对强度扫描（全市场） (L264) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
+- quant_scan.yml :: 月线MACD监控 (L275) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true
+- quant_scan.yml :: 市场见顶五维监测（top_signal） (L282) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
+- quant_scan.yml :: 量学扫描（黑马王子体系，与曾星智月线闸门同级） (L291) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
+- quant_scan.yml :: 量学×月线联合输出（月线多头∩量学PASS） (L299) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
+- quant_scan.yml :: 量学PASS分时量波验证（人线偏离检测） (L307) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
+- quant_scan.yml :: 分时强度分析（信号股分时MACD） (L315) — 命中 continue-on-error: true
+- quant_scan.yml :: 板块资金共振（本地复算·无外部依赖） (L320) — 命中 continue-on-error: true
+- quant_scan.yml :: 全市场强度快照（RSR / RSVA / 趋势模板） (L329) — 命中 continue-on-error: true
+- quant_scan.yml :: 池内寻锚（MAO · 东财扣非） (L335) — 命中 continue-on-error: true
+- quant_scan.yml :: RSV相对强度扫描 (L344) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
+- quant_scan.yml :: 行业RSR（指数口径） (L352) — 命中 continue-on-error: true
+- quant_scan.yml :: 板块领涨集群（RPS95集群 + 个股买点标签） (L358) — 命中 continue-on-error: true
+- quant_scan.yml :: 板块RSLine（行业相对强度比值线） (L369) — 命中 continue-on-error: true
+- quant_scan.yml :: 中期信号（日线EMA20 + 周线四周新高/10周线 + 主流热点） (L377) — 命中 continue-on-error: true
+- quant_scan.yml :: HTR 情绪（TR 广度 HTR10/20/40） (L383) — 命中 continue-on-error: true
+- quant_scan.yml :: 四维共振评分（政策/资金/筹码/关联方四维证据链） (L411) — 命中 continue-on-error: true
 - reversal_rescan.yml :: 反转数值三周期重算 + 上传知识库 + 推送 + 提交 (L33) — 命中 set +e, || echo（吞错误）
 - triple_track.yml :: 安装中文字体 (L71) — 命中 || true
 - triple_track.yml :: 提交产物 (L91) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e
@@ -170,9 +170,9 @@
 - probe_em.yml :: 东财板块成分拉取（行业+概念，覆盖全市场含次新） (L79) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）, || true；探针/手动工具，不进产物链路
 - probe_em.yml :: 提交东财板块映射到仓库 (L85) — 命中 continue-on-error: true；探针/手动工具，不进产物链路
 - quant_report.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
-- quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L969) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L965) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_scan.yml :: 判断是否交易日 (L35) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
-- quant_scan.yml :: 🧪 产物契约自检（当日·quant_scan） (L530) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- quant_scan.yml :: 🧪 产物契约自检（当日·quant_scan） (L534) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: ① 数据源交叉验证（westock × 东财 × 腾讯） (L66) — 命中 continue-on-error: true, set +e；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: ② 静默失败元审计（扫 workflow 自身的假绿风险） (L78) — 命中 continue-on-error: true, set +e；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -219,25 +219,25 @@
 - quant_report.yml :: 市场状态判定（三级别力量·内联刷新） (L454) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_report.yml :: 盘后数据健康审计（产物可信度） (L494) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_report.yml :: 提交报告产物到仓库（供盘前报告引用） (L534) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 自动生成复盘报告并上传 (L573) — 命中 continue-on-error: true, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 股池入池快照（OOS 数据维护） (L724) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 王者突破选股·跟踪池更新 (L806) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 体系自检 — 健康评分 / 市场状态 / 异常检测 (L854) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 推送自检报告到微信 (L872) — 命中 continue-on-error: true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_report.yml :: 🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L897) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 自动生成复盘报告并上传 (L574) — 命中 continue-on-error: true, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 股池入池快照（OOS 数据维护） (L728) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 王者突破选股·跟踪池更新 (L802) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 体系自检 — 健康评分 / 市场状态 / 异常检测 (L850) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 推送自检报告到微信 (L868) — 命中 continue-on-error: true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_report.yml :: 🩺 知识库上传健康检查（当日·核对报告是否真的进库） (L893) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 板块成分映射（东财·runner 可达） (L126) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 市场宽度扫描（全主板涨跌家数分布） (L159) — 命中 || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 热点情绪扫描（hot_emotion 连板梯队+情绪温度） (L169) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 西湖广度扫描（下雨图：强势股/第二阶段/新高/新低） (L218) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - quant_scan.yml :: 涨停概念排行（涨停股×概念聚合，热点概念排序） (L240) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 一统天下多周期扫描（建仓区+月线反转+RSV50三线强度） (L394) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 上传三系统报告（鱼身 md / 猛兽 txt；JSON 已停传） (L414) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 上传全盘量化报告到全盘量化文件夹 (L463) — 命中 || true；但步骤内已有告警通道（::error::），失败对人可见
-- quant_scan.yml :: 扫描产物可信度审计 (L495) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 环境唯一化引擎（env 温度 → 仓位总闸） (L511) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 提交扫描产物到仓库（供盘前引用/报告workflow读取） (L539) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L610) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
-- quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L637) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 一统天下多周期扫描（建仓区+月线反转+RSV50三线强度） (L397) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 上传三系统报告（鱼身 md / 猛兽 txt；JSON 已停传） (L417) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 上传全盘量化报告到全盘量化文件夹 (L467) — 命中 || true；但步骤内已有告警通道（::error::），失败对人可见
+- quant_scan.yml :: 扫描产物可信度审计 (L499) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 环境唯一化引擎（env 温度 → 仓位总闸） (L515) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 提交扫描产物到仓库（供盘前引用/报告workflow读取） (L543) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L614) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
+- quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L641) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - reversal_rescan.yml :: 产物校验 (L61) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
 - selfcheck_daily.yml :: 异常告警到微信 (L169) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见
 - wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见
