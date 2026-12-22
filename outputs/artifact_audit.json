@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -735,6 +735,12 @@
    "quant_report.yml",
    "quant_scan.yml"
   ],
+  "猛兽本月股池_{var}.md": [
+   "quant_report.yml"
+  ],
+  "猛兽股池_{var}.md": [
+   "quant_report.yml"
+  ],
   "reversal_pool_day.json": [
    "quant_report.yml",
    "reversal_rescan.yml"
@@ -798,9 +804,6 @@
    "quant_report.yml"
   ],
   "env_对照_latest.md": [
-   "quant_report.yml"
-  ],
-  "paper_portfolio.json": [
    "quant_report.yml"
   ],
   "pool_entries.csv": [
@@ -1023,7 +1026,11 @@
   "industry_strength.csv": [
    "quant_scan.yml"
   ],
-  "beast_latest.json": [
+  "beast_results.txt": [
+   "quant_scan.yml"
+  ],
+  "beast_pool_latest.json": [
+   "beast_pool.yml",
    "quant_scan.yml"
   ],
   "snapshot_meta.json": [
@@ -1070,9 +1077,6 @@
   ],
   "regime_history.csv": [
    "pool_winrate_biweekly.yml"
-  ],
-  "beast_pool_latest.json": [
-   "beast_pool.yml"
   ],
   "猛兽突破池_{var}.md": [
    "beast_pool.yml"
@@ -1132,6 +1136,12 @@
   "hot_emotion_history.json": [
    "gen_premarket_report.py"
   ],
+  "涨停明细_latest.json": [
+   "gen_premarket_report.py"
+  ],
+  "情绪指标跟踪.json": [
+   "gen_premarket_report.py"
+  ],
   "env_latest.json": [
    "gen_premarket_report.py",
    "gen_review_report.py"
@@ -1161,6 +1171,10 @@
   "panhou_lianghua.csv": [
    "gen_review_report.py"
   ],
+  "fish_body_latest.json": [
+   "gen_review_report.py",
+   "signal_arbiter.py"
+  ],
   "四维共振_latest.json": [
    "gen_review_report.py",
    "signal_arbiter.py"
@@ -1181,9 +1195,6 @@
   ],
   "all_mainboard.csv": [
    "execution_card.py",
-   "signal_arbiter.py"
-  ],
-  "fish_body_latest.json": [
    "signal_arbiter.py"
   ],
   "鱼身报告_latest.json": [
@@ -1209,6 +1220,7 @@
  "missing": [
   "_latest.json",
   "_latest.md",
+  "beast_latest.json",
   "changelog.md",
   "em_concept_map.json",
   "em_industry.json",
@@ -1251,7 +1263,6 @@
   "ai_chokepoint_watch_{var}.json",
   "all_mainboard.csv",
   "attrib_latest.json",
-  "beast_latest.json",
   "bench_880003.json",
   "board_top_latest.json",
   "caige_track.json",
@@ -1373,6 +1384,7 @@
   "artifact_audit_latest.md",
   "artifact_audit_{var}.md",
   "beast_pool_latest.json",
+  "beast_results.txt",
   "breadth_long_history.json",
   "breadth_long_latest.json",
   "caige_articles",
@@ -1387,7 +1399,6 @@
   "ima_cred_last_ok.json",
   "industry_rsr_self.csv",
   "market_style_latest.json",
-  "paper_portfolio.json",
   "param_contract_latest.md",
   "perf_ledger.csv",
   "pipeline_audit_latest.json",
@@ -1414,7 +1425,9 @@
   "妖股池_{var}.json",
   "妖股池_{var}.md",
   "涨停型王者_成功率报告",
+  "猛兽本月股池_{var}.md",
   "猛兽突破池_{var}.md",
+  "猛兽股池_{var}.md",
   "盘前市场报告_{var}.md",
   "西湖rsv全市场_{var}.md",
   "资金快照_{var}.csv"
@@ -1428,8 +1441,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-21",
-   "outputs": "2026-12-21",
+   "root": "2026-12-22",
+   "outputs": "2026-12-22",
    "status": "同步"
   },
   {
