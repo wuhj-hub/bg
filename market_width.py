@@ -3,7 +3,7 @@
 用法: python3 market_width.py [--pool all_mainboard.csv] [--batch 250]
 输出: outputs/market_width_{date}.md + market_width_latest.json（供盘前/复盘引用）
 """
-import csv, json, os, re, shutil, subprocess, sys, time
+import csv, json, os, re, shutil, subprocess, sys, time, statistics
 from collections import Counter
 from datetime import datetime
 
@@ -71,7 +71,7 @@ def width_score(up_pct, strong_cnt, limitup_cnt, total):
     return round(min(100, breadth + bonus), 1), breadth, bonus
 
 
-def _harvest(c, kl, chg, touched, zhaban, lianban, lianban3, lianban_cnt):
+def _harvest(c, kl, chg, touched, zhaban, lianban, lianban3, lianban_cnt, tail10=None):
     """把一只股票的K线并入统计（供主循环与补齐复用）"""
     if len(kl) < 2:
         return
@@ -81,6 +81,9 @@ def _harvest(c, kl, chg, touched, zhaban, lianban, lianban3, lianban_cnt):
         return
     pct = (c_last - c_prev) / c_prev * 100
     chg.append((c["code"], c["name"], round(pct, 2)))
+    # 2026-12-22：回头波>10% 家数（(最高-收盘)/最高，杨哥公开课口径·仅作抛压刻度）
+    if tail10 is not None and h_last and h_last > 0 and (h_last - c_last) / h_last * 100 > 10:
+        tail10.append(c["code"])
     limit_p = c_prev * 1.10
     if h_last and h_last >= limit_p * 0.99:
         touched.append(c["code"])
@@ -122,6 +125,7 @@ def main():
     bar_dates = []  # 最新K线日期（防倒灌基准：按「交易日」对比，而非运行日）
     lacks = []  # (chunk, missing_codes) 供缺失补齐
     touched, zhaban, lianban, lianban3 = [], [], [], []  # 涨停池代理：触板/炸板/连板(≥2)/高连板(≥3)
+    tail10 = []  # 2026-12-22：回头波>10% 家数
     lianban_cnt = {}  # code -> 连续涨停天数
     for i in range(0, total, batch):
         chunk = rows[i:i + batch]
@@ -137,6 +141,8 @@ def main():
                     pct = (c_last - c_prev) / c_prev * 100
                     chg.append((c["code"], c["name"], round(pct, 2)))
                     bar_dates.append(d_last)
+                    if h_last and h_last > 0 and (h_last - c_last) / h_last * 100 > 10:
+                        tail10.append(c["code"])
                     # 涨停池代理（2026-08-10）：触板/炸板
                     limit_p = c_prev * 1.10
                     if h_last and h_last >= limit_p * 0.99:
@@ -181,7 +187,7 @@ def main():
                 kl = d2.get(_code(c), [])
                 if len(kl) >= 2:
                     fixed += 1
-                    _harvest(c, kl, chg, touched, zhaban, lianban, lianban3, lianban_cnt)
+                    _harvest(c, kl, chg, touched, zhaban, lianban, lianban3, lianban_cnt, tail10)
             print(f"  补齐进度 {min(k + 10, len(all_missing))}/{len(all_missing)}（已补回 {fixed}）", flush=True)
         # 仍缺失的逐只兜底
         done = {x[0] for x in chg}
@@ -193,10 +199,12 @@ def main():
                 kl = d3.get(_code(c), [])
                 if len(kl) >= 2:
                     fixed += 1
-                    _harvest(c, kl, chg, touched, zhaban, lianban, lianban3, lianban_cnt)
+                    _harvest(c, kl, chg, touched, zhaban, lianban, lianban3, lianban_cnt, tail10)
         print(f"[补齐] 完成：补回 {fixed}/{len(all_missing)} 只，最终有效 {len(chg)} 只", flush=True)
 
     n = len(chg)
+    median_chg = round(statistics.median([x[2] for x in chg]), 2) if chg else None
+    n_tail10 = len(set(tail10))
     # 快照对应的「交易日」= 多数股票的最新K线日期（2026-10-01 新增：防倒灌按交易日比对，
     # 避免盘前/盘中运行拿到前一日K线却被打上今日日期，从而覆盖收盘后的较新快照）
     bar_date = Counter(bar_dates).most_common(1)[0][0] if bar_dates else datetime.now().strftime("%Y-%m-%d")
@@ -257,6 +265,7 @@ def main():
 | 代码 | 名称 | 涨幅% |
 |---|---|---|
 """
+    md += f"\n> 涨跌中位数 **{median_chg}%** ｜ 回头波>10% **{n_tail10} 家**（(最高-收盘)/最高>10%，追高受伤刻度）\n"
     for c, nm, p in sorted(chg, key=lambda x: -x[2])[:10]:
         md += f"| {c} | {nm} | {p} |\n"
     md += "\n## 跌幅TOP10\n| 代码 | 名称 | 跌幅% |\n|---|---|---|\n"
@@ -317,6 +326,8 @@ def main():
         "strong": len(strong), "weak": len(weak),
         "limitup": len(lu), "limitdown": len(ld),
         "up_pct": round(up_pct * 100, 1), "score": score, "level": level,
+        # 2026-12-22：反弹质量附带读数（杨哥公开课口径：涨跌中位数 / 回头波>10%家数）
+        "median_chg": median_chg, "tail10_cnt": n_tail10,
         "breadth": breadth, "bonus": bonus,
         "top": sorted(chg, key=lambda x: -x[2])[:10],
         # 涨停/强势完整名单（供市场风格轴判中军结构）

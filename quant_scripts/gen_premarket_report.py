@@ -1178,6 +1178,51 @@ def render_reversal_quality():
         else:
             L.append("- **结论：🔴 指数反弹但广度未改善**（0/3）→ 典型超跌反抽，不宜追高；"
                      "若要做，只做低位放量、不追连板。")
+        # ── ④ 情绪附带读数（2026-12-22 新增）：参数取自 2026-12-21 杨哥公开课可量化口径 ──
+        # 炸板率 / 连板高度·梯队 / 晋级率 / 上涨占比 / 涨跌中位数 / 回头波>10%家数 —— 全部只做「旁证读数」，不参与上面 3 项判定。
+        # 回测（全市场日线 2024-11~2026-12，498 交易日）：炸板率>50% 次日 −0.57% vs 其余 +0.06%（方向相反，n=18）；
+        # 回头波>30 家 87 天 次日 +0.03% vs 其余 +0.03%（无差异）→ 二者无择时预测力，只能当「当日抛压刻度」。
+        _rr = []
+        try:
+            _zb = _ri_load(("outputs/涨停明细_latest.json", "涨停明细_latest.json"))
+            _lp = _ri_load(("涨停概念排行_latest.json", "outputs/涨停概念排行_latest.json"))
+            _mw = _ri_load(("outputs/market_width_latest.json", "market_width_latest.json"))
+            _emo = _ri_load(("情绪指标跟踪.json", "outputs/情绪指标跟踪.json"))
+            _me = (_lp or {}).get("money_effect") or {} if isinstance(_lp, dict) else {}
+            _mk = (_lp or {}).get("market") or {} if isinstance(_lp, dict) else {}
+            if isinstance(_zb, dict):
+                _nu = len(_zb.get("up") or []); _nz = len(_zb.get("zb") or [])
+                if _nu + _nz:
+                    _zr = round(_nz / (_nu + _nz) * 100, 1)
+                    _t = "炸板率 **%s%%**（封板率 %s%%，涨停明细：涨停%d/炸板%d）" % (_zr, round(100 - _zr, 1), _nu, _nz)
+                    if _me.get("explode_rate") is not None:
+                        _t += "｜东财池 explode_rate %s%%" % _me.get("explode_rate")
+                    _rr.append(_t)
+            _td = _me.get("tier_dist") or {}
+            _lb_last = ""
+            if isinstance(_emo, dict) and _emo:
+                _kq = sorted(k for k in _emo if isinstance(_emo.get(k), dict))[-1]
+                _lb_last = (_emo.get(_kq) or {}).get("maxlb") or ""
+            if _td or _lb_last:
+                _tier = "·".join("%s%d" % (k, v) for k, v in _td.items() if v) if _td else "—"
+                _rr.append("连板高度 **%s 板**｜梯队 %s｜首板晋级率 %s%% / 连板晋级率 %s%%"
+                           % (_lb_last or "—", _tier, _mk.get("first_jinji_rate", "—"), _mk.get("lianban_jinji_rate", "—")))
+            if isinstance(_mw, dict) and _mw:
+                _m = "上涨 %s / 下跌 %s（占比 %s%%）" % (_mw.get("up"), _mw.get("down"), _mw.get("up_pct"))
+                if _mw.get("median_chg") is not None:
+                    _m += "｜涨跌中位数 %s%%" % _mw.get("median_chg")
+                if _mw.get("tail10_cnt") is not None:
+                    _m += "｜回头波>10%% %s 家" % _mw.get("tail10_cnt")
+                _rr.append("全市场：" + _m)
+        except Exception:
+            pass
+        if _rr:
+            L.append("")
+            L.append("**④ 情绪附带读数（不参与 3 项判定，仅旁证｜口径取自 2026-12-21 杨哥公开课可量化参数）**")
+            for _x in _rr:
+                L.append("- " + _x)
+            L.append("- 读法：炸板率 >40% 或 连板高度 ≤3 板 → 情绪偏冷（与反弹质量互证）；")
+            L.append("- ⚠️ 描述性读数，不作择时：实测炸板率>50% 次日 −0.57% vs +0.06%（反向，n=18）、回头波>30 家次日无差异（+0.03% vs +0.03%）。")
         L.append("- 📐 回测口径（上证 1990-2026）：单日跌 -1.2%~-2% 后次日胜率 55%~56%（基线 52.6%），"
                  "但 T+5 超额为负；只有单日 ≤-3% 或连 3 日累计 ≤-6%，T+5/T+10 才有 +0.34~+1.45pct 正超额。"
                  "→ 恐慌后抢反弹属小仓位试错，非重仓信号。")

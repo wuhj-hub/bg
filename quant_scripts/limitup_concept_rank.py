@@ -425,7 +425,10 @@ def fast_prepare(a):
                     "price": None, "ret5": None,
                     "hybk": p.get("hybk") or "",
                     "fbt": p.get("fbt"), "fund": fund, "ltsz": ltsz, "zbc": p.get("zbc"),
-                    "fdratio": (fund / ltsz) if ltsz else None})
+                    "fdratio": (fund / ltsz) if ltsz else None,
+                    # 2026-12-22：封成比 = 封单额/成交额（杨哥公开课口径：按封成比排序找当日最强焦点）
+                    "amount": p.get("amount") or 0,
+                    "fcb": round(fund / p.get("amount"), 2) if (p.get("amount") or 0) > 0 else None})
     prev_zt_codes = {p.get("c") for p in prev_pool if main_filter(p.get("c"))}
     prev_first_codes = {p.get("c") for p in prev_pool if main_filter(p.get("c")) and (p.get("lbc") or 1) == 1}
     today_codes = {u["c6"] for u in ups}
@@ -1106,7 +1109,9 @@ def main():
                             "lianban": z.get("lbc") or 1, "price": None, "ret5": ret5,
                             "hybk": z.get("hybk") or "",
                             "fbt": z.get("fbt"), "fund": fund, "ltsz": ltsz, "zbc": z.get("zbc"),
-                            "fdratio": (fund / ltsz) if ltsz else None})
+                            "fdratio": (fund / ltsz) if ltsz else None,
+                            "amount": z.get("amount") or 0,
+                            "fcb": round(fund / z.get("amount"), 2) if (z.get("amount") or 0) > 0 else None})
             prev_zt_codes = {c6 for c6 in prev_pool if main_filter(c6)}
             prev_first_codes = {c6 for c6, z in prev_pool.items() if main_filter(c6) and (z.get("lbc") or 1) == 1}
             prev_first_jinji = len(prev_first_codes & {u["c6"] for u in ups})
