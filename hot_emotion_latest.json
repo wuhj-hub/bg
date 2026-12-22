@@ -1,55 +1,35 @@
 {
- "date": "2026-12-21",
- "total": 75,
- "lianban_cnt": 9,
+ "date": "2026-12-22",
+ "total": 31,
+ "lianban_cnt": 11,
  "max_lb": 4,
- "shouban": 66,
+ "shouban": 20,
  "by_lb": {
   "4": 1,
-  "3": 5,
-  "2": 3,
-  "1": 66
+  "3": 1,
+  "2": 9,
+  "1": 20
  },
  "score": {
-  "score": 46,
-  "level": "中性",
+  "score": 58,
+  "level": "活跃",
   "parts": {
-   "涨停家数": 12,
+   "涨停家数": 5,
    "连板高度": 18,
-   "连板占比": 16
+   "连板占比": 35
   }
  },
  "persistence": [],
  "alerts": [],
  "lianban_rows": [
   {
-   "code": "sz002045",
-   "name": "国光电器",
-   "price": 14.81,
-   "chg": 10.03,
+   "code": "sz000573",
+   "name": "粤宏远Ａ",
+   "price": 6.14,
+   "chg": 10.04,
    "lianban": 4,
    "lb_prev": 3,
    "ji_ji_ban": "4天4板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "电子",
-    "消费电子",
-    "智能音箱",
-    "连续亏损"
-   ]
-  },
-  {
-   "code": "sz000573",
-   "name": "粤宏远Ａ",
-   "price": 5.58,
-   "chg": 10.06,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -63,93 +43,13 @@
    ]
   },
   {
-   "code": "sz002368",
-   "name": "太极股份",
-   "price": 15.75,
-   "chg": 9.99,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "水利建设",
-    "网络安全",
-    "连续亏损",
-    "华为鲲鹏"
-   ]
-  },
-  {
-   "code": "sz002724",
-   "name": "海洋王",
-   "price": 12.75,
-   "chg": 10.01,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "照明设备Ⅲ",
-    "照明设备Ⅱ",
-    "家用电器",
-    "社保新进"
-   ]
-  },
-  {
-   "code": "sz002583",
-   "name": "海能达",
-   "price": 11.28,
-   "chg": 10.05,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "水利建设",
-    "网络安全",
-    "私募重仓",
-    "基金增仓"
-   ]
-  },
-  {
-   "code": "sh603578",
-   "name": "三星新材",
-   "price": 9.85,
-   "chg": 10.06,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "家电零部件Ⅲ",
-    "家电零部件Ⅱ",
-    "家用电器",
-    "基金减仓"
-   ]
-  },
-  {
    "code": "sz000796",
    "name": "凯撒旅业",
-   "price": 3.72,
-   "chg": 10.06,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 4.09,
+   "chg": 9.95,
+   "lianban": 3,
+   "lb_prev": 2,
+   "ji_ji_ban": "3天3板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -163,13 +63,187 @@
    ]
   },
   {
-   "code": "sz000888",
-   "name": "峨眉山Ａ",
-   "price": 16.46,
+   "code": "sz000736",
+   "name": "中交发展",
+   "price": 4.38,
+   "chg": 10.05,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "房地产服务",
+    "物业管理",
+    "房地产",
+    "风险提示"
+   ]
+  },
+  {
+   "code": "sz000525",
+   "name": "红太阳",
+   "price": 6.06,
+   "chg": 9.98,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "基础化工",
+    "回购计划"
+   ]
+  },
+  {
+   "code": "sz001325",
+   "name": "元创股份",
+   "price": 39.45,
+   "chg": 10.01,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "基础化工",
+    "其他橡胶制品",
+    "农机"
+   ]
+  },
+  {
+   "code": "sz002482",
+   "name": "广田集团",
+   "price": 1.07,
+   "chg": 10.31,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "装修装饰Ⅲ",
+    "装修装饰Ⅱ",
+    "建筑装饰",
+    "连续亏损"
+   ]
+  },
+  {
+   "code": "sh603080",
+   "name": "新疆火炬",
+   "price": 36.42,
+   "chg": 10.0,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": []
+  },
+  {
+   "code": "sh603293",
+   "name": "埃泰克",
+   "price": 33.96,
+   "chg": 10.01,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "汽车电子电气系统",
+    "汽车零部件",
+    "汽车",
+    "外资背景"
+   ]
+  },
+  {
+   "code": "sh603712",
+   "name": "七一二",
+   "price": 13.82,
    "chg": 10.03,
    "lianban": 2,
    "lb_prev": 1,
    "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "军工电子Ⅲ",
+    "军工电子Ⅱ",
+    "基金增仓",
+    "高铁"
+   ]
+  },
+  {
+   "code": "sh603777",
+   "name": "来伊份",
+   "price": 14.51,
+   "chg": 10.01,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "食品饮料",
+    "社区团购",
+    "连续亏损",
+    "回购计划"
+   ]
+  },
+  {
+   "code": "sh605118",
+   "name": "力鼎光电",
+   "price": 29.29,
+   "chg": 9.99,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "安防设备",
+    "计算机设备",
+    "福建自贸区",
+    "海外业务"
+   ]
+  }
+ ],
+ "broken": [
+  {
+   "code": "sz000888",
+   "name": "峨眉山Ａ",
+   "price": 17.26,
+   "chg": 4.86,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -183,30 +257,30 @@
    ]
   },
   {
-   "code": "sh603360",
-   "name": "百傲化学",
-   "price": 13.13,
-   "chg": 9.97,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "code": "sz002045",
+   "name": "国光电器",
+   "price": 13.33,
+   "chg": -9.99,
+   "lianban": 0,
+   "lb_prev": 4,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
    "open_cnt": "",
    "fengdan": "",
    "sectors": [
-    "基础化工",
-    "回购计划"
+    "电子",
+    "消费电子",
+    "智能音箱",
+    "连续亏损"
    ]
-  }
- ],
- "broken": [
+  },
   {
-   "code": "sz000586",
-   "name": "汇源通信",
-   "price": 12.61,
-   "chg": 1.78,
+   "code": "sz002368",
+   "name": "太极股份",
+   "price": 17.07,
+   "chg": 8.38,
    "lianban": 0,
    "lb_prev": 3,
    "ji_ji_ban": "",
@@ -216,14 +290,57 @@
    "open_cnt": "",
    "fengdan": "",
    "sectors": [
-    "连续亏损"
+    "水利建设",
+    "网络安全",
+    "连续亏损",
+    "华为鲲鹏"
    ]
   },
   {
-   "code": "sz000881",
-   "name": "中广核技",
-   "price": 7.06,
-   "chg": 2.62,
+   "code": "sz002583",
+   "name": "海能达",
+   "price": 10.85,
+   "chg": -3.81,
+   "lianban": 0,
+   "lb_prev": 3,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "水利建设",
+    "网络安全",
+    "私募重仓",
+    "基金增仓"
+   ]
+  },
+  {
+   "code": "sz002724",
+   "name": "海洋王",
+   "price": 13.12,
+   "chg": 2.9,
+   "lianban": 0,
+   "lb_prev": 3,
+   "ji_ji_ban": "",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "照明设备Ⅲ",
+    "照明设备Ⅱ",
+    "家用电器",
+    "社保新进"
+   ]
+  },
+  {
+   "code": "sh603360",
+   "name": "百傲化学",
+   "price": 13.13,
+   "chg": 0.0,
    "lianban": 0,
    "lb_prev": 2,
    "ji_ji_ban": "",
@@ -233,19 +350,17 @@
    "open_cnt": "",
    "fengdan": "",
    "sectors": [
-    "其他化学制品",
-    "化学制品",
     "基础化工",
-    "核能核电"
+    "回购计划"
    ]
   },
   {
-   "code": "sz001317",
-   "name": "三羊马",
-   "price": 46.34,
-   "chg": 3.07,
+   "code": "sh603578",
+   "name": "三星新材",
+   "price": 9.4,
+   "chg": -4.57,
    "lianban": 0,
-   "lb_prev": 2,
+   "lb_prev": 3,
    "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
@@ -253,53 +368,41 @@
    "open_cnt": "",
    "fengdan": "",
    "sectors": [
-    "统一大市场",
-    "高市盈率",
-    "风险提示"
-   ]
-  },
-  {
-   "code": "sz002660",
-   "name": "茂硕电源",
-   "price": 8.03,
-   "chg": 0.12,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "电子",
-    "消费电子零部件及组装",
-    "消费电子",
-    "QFII新进"
+    "家电零部件Ⅲ",
+    "家电零部件Ⅱ",
+    "家用电器",
+    "基金减仓"
    ]
   }
  ],
  "jj": [
   {
+   "from": 4,
+   "to": 5,
+   "prev": 1,
+   "up": 0,
+   "rate": 0.0
+  },
+  {
    "from": 3,
    "to": 4,
-   "prev": 2,
+   "prev": 5,
    "up": 1,
-   "rate": 50.0
+   "rate": 20.0
   },
   {
    "from": 2,
    "to": 3,
-   "prev": 8,
-   "up": 5,
-   "rate": 62.5
+   "prev": 3,
+   "up": 1,
+   "rate": 33.333333333333336
   },
   {
    "from": 1,
    "to": 2,
-   "prev": 36,
-   "up": 3,
-   "rate": 8.333333333333334
+   "prev": 63,
+   "up": 9,
+   "rate": 14.285714285714286
   }
  ],
  "gaps": [],
