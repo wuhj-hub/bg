@@ -260,14 +260,6 @@ jobs:
           cp outputs/123_2b_latest.json 123_2b_latest.json 2>/dev/null || true
           echo "123/2B: $(python3 -c "import json;d=json.load(open('outputs/123_2b_latest.json'));print('买入%d 风险%d ABC%d'%(len(d.get('buy',[])),len(d.get('risk',[])),len(d.get('abc',[]))))" 2>/dev/null || echo '无信号')"
 
-      # ─── 第二步.1.7：RSV均相对强度扫描（腰缠万贯144日，启动/持有/离场）───
-      - name: RSV相对强度扫描
-        continue-on-error: true
-        run: |
-          python3 quant_scripts/rsv_strength.py --pool panhou_lianghua.csv --bench 880003
-          cp outputs/rsv_strength_latest.json rsv_strength_latest.json 2>/dev/null || true
-          echo "RSV: $(python3 -c "import json;d=json.load(open('outputs/rsv_strength_latest.json'));print('启动%d 持有%d 离场%d'%(len(d.get('launch',[])),len(d.get('hold',[])),len(d.get('exit',[]))))" 2>/dev/null || echo '无数据')"
-
       # ─── 第二步.1.7b：西湖-RSV 多周期相对强度（猛兽框架×西湖方法，全市场 50/144/250）───
       - name: 西湖-RSV 多周期相对强度扫描（全市场）
         continue-on-error: true
@@ -344,6 +336,17 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         run: python3 quant_scripts/xunmao_em.py --pool-file outputs/strength_snapshot.csv --limit 60 --out outputs
+
+      # ─── 第二步.1.7：RSV均相对强度扫描（腰缠万贯144日，启动/持有/离场）───
+      # ⚠️ 2026-12-22：本步必须排在「第二步.8 全市场强度快照」之后——bench_880003.json 由 beast_snapshot_ci 导出；
+      #    原排在 .8 之前 → 读到上一交易日的 bench（缺当天 1 根）→ analyze() 的 rs_list 不足 N+1 全员无效 →
+      #    12-14 起「启动」恒为 0（12-11 前 bench 文件尚不存在时回退 399106 反而是正常的）。
+      - name: RSV相对强度扫描
+        continue-on-error: true
+        run: |
+          python3 quant_scripts/rsv_strength.py --pool panhou_lianghua.csv --bench 880003
+          cp outputs/rsv_strength_latest.json rsv_strength_latest.json 2>/dev/null || true
+          echo "RSV: $(python3 -c "import json;d=json.load(open('outputs/rsv_strength_latest.json'));print('启动%d 持有%d 离场%d'%(len(d.get('launch',[])),len(d.get('hold',[])),len(d.get('exit',[]))))" 2>/dev/null || echo '无数据')"
 
       # ─── 第二步.87：行业RSR（指数口径，79个行业横截面）───
       - name: 行业RSR（指数口径）

@@ -458,6 +458,9 @@ def main():
     print(f"[OK] {json_path}")
     print(f"[OK] {md_path}")
     print(f"信号: 启动{len(launch)} 持有{len(hold)} 离场{len(exit_sig)}")
+    # 2026-12-22：可分析率异常告警——bench_880003.json 缺当天一根时 analyze() 会全员返回 None（静默变 0 信号）
+    if len(pool) >= 500 and len(results) < len(pool) * 0.05:
+        print(f"::warning::RSV 仅 {len(results)}/{len(pool)} 只可分析（<5%）——疑似基准 bench_880003.json 过期（缺最新交易日）", file=sys.stderr)
 
 
 if __name__ == "__main__":
