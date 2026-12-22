@@ -721,7 +721,10 @@ jobs:
             python3 upload_ima.py --file "outputs/四态胜率_$(date +%Y-%m-%d).md" --name "四态胜率_$(date +%Y-%m-%d).md" || true
           fi
 
-      # ─── 第五.7步：股池入池快照 + 纸面组合数据维护（报告已并入《股池胜率总览》）───
+      # ─── 第五.7步：股池入池快照（OOS 数据维护）───
+      # 2026-12-22：纸面组合 paper_tracker（--init/--add/--update）已从本步删除——
+      #   --update 长期 KeyError('entry_date')（旧仓位字段 sig_date）、paper_portfolio 停在 2026-08-05，
+      #   且纸面组合另有保障方案；OOS 主表 outputs/pool_entries.csv 由 pool_snapshot.py 维护，不受影响。
       - name: 股池入池快照（OOS 数据维护）
         if: always()  # 防阻断：前置步骤失败仍执行
         continue-on-error: true
@@ -735,28 +738,20 @@ jobs:
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
         run: |
           set +e
-          if [ ! -f "outputs/paper_portfolio.json" ]; then
-            echo "首次：从池信号日志初始化"
-            python3 quant_scripts/paper_tracker.py --init outputs/pool_signals_log.csv
-          fi
-          # 各股池「每日入池快照」（为未来 OOS 回测积累 entry_date）
+          # 各股池「每日入池快照」（为未来 OOS 回测积累 entry_date）→ outputs/pool_entries.csv
           python3 quant_scripts/pool_snapshot.py
-          # 扫描体系所有股池 → 新标的入池（2026-09-23 方案A：覆盖全部股池）
-          python3 quant_scripts/paper_tracker.py --add
-          python3 quant_scripts/paper_tracker.py --update
-          # ⚠️ 2026-10-10：--report 与《纸面组合跟踪报告》已并入《股池胜率总览》，此处仅维护入池数据
           # ⚠️ 2026-09-23 修复：产物落库（原实现从不提交 → 49 天白跑、零累积）
-          python3 git_api_commit.py --msg "chore: paper portfolio ($(date +%Y-%m-%d))" \
-            outputs/paper_portfolio.json \
+          python3 git_api_commit.py --msg "chore: pool snapshot ($(date +%Y-%m-%d))" \
             outputs/pool_snapshots.jsonl \
             outputs/pool_entries.csv \
             outputs/pool_quality.json
           RC=$?
           set -e
           if [ "$RC" != "0" ]; then
-            echo "::warning::纸面组合产物提交失败(rc=$RC)"
-            curl -s "https://pushplus.plus/send" -d "token=${PUSH_TOKEN}&title=⚠️纸面组合提交失败&content=paper_tracker git_api_commit 失败(rc=$RC)→产物无累积&template=txt" > /dev/null || true
+            echo "::warning::股池入池快照产物提交失败(rc=$RC)"
+            curl -s "https://pushplus.plus/send" -d "token=${PUSH_TOKEN}&title=⚠️入池快照提交失败&content=pool_snapshot git_api_commit 失败(rc=$RC)→OOS 数据无累积&template=txt" > /dev/null || true
           fi
+
 
       # ─── 第五.8步：反转数值周线信号上传+推送（信号md已由复盘步骤生成）───
       - name: 反转数值周线信号上传推送
