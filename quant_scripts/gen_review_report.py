@@ -652,18 +652,26 @@ def read_beast_pool(today):
 
 
 def read_fish_signals():
-    """读鱼身最近扫描JSON → (temp, signals列表) 或 None"""
+    """读鱼身最近扫描JSON → (temp, signals列表) 或 None
+
+    2026-12-22：quant_scan 提交的是仓库根 fish_body_latest.json（outputs/fish_body_enhanced_*.json 不入库），
+    只 glob outputs/ 会令复盘 五.2「鱼身 当日信号」在 CI 恒显示缺失 → 补 latest 回退候选。
+    """
     import glob as _g
     cands = sorted(_g.glob("outputs/fish_body_enhanced_*.json"), reverse=True)
-    if not cands:
-        return None
-    try:
-        d = json.load(open(cands[0], encoding="utf-8"))
+    cands += ["fish_body_latest.json", "outputs/fish_body_latest.json",
+              "../fish_body_latest.json"]
+    for _p in cands:
+        try:
+            d = json.load(open(_p, encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(d, dict) or not (d.get("signals") or d.get("market_temp")):
+            continue
         temp = (d.get("market_temp") or {}).get("temp")
         sigs = d.get("signals", []) or []
         return temp, sigs
-    except Exception:
-        return None
+    return None
 
 
 def hl_price(v, digits=2):
