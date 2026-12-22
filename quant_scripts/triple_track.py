@@ -688,7 +688,7 @@ def _kline_df(rows):
 
 
 def render_decision(b, klines, outdir, window=90, dpi=155):
-    """PPT 样式：主图龙头 K 线 + 均线 + 同题材 2 只叠加收盘价线 + 节点标注"""
+    """PPT 样式：主图龙头 K 线 + 均线 + 同题材 2 只「归一化 K 线」叠加 + 节点标注（2026-12-22 由虚线改 K 线）"""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -748,6 +748,38 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         # 底部留白：放「同题材其他个股涨停」标记
         lo_ = min(x['l'] for x in seg)
         hi_ = max(x['h'] for x in seg)
+
+        # 2026-12-22：第 2/3 名也以 K 线叠加 —— 以「窗口首个共同交易日收盘」归一化到龙头价格轴，
+        # 画成细空心蜡烛（hollow，不同颜色），形态/强弱可直接与龙头对比（原为 twinx 虚线）。
+        colors = ['#2471a3', '#e67e22']
+        for k, c2 in enumerate(codes[1:]):
+            r2 = _kline_df(klines[c2])[-window:]
+            m2 = {x['d']: x for x in r2}
+            scale = None
+            for x in seg:
+                y0 = m2.get(x['d'])
+                if y0 and y0.get('c'):
+                    scale = x['c'] / y0['c']
+                    break
+            if not scale:
+                continue
+            col2 = colors[k % 2]
+            w2 = 0.26
+            dx = 0.24 if k == 0 else -0.24      # 左右错开，避免与龙头蜡烛重叠看不清
+            for i, x in enumerate(seg):
+                y = m2.get(x['d'])
+                if not y:
+                    continue
+                o_, c_, h_, l_ = y['o'] * scale, y['c'] * scale, y['h'] * scale, y['l'] * scale
+                lo_ = min(lo_, l_)
+                hi_ = max(hi_, h_)
+                xnum = mdates.date2num(dates[i]) + dx
+                ax.vlines(xnum, l_, h_, color=col2, lw=.7, alpha=.85, zorder=3)
+                ax.add_patch(plt.Rectangle((xnum - w2 / 2, min(o_, c_)),
+                                           w2, max(abs(c_ - o_), 1e-6), facecolor='none',
+                                           edgecolor=col2, lw=.75, alpha=.95, zorder=3))
+            ax.plot([], [], color=col2, lw=1.2, label='%s（叠加K·首日归一）' % b['names'].get(c2, c2))
+
         span_ = max(hi_ - lo_, hi_ * 0.02)
         ax.set_ylim(lo_ - span_ * 0.46, hi_ + span_ * 0.06)
 
@@ -774,17 +806,6 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
             m_ = _pz.get(d_)
             rel_n[d_] = (100.0 * c_ / m_) if m_ else None
         fan_max = max(fan_n.items(), key=lambda kv: kv[1]) if fan_n else None
-
-        ax2 = ax.twinx()
-        colors = ['#2471a3', '#e67e22']
-        for k, c2 in enumerate(codes[1:]):
-            r2 = _kline_df(klines[c2])[-window:]
-            m2 = {x['d']: x['c'] for x in r2}
-            ys = [m2.get(x['d']) for x in seg]
-            ax2.plot(dates, ys, lw=1.5, ls='--', color=colors[k % 2], alpha=.9,
-                     label='%s（叠加）' % b['names'].get(c2, c2))
-        ax2.set_ylabel('叠加品种价格')
-        ax2.tick_params(axis='y', labelsize=8)
 
         prev = None
         run = 0
@@ -858,9 +879,7 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d'))
         ax.xaxis.set_major_locator(mdates.DayLocator(interval=8))
         ax.grid(alpha=.2)
-        h1, l1 = ax.get_legend_handles_labels()
-        h2, l2 = ax2.get_legend_handles_labels()
-        ax.legend(h1 + h2, l1 + l2, fontsize=8.5, loc='upper left', framealpha=.92)
+        ax.legend(fontsize=8.5, loc='upper left', framealpha=.92)
         if fan_max and fan_max[1] >= 2:
             _d0, _n0 = fan_max
             _r0 = rel_n.get(_d0)
