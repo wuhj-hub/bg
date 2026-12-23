@@ -11,11 +11,9 @@
   "div_n": 3,
   "weekly_ok": false,
   "daily_ok": false,
-  "hot_ok": true,
-  "hot_n": 1,
-  "hot_names": [
-   "食品饮料"
-  ],
+  "hot_ok": false,
+  "hot_n": 0,
+  "hot_names": [],
   "hot_src": "板块四口径_latest.json",
   "thr": 8
  },
@@ -375,11 +373,9 @@
  ],
  "week": "2026-12-23",
  "hot": {
-  "n": 1,
-  "names": [
-   "食品饮料"
-  ],
-  "date": "2026-12-22",
+  "n": 0,
+  "names": [],
+  "date": "2026-12-23",
   "src": "板块四口径_latest.json"
  },
  "fail": [],
