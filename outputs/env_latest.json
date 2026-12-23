@@ -41,11 +41,11 @@
    "date": "2026-12-23"
   },
   "inbull": {
-   "raw": 5.85,
-   "score": 19.5,
+   "raw": 5.92,
+   "score": 19.7,
    "w": 0.09,
    "src": "inbull_scan",
-   "date": "2026-12-22"
+   "date": "2026-12-23"
   }
  },
  "style": {
@@ -61,7 +61,7 @@
  "divergence": {
   "index_vs_emotion": -34.5,
   "breadth_vs_width": -17.5,
-  "structure_vs_inbull": -8.8
+  "structure_vs_inbull": -9.0
  },
  "degraded": false,
  "missing": [],
