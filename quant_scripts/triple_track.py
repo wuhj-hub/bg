@@ -75,6 +75,29 @@ def fetch_zt(days=8):
     return dict(sorted(out.items()))
 
 
+def fetch_dt(days=8):
+    """近 N 个交易日跌停池（东财 push2ex getTopicDTPool）→ {YYYYMMDD: [{...}]}（大面情绪口径）"""
+    out = {}
+    d = datetime.date.today()
+    probe = 0
+    while len(out) < days and probe < days * 3 + 10:
+        if d.weekday() < 5:
+            key = d.strftime('%Y%m%d')
+            u = ('https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989'
+                 '&dpt=wz.ztzt&Pageindex=0&pagesize=300&sort=fund:asc&date=' + key)
+            try:
+                r = _getjson(u)
+                p = (r.get('data') or {}).get('pool') or []
+                if p:
+                    out[key] = list({x['c']: x for x in p}.values())
+            except Exception:
+                pass
+            time.sleep(0.25)
+        d -= datetime.timedelta(days=1)
+        probe += 1
+    return dict(sorted(out.items()))
+
+
 def fetch_hot_plates():
     u = 'https://x-quote.cls.cn/web_quote/plate/hot_plate?app=CailianpressWeb&os=web&sv=8.4.6'
     return _getjson(u, {'User-Agent': 'Mozilla/5.0'}).get('data') or []
@@ -419,7 +442,7 @@ def theme_ind_rsr(name, v, rsr_data):
     return None
 
 
-def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=None):
+def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=None, dt=None):
     # 交易日轴（用上证）
     ic = to_close(idxs['sh000001'])
     mk = sorted(ic)
@@ -603,8 +626,34 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
             theme_stat['ind_rsr'] = theme_ind_rsr(name, theme_stat, rsr_data)
         out_themes[name] = theme_stat
 
-    # --- 情绪层 ---
+    # --- 情绪层（含张穗鸿「每日大盘 8 项打分」，2026-12-23） ---
     zt_days = sorted(zt)
+    # 个股每日涨跌表（供「池内上涨占比」「次日打板红盘率」）
+    chg_map = {}
+    day_up = {}
+    for c_, rr_ in klines.items():
+        cm = {}
+        pv_c = None
+        for r_ in rr_:
+            cc_ = float(r_[2])
+            if pv_c:
+                x_ = cc_ / pv_c - 1
+                cm[r_[0]] = x_
+                a_ = day_up.setdefault(r_[0], [0, 0])
+                a_[1] += 1
+                if x_ > 0:
+                    a_[0] += 1
+            pv_c = cc_
+        chg_map[c_] = cm
+    # 两市量能（上证 + 深证 成交量）
+    vol_map = {}
+    for k_ in ('sh000001', 'sz399001'):
+        for r_ in (idxs.get(k_) or []):
+            try:
+                vol_map[r_[0]] = vol_map.get(r_[0], 0.0) + float(r_[5])
+            except Exception:
+                pass
+
     emo = []
     prev = None
     for d in zt_days:
@@ -617,10 +666,52 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
             A = {x['c'] for x in prev}
             B = {x['c'] for x in ps}
             promo = 100 * len(A & B) / max(1, len(A))
+        lb_n = sum(1 for x in ps if (x.get('lbc') or 0) >= 2)          # 连板家数
+        dt_n = len((dt or {}).get(d, [])) if dt else None             # 跌停家数（大面）
+        u_ = day_up.get(d if '-' in d else '%s-%s-%s' % (d[:4], d[4:6], d[6:8]))
+        up_pct = round(100.0 * u_[0] / u_[1], 1) if u_ and u_[1] else None   # 池内上涨占比
+        v_ = vol_map.get(d if '-' in d else '%s-%s-%s' % (d[:4], d[4:6], d[6:8]))
+        daban = None                                                   # 次日打板红盘率（昨涨停今收红占比）
+        if prev:
+            hit = tot = 0
+            for x in prev:
+                vv = (chg_map.get(sym(x['c'])) or {}).get(d if '-' in d else '%s-%s-%s' % (d[:4], d[4:6], d[6:8]))
+                if vv is not None:
+                    tot += 1
+                    if vv > 0:
+                        hit += 1
+            daban = round(100.0 * hit / tot, 1) if tot else None
         emo.append(dict(date=d, n=n, h=h, blow=round(blow, 1),
                         promo=None if promo is None else round(promo, 1),
-                        state=emotion_state(n, h, promo, blow)))
+                        state=emotion_state(n, h, promo, blow),
+                        lb=lb_n, dt=dt_n, up=up_pct, daban=daban,
+                        vol=round(v_ / 1e8, 1) if v_ else None))
         prev = ps
+
+    # 张穗鸿「每日大盘 8 项打分」：逐项与前交易日比，变好记 1 分（满分 8；8 分=超强，≤2 分=冰点）
+    def _better(a, b_, up=True):
+        if a is None or b_ is None:
+            return None
+        return (a > b_) if up else (a < b_)
+    for i, e_ in enumerate(emo):
+        if i == 0:
+            e_['score'] = None
+            e_['score_max'] = None
+            e_['score_items'] = ''
+            continue
+        p_ = emo[i - 1]
+        _ic = [('最高板', _better(e_['h'], p_['h'])),
+               ('涨停数', _better(e_['n'], p_['n'])),
+               ('连板数', _better(e_.get('lb'), p_.get('lb'))),
+               ('量能', _better(e_.get('vol'), p_.get('vol'))),
+               ('大面', _better(e_.get('dt'), p_.get('dt'), False)),
+               ('上涨比', _better(e_.get('up'), p_.get('up'))),
+               ('打板红盘', _better(e_.get('daban'), p_.get('daban'))),
+               ('炸板率', _better(e_['blow'], p_['blow'], False))]
+        _val = [x for x in _ic if x[1] is not None]
+        e_['score'] = sum(1 for x in _val if x[1])
+        e_['score_max'] = len(_val)
+        e_['score_items'] = ' '.join(('%s%s' % (nm_, '✓' if ok_ else '✗')) for nm_, ok_ in _val)
 
     # 全池每日涨停家数（决策图「跟风相对强度」的分母，同口径可跨日比）
     pool_zt = {}
@@ -684,8 +775,11 @@ def render(b, outdir, dpi=150):
     ax2.plot(ed, [e['h'] for e in emo], 'o-', color='#2471a3', lw=1.8)
     ax2.plot(ed, [e['promo'] if e['promo'] is not None else None for e in emo], 's--',
              color='#8e44ad', lw=1.5)
-    ax.set_title('① 情绪周期（涨停家数 / 最高板 / 晋级率）· 当前：%s'
-                 % (emo[-1]['state'] if emo else '—'), fontsize=12)
+    _est = ''
+    if emo and emo[-1].get('score') is not None:
+        _est = ' · 情绪分 %d/%d' % (emo[-1]['score'], emo[-1]['score_max'])
+    ax.set_title('① 情绪周期（涨停家数 / 最高板 / 晋级率）· 当前：%s%s'
+                 % (emo[-1]['state'] if emo else '—', _est), fontsize=12)
     ax.tick_params(axis='x', labelrotation=45, labelsize=8)
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d'))
     ax.grid(alpha=.2)
@@ -773,9 +867,36 @@ def render_md(b, path):
     L.append('## 情绪周期')
     e = b['emo'][-1] if b['emo'] else None
     if e:
-        L.append('- %s：涨停 %d 家、最高 %d 板、晋级率 %s、炸板率 %.0f%% → **%s**'
+        _sc = ''
+        if e.get('score') is not None:
+            _sc = ' ｜ 张穗鸿情绪分 **%d/%d**' % (e['score'], e['score_max'])
+        L.append('- %s：涨停 %d 家、最高 %d 板、晋级率 %s、炸板率 %.0f%% → **%s**%s'
                  % (e['date'], e['n'], e['h'], ('—' if e['promo'] is None else '%.0f%%' % e['promo']),
-                    e['blow'], e['state']))
+                    e['blow'], e['state'], _sc))
+        # 逐日情绪表（日期 / 涨停 / 最高板 / 连板 / 晋级率 / 炸板率 / 跌停 / 量能环比 / 池内上涨 / 打板红盘 / 情绪分 / 阶段）
+        L.append('')
+        L.append('| 日期 | 涨停 | 最高板 | 连板 | 晋级率 | 炸板率 | 跌停 | 量能环比 | 池内上涨 | 打板红盘 | 情绪分 | 阶段 |')
+        L.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
+        _em = b['emo']
+        for _i, _e in enumerate(_em):
+            _vc = '—'
+            if _i > 0 and _e.get('vol') and _em[_i - 1].get('vol'):
+                _vc = '%+.0f%%' % ((_e['vol'] / _em[_i - 1]['vol'] - 1) * 100)
+            _sc2 = ('%d/%d' % (_e['score'], _e['score_max'])) if _e.get('score') is not None else '—'
+            _dd = str(_e['date'])
+            _dd = ('%s-%s' % (_dd[4:6], _dd[6:8])) if (len(_dd) == 8 and '-' not in _dd) else _dd[5:]
+            L.append('| %s | %d | %d | %s | %s | %.0f%% | %s | %s | %s | %s | %s | %s |'
+                     % (_dd, _e['n'], _e['h'],
+                        ('—' if _e.get('lb') is None else str(_e['lb'])),
+                        ('—' if _e.get('promo') is None else '%.0f%%' % _e['promo']),
+                        _e['blow'],
+                        ('—' if _e.get('dt') is None else str(_e['dt'])),
+                        _vc,
+                        ('—' if _e.get('up') is None else '%.0f%%' % _e['up']),
+                        ('—' if _e.get('daban') is None else '%.0f%%' % _e['daban']),
+                        _sc2, _e['state']))
+        L.append('')
+        L.append('> 情绪分＝张穗鸿「每日大盘 8 项打分」：最高板↑ / 涨停家数↑ / 连板家数↑ / 量能↑ / 跌停家数↓（大面）/ 池内上涨占比↑ / 昨日涨停今日红盘率↑（次日打板）/ 炸板率↓ —— 逐项与前交易日比较，变好记 1 分，满分 8（8=超强，≤2=冰点）。池内上涨为候选池（%d 只）口径，非全市场。' % len(b.get('stat') or {}))
     L.append('\n## 主题三轨')
     L.append('| 主题 | 类型 | 阶段 | 超额 | 近3日 | 扩散 | 板块RSR | 前三名 |')
     L.append('|---|---|---|---|---|---|---|---|')
@@ -1163,6 +1284,11 @@ def main():
             raise
 
     zt = load_or('zt.json', lambda: fetch_zt(8))
+    try:
+        dt = load_or('dt.json', lambda: fetch_dt(8))
+    except Exception as _e:
+        dt = {}
+        print('[warn] 跌停池取数失败：%s' % _e, file=sys.stderr)
     hot = load_or('hot.json', fetch_hot_plates)
     members = {}
     for h in sorted(hot, key=lambda x: -(x.get('main_fund_diff') or 0))[:3]:
@@ -1217,7 +1343,7 @@ def main():
         klines = fetch_kline(codes)
         json.dump(klines, open(P('kline.json'), 'w'))
 
-    b = build(zt, hot, members, klines, idxs, a.lookback, ind_map, rsr_data)
+    b = build(zt, hot, members, klines, idxs, a.lookback, ind_map, rsr_data, dt)
     fn = render(b, a.img_dir)
     try:
         made = render_decision(b, klines, a.img_dir)
