@@ -298,7 +298,125 @@ def match_ind(ind_map, name):
     return ind_map.get(best) or [] if best else []
 
 
-def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
+# ---------------- 2.4 猛兽体系横向强度（个股 RSR / 板块 RSR，2026-12-23） ----------------
+def _norm_ind_name(s):
+    """行业名归一：去空白与后缀 Ⅱ/Ⅲ/行业/板块"""
+    s = (s or '').strip().replace(' ', '').replace('　', '')
+    for suf in ('Ⅲ', 'Ⅱ', 'III', 'II', '行业', '板块'):
+        if s.endswith(suf) and len(s) > len(suf):
+            s = s[:-len(suf)]
+    return s
+
+
+def _find_output_file(names, extra=None):
+    """在 cwd/outputs、脚本目录/outputs、仓库 outputs 等位置找文件"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    dirs = []
+    for d in [os.path.join(os.getcwd(), 'outputs'), os.path.join(here, 'outputs'),
+              os.path.join(here, '..', '..', 'outputs'), os.getcwd(), here] + list(extra or []):
+        if d and d not in dirs:
+            dirs.append(d)
+    for nm in names:
+        for d in dirs:
+            p = os.path.join(d, nm)
+            if os.path.isfile(p):
+                return p
+    return None
+
+
+def load_rsr_data(snapshot_path=None, ind_path=None):
+    """读猛兽体系「横向比较」强度（不取数，只读已有产物）：
+       个股 RSR = outputs/strength_snapshot.csv（beast_strength.py，全A 横截面 RSR = 0.6*SSV分位 + 0.4*RSVA）
+       板块 RSR = outputs/industry_rsr_self.csv（东财行业 224 个横截面）→ 回退 industry_rsr_ths.csv（同花顺 78 个）
+       返回 None 或 dict(stocks={code6:{rsr,rsva,in_ind,ind,l3,ind_rsr}}, date, n, inds=[(name,rsr)], ind_src)
+    """
+    import csv as _csv
+    snap = snapshot_path or _find_output_file(['strength_snapshot.csv'])
+    ipath = ind_path or _find_output_file(['industry_rsr_self.csv'])
+    ipath2 = None if ind_path else _find_output_file(['industry_rsr_ths.csv'])
+    out = {'stocks': {}, 'date': '', 'n': 0, 'inds': [], 'ind_src': '', 'inds_alt': [], 'ind_src_alt': ''}
+
+    def _num(x):
+        try:
+            v = float(x)
+            return v if v == v else None
+        except Exception:
+            return None
+
+    if snap:
+        try:
+            with open(snap, encoding='utf-8-sig') as f:
+                for r in _csv.DictReader(f):
+                    c = (r.get('code') or '').strip()[:6]
+                    v = _num(r.get('rsr'))
+                    if not c or v is None:
+                        continue
+                    out['stocks'][c] = {
+                        'rsr': round(v, 1), 'rsva': _num(r.get('rsva')),
+                        'in_ind': _num(r.get('rsr_in_ind')),
+                        'ind': (r.get('ind') or '').strip(),
+                        'l3': (r.get('ind_l3') or '').strip(),
+                        'ind_rsr': _num(r.get('ind_rsr'))}
+                    if not out['date']:
+                        out['date'] = (r.get('date') or '').strip()
+        except Exception as e:
+            print('[warn] 读强度快照失败 %s：%s' % (snap, e), file=sys.stderr)
+    out['n'] = len(out['stocks'])
+    for _p, _k, _ks in ((ipath, 'inds', 'ind_src'), (ipath2, 'inds_alt', 'ind_src_alt')):
+        if not _p:
+            continue
+        try:
+            with open(_p, encoding='utf-8-sig') as f:
+                vals = []
+                for r in _csv.DictReader(f):
+                    v = _num(r.get('rsr'))
+                    if r.get('ind') and v is not None:
+                        vals.append((r['ind'].strip(), round(v, 1)))
+            if vals:
+                vals.sort(key=lambda kv: -kv[1])
+                out[_k] = vals
+                out[_ks] = os.path.basename(_p)
+        except Exception as e:
+            print('[warn] 读行业 RSR 失败 %s：%s' % (_p, e), file=sys.stderr)
+    if not out['stocks'] and not out['inds']:
+        return None
+    return out
+
+
+def theme_ind_rsr(name, v, rsr_data):
+    """主题 → 板块 RSR：行业表按名匹配（归一后精确 → 前缀互含取最长）→ 兜底用主题股票 ind_rsr 中位"""
+    if not rsr_data:
+        return None
+    key = _norm_ind_name(name)
+    srcs = [(rsr_data.get('inds') or [], 'ind'), (rsr_data.get('inds_alt') or [], 'ths')]
+    if key:
+        for inds, tag in srcs:                       # 1) 归一后精确匹配
+            for i, (nm, val) in enumerate(inds, 1):
+                if _norm_ind_name(nm) == key:
+                    return {'name': nm, 'rsr': val, 'rank': i, 'total': len(inds), 'src': tag}
+        for inds, tag in srcs:                       # 2) 前缀互含，取长度最接近的
+            best = None
+            for i, (nm, val) in enumerate(inds, 1):
+                nk = _norm_ind_name(nm)
+                if len(nk) >= 3 and (nk.startswith(key) or key.startswith(nk)):
+                    ov = -abs(len(nk) - len(key))
+                    if best is None or ov > best[0]:
+                        best = (ov, {'name': nm, 'rsr': val, 'rank': i, 'total': len(inds), 'src': tag})
+            if best:
+                return best[1]
+    st = rsr_data.get('stocks') or {}
+    vals = []
+    for c in (v.get('codes') or [])[:80]:
+        q = st.get(c[2:] if len(c) > 6 else c)
+        if q and q.get('ind_rsr') is not None:
+            vals.append(q['ind_rsr'])
+    if vals:
+        vals.sort()
+        return {'name': '', 'rsr': round(vals[len(vals) // 2], 1), 'rank': None, 'total': None, 'src': 'median'}
+    return None
+
+
+def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=None):
     # 交易日轴（用上证）
     ic = to_close(idxs['sh000001'])
     mk = sorted(ic)
@@ -385,6 +503,16 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
                 lb=max([x[1] for x in zt_rec]) if zt_rec else 0, ztn=len(zt_rec),
                 rsva20=calc_rsva20(rows, ic))
 
+    # 猛兽横向强度：个股 RSR（全A 横截面 0~100）+ 所属行业 RSR
+    if rsr_data:
+        _rs = rsr_data.get('stocks') or {}
+        for c, s_ in stat.items():
+            q = _rs.get(c[2:] if len(c) > 6 else c)
+            if q:
+                s_['rsr'] = q.get('rsr')
+                s_['rsr_in_ind'] = q.get('in_ind')
+                s_['ind_rsr'] = q.get('ind_rsr')
+
     # --- 主题层 ---
     out_themes = {}
     for name, th in themes.items():
@@ -463,6 +591,8 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
             theme_stat['stage_series'] = stg_l
             if stg_l and stg_l[-1]:
                 theme_stat['stage'] = stg_l[-1]
+        if rsr_data:
+            theme_stat['ind_rsr'] = theme_ind_rsr(name, theme_stat, rsr_data)
         out_themes[name] = theme_stat
 
     # --- 情绪层 ---
@@ -496,7 +626,10 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None):
             pv_ = cc_
 
     return dict(last_day=last_day, dates=ds, themes=out_themes, stat=stat, emo=emo,
-                names=names, pool_zt=pool_zt)
+                names=names, pool_zt=pool_zt,
+                rsr_date=(rsr_data or {}).get('date') or '',
+                rsr_n=(rsr_data or {}).get('n') or 0,
+                rsr_ind_src=(rsr_data or {}).get('ind_src') or '')
 
 
 # ---------------- 3. 渲染层 ----------------
@@ -636,22 +769,32 @@ def render_md(b, path):
                  % (e['date'], e['n'], e['h'], ('—' if e['promo'] is None else '%.0f%%' % e['promo']),
                     e['blow'], e['state']))
     L.append('\n## 主题三轨')
-    L.append('| 主题 | 类型 | 阶段 | 超额 | 近3日 | 扩散 | 前三名 |')
-    L.append('|---|---|---|---|---|---|---|')
+    L.append('| 主题 | 类型 | 阶段 | 超额 | 近3日 | 扩散 | 板块RSR | 前三名 |')
+    L.append('|---|---|---|---|---|---|---|---|')
     for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
-        L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s |'
+        _ir = v.get('ind_rsr') or {}
+        _irstr = '—'
+        if _ir.get('rsr') is not None:
+            _irstr = '%.1f' % _ir['rsr']
+            if _ir.get('rank'):
+                _irstr += ' (%d/%d)' % (_ir['rank'], _ir['total'])
+            elif _ir.get('src') == 'median':
+                _irstr += ' (中位)'
+        L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s | %s |'
                  % (name, v['kind'], v['stage'], v['ex'], v['mom3'], v['diff'][0], v['diff'][1],
-                    '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
-    L.append('\n## 主题前三对比（RSVA20 = 20日相对强度 (RSV1+RSV2)/2，基准上证）')
-    L.append('| 主题 | 前三名 | RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 |')
-    L.append('|---|---|---|---|---|---|---|---|---|')
+                    _irstr, '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
+    L.append('\n## 主题前三对比（RSVA20 = 20日相对强度 (RSV1+RSV2)/2，基准上证；RSR = 猛兽全A横截面 0~100，业内 = 行业内位置）')
+    L.append('| 主题 | 前三名 | RSR | 业内 | RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 |')
+    L.append('|---|---|---|---|---|---|---|---|---|---|---|')
     for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
         for c in v['top'][:3]:
             s_ = b['stat'].get(c)
             if not s_:
                 continue
-            L.append('| %s | %s | %s | %+.1f%% | %+.1f%% | %.2f | %.2f | %.1f亿 | %d |'
+            L.append('| %s | %s | %s | %s | %s | %+.1f%% | %+.1f%% | %.2f | %.2f | %.1f亿 | %d |'
                      % (name, b['names'].get(c, c),
+                        ('%.1f' % s_['rsr']) if s_.get('rsr') is not None else '—',
+                        ('%.0f' % s_['rsr_in_ind']) if s_.get('rsr_in_ind') is not None else '—',
                         ('%.1f' % s_['rsva20']) if s_.get('rsva20') is not None else '—',
                         s_['r30'], s_['dev'], s_['ratio'], s_['vr'], s_['amt'], s_['lb']))
     L.append('\n## 阶段时间线（主题阶段切换）')
@@ -663,12 +806,14 @@ def render_md(b, path):
         L.append('| %s | %s | %s |' % (name, v['stage'], txt or '—'))
 
     L.append('\n## 个股三轨')
-    L.append('| 名称 | 30日 | 涨日量能 | 量比 | 距MA20 | 日均额 | 连板 |')
-    L.append('|---|---|---|---|---|---|---|')
+    L.append('| 名称 | RSR | 30日 | 涨日量能 | 量比 | 距MA20 | 日均额 | 连板 |')
+    L.append('|---|---|---|---|---|---|---|---|')
     _rows = sorted(b['stat'].items(), key=lambda kv: -kv[1]['ratio'])[:40]
     for c, s in _rows:
-        L.append('| %s | %+.0f%% | %.2f | %.2f | %+.1f%% | %.1f亿 | %d |'
-                 % (b['names'].get(c, c), s['r30'], s['ratio'], s['vr'], s['dev'], s['amt'], s['lb']))
+        L.append('| %s | %s | %+.0f%% | %.2f | %.2f | %+.1f%% | %.1f亿 | %d |'
+                 % (b['names'].get(c, c),
+                    ('%.1f' % s['rsr']) if s.get('rsr') is not None else '—',
+                    s['r30'], s['ratio'], s['vr'], s['dev'], s['amt'], s['lb']))
     if len(b['stat']) > len(_rows):
         L.append('\n> 涨日量能前 40 名（候选池共 %d 只），完整数据见缓存 kline.json' % len(b['stat']))
     open(path, 'w').write('\n'.join(L))
@@ -889,24 +1034,47 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
             fan_txt = '跟风稀疏（≤1只/日）'
         _tl = stage_timeline(b, name)
         _since = _tl[-1][0][5:] if _tl else ''
-        ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n当前阶段 %s（%s 起）｜ 主图 %s + 叠加（%s）｜ %s' % (
+        _ir = v.get('ind_rsr') or {}
+        _irt = ''
+        if _ir.get('rsr') is not None:
+            _irt = '板块RSR %.1f' % _ir['rsr']
+            if _ir.get('rank'):
+                _irt += '（%d/%d%s）' % (_ir['rank'], _ir['total'],
+                                        '·%s' % _ir['name'] if _ir.get('name') else '')
+            elif _ir.get('src') == 'median':
+                _irt += '（主题股票中位）'
+        _rsd = ''
+        if b.get('rsr_date') and b.get('rsr_date') != b['last_day']:
+            _rsd = '（RSR %s）' % b['rsr_date'][5:]
+        ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n当前阶段 %s（%s 起）%s｜ 主图 %s + 叠加（%s）｜ %s' % (
             v['kind'], name, v['stage'], v['ex'], v['diff'][0], v['diff'][1],
-            v['stage'], _since, b['names'].get(main, main),
+            v['stage'], _since, ('｜ ' + _irt + _rsd) if _irt else '',
+            b['names'].get(main, main),
             '、'.join(b['names'].get(c, c) for c in codes[1:]), fan_txt),
-            fontsize=12, pad=12)
+            fontsize=11.5, pad=12)
         # ── 三股对比卡（2026-12-16）：RSVA(20日) + 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 ──
         try:
             _st = b.get('stat') or {}
-            _lines = ['三股对比   RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板']
+            _has_rsr = any((_st.get(_c) or {}).get('rsr') is not None for _c in codes[:3])
+            _hdr = ('三股对比   RSR | 业内 | RSVA20' if _has_rsr else '三股对比   RSVA20') + \
+                   ' | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板'
+            _lines = [_hdr]
             for _c in codes[:3]:
                 _s = _st.get(_c) or {}
                 _v = _s.get('rsva20')
-                _lines.append('%-5s %s | %+6.1f%% | %+6.1f%% | %.2f | %.2f | %5.1f亿 | %d板'
-                              % (b['names'].get(_c, _c), ('%5.1f' % _v) if _v is not None else '  —  ',
-                                 _s.get('r30', 0), _s.get('dev', 0), _s.get('ratio', 0),
-                                 _s.get('vr', 0), _s.get('amt', 0), int(_s.get('lb', 0) or 0)))
+                _row = '%-5s ' % b['names'].get(_c, _c)
+                if _has_rsr:
+                    _rv = _s.get('rsr')
+                    _ri = _s.get('rsr_in_ind')
+                    _row += '%s | %s | ' % (('%5.1f' % _rv) if _rv is not None else '  —  ',
+                                             ('%4.0f' % _ri) if _ri is not None else ' — ')
+                _row += '%s | %+6.1f%% | %+6.1f%% | %.2f | %.2f | %5.1f亿 | %d板' % (
+                    ('%5.1f' % _v) if _v is not None else '  —  ',
+                    _s.get('r30', 0), _s.get('dev', 0), _s.get('ratio', 0),
+                    _s.get('vr', 0), _s.get('amt', 0), int(_s.get('lb', 0) or 0))
+                _lines.append(_row)
             ax.text(0.993, 0.960, '\n'.join(_lines), transform=ax.transAxes, ha='right', va='top',
-                    fontsize=7.3, zorder=9, linespacing=1.45, color='#1b2631',
+                    fontsize=6.9 if _has_rsr else 7.3, zorder=9, linespacing=1.45, color='#1b2631',
                     bbox=dict(boxstyle='round,pad=0.35', fc='white', ec='#95a5a6', alpha=.93))
         except Exception as _e:
             print('[warn] 三股对比卡渲染失败：%s' % _e, file=sys.stderr)
@@ -962,6 +1130,20 @@ def main():
     else:
         print('[warn] 未找到 em_industry.json，板块成员回退为涨停池集合', file=sys.stderr)
 
+    # 猛兽体系横向强度（只读已有产物：quant_scan 已提交 strength_snapshot.csv / industry_rsr_*.csv）
+    try:
+        rsr_data = load_rsr_data()
+    except Exception as e:
+        rsr_data = None
+        print('[warn] 加载 RSR 失败：%s' % e, file=sys.stderr)
+    if rsr_data:
+        _s2 = ('+%d(%s)' % (len(rsr_data['inds_alt']), rsr_data['ind_src_alt'])) if rsr_data.get('inds_alt') else ''
+        print('[info] 猛兽横向强度：个股 RSR %d 只（%s）｜ 板块 RSR %d 个(%s)%s'
+              % (rsr_data.get('n') or 0, rsr_data.get('date') or '-',
+                 len(rsr_data.get('inds') or []), rsr_data.get('ind_src') or '-', _s2))
+    else:
+        print('[warn] 未找到 strength_snapshot.csv / industry_rsr_self.csv，决策图不显示 RSR', file=sys.stderr)
+
     # 候选池
     codes = set()
     for v in members.values():
@@ -987,7 +1169,7 @@ def main():
         klines = fetch_kline(codes)
         json.dump(klines, open(P('kline.json'), 'w'))
 
-    b = build(zt, hot, members, klines, idxs, a.lookback, ind_map)
+    b = build(zt, hot, members, klines, idxs, a.lookback, ind_map, rsr_data)
     fn = render(b, a.img_dir)
     try:
         made = render_decision(b, klines, a.img_dir)
