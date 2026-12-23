@@ -334,7 +334,7 @@ def load_rsr_data(snapshot_path=None, ind_path=None):
     snap = snapshot_path or _find_output_file(['strength_snapshot.csv'])
     ipath = ind_path or _find_output_file(['industry_rsr_self.csv'])
     ipath2 = None if ind_path else _find_output_file(['industry_rsr_ths.csv'])
-    out = {'stocks': {}, 'date': '', 'n': 0, 'inds': [], 'ind_src': '', 'inds_alt': [], 'ind_src_alt': ''}
+    out = {'stocks': {}, 'date': '', 'n': 0, 'inds': [], 'ind_src': '', 'inds_alt': [], 'ind_src_alt': '', 'ind_pos': {}}
 
     def _num(x):
         try:
@@ -376,6 +376,9 @@ def load_rsr_data(snapshot_path=None, ind_path=None):
                 vals.sort(key=lambda kv: -kv[1])
                 out[_k] = vals
                 out[_ks] = os.path.basename(_p)
+                if _k == 'inds':
+                    out['ind_pos'] = {nm: {'rsr': val, 'rank': i, 'total': len(vals)}
+                                      for i, (nm, val) in enumerate(vals, 1)}
         except Exception as e:
             print('[warn] 读行业 RSR 失败 %s：%s' % (_p, e), file=sys.stderr)
     if not out['stocks'] and not out['inds']:
@@ -506,12 +509,17 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
     # 猛兽横向强度：个股 RSR（全A 横截面 0~100）+ 所属行业 RSR
     if rsr_data:
         _rs = rsr_data.get('stocks') or {}
+        _ipos = rsr_data.get('ind_pos') or {}
         for c, s_ in stat.items():
             q = _rs.get(c[2:] if len(c) > 6 else c)
             if q:
                 s_['rsr'] = q.get('rsr')
                 s_['rsr_in_ind'] = q.get('in_ind')
                 s_['ind_rsr'] = q.get('ind_rsr')
+                s_['rsr_l3'] = q.get('l3')
+                _pp = _ipos.get(q.get('l3') or '')
+                if _pp:
+                    s_['rsr_ind_rank'] = (_pp['rank'], _pp['total'])
 
     # --- 主题层 ---
     out_themes = {}
@@ -783,18 +791,20 @@ def render_md(b, path):
         L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s | %s |'
                  % (name, v['kind'], v['stage'], v['ex'], v['mom3'], v['diff'][0], v['diff'][1],
                     _irstr, '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
-    L.append('\n## 主题前三对比（RSVA20 = 20日相对强度 (RSV1+RSV2)/2，基准上证；RSR = 猛兽全A横截面 0~100，业内 = 行业内位置）')
-    L.append('| 主题 | 前三名 | RSR | 业内 | RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 |')
-    L.append('|---|---|---|---|---|---|---|---|---|---|---|')
+    L.append('\n## 主题前三对比（RSVA20 = 20日相对强度 (RSV1+RSV2)/2，基准上证；RSR = 猛兽全A横截面 0~100；行业RSR/行排 = 该股三级行业 RSR 及其在行业表中的排名）')
+    L.append('| 主题 | 前三名 | RSR | 行业RSR | 行排 | RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 |')
+    L.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
     for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
         for c in v['top'][:3]:
             s_ = b['stat'].get(c)
             if not s_:
                 continue
-            L.append('| %s | %s | %s | %s | %s | %+.1f%% | %+.1f%% | %.2f | %.2f | %.1f亿 | %d |'
+            _rk = s_.get('rsr_ind_rank')
+            L.append('| %s | %s | %s | %s | %s | %s | %+.1f%% | %+.1f%% | %.2f | %.2f | %.1f亿 | %d |'
                      % (name, b['names'].get(c, c),
                         ('%.1f' % s_['rsr']) if s_.get('rsr') is not None else '—',
-                        ('%.0f' % s_['rsr_in_ind']) if s_.get('rsr_in_ind') is not None else '—',
+                        ('%.1f' % s_['ind_rsr']) if s_.get('ind_rsr') is not None else '—',
+                        ('%d/%d' % (_rk[0], _rk[1])) if _rk else '—',
                         ('%.1f' % s_['rsva20']) if s_.get('rsva20') is not None else '—',
                         s_['r30'], s_['dev'], s_['ratio'], s_['vr'], s_['amt'], s_['lb']))
     L.append('\n## 阶段时间线（主题阶段切换）')
@@ -1056,26 +1066,64 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         try:
             _st = b.get('stat') or {}
             _has_rsr = any((_st.get(_c) or {}).get('rsr') is not None for _c in codes[:3])
-            _hdr = ('三股对比   RSR | 业内 | RSVA20' if _has_rsr else '三股对比   RSVA20') + \
+            _hdr = ('三股对比   RSR | 行业RSR | 行排 | RSVA20' if _has_rsr else '三股对比   RSVA20') + \
                    ' | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板'
-            _lines = [_hdr]
+            _rows = [(_hdr, '#1b2631', True)]
             for _c in codes[:3]:
                 _s = _st.get(_c) or {}
                 _v = _s.get('rsva20')
                 _row = '%-5s ' % b['names'].get(_c, _c)
+                _cl, _bd = '#1b2631', False
                 if _has_rsr:
                     _rv = _s.get('rsr')
-                    _ri = _s.get('rsr_in_ind')
-                    _row += '%s | %s | ' % (('%5.1f' % _rv) if _rv is not None else '  —  ',
-                                             ('%4.0f' % _ri) if _ri is not None else ' — ')
+                    _irv = _s.get('ind_rsr')
+                    _rk = _s.get('rsr_ind_rank')
+                    _row += '%s | %s | %s | ' % (
+                        ('%5.1f' % _rv) if _rv is not None else '  —  ',
+                        ('%5.1f' % _irv) if _irv is not None else '  —  ',
+                        ('%7s' % ('%d/%d' % (_rk[0], _rk[1]))) if _rk else '      —')
+                    if _rv is not None:
+                        if _rv >= 85:
+                            _cl, _bd = '#c0392b', True      # ≥85 高亮（红+粗）
+                        elif _rv < 50:
+                            _cl = '#95a5a6'                 # <50 变灰
                 _row += '%s | %+6.1f%% | %+6.1f%% | %.2f | %.2f | %5.1f亿 | %d板' % (
                     ('%5.1f' % _v) if _v is not None else '  —  ',
                     _s.get('r30', 0), _s.get('dev', 0), _s.get('ratio', 0),
                     _s.get('vr', 0), _s.get('amt', 0), int(_s.get('lb', 0) or 0))
-                _lines.append(_row)
-            ax.text(0.993, 0.960, '\n'.join(_lines), transform=ax.transAxes, ha='right', va='top',
-                    fontsize=6.9 if _has_rsr else 7.3, zorder=9, linespacing=1.45, color='#1b2631',
-                    bbox=dict(boxstyle='round,pad=0.35', fc='white', ec='#95a5a6', alpha=.93))
+                _rows.append((_row, _cl, _bd))
+            _fs = 6.6 if _has_rsr else 7.3
+            _rend = None
+            try:
+                _rend = fig.canvas.get_renderer()
+            except Exception:
+                _rend = None
+            _arts = [ax.text(0.988, 0.960, _rows[0][0], transform=ax.transAxes, ha='right', va='top',
+                             fontsize=_fs, zorder=9, color=_rows[0][1], fontweight='bold')]
+            _dy = 0.0215
+            if _rend is not None:
+                try:
+                    _dy = _arts[0].get_window_extent(_rend).height / max(ax.bbox.height, 1) * 1.42
+                except Exception:
+                    pass
+            for _i, (_ln, _cl, _bd) in enumerate(_rows[1:], 1):
+                _arts.append(ax.text(0.988, 0.960 - _i * _dy, _ln, transform=ax.transAxes, ha='right', va='top',
+                                     fontsize=_fs, zorder=9, color=_cl,
+                                     fontweight='bold' if _bd else 'normal'))
+            try:
+                _bbs = [_a.get_window_extent(_rend) for _a in _arts] if _rend is not None else []
+                if _bbs:
+                    _x0 = min(bb.x0 for bb in _bbs) - 6
+                    _x1 = max(bb.x1 for bb in _bbs) + 6
+                    _y0 = min(bb.y0 for bb in _bbs) - 5
+                    _y1 = max(bb.y1 for bb in _bbs) + 5
+                    _q0 = ax.transAxes.inverted().transform((_x0, _y0))
+                    _q1 = ax.transAxes.inverted().transform((_x1, _y1))
+                    ax.add_patch(plt.Rectangle((_q0[0], _q0[1]), _q1[0] - _q0[0], _q1[1] - _q0[1],
+                                               transform=ax.transAxes, facecolor='white',
+                                               edgecolor='#95a5a6', lw=0.8, alpha=.93, zorder=8, clip_on=False))
+            except Exception:
+                pass
         except Exception as _e:
             print('[warn] 三股对比卡渲染失败：%s' % _e, file=sys.stderr)
         fig.autofmt_xdate()
