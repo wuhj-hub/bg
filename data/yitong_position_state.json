@@ -5,32 +5,10 @@
   "min_bscore": 80.0,
   "obs_bscore": 75.0
  },
- "updated": "2026-12-22",
- "scan_date": "2026-12-22",
- "scan_fp": "3f811cbd6ada",
- "positions": {
-  "sh600396": {
-   "name": "华电辽能",
-   "state": "S4",
-   "held": 1,
-   "batches0": 3,
-   "entry_date": "2026-12-18",
-   "entry_price": 9.81,
-   "last_price": 9.42,
-   "week_signal": "2026-11-06",
-   "weeks_ago": 6,
-   "fractal": "2026-12-04",
-   "kind": "标准",
-   "bscore": 90.0,
-   "board": "电力",
-   "target": null,
-   "ma5_30": 9.81,
-   "trig_day": "2026-12-18 11:00:00",
-   "sig_type": "波段买点",
-   "gaochu_handled": false,
-   "last_30m_bar": "2026-12-22 15:00:00"
-  }
- },
+ "updated": "2026-12-23",
+ "scan_date": "2026-12-23",
+ "scan_fp": "d36038d519e5",
+ "positions": {},
  "closed": [
   {
    "code": "sz000524",
@@ -55,6 +33,18 @@
    "week_signal": "2026-11-27",
    "bscore": 87.2,
    "last_price": 5.79
+  },
+  {
+   "code": "sh600396",
+   "name": "华电辽能",
+   "entry_date": "2026-12-18",
+   "entry_price": 9.81,
+   "exit_date": "2026-12-23",
+   "held": 0,
+   "reason": "30分收盘破MA5(8.59)(减完)",
+   "week_signal": "2026-11-06",
+   "bscore": 90.0,
+   "last_price": 8.5
   }
  ],
  "recent_exit": {
@@ -64,6 +54,10 @@
   },
   "sz000430": {
    "date": "2026-12-22",
+   "trigger": null
+  },
+  "sh600396": {
+   "date": "2026-12-23",
    "trigger": null
   }
  },
