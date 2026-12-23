@@ -1,12 +1,12 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "source": "local(westock独立口径·无外部依赖)",
  "pool_size": 47,
  "resonance_boards": [
   {
-   "name": "小金属",
-   "code": "pt01801054",
-   "zdf": 0.19,
+   "name": "航运港口",
+   "code": "pt01801992",
+   "zdf": 0.9,
    "strength": 5,
    "factors": [
     "进场",
@@ -17,18 +17,52 @@
  "grab_top": [],
  "entry_top": [
   {
-   "name": "小金属",
-   "code": "pt01801054",
-   "value": 15.1
+   "name": "小家电",
+   "code": "pt01801113",
+   "value": 7.5
+  },
+  {
+   "name": "农产品加工",
+   "code": "pt01801012",
+   "value": 6.0
+  },
+  {
+   "name": "橡胶",
+   "code": "",
+   "value": 2.7
+  },
+  {
+   "name": "航运港口",
+   "code": "pt01801992",
+   "value": 0.9
   }
  ],
  "absorption_top": [
   {
-   "name": "小金属",
-   "code": "pt01801054",
-   "value": 1.89
+   "name": "农产品加工",
+   "code": "pt01801012",
+   "value": 1.57
+  },
+  {
+   "name": "小家电",
+   "code": "pt01801113",
+   "value": 1.5
+  },
+  {
+   "name": "航运港口",
+   "code": "pt01801992",
+   "value": 0.21
   }
  ],
  "control_top": [],
- "zhongjun_candidates": []
+ "zhongjun_candidates": [
+  {
+   "board": "航运港口",
+   "stock": "宁波港",
+   "code": "sh601018",
+   "zdf": "4.01",
+   "main1": -0.14,
+   "main5": 0.13
+  }
+ ]
 }
