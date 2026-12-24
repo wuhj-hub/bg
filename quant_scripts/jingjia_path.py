@@ -12,10 +12,13 @@
   python3 quant_scripts/jingjia_path.py --universe all_mainboard.csv --run
   # 自测（不管时钟，跑 N 轮就出结果；用当前快照当数据）
   python3 quant_scripts/jingjia_path.py --universe all_mainboard.csv --run --dry-run --rounds 2 --gap 2
+  # 收盘后回填收益（最近 3 天）+ 出跟踪报告（workflow 15:10 那次 schedule 跑）
+  python3 quant_scripts/jingjia_path.py --backfill 3 --track-report
 
 产物：
   data/jingjia_path/jingjia_path_{date}.json.gz   当日全部采样（ticks: [{ts, px{code:price}}] + final{code:{open,amt,limit_up,prev}}）
-  data/jingjia_shape.csv                          逐日形态表（追加，供后续跟踪收益）
+  data/jingjia_shape.csv                          逐日形态表（追加；不含「其他」；含 r0/r1o/r1c 收益列，收盘后回填）
+  outputs/竞价形态跟踪_{date}.md                  按形态分组的收益跟踪（r0/r1c 均值·胜率·按日聚类 t）
   outputs/竞价形态_{date}.md                      形态报告（一字竞价 / 无量缓抬 / 有量缓抬 / 尾盘抢筹 / 冲高回落）
 
 形态口径（相对昨收 pc，采样序列 P=匹配价，n=样本数，O=9:25 今开价，AMT=竞价金额）：
@@ -307,6 +310,129 @@ def render(rows, date, ticks, pool_n):
     return "\n".join(L) + "\n"
 
 
+SHAPE_CSV = os.path.join("data", "jingjia_shape.csv")
+SHAPE_COLS = ["date", "code", "name", "kind", "sub", "n", "first_chg", "last_chg", "open_chg",
+              "rel_range", "up_ratio", "step_max", "tail", "tail2", "amt_wan", "open", "pc",
+              "r0", "r1o", "r1c"]
+
+
+def _load_shape():
+    if not os.path.exists(SHAPE_CSV):
+        return [], list(SHAPE_COLS)
+    with open(SHAPE_CSV, newline="", encoding="utf-8") as f:
+        rd = csv.DictReader(f)
+        rows = [dict(r) for r in rd]
+        return rows, list(rd.fieldnames or SHAPE_COLS)
+
+
+def _save_shape(rows, cols):
+    for c in SHAPE_COLS:
+        if c not in cols:
+            cols.append(c)
+    with open(SHAPE_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in cols})
+
+
+def backfill(n_days=3):
+    """给最近 n_days 天的形态表回填收益（腾讯 fqkline 日线·前复权）：
+        r0  = 当日收盘 / 今开 − 1   （09:30 以开盘价买 → 当日收盘，%）
+        r1o = 次日开盘 / 今开 − 1   （隔夜跳空）
+        r1c = 次日收盘 / 今开 − 1   （拿到次日收盘）
+    只回填「缺 r0 / r1o / r1c」的行；次日还没出来的，下一次跑再补。"""
+    rows, cols = _load_shape()
+    if not rows:
+        print("[jjpath] 形态表为空，跳过回填", file=sys.stderr)
+        return
+    dates = sorted({r["date"] for r in rows})[-max(1, int(n_days)):]
+    need = [r for r in rows if r["date"] in dates
+            and not (r.get("r0") and r.get("r1o") and r.get("r1c"))]
+    if not need:
+        print("[jjpath] 最近 %d 天无需回填" % len(dates), file=sys.stderr)
+        return
+    try:
+        from fetch import ext_fqkline
+    except Exception as e:
+        print("[jjpath] import fetch 失败：%s" % e, file=sys.stderr)
+        return
+    syms = sorted({wcode(r["code"]) for r in need})
+    bars = ext_fqkline(syms, period="day", count=40, fq="qfq", workers=6)
+    pos = {s: bs for s, bs in bars.items()}
+    dmap = {s: {b["date"]: i for i, b in enumerate(bs)} for s, bs in bars.items()}
+    fill = 0
+    for r in need:
+        s = wcode(r["code"])
+        bs = pos.get(s) or []
+        i = (dmap.get(s) or {}).get(r["date"])
+        if i is None:
+            continue
+        o = bs[i]["open"]
+        if not o:
+            continue
+        r["r0"] = "%.3f" % ((bs[i]["close"] / o - 1) * 100)
+        if i + 1 < len(bs):
+            r["r1o"] = "%.3f" % ((bs[i + 1]["open"] / o - 1) * 100)
+            r["r1c"] = "%.3f" % ((bs[i + 1]["close"] / o - 1) * 100)
+        fill += 1
+    _save_shape(rows, cols)
+    print("[jjpath] 回填 %d / %d 行（%d 只；日期 %s）" %
+          (fill, len(need), len(syms), ",".join(dates)), file=sys.stderr)
+
+
+def track_report():
+    """按形态分组统计已回填的 r0 / r1c（含按日聚类的 t 值，避免同一天共振虚高）。"""
+    import statistics
+    rows, _ = _load_shape()
+    rows = [r for r in rows if r.get("r0")]
+    os.makedirs("outputs", exist_ok=True)
+    today = now_bj().strftime("%Y-%m-%d")
+    fn = os.path.join("outputs", "竞价形态跟踪_%s.md" % today)
+    L = ["# 竞价形态 · 收益跟踪 · %s" % today, ""]
+    if not rows:
+        L.append("（尚无已回填样本）")
+        open(fn, "w", encoding="utf-8").write("\n".join(L) + "\n")
+        print("[jjpath] 尚无可统计样本", file=sys.stderr)
+        return
+    dates = sorted({r["date"] for r in rows})
+    L.append("- 样本区间：%s ~ %s（%d 个交易日）；口径：今开买 → 当日收盘(r0)、次日收盘(r1c)" % (
+        dates[0], dates[-1], len(dates)))
+    L.append("")
+    L.append("| 形态 | 样本 | 交易日 | 当日均值 | 当日胜率 | 次日收盘均值 | 次日胜率 | r0 聚类t |")
+    L.append("|---|---|---|---|---|---|---|---|")
+
+    def gkey(r):
+        if r["kind"] == "缓慢抬升":
+            return r["sub"] or "缓慢抬升"
+        return r["kind"]
+
+    groups = {}
+    for r in rows:
+        groups.setdefault(gkey(r), []).append(r)
+    for k, xs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+        r0 = [float(x["r0"]) for x in xs if x.get("r0")]
+        r1c = [float(x["r1c"]) for x in xs if x.get("r1c")]
+        byd = {}
+        for x in xs:
+            if x.get("r0"):
+                byd.setdefault(x["date"], []).append(float(x["r0"]))
+        dm = [sum(v) / len(v) for v in byd.values() if v]
+        t = "-"
+        if len(dm) >= 3 and statistics.pstdev(dm) > 0:
+            t = "%.2f" % (statistics.mean(dm) / (statistics.stdev(dm) / (len(dm) ** 0.5)))
+        L.append("| %s | %d | %d | %.2f%% | %.0f%% | %s | %s | %s |" % (
+            k, len(xs), len(byd),
+            sum(r0) / len(r0) if r0 else 0, 100.0 * sum(1 for v in r0 if v > 0) / len(r0) if r0 else 0,
+            ("%.2f%%" % (sum(r1c) / len(r1c))) if r1c else "-",
+            ("%.0f%%" % (100.0 * sum(1 for v in r1c if v > 0) / len(r1c))) if r1c else "-", t))
+    L.append("")
+    L.append("*样本量小（<30）时只看方向不下结论；聚类 t 用「每日等权平均」再算，"
+             "避免同一天全市场共振把 t 值虚高。*")
+    open(fn, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print("[jjpath] 跟踪报告 %s（%d 行）" % (fn, len(rows)), file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--universe", default="all_mainboard.csv")
@@ -317,7 +443,17 @@ def main():
     ap.add_argument("--gap", type=int, default=SAMPLE_GAP)
     ap.add_argument("--start", default="09:15:00")
     ap.add_argument("--end", default="09:25:00")
+    ap.add_argument("--backfill", type=int, default=0, help="回填最近 N 天形态表的收益（r0/r1o/r1c）")
+    ap.add_argument("--track-report", action="store_true", help="按形态输出收益跟踪报告")
     a = ap.parse_args()
+
+    # 仅回填/报告模式（不采样）
+    if not a.run and not a.dry_run:
+        if a.backfill:
+            backfill(a.backfill)
+        if a.track_report:
+            track_report()
+        return 0
 
     pool = load_pool(a.universe)
     names = {c: nm for c, nm, _ in pool}
@@ -398,19 +534,24 @@ def main():
     os.makedirs("outputs", exist_ok=True)
     fn_md = os.path.join("outputs", "竞价形态_%s.md" % date)
     open(fn_md, "w", encoding="utf-8").write(md)
-    # 追加形态表
-    fn_csv = os.path.join("data", "jingjia_shape.csv")
+    # 追加形态表（「其他」不入表：占绝大多数、且对跟踪没意义；报告里仍计数）
+    fn_csv = SHAPE_CSV
     os.makedirs("data", exist_ok=True)
     new_file = not os.path.exists(fn_csv)
-    cols = ["date", "code", "name", "kind", "sub", "n", "first_chg", "last_chg", "open_chg",
-            "rel_range", "up_ratio", "step_max", "tail", "tail2", "amt_wan", "open", "pc"]
     with open(fn_csv, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new_file:
-            w.writerow(cols)
+            w.writerow(SHAPE_COLS)
         for r in rows:
-            w.writerow([date] + [("%.3f" % r[c]) if isinstance(r[c], float) else r[c]
-                                 for c in cols[1:]])
+            if r["kind"] == "其他":
+                continue
+            vals = dict(r, date=date)
+            w.writerow([("%.3f" % vals[c]) if isinstance(vals.get(c), float) else vals.get(c, "")
+                        for c in SHAPE_COLS])
+    if a.backfill:
+        backfill(a.backfill)
+    if a.track_report:
+        track_report()
     print(json.dumps({"date": date, "ticks": len(ticks), "rows": len(rows), "md": fn_md,
                       "kinds": {k: sum(1 for r in rows if r["kind"] == k)
                                 for k in ("一字竞价", "缓慢抬升", "尾盘抢筹", "阶梯跳升", "冲高回落", "其他")}},
