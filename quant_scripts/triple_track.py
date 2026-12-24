@@ -1155,7 +1155,7 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d'))
         ax.xaxis.set_major_locator(mdates.DayLocator(interval=8))
         ax.grid(alpha=.2)
-        ax.legend(fontsize=8.5, loc='upper left', framealpha=.92)
+        _leg = ax.legend(fontsize=8.5, loc='upper left', framealpha=.92)
         if fan_max and fan_max[1] >= 2:
             _d0, _n0 = fan_max
             _r0 = rel_n.get(_d0)
@@ -1219,7 +1219,18 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
                 _rend = fig.canvas.get_renderer()
             except Exception:
                 _rend = None
-            _arts = [ax.text(0.988, 0.960, _rows[0][0], transform=ax.transAxes, ha='right', va='top',
+            # 2026-12-24：卡片从右上角（遮挡K线）移到左侧，紧挨左上角图例框右边
+            _xL, _yT = 0.012, 0.960
+            if _rend is not None:
+                try:
+                    _lb = _leg.get_window_extent(_rend)
+                    _q0 = ax.transAxes.inverted().transform((_lb.x1 + 16, _lb.y1))
+                    _q1 = ax.transAxes.inverted().transform((_lb.x0, _lb.y1))
+                    _xL = max(0.006, min(_q0[0], 0.58))
+                    _yT = min(0.975, max(0.80, _q1[1] - 0.004))
+                except Exception:
+                    pass
+            _arts = [ax.text(_xL, _yT, _rows[0][0], transform=ax.transAxes, ha='left', va='top',
                              fontsize=_fs, zorder=9, color=_rows[0][1], fontweight='bold')]
             _dy = 0.0215
             if _rend is not None:
@@ -1228,7 +1239,7 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
                 except Exception:
                     pass
             for _i, (_ln, _cl, _bd) in enumerate(_rows[1:], 1):
-                _arts.append(ax.text(0.988, 0.960 - _i * _dy, _ln, transform=ax.transAxes, ha='right', va='top',
+                _arts.append(ax.text(_xL, _yT - _i * _dy, _ln, transform=ax.transAxes, ha='left', va='top',
                                      fontsize=_fs, zorder=9, color=_cl,
                                      fontweight='bold' if _bd else 'normal'))
             try:
