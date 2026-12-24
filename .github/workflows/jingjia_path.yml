@@ -7,7 +7,8 @@ on:
   #   ⚠️ 时刻敏感：必须 09:15 前启动。原生 schedule 常延迟（可能 09:20+ 才起），
   #      建议在 cron-job.org 加一条 09:14:10 的 repository_dispatch（event_type=jingjia-path-run）准点触发。
   schedule:
-    - cron: '14 1 * * 1-5'        # 09:14 北京（UTC 01:14）
+    - cron: '14 1 * * 1-5'        # 09:14 北京（UTC 01:14）→ 采样
+    - cron: '10 7 * * 1-5'        # 15:10 北京（UTC 07:10）→ 收益回填 + 跟踪报告（采样步会自动秒退）
   repository_dispatch:
     types: [jingjia-path-run]
   workflow_dispatch:
@@ -55,6 +56,13 @@ jobs:
           python3 quant_scripts/jingjia_path.py --universe all_mainboard.csv --run \
             --out-dir data/jingjia_path
 
+      # 2026-12-25 新增：收盘后（15:10 那次 schedule）回填 r0/r1o/r1c 并出跟踪报告
+      - name: 收益回填 + 跟踪报告（收盘后）
+        if: github.event.schedule != '14 1 * * 1-5'
+        timeout-minutes: 20
+        run: |
+          python3 quant_scripts/jingjia_path.py --backfill 3 --track-report
+
       - name: 提交采样 / 形态表 / 报告
         if: always()
         env:
@@ -64,10 +72,11 @@ jobs:
           python3 git_api_commit.py --msg "chore: 竞价形态路径 ${D}" \
             "data/jingjia_path/jingjia_path_${D}.json.gz" \
             data/jingjia_shape.csv \
-            "outputs/竞价形态_${D}.md" || true
+            "outputs/竞价形态_${D}.md" \
+            "outputs/竞价形态跟踪_${D}.md" || true
 
       - name: 上传《竞价形态》到知识库「报告/竞价」
-        if: always()
+        if: always() && github.event.schedule != '10 7 * * 1-5'
         continue-on-error: true
         env:
           IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
@@ -81,4 +90,21 @@ jobs:
             python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "⚠️ 上传失败(非致命)"
           else
             echo "今日无竞价形态报告（可能启动晚于 09:25），跳过上传"
+          fi
+
+      - name: 上传《竞价形态跟踪》到知识库「报告/竞价」
+        if: always() && github.event.schedule == '10 7 * * 1-5'
+        continue-on-error: true
+        env:
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+          IMA_KB_ID: ima_kb_b5qpEC7v
+          IMA_FOLDER_ID: folder_7511006091703733
+        run: |
+          D=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          F="outputs/竞价形态跟踪_${D}.md"
+          if [ -s "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "⚠️ 上传失败(非致命)"
+          else
+            echo "今日无形态跟踪报告，跳过上传"
           fi
