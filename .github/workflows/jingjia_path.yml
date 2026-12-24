@@ -1,0 +1,84 @@
+name: 竞价形态·路径采样（09:15~09:25）
+
+on:
+  # 2026-12-25 新建：集合竞价「逐拍路径」采样 —— 抓 9:15~9:25 的虚拟匹配价曲线，
+  #   识别「无量缓慢抬升」「一字竞价」「尾盘抢筹」「冲高回落」四类形态。
+  #   数据源：腾讯行情快照（竞价时段 现价 = 集合竞价虚拟匹配价），每 20s 一轮，共约 30 轮。
+  #   ⚠️ 时刻敏感：必须 09:15 前启动。原生 schedule 常延迟（可能 09:20+ 才起），
+  #      建议在 cron-job.org 加一条 09:14:10 的 repository_dispatch（event_type=jingjia-path-run）准点触发。
+  schedule:
+    - cron: '14 1 * * 1-5'        # 09:14 北京（UTC 01:14）
+  repository_dispatch:
+    types: [jingjia-path-run]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jingjia-path
+  cancel-in-progress: false
+
+jobs:
+  trade_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.g.outputs.is_trade_day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判断是否交易日
+        id: g
+        continue-on-error: true
+        run: python3 quant_scripts/trade_day_check.py --github-output
+
+  jingjia-path:
+    needs: trade_gate
+    if: needs.trade_gate.outputs.ok == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 采样 + 形态识别 + 报告（09:15~09:25）
+        timeout-minutes: 25
+        run: |
+          python3 quant_scripts/jingjia_path.py --universe all_mainboard.csv --run \
+            --out-dir data/jingjia_path
+
+      - name: 提交采样 / 形态表 / 报告
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          D=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          python3 git_api_commit.py --msg "chore: 竞价形态路径 ${D}" \
+            "data/jingjia_path/jingjia_path_${D}.json.gz" \
+            data/jingjia_shape.csv \
+            "outputs/竞价形态_${D}.md" || true
+
+      - name: 上传《竞价形态》到知识库「报告/竞价」
+        if: always()
+        continue-on-error: true
+        env:
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+          IMA_KB_ID: ima_kb_b5qpEC7v
+          IMA_FOLDER_ID: folder_7511006091703733
+        run: |
+          D=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          F="outputs/竞价形态_${D}.md"
+          if [ -s "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename "$F")" || echo "⚠️ 上传失败(非致命)"
+          else
+            echo "今日无竞价形态报告（可能启动晚于 09:25），跳过上传"
+          fi
