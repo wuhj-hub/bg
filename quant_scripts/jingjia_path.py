@@ -23,12 +23,14 @@
   up_ratio  = 上台阶次数 / (上台阶+下台阶)
   first_chg = P[0]/pc-1, open_chg = O/pc-1, tail = O/P[-1]-1（= 开盘抢筹%）
   ① 一字竞价   rel_range <= 0.15 且 n>=4  →  一字涨停(O>=涨停价) / 一字高开 / 一字平开 / 一字低开
-  ② 缓慢抬升   rel_range >= 0.40 且 up_ratio >= 0.60 且 open_chg >= 0.30 且 单步最大 <= 1.0%
+  ② 缓慢抬升   rel_range >= 0.40 且 上台阶>=2 且 up_ratio >= 0.60 且 open_chg >= 0.30
+               且 (open_chg-first_chg) >= 0.30 且 单步最大 <= 1.0%（排除「只最后一跳」的尾盘抢筹）
                → 无量缓抬(AMT < 1000 万) / 有量缓抬
-  ③ 尾盘抢筹   tail >= 0.50%（最后 1~2 分钟被拉起来，含 ② 之外的情形）
-  ④ 冲高回落   (max(P)-O)/O*100 >= 0.50%（竞价冲到高位再被砸下来）
-  ⑤ 其他
-  （优先级 ①>②>③>④；统计里各形态互斥，csv 里保留全部原始特征列可自行复算）
+  ③ 尾盘抢筹   tail2 >= 0.50% 或 tail >= 0.50%（尾盘 2 分钟 / 最后 1 分钟被拉起来；tail2=今开/09:23 前最后样本-1）
+  ④ 阶梯跳升   非缓抬（上台阶<2 或单步过大）但 首样→开盘 ≥ 0.50%
+  ⑤ 冲高回落   (max(P)-O)/O*100 >= 0.50%（竞价冲到高位再被砸下来）
+  ⑥ 其他
+  （互斥，优先级 ①>②>③>④>⑤；csv 保留全部原始特征列可自行复算）
 """
 import argparse
 import csv
@@ -139,13 +141,13 @@ def snap(pool_w):
 def analyse(ticks, final, names):
     """ticks=[{'ts','px':{code:price}}]  final={code:{open,amt,limit_up,prev}}
     → [dict(code,name,...)]"""
-    order = [t["ts"] for t in ticks]
     codes = set()
     for t in ticks:
         codes |= set(t["px"].keys())
     rows = []
     for c in sorted(codes):
-        P = [t["px"][c] for t in ticks if c in t["px"] and t["px"][c] > 0]
+        prs = [(t["ts"], t["px"][c]) for t in ticks if c in t["px"] and t["px"][c] > 0]
+        P = [p for _, p in prs]
         if len(P) < 2:
             continue
         f = final.get(c) or {}
@@ -164,6 +166,12 @@ def analyse(ticks, final, names):
         last_chg = P[-1] / pc * 100 - 100
         open_chg = op / pc * 100 - 100
         tail = (op / P[-1] - 1) * 100
+        # 尾盘 2 分钟（≤09:23:00 的最后一个样本 → 今开）的抬升幅度；采样收尾点越靠 9:25，tail 越接近 0
+        ref = P[0]
+        for _ts, _p in prs:
+            if _ts <= "09:23:00":
+                ref = _p
+        tail2 = (op / ref - 1) * 100 if ref > 0 else 0
         up_ratio = up / (up + dn) if (up + dn) else 0
         step_max = max(steps) if steps else 0
         # ── 分类（互斥，优先级 ①>②>③>④）──
@@ -178,17 +186,21 @@ def analyse(ticks, final, names):
                 sub = "一字低开"
             else:
                 sub = "一字平开"
-        elif rel_range >= 0.40 and up_ratio >= 0.60 and open_chg >= 0.30 and step_max <= 1.0:
+        elif (rel_range >= 0.40 and up >= 2 and up_ratio >= 0.60 and open_chg >= 0.30
+              and (open_chg - first_chg) >= 0.30 and step_max <= 1.0):
             kind = "缓慢抬升"
             sub = "无量缓抬" if amt_wan < AMT_NOWEIGHT_MAX else "有量缓抬"
-        elif tail >= 0.50:
-            kind, sub = "尾盘抢筹", "最后拉%.2f%%" % tail
+        elif max(tail, tail2) >= 0.50:
+            kind, sub = "尾盘抢筹", "末2分钟%+.2f%%" % tail2
+        elif (open_chg - first_chg) >= 0.50 and up >= 1:
+            kind, sub = "阶梯跳升", "跳升%+.2f%%" % (open_chg - first_chg)
         elif (pmax - op) / op * 100 >= 0.50:
             kind, sub = "冲高回落", "最高%.2f%%→开盘%.2f%%" % ((pmax / pc * 100 - 100), open_chg)
         rows.append(dict(code=c, name=names.get(c, f.get("name", c)), kind=kind, sub=sub,
                          n=len(P), first_chg=first_chg, last_chg=last_chg, open_chg=open_chg,
                          rel_range=rel_range, up_ratio=up_ratio, step_max=step_max,
-                         tail=tail, amt_wan=amt_wan, pmax=pmax, pmin=pmin, open=op, pc=pc))
+                         tail=tail, tail2=tail2, amt_wan=amt_wan,
+                         pmax=pmax, pmin=pmin, open=op, pc=pc))
     return rows
 
 
@@ -212,7 +224,7 @@ def render(rows, date, ticks, pool_n):
     L.append("| 形态 | 只数 | 占比 |")
     L.append("|---|---|---|")
     tot = max(len(rows), 1)
-    for k in ("一字竞价", "缓慢抬升", "尾盘抢筹", "冲高回落", "其他"):
+    for k in ("一字竞价", "缓慢抬升", "尾盘抢筹", "阶梯跳升", "冲高回落", "其他"):
         xs = cnt.get(k) or []
         L.append("| %s | %d | %.1f%% |" % (k, len(xs), 100.0 * len(xs) / tot))
     L.append("")
@@ -255,20 +267,34 @@ def render(rows, date, ticks, pool_n):
             L.append("（无）")
         L.append("")
 
-    C = sorted(cnt.get("尾盘抢筹") or [], key=lambda r: -r["tail"])
-    L.append("## 五、尾盘抢筹（抢筹≥0.5%%，%d 只）" % len(C))
+    C = sorted(cnt.get("尾盘抢筹") or [], key=lambda r: -max(r["tail"], r["tail2"]))
+    L.append("## 五、尾盘抢筹（末 2 分钟或最后 1 分钟拉升≥0.5%%，%d 只）" % len(C))
     L.append("")
     if C:
         L += _tbl(C, [("代码", lambda r: r["code"]), ("名称", lambda r: r["name"]),
-                      ("抢筹%", lambda r: "%+.2f%%" % r["tail"]),
+                      ("末2分钟%", lambda r: "%+.2f%%" % r["tail2"]),
+                      ("最后1分钟%", lambda r: "%+.2f%%" % r["tail"]),
                       ("开盘%", lambda r: "%+.2f%%" % r["open_chg"]),
                       ("竞价额(万)", lambda r: "%.0f" % r["amt_wan"])], 30)
     else:
         L.append("（无）")
     L.append("")
 
+    E = sorted(cnt.get("阶梯跳升") or [], key=lambda r: -(r["open_chg"] - r["first_chg"]))
+    L.append("## 六、阶梯跳升（非缓抬的单/少步跳升≥0.5%%，%d 只）" % len(E))
+    L.append("")
+    if E:
+        L += _tbl(E, [("代码", lambda r: r["code"]), ("名称", lambda r: r["name"]),
+                      ("首样%", lambda r: "%+.2f%%" % r["first_chg"]),
+                      ("开盘%", lambda r: "%+.2f%%" % r["open_chg"]),
+                      ("单步max", lambda r: "%.2f%%" % r["step_max"]),
+                      ("竞价额(万)", lambda r: "%.0f" % r["amt_wan"])], 30)
+    else:
+        L.append("（无）")
+    L.append("")
+
     D = sorted(cnt.get("冲高回落") or [], key=lambda r: -((r["pmax"] - r["open"]) / r["open"]))
-    L.append("## 六、冲高回落（%d 只）" % len(D))
+    L.append("## 七、冲高回落（%d 只）" % len(D))
     L.append("")
     if D:
         L += _tbl(D, [("代码", lambda r: r["code"]), ("名称", lambda r: r["name"]),
@@ -377,7 +403,7 @@ def main():
     os.makedirs("data", exist_ok=True)
     new_file = not os.path.exists(fn_csv)
     cols = ["date", "code", "name", "kind", "sub", "n", "first_chg", "last_chg", "open_chg",
-            "rel_range", "up_ratio", "step_max", "tail", "amt_wan", "open", "pc"]
+            "rel_range", "up_ratio", "step_max", "tail", "tail2", "amt_wan", "open", "pc"]
     with open(fn_csv, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new_file:
@@ -387,7 +413,7 @@ def main():
                                  for c in cols[1:]])
     print(json.dumps({"date": date, "ticks": len(ticks), "rows": len(rows), "md": fn_md,
                       "kinds": {k: sum(1 for r in rows if r["kind"] == k)
-                                for k in ("一字竞价", "缓慢抬升", "尾盘抢筹", "冲高回落", "其他")}},
+                                for k in ("一字竞价", "缓慢抬升", "尾盘抢筹", "阶梯跳升", "冲高回落", "其他")}},
                      ensure_ascii=False))
     return 0
 
