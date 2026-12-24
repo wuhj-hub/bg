@@ -1,6 +1,6 @@
-# 🔍 体系自检元审计 · 2026-12-24
+# 🔍 体系自检元审计 · 2026-12-25
 
-> 扫描 34 个 workflow ｜ 待审风险项 **119** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **50** ｜ 🟢设计性豁免 **54**（以上 🟢 不计入风险项）
+> 扫描 35 个 workflow ｜ 待审风险项 **122** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **50** ｜ 🟢设计性豁免 **55**（以上 🟢 不计入风险项）
 
 > 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。
 > 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）
@@ -10,7 +10,7 @@
 
 - quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L445) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿
 
-## 🟡中危·吞错误（104）
+## 🟡中危·吞错误（107）
 
 - artifact_audit.yml :: 提交审计报告 (L84) — 命中 2>/dev/null（屏蔽 stderr）, set +e, || true
 - beast_pool.yml :: 准备候选池 (L71) — 命中 2>/dev/null（屏蔽 stderr）, || true
@@ -26,6 +26,9 @@
 - inbull_scan.yml :: 入牛时点扫描 + 上传知识库 + 推送 + 提交 (L50) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）, || true
 - inbull_threshold_monitor.yml :: 季度复算 + 漂移对比 + 上传知识库 + 推送 + 提交 (L35) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
 - inbull_triple.yml :: 入牛三周期扫描 + 上传 + 推送 + 提交 (L49) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || echo（吞错误）
+- jingjia_path.yml :: 提交采样 / 形态表 / 报告 (L66) — 命中 || true
+- jingjia_path.yml :: 上传《竞价形态》到知识库「报告/竞价」 (L78) — 命中 continue-on-error: true, || echo（吞错误）
+- jingjia_path.yml :: 上传《竞价形态跟踪》到知识库「报告/竞价」 (L95) — 命中 continue-on-error: true, || echo（吞错误）
 - jingjia_track.yml :: 上传《竞价统计》到知识库「报告/竞价」（快报已并入统计，只传一份） (L142) — 命中 continue-on-error: true, || echo（吞错误）
 - lead_merged.yml :: 判断是否本月最后一个交易日 (L54) — 命中 continue-on-error: true
 - lead_merged.yml :: 融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） (L59) — 命中 continue-on-error: true
@@ -134,7 +137,7 @@
 - weight_learn.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - yao_gu_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 
-## 🟢信息·设计性豁免（54）
+## 🟢信息·设计性豁免（55）
 
 - artifact_audit.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - artifact_audit.yml :: 🧪 产物契约自检（当日·artifact_audit） (L101) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -153,6 +156,7 @@
 - inbull_threshold_monitor.yml :: 🧪 产物契约自检（当日·inbull_threshold_monitor） (L55) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - inbull_triple.yml :: 判断是否交易日 (L28) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - intraday_monitor.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- jingjia_path.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - jingjia_track.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - jingjia_track.yml :: 🧪 产物契约自检（当日·jingjia_track） (L162) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - lead_merged.yml :: 判断是否交易日 (L31) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -278,6 +282,7 @@
 | inbull_threshold_monitor.yml | 1 | — | 2 |
 | inbull_triple.yml | 1 | — | 2 |
 | intraday_monitor.yml | 1 | — | 1 |
+| jingjia_path.yml | 3 | — | 1 |
 | jingjia_track.yml | 1 | — | 3 |
 | lead_merged.yml | 6 | — | 2 |
 | market_regime.yml | 1 | — | 3 |
