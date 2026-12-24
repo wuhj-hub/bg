@@ -1,14 +1,18 @@
 {
-  "date": "2026-12-23",
-  "timestamp": "2026-12-23 09:14:52",
+  "date": "2026-12-24",
+  "timestamp": "2026-12-24 09:25:39",
+  "fishbody": {
+    "stdout": "\n\u001b[96m============================================================\u001b[0m\n  鱼身增强版 · 多维度融合交易系统 v2.0\n  2026-12-24 09:25\n\u001b[96m============================================================\u001b[0m\n\n\u001b[96m──────────────────────────────────────────────────\u001b[0m\n  [阶段1] 大盘环境过滤\n\u001b[96m──────────────────────────────────────────────────\u001b[0m\n  上证指数: env  温度: \u001b[93m32/100\u001b[0m  状态: \u001b[93m偏冷\u001b[0m\n\n  \u001b[91m大盘温度低于阈值，不建议开仓\u001b[0m\n  Markdown报告(低温轻报告): ./outputs/鱼身报告_20261224_0925.md\n",
+    "stderr": ""
+  },
   "shuangxian": {
-    "stdout": "双弦投资系统 v2.2 ima版\n运行时间: 2026-12-23 09:14:53\n==================================================\n\n[Step 0] 大盘温度计...\n  温度: 42/100 (偏冷)\n  门控1(温度≥40): ✅ 通过\n\n[Step 1] 板块扫描...\n  流入为正板块: 5个\n    + 渔业 (+2.23%)\n    + 银行 (+1.34%)\n    + 白酒Ⅱ (+0.11%)\n    + 昨日涨停 (+1.41%)\n    + 昨日连板 (+0.49%)\n    - 半导体 (-2.81%)\n    - 通信设备 (-4.70%)\n\n[Step 2+3] 候选池评分（panhou资金四态 + 当月股池保底）...\n  当月股池保底: 248 只（pools/2026-12）\n  panhou资金四态候选: 400 只（抢筹/吸筹/进场）\n  总评分标的: 569 只（4线程并发）\n[OK] kline 批量预取完成: 559 只（569 请求分 12 批）\n  sz002889 东方嘉盛\n    评分: 83分(S) | 资金30+技术35+趋势18\n    价格: 16.41 | 共振: 2 (强共振)\n  sz002432 九安医疗\n    评分: 79分(A) | 资金30+技术34+趋势15\n    价格: 69.85 | 共振: 1 (强共振)\n  sz000573 粤宏远Ａ\n    评分: 78分(A) | 资金25+技术35+趋势18\n    价格: 6.75 | 共振: 2 (强共振)\n  sz000795 英洛华\n    评分: 78分(A) | 资金25+技术35+趋势18\n    价格: 10.09 | 共振: 2 (强共振)\n  sh600428 中远海特\n    评分: 78分(A) | 资金25+技术35+趋势18\n    价格: 13.43 | 共振: 2 (强共振)\n  sz002086 东方海洋\n    评分: 77分(A) | 资金30+技术31+趋势16\n    价格: 6.92 | 共振: 1 (强共振)\n  sz002242 九阳股份\n    评分: 77分(A) | 资金30+技术32+趋势15\n    价格: 37.03 | 共振: 1 (强共振)\n  sz002104 恒宝股份\n    评分: 76分(A) | 资金30+技术31+趋势15\n    价格: 11.1 | 共振: 1 (强共振)\n  sz000026 飞亚达\n    评分: 76分(A) | 资金25+技术33+趋势18\n    价格: 28.18 | 共振: 2 (强共振)\n  sz002017 东信和平\n    评分: 76分(A) | 资金25+技术35+趋势16\n    价格: 18.98 | 共振: 1 (强共振)\n  sz003030 祖名股份\n    评分: 76分(A) | 资金25+技术33+趋势18\n    价格: 25.6 | 共振: 2 (强共振)\n  sh600519 贵州茅台\n    评分: 76分(A) | 资金25+技术33+趋势18\n    价格: 1535.84 | 共振: 2 (强共振)\n  sh600801 华新建材\n    评分: 76分(A) | 资金25+技术33+趋势18\n    价格: 28.32 | 共振: 2 (强共振)\n  sz002197 证通电子\n    评分: 75分(A) | 资金25+技术34+趋势16\n    价格: 9.72 | 共振: 1 (强共振)\n  sh600626 申达股份\n    评分: 75分(A) | 资金25+技术34+趋势16\n    价格: 4.07 | 共振: 1 (强共振)\n\n[Step 4] AND门控过滤 (猛兽增强版)...\n  主门控(温度≥40): ✅ 通过\n  ✅ sz002889 东方嘉盛 评分83 共振2 | SSV>100 VAD强势\n  ✅ sz002432 九安医疗 评分79 共振1 | VAD强势 堆量特征\n  ✅ sz000573 粤宏远Ａ 评分78 共振2 | SSV>100 VAD强势 堆量特征\n  ✅ sz000795 英洛华 评分78 共振2 | SSV>100 VAD强势 堆量特征\n  ✅ sh600428 中远海特 评分78 共振2 | SSV>100 VAD强势\n  ✅ sz002086 东方海洋 评分77 共振1 | VAD强势\n  ✅ sz002242 九阳股份 评分77 共振1 | VAD强势\n  ✅ sz002104 恒宝股份 评分76 共振1 | VAD强势\n  ✅ sz00002",
+    "stdout": "双弦投资系统 v2.2 ima版\n运行时间: 2026-12-24 09:25:39\n==================================================\n\n[Step 0] 大盘温度计...\n  温度: 32/100 (偏冷)\n  门控1(温度≥40): ❌ 不通过\n\n[Step 1] 板块扫描...\n  流入为正板块: 13个\n    + 人形机器人 (+3.37%)\n    + 汽车零部件 (+3.39%)\n    + 空心杯电机 (+9.94%)\n    + 半导体 (+1.01%)\n    + 龙头股 (+2.35%)\n\n[Step 2+3] 候选池评分（panhou资金四态 + 当月股池保底）...\n  当月股池保底: 262 只（pools/2026-12）\n  panhou资金四态候选: 400 只（抢筹/吸筹/进场）\n  总评分标的: 586 只（4线程并发）\n[OK] kline 批量预取完成: 586 只（586 请求分 12 批）\n  sz000700 模塑科技\n    评分: 77分(A) | 资金30+技术35+趋势12\n    价格: 21.45 | 共振: 1 (强共振)\n  sz002472 双环传动\n    评分: 77分(A) | 资金30+技术35+趋势12\n    价格: 56.9 | 共振: 1 (强共振)\n  sz002724 海洋王\n    评分: 75分(A) | 资金30+技术35+趋势10\n    价格: 13.86 | 共振: 0 (偏多)\n  sz000026 飞亚达\n    评分: 75分(A) | 资金30+技术33+趋势12\n    价格: 31.0 | 共振: 1 (强共振)\n  sz002708 光洋股份\n    评分: 75分(A) | 资金30+技术33+趋势12\n    价格: 29.52 | 共振: 1 (强共振)\n  sz002979 雷赛智能\n    评分: 74分(A) | 资金30+技术34+趋势10\n    价格: 62.47 | 共振: 0 (偏多)\n  sz002292 奥飞娱乐\n    评分: 73分(A) | 资金30+技术34+趋势9\n    价格: 8.53 | 共振: 0 (偏多)\n  sh600626 申达股份\n    评分: 72分(A) | 资金25+技术35+趋势12\n    价格: 4.14 | 共振: 1 (强共振)\n  sz000837 秦川机床\n    评分: 72分(A) | 资金25+技术35+趋势12\n    价格: 12.43 | 共振: 1 (强共振)\n  sz002017 东信和平\n    评分: 72分(A) | 资金25+技术35+趋势12\n    价格: 20.88 | 共振: 1 (强共振)\n  sz003021 兆威机电\n    评分: 72分(A) | 资金25+技术35+趋势12\n    价格: 115.33 | 共振: 1 (强共振)\n  sz002104 恒宝股份\n    评分: 71分(A) | 资金30+技术32+趋势9\n    价格: 12.21 | 共振: 0 (偏多)\n  sz002164 宁波东力\n    评分: 71分(A) | 资金30+技术31+趋势10\n    价格: 25.53 | 共振: 0 (偏多)\n  sz002520 日发精机\n    评分: 70分(A) | 资金25+技术33+趋势12\n    价格: 7.64 | 共振: 1 (强共振)\n  sz002681 奋达科技\n    评分: 70分(A) | 资金25+技术35+趋势10\n    价格: 5.41 | 共振: 0 (偏多)\n\n[Step 4] AND门控过滤 (猛兽增强版)...\n  主门控(温度≥40): ❌ 不通过\n  → 进入冷市模式: 需要猛兽强信号(SSV>100/VAD>5/堆量) + 资金≥10\n  ✅ sz000700 模塑科技 评分77 共振1 | SSV>100 VAD强势 堆量特征\n  ✅ sz002472 双环传动 评分77 共振1 | SSV>100 VAD强势 堆量特征\n  ✅ sz002724 海洋王 评分75 共振0 | VAD强势 堆量特征\n  ✅ sz000026 飞亚达 评分75 共振1 | SSV>100 VAD强势\n  ✅ sz002708 光洋股份 评分75 共振1 | SSV>100 VAD强势\n  ✅ sz002979 雷赛智能 评分74 共振0 | VAD强势\n  ✅ sz002292 奥飞娱乐 评分73 共振0 | VAD强势 堆量特征\n  ✅ sh600626 申达股份 评分72 共振1 | SSV>10",
     "stderr": "",
     "pool_file": "pool_2026-12.json",
     "pool_data": {
       "year_month": "2026-12",
-      "updated_at": "2026-12-23 09:26:31",
-      "total_count": 262,
+      "updated_at": "2026-12-24 09:35:13",
+      "total_count": 326,
       "entries": [
         {
           "code": "sz002197",
@@ -73,13 +77,13 @@
         {
           "code": "sz002520",
           "name": "日发精机",
-          "price": 7.33,
+          "price": 7.64,
           "signal_type": "共振",
           "date_str": "2026-12-09",
           "score": 80,
           "resonance_label": "中性",
           "sector": "",
-          "reason": "双弦门控通过 | 猛兽: SSV>100 | RS_D背离 [堆量模式]",
+          "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 [堆量模式]",
           "is_new": false
         },
         {
@@ -145,13 +149,13 @@
         {
           "code": "sz002212",
           "name": "天融信",
-          "price": 7.55,
+          "price": 7.7,
           "signal_type": "共振",
           "date_str": "2026-12-02",
           "score": 78,
           "resonance_label": "中性",
           "sector": "",
-          "reason": "双弦门控通过",
+          "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 [堆量模式]",
           "is_new": false
         },
         {
@@ -337,14 +341,14 @@
         {
           "code": "sh600626",
           "name": "申达股份",
-          "price": 4.07,
+          "price": 4.14,
           "signal_type": "共振",
           "date_str": "2026-12-23",
           "score": 75,
           "resonance_label": "中性",
           "sector": "",
-          "reason": "双弦门控通过",
-          "is_new": true
+          "reason": "双弦门控通过 | 猛兽: SSV>100 [堆量模式]",
+          "is_new": false
         },
         {
           "code": "sh600198",
@@ -373,7 +377,7 @@
         {
           "code": "sz002681",
           "name": "奋达科技",
-          "price": 4.92,
+          "price": 5.41,
           "signal_type": "共振",
           "date_str": "2026-12-21",
           "score": 74,
@@ -817,13 +821,13 @@
         {
           "code": "sz002687",
           "name": "乔治白",
-          "price": 7.17,
+          "price": 7.43,
           "signal_type": "共振",
           "date_str": "2026-12-17",
           "score": 73,
           "resonance_label": "中性",
           "sector": "",
-          "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 | 伏击线 [欧马模式]",
+          "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 [堆量模式]",
           "is_new": false
         },
         {
@@ -919,7 +923,7 @@
           "score": 73,
           "resonance_label": "中性",
           "sector": "",
-          "reason": "双弦门控通过",
+          "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
           "is_new": false
         },
         {
@@ -961,7 +965,7 @@
         {
           "code": "sz002366",
           "name": "融发核电",
-          "price": 5.47,
+          "price": 5.35,
           "signal_type": "共振",
           "date_str": "2026-12-22",
           "score": 73,
@@ -1028,7 +1032,19 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 | 伏击线 [堆量模式]",
-          "is_new": true
+          "is_new": false
+        },
+        {
+          "code": "sz002292",
+          "name": "奥飞娱乐",
+          "price": 8.53,
+          "signal_type": "共振",
+          "date_str": "2026-12-21",
+          "score": 73,
+          "resonance_label": "中性",
+          "sector": "",
+          "reason": "双弦门控通过",
+          "is_new": false
         },
         {
           "code": "sh600162",
@@ -1247,28 +1263,16 @@
           "is_new": false
         },
         {
-          "code": "sz002292",
-          "name": "奥飞娱乐",
-          "price": 7.75,
-          "signal_type": "共振",
-          "date_str": "2026-12-21",
-          "score": 71,
-          "resonance_label": "中性",
-          "sector": "",
-          "reason": "双弦门控通过",
-          "is_new": false
-        },
-        {
           "code": "sh600583",
           "name": "海油工程",
-          "price": 7.64,
+          "price": 7.59,
           "signal_type": "共振",
           "date_str": "2026-12-23",
           "score": 71,
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 [堆量模式]",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600704",
@@ -1280,7 +1284,7 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: SSV>100 | G点 | RS_D背离 [堆量模式]",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sz002746",
@@ -2041,13 +2045,13 @@
         {
           "code": "sz002679",
           "name": "福建金森",
-          "price": 8.86,
+          "price": 9.66,
           "signal_type": "共振",
           "date_str": "2026-12-10",
           "score": 68,
           "resonance_label": "中性",
           "sector": "",
-          "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 | 伏击线 [欧马模式]",
+          "reason": "双弦门控通过",
           "is_new": false
         },
         {
@@ -2432,7 +2436,7 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sz000908",
@@ -2444,7 +2448,7 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600235",
@@ -2456,19 +2460,19 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: RS_D背离 | 伏击线 [堆量模式]",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600588",
           "name": "用友网络",
-          "price": 9.42,
+          "price": 9.78,
           "signal_type": "共振",
           "date_str": "2026-12-23",
           "score": 68,
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600650",
@@ -2480,7 +2484,7 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: 伏击线 [堆量模式]",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600693",
@@ -2492,7 +2496,7 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600035",
@@ -2509,13 +2513,13 @@
         {
           "code": "sz002516",
           "name": "旷达科技",
-          "price": 5.7,
+          "price": 5.85,
           "signal_type": "共振",
           "date_str": "2026-12-15",
           "score": 67,
           "resonance_label": "中性",
           "sector": "",
-          "reason": "双弦门控通过 | 猛兽: RS_D背离 [堆量模式]",
+          "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 [堆量模式]",
           "is_new": false
         },
         {
@@ -2540,7 +2544,7 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 | 伏击线 [堆量模式]",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600033",
@@ -2552,7 +2556,7 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 | 伏击线 [堆量模式]",
-          "is_new": true
+          "is_new": false
         },
         {
           "code": "sh600968",
@@ -2564,6 +2568,18 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: G点 | RS_D背离 | 伏击线 [堆量模式]",
+          "is_new": false
+        },
+        {
+          "code": "sz002482",
+          "name": "广田集团",
+          "price": 1.13,
+          "signal_type": "共振",
+          "date_str": "2026-12-24",
+          "score": 67,
+          "resonance_label": "中性",
+          "sector": "",
+          "reason": "双弦门控通过",
           "is_new": true
         },
         {
@@ -3109,7 +3125,7 @@
         {
           "code": "sz002172",
           "name": "澳洋健康",
-          "price": 4.9,
+          "price": 5.34,
           "signal_type": "共振",
           "date_str": "2026-12-21",
           "score": 66,
@@ -3152,26 +3168,769 @@
           "resonance_label": "中性",
           "sector": "",
           "reason": "双弦门控通过 | 猛兽: RS_D背离 | 伏击线 [堆量模式]",
+          "is_new": false
+        },
+        {
+          "code": "sz000007",
+          "name": "全新好",
+          "price": 8.35,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000504",
+          "name": "南华生物",
+          "price": 6.76,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000650",
+          "name": "仁和药业",
+          "price": 4.72,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002132",
+          "name": "恒星科技",
+          "price": 2.9,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002259",
+          "name": "升达林业",
+          "price": 3.27,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002523",
+          "name": "天桥起重",
+          "price": 3.02,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002587",
+          "name": "奥拓电子",
+          "price": 4.93,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002666",
+          "name": "德联集团",
+          "price": 3.31,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 49,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000153",
+          "name": "丰原药业",
+          "price": 4.78,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000531",
+          "name": "穗恒运Ａ",
+          "price": 4.84,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000702",
+          "name": "正虹科技",
+          "price": 4.52,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000755",
+          "name": "山西高速",
+          "price": 4.7,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000856",
+          "name": "冀东装备",
+          "price": 8.35,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000883",
+          "name": "湖北能源",
+          "price": 4.46,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000966",
+          "name": "长源电力",
+          "price": 3.32,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz001313",
+          "name": "粤海饲料",
+          "price": 6.26,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002035",
+          "name": "华帝股份",
+          "price": 4.07,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002390",
+          "name": "信邦制药",
+          "price": 2.7,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002644",
+          "name": "佛慈制药",
+          "price": 6.78,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 47,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000707",
+          "name": "双环科技",
+          "price": 3.63,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 46,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000631",
+          "name": "顺发恒能",
+          "price": 2.51,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 45,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000965",
+          "name": "天保基建",
+          "price": 2.59,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 45,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002022",
+          "name": "科华生物",
+          "price": 4.49,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 45,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002153",
+          "name": "石基信息",
+          "price": 6.98,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 45,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002799",
+          "name": "环球印务",
+          "price": 5.59,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 45,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600058",
+          "name": "五矿发展",
+          "price": 7.6,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 45,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600168",
+          "name": "武汉控股",
+          "price": 3.96,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 45,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000591",
+          "name": "太阳能",
+          "price": 3.99,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 42,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002375",
+          "name": "亚厦股份",
+          "price": 3.14,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 42,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002446",
+          "name": "盛路通信",
+          "price": 6.25,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 42,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + G点 + VAD偏多 | G点 | RS_D背离",
+          "is_new": true
+        },
+        {
+          "code": "sh600072",
+          "name": "中船科技",
+          "price": 7.79,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 42,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600195",
+          "name": "中牧股份",
+          "price": 5.52,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 42,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600249",
+          "name": "两面针",
+          "price": 4.34,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 42,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 + VAD偏多 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000401",
+          "name": "金隅冀东",
+          "price": 2.72,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + G点 | G点 | RS_D背离",
+          "is_new": true
+        },
+        {
+          "code": "sz000529",
+          "name": "广弘控股",
+          "price": 4.04,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000619",
+          "name": "海螺新材",
+          "price": 3.89,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000633",
+          "name": "合金投资",
+          "price": 4.05,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000705",
+          "name": "浙江震元",
+          "price": 5.28,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002160",
+          "name": "常铝股份",
+          "price": 3.08,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002254",
+          "name": "泰和新材",
+          "price": 8.69,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002495",
+          "name": "佳隆股份",
+          "price": 1.82,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002566",
+          "name": "益盛药业",
+          "price": 5.32,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002586",
+          "name": "围海股份",
+          "price": 2.58,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + G点 | G点 | RS_D背离",
+          "is_new": true
+        },
+        {
+          "code": "sz002540",
+          "name": "亚太科技",
+          "price": 4.49,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002659",
+          "name": "凯文教育",
+          "price": 3.75,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002673",
+          "name": "西部证券",
+          "price": 5.79,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600037",
+          "name": "歌华有线",
+          "price": 6.07,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600051",
+          "name": "宁波联合",
+          "price": 5.14,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600178",
+          "name": "东安动力",
+          "price": 7.9,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600232",
+          "name": "金鹰股份",
+          "price": 5.11,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 41,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002905",
+          "name": "金逸影视",
+          "price": 8.04,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 40,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + G点 | G点 | RS_D背离",
+          "is_new": true
+        },
+        {
+          "code": "sz000822",
+          "name": "山东海化",
+          "price": 3.18,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000825",
+          "name": "太钢不锈",
+          "price": 2.96,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002084",
+          "name": "海鸥住工",
+          "price": 3.46,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002663",
+          "name": "普邦股份",
+          "price": 1.18,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 | RS_D背离",
+          "is_new": true
+        },
+        {
+          "code": "sz002783",
+          "name": "凯龙股份",
+          "price": 6.69,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002798",
+          "name": "帝欧水华",
+          "price": 4.86,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sh600106",
+          "name": "重庆路桥",
+          "price": 3.99,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "VAD偏多",
+          "is_new": true
+        },
+        {
+          "code": "sh600222",
+          "name": "太龙药业",
+          "price": 5.32,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 | RS_D背离",
+          "is_new": true
+        },
+        {
+          "code": "sh600231",
+          "name": "凌钢股份",
+          "price": 1.24,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 37,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + G点 | G点 | RS_D背离",
+          "is_new": true
+        },
+        {
+          "code": "sz000927",
+          "name": "中国铁物",
+          "price": 2.26,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 36,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz000990",
+          "name": "诚志股份",
+          "price": 4.46,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 36,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + 伏击线 + G点 | G点 | RS_D背离 | 伏击线",
+          "is_new": true
+        },
+        {
+          "code": "sz002397",
+          "name": "梦洁股份",
+          "price": 2.59,
+          "signal_type": "低吸",
+          "date_str": "2026-12-24",
+          "score": 36,
+          "resonance_label": "",
+          "sector": "",
+          "reason": "RS_D背离 + G点 | G点 | RS_D背离",
           "is_new": true
         }
       ]
     }
   },
-  "fishbody": {
-    "stdout": "\n\u001b[96m============================================================\u001b[0m\n  鱼身增强版 · 多维度融合交易系统 v2.0\n  2026-12-23 09:14\n\u001b[96m============================================================\u001b[0m\n\n\u001b[96m──────────────────────────────────────────────────\u001b[0m\n  [阶段1] 大盘环境过滤\n\u001b[96m──────────────────────────────────────────────────\u001b[0m\n  上证指数: env  温度: \u001b[93m42/100\u001b[0m  状态: \u001b[93m偏冷\u001b[0m\n  \u001b[92m大盘环境通过\u001b[0m\n\n\u001b[96m──────────────────────────────────────────────────\u001b[0m\n  [阶段2] 多维度评分 + 鱼身模式识别\n  股票池: 302只\n\u001b[96m──────────────────────────────────────────────────\u001b[0m\n  → 并发扫描 101 批 × 4 workers（优化超时问题）\n  🟢 RSG强势标注: 11/29 个信号处于强势池\n\n\u001b[96m============================================================\u001b[0m\n  [阶段3] 最终交易信号 (29个)\n\u001b[96m============================================================\u001b[0m\n\n\u001b[92m────────────────────────────────────────\u001b[0m\n  MACD空中加油\n\u001b[92m────────────────────────────────────────\u001b[0m\n\n  #1 sh601225 陕西煤业  综合: \u001b[93m73分\u001b[0m (原始100+多维48+共振20)  现价: 29.48\n    \u001b[91m⚡月线反转(平台突破(12月新高))\u001b[0m\n    DIF/DEA在0轴上方\n    DIF(0.54)>=DEA(0.50)金叉\n    MACD柱0.080刚翻红加油成功\n    收盘29.48>MA529.24\n    MA20>MA60多头排列\n    KDJ_J=51未超买\n    止损:27.78  目标:33.90\n    共振:\u001b[93m共振向下\u001b[0m | 大盘向下 | 个股弱势\n\n  #2 sh600150 中国船舶  综合: \u001b[93m72分\u001b[0m (原始100+多维43+共振20)  现价: 36.60\n    \u001b[91m⚡月线反转(均线金叉(MA6上穿MA12))\u001b[0m\n    DIF/DEA在0轴上方\n    DIF(0.34)>=DEA(0.28)金叉\n    MACD柱0.110刚翻红加油成功\n    收盘36.6>MA536.29\n    MA20>MA60多头排列\n    KDJ_J=69未超买\n    止损:34.48  目标:42.09\n    共振:\u001b[93m共振向下\u001b[0m | 大盘向下 | 个股弱势\n\n  #3 sh600000 浦发银行  综合: \u001b[93m71分\u001b[0m (原始95+多维58+共振20)  现价: 10.86\n    \u001b[91m⚡月线反转(均线金叉(MA6上穿MA12))\u001b[0m\n    DIF/DEA在0轴上方\n    DIF(0.09)>=DEA(0.06)金叉\n    MACD柱0.060刚翻红加油成功\n    收盘10.86>MA510.58\n    MA20>MA60多头排列\n    止损:10.05  目标:12.49\n    共振:\u001b[93m共振向下\u001b[0m | 大盘向下 | 个股中性\n\n  #4 sz000975 山金国际  综合: \u001b[93m68分\u001b[0m (原始90+多维60+共振20)  现价: 25.54\n    \u001b[93m🟡月线纠缠\u001b[0m\n    DIF/DEA在0轴上方\n    DIF(0.78)>=DEA(0.75)金叉\n    MACD柱0.060刚翻红加油成功\n    MA20>MA60多头排列\n    KDJ_J=43未超买\n    止损:24.58  目标:29.37\n    共振:\u001b[93m共振向下\u001b[0m | 大盘向下 | 个股中性\n\n  #5 sz002439 启明星辰  综合: \u001b[93m67分\u001b[0m (原始90+多维55+共振",
-    "stderr": "",
-    "output_file": "fish_body_enhanced_20261223_0933.json",
-    "signal_count": 29,
-    "market_temp": {
-      "temp": 42,
-      "level": "偏冷",
-      "idx": "env",
-      "src": "env_engine",
-      "env_date": "2026-12-22"
-    }
-  },
   "beast": {
-    "stdout": "========================================================================\n  猛兽体系 · 趋势量化扫描系统 v2.2\n  扫描时间: 2026-12-23 09:14\n  升级内容: 高阳模式量价行为 + 基本面连续增速 + 全信号回测验证\n========================================================================\n\n📊 Step 0: 大盘安全评分\n----------------------------------------\n  上证指数: 3578.63 | 中证全指: 4876.47 | 深证综指: 1993.24\n  安全评分: 22.5/100  (加权: 上证指数: 29分 | 中证全指: 27分 | 深证综指: 26分(量+0 速-1))\n  情绪指标: 安全22.5/100(危险) 量+0/+0/+0 速+0/+0/-1 广度-5\n  市场状态: 危险\n\n🌡️ 环境(HTR): 2026-12-23  HTR10 63.7 / HTR20 73.1 / HTR40 38.0 → 偏冷（只做回调/观察池）\n\n📈 Step 1: 板块RSR排名 TOP5\n----------------------------------------\n  1. 渔业　　　　　　 涨跌幅: +2.23%  领涨: 好当家(10.10)\n  2. 股份制银行Ⅱ　　 涨跌幅: +1.60%  领涨: 招商银行(2.31)\n  3. 城商行Ⅱ　　　　 涨跌幅: +1.32%  领涨: 长沙银行(2.78)\n  4. 国有大型银行Ⅱ　 涨跌幅: +1.13%  领涨: 邮储银行(1.96)\n  5. 保险Ⅱ　　　　　 涨跌幅: +1.08%  领涨: 中国人保(2.84)\n\n🎯 Step 2: 候选股筛选（全市场预筛：RSR / 寻锚 / 孤狼 / 蓝钻）\n----------------------------------------\n  全市场预筛 60 只（RSR:60）\n  🔶 池内寻锚(MAO): 2 只\n\n🏭 Step 2.5: 产业锚定4 · 三季盈增筛选\n----------------------------------------\n  [1/60] sz000573 粤宏远Ａ...\n  [2/60] sz300056 中创环保...\n  [3/60] sh603307 扬州金泉...\n  [4/60] sh603338 浙江鼎力...\n  [5/60] sh600256 广汇能源...\n  [6/60] sh600428 中远海特...\n  [7/60] sh600583 海油工程...\n  [8/60] sh603766 隆鑫通用...\n  [9/60] sh601083 锦江航运...\n  [10/60] sh688667 菱电电控...\n  [11/60] sz300628 亿联网络...\n  [12/60] sz000888 峨眉山Ａ...\n  [13/60] sz002368 太极股份...\n  [14/60] sh600801 华新建材...\n  [15/60] sz002086 东方海洋...\n  [16/60] sh601298 青岛港...\n  [17/60] sh603926 铁流股份...\n  [18/60] sh601900 南方传媒...\n  [19/60] sh600320 振华重工...\n  [20/60] sh600323 瀚蓝环境...\n  [21/60] sz301376 致欧科技...\n  [22/60] sh688489 三未信安...\n  [23/60] sh603080 新疆火炬...\n  [24/60] sz301225 恒勃股份...\n  [25/60] sz002832 比音勒芬...\n  [26/60] sh603600 永艺股份...\n  [27/60] sz000795 英洛华...\n  [28/60] sz000700 模塑科技...\n  [29/60] sh603658 安图生物...\n  [30/60] sh603939 益丰药房...\n  [31/60] sz300979 华利集团...\n  [32/60] sh688203 海正生材...\n  [33/60] sh600519 贵州茅台...\n  [34/60] sz300787 海能实业...\n  [35/60] sh603883 老百姓...\n  [36/60] sh600710 苏美达...\n  [37/60] sz002690 美亚光电...\n  [38/60] sz002472 双环传动...\n  [39/60] sz300829 金丹科技...\n  [40/60] sh601156 东航物流...\n  [41/60] sh603198 迎驾贡酒...\n  [42/60] sz300454 深信服...\n  [43/60] sz002687 乔治白...\n  [44/60] sh603233 大参林...\n  [45/60] sz002139 拓邦股份...\n  [46/60] sh603129 春风动力...\n  [47/60] sh601919 中远海控...\n  [48/60] sh601018 宁波港...\n  [49/60] sz000568 泸州老窖...\n  [50/60] sz300017 网宿科技...\n  [51/60] sz002014 永新股份...\n  [52/60] sh600968 海油发展...\n  [53/60] sz301061 匠心家居...\n  [54/60] sz002017 东信和平...\n  [55/60] sh600415 小商品城...\n  [56/60] sh601928 凤凰传媒...\n  [57/60] sh600060 海信视像...\n  [58/60] sz300960 通业科技...\n  [59/60] sh603889 新澳股份...\n  [60/60] sh600933 爱柯迪...\n  ✅ 通过三季盈增: 60/60 只\n\n📅 Step 2.6: 月线框架闸门（曾星智: MA6半年线/MA12年线 + 月线反转）\n----------------------------------------\n  sz000573 粤宏远Ａ 月线纠缠 ⚡反转 平台突破(12月新高)\n  sz300056 中创环保 月线纠缠 🟡 \n  sh603307 扬州金泉 月线纠缠 ⚡反转 平台突破(12月新高)\n  sh603338 浙江鼎力 月线多头 ⚡反转 平台突破(12月新高)\n  sh600256 广汇能源 月线多头 ⚡反转 平台突破(12月新高)\n  sh600428 中远海特 月线多头 ⚡反转 平台突破(12月新高)\n  sh600583 海油工程 月线多头 ⚡反转 均线金叉(MA6上穿MA12)\n  sh603766 隆鑫通用 月线多头 ⚡反转 平台突破(1",
+    "stdout": "========================================================================\n  猛兽体系 · 趋势量化扫描系统 v2.2\n  扫描时间: 2026-12-24 09:25\n  升级内容: 高阳模式量价行为 + 基本面连续增速 + 全信号回测验证\n========================================================================\n\n📊 Step 0: 大盘安全评分\n----------------------------------------\n  上证指数: 3583.72 | 中证全指: 4895.36 | 深证综指: 2003.45\n  安全评分: 13.3/100  (加权: 上证指数: 18分(量+1 速+0) | 中证全指: 13分(量+1 速+0) | 深证综指: 13分(量+1 速+0))\n  情绪指标: 安全13.3/100(危险) 量+1/+1/+1 速+0/+0/+0 广度-1\n  市场状态: 危险\n\n🌡️ 环境(HTR): 2026-12-23  HTR10 63.7 / HTR20 73.1 / HTR40 38.0 → 偏冷（只做回调/观察池）\n\n📈 Step 1: 板块RSR排名 TOP5\n----------------------------------------\n  1. 自动化设备　　　 涨跌幅: +4.04%  领涨: 绿的谐波(13.53)\n  2. 家电零部件Ⅱ　　 涨跌幅: +3.42%  领涨: 同星科技(11.11)\n  3. 汽车零部件　　　 涨跌幅: +3.39%  领涨: 斯菱智驱(20.00)\n  4. 电机Ⅱ　　　　　 涨跌幅: +2.97%  领涨: 三瑞智能(7.13)\n  5. 影视院线　　　　 涨跌幅: +2.73%  领涨: 奥飞娱乐(10.06)\n\n🎯 Step 2: 候选股筛选（全市场预筛：RSR / 寻锚 / 孤狼 / 蓝钻）\n----------------------------------------\n  全市场预筛 60 只（RSR:60）\n  🔶 池内寻锚(MAO): 2 只\n\n🏭 Step 2.5: 产业锚定4 · 三季盈增筛选\n----------------------------------------\n  [1/60] sh603926 铁流股份...\n  [2/60] sz002086 东方海洋...\n  [3/60] sz000700 模塑科技...\n  [4/60] sz000026 飞亚达...\n  [5/60] sh603112 华翔股份...\n  [6/60] sz002472 双环传动...\n  [7/60] sz000573 粤宏远Ａ...\n  [8/60] sz002017 东信和平...\n  [9/60] sz301261 恒工精密...\n  [10/60] sh603009 北特科技...\n  [11/60] sz301225 恒勃股份...\n  [12/60] sh688667 菱电电控...\n  [13/60] sh603755 日辰股份...\n  [14/60] sz301529 福赛科技...\n  [15/60] sz301550 斯菱智驱...\n  [16/60] sh601083 锦江航运...\n  [17/60] sz300829 金丹科技...\n  [18/60] sz000888 峨眉山Ａ...\n  [19/60] sh603307 扬州金泉...\n  [20/60] sh603080 新疆火炬...\n  [21/60] sz300461 田中精机...\n  [22/60] sz300320 海达股份...\n  [23/60] sh688577 浙海德曼...\n  [24/60] sh600256 广汇能源...\n  [25/60] sz300488 恒锋工具...\n  [26/60] sz300454 深信服...\n  [27/60] sz002687 乔治白...\n  [28/60] sz002690 美亚光电...\n  [29/60] sz300787 海能实业...\n  [30/60] sh600933 爱柯迪...\n  [31/60] sh603915 国茂股份...\n  [32/60] sh600320 振华重工...\n  [33/60] sz300674 宇信科技...\n  [34/60] sz301413 安培龙...\n  [35/60] sz300473 德尔股份...\n  [36/60] sh600428 中远海特...\n  [37/60] sh688203 海正生材...\n  [38/60] sh688489 三未信安...\n  [39/60] sh603338 浙江鼎力...\n  [40/60] sz300628 亿联网络...\n  [41/60] sh601298 青岛港...\n  [42/60] sh601018 宁波港...\n  [43/60] sh600583 海油工程...\n  [44/60] sz300508 维宏股份...\n  [45/60] sz002368 太极股份...\n  [46/60] sz300017 网宿科技...\n  [47/60] sz002014 永新股份...\n  [48/60] sz301368 丰立智能...\n  [49/60] sh603766 隆鑫通用...\n  [50/60] sz301252 同星科技...\n  [51/60] sz002101 广东鸿图...\n  [52/60] sh600201 生物股份...\n  [53/60] sh600323 瀚蓝环境...\n  [54/60] sz003021 兆威机电...\n  [55/60] sh688023 安恒信息...\n  [56/60] sh600801 华新建材...\n  [57/60] sh601900 南方传媒...\n  [58/60] sz301398 星源卓镁...\n  [59/60] sz002832 比音勒芬...\n  [60/60] sh600571 信雅达...\n  ✅ 通过三季盈增: 60/60 只\n\n📅 Step 2.6: 月线框架闸门（曾星智: MA6半年线/MA12年线 + 月线反转）\n----------------------------------------\n  sh603926 铁流股份 月线纠缠 ⚡反转 平台突破(12月新高)\n  sz002086 东方海洋 月线多头 ⚡反转 平台突破(12月新高)\n  sz000700 模塑科技 月线多头 ⚡反转 平台突破(12月新高)\n  sz000026 飞亚达 月线多头 ⚡反转 平台突破(12月新高)\n  sh603112 华翔股份 月线纠缠 ⚡反转 平台突破(12月新高)\n  sz002472 双环传动 月线多头 ⚡反转 平台突破(12月新高)\n  sz000573 粤宏远Ａ 月线多头 ⚡反转 平台突破(12月新高)\n",
     "stderr": "",
     "output_file": "beast_results.txt"
   }
