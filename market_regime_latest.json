@@ -1,7 +1,7 @@
 {
- "date": "20261223",
+ "date": "20261224",
  "verdict": "熊市",
- "score": 0.304,
+ "score": 0.353,
  "long": {
   "score": 0.378,
   "state": "纠缠"
@@ -15,14 +15,14 @@
   "state": "向下"
  },
  "width": {
-  "above250": 0.143,
-  "above60": 0.249,
-  "above20": 0.401,
-  "up_ratio": 0.166
+  "above250": 0.149,
+  "above60": 0.26,
+  "above20": 0.361,
+  "up_ratio": 0.425
  },
  "emotion": {
-  "limit_up": 31,
-  "limit_down": 23
+  "limit_up": 58,
+  "limit_down": 9
  },
  "indices": [
   {
