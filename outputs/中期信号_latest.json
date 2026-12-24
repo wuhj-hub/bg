@@ -11,9 +11,12 @@
   "div_n": 3,
   "weekly_ok": false,
   "daily_ok": false,
-  "hot_ok": false,
-  "hot_n": 0,
-  "hot_names": [],
+  "hot_ok": true,
+  "hot_n": 2,
+  "hot_names": [
+   "机器人",
+   "汽车"
+  ],
   "hot_src": "板块四口径_latest.json",
   "thr": 8
  },
@@ -373,9 +376,12 @@
  ],
  "week": "2026-12-24",
  "hot": {
-  "n": 0,
-  "names": [],
-  "date": "2026-12-23",
+  "n": 2,
+  "names": [
+   "机器人",
+   "汽车"
+  ],
+  "date": "2026-12-24",
   "src": "板块四口径_latest.json"
  },
  "fail": [],
