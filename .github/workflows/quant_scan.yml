@@ -435,6 +435,11 @@ jobs:
           if [ -f "outputs/beast_results.txt" ]; then
             python3 upload_ima.py --file "outputs/beast_results.txt" --name "beast_results_$(date +%Y-%m-%d).txt" || FAILS=$((FAILS+1))
           fi
+          # 2026-12-25：猛兽表格版（Markdown 表格，现价<15 用 🔴**x** 标红）
+          BMD=$(ls -1 outputs/beast_results_????-??-??.md 2>/dev/null | tail -1)
+          if [ -n "$BMD" ]; then
+            python3 upload_ima.py --file "$BMD" --name "beast_results_$(date +%Y-%m-%d).md" || FAILS=$((FAILS+1))
+          fi
           if [ "$FAILS" -gt 0 ]; then
             echo "::warning::三系统原始数据上传失败 ${FAILS} 个"
             curl -s "https://pushplus.plus/send" -d "token=${PUSH_TOKEN}&title=⚠️三系统数据上传失败&content=quant_scan 知识库上传失败 ${FAILS} 个文件（鱼身 md / 猛兽 txt）&template=txt" > /dev/null || true
@@ -592,7 +597,7 @@ jobs:
               outputs/strength_snapshot.csv \
               outputs/price_base.csv data/price_base_history.csv quant_scripts/bench_880003.json \
               outputs/industry_strength.csv \
-              outputs/beast_results.txt outputs/beast_pool_latest.json outputs/snapshot_meta.json \
+              outputs/beast_results.txt outputs/beast_results_$(date +%Y-%m-%d).md outputs/beast_pool_latest.json outputs/snapshot_meta.json \
               outputs/market_timing.json outputs/market_timing.md \
               outputs/industry_rsr_ths.csv outputs/industry_rsr_ths.md \
               outputs/industry_rsr_self.csv \
