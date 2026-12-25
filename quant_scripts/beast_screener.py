@@ -2290,6 +2290,144 @@ def main():
     print(f"     📉 RS_D背离 = 斜率差底背离 → 动量角度低吸信号")
     print("=" * 90)
 
+    # ---- 2026-12-25：Markdown 表格版（outputs/beast_results_{date}.md）----
+    #   用户要求：报告用表格呈现。txt 只做终端对齐，KB 里在手机上看会错位；
+    #   这里另出一份 | 表格版 md（同一批数据），价格 <15 用 **🔴x** 标红。
+    try:
+        _dt = datetime.now().strftime("%Y-%m-%d")
+
+        def _mdp(v):
+            try:
+                v = float(v)
+            except Exception:
+                return "-"
+            if v <= 0:
+                return "-"
+            return ("🔴**%.2f**" % v) if v < LOW_PRICE_TH else ("%.2f" % v)
+
+        def _mtag(_s):
+            if _s.get("month_reversal"):
+                return "⚡反转"
+            g = _s.get("month_gate")
+            return {"PASS": "🟢多头", "WARN": "🟡纠缠", "BLOCK": "🔴空头"}.get(g, "—")
+
+        L = []
+        L.append("# 猛兽体系 · 表格版 · %s" % datetime.now().strftime("%Y-%m-%d %H:%M"))
+        L.append("")
+        L.append("- 大盘：**%s**（安全评分 %.0f/100）｜情绪：%s" % (
+            safety.get("level"), safety.get("score", 0), safety.get("emotion_detail", "")))
+        if htr:
+            L.append("- 环境(HTR)：%s HTR10 %.1f / HTR20 %.1f / HTR40 %.1f → %s" % (
+                htr.get("date", ""), htr.get("htr10", 0), htr.get("htr20", 0), htr.get("htr40", 0),
+                htr.get("level", "")))
+        L.append("- 热门板块：%s" % "、".join([x.get("name", "") for x in sectors[:5]]))
+        L.append("- 计数：领先股 %d ｜ 回调股 %d ｜ 断层 %d ｜ G点 %d ｜ 伏击线 %d ｜ RS_D %d" % (
+            len(leaders), len(pullbacks), len(gap_sigs), len(gpoint_sigs), len(ambush_sigs), len(rsd_sigs)))
+        L.append("- 低价标红：🔴**x** = 现价 < 15 元")
+        L.append("")
+
+        L.append("## 一、领先股（强势突破，%d 只）" % len(leaders))
+        L.append("")
+        if leaders:
+            L.append("| 代码 | 名称 | 现价 | 总分 | 突破 | RSVA | 超额5日 | 近高点 | 模式 | 月线 | 评级 |")
+            L.append("|---|---|---:|---:|---:|---:|---:|---:|---|---|---|")
+            for _s in leaders:
+                _d = _s["details"]
+                _lv = "⭐⭐" if _s["setup_total"] >= 55 else "⭐"
+                _mark = _lv + (" [断层]" if _s.get("gap_score_display", 0) >= 8 else "") + \
+                        (" [G点]" if _d.get("has_gpoint") else "")
+                L.append("| %s | %s | %s | %d/100 | %d/15 | %.0f | %s | %.1f%% | %s | %s | %s |" % (
+                    _s["code"], _s["name"], _mdp(_d.get("close")), _s["setup_total"], _s["breakout_score"],
+                    _d.get("rsva_20", 0),
+                    ("%+.0f%%" % _d.get("lead_over_index", 0)) if _d.get("lead_over_index") else "",
+                    _d.get("dist_from_high_pct", 0), _s.get("trade_mode", ""), _mtag(_s), _mark))
+        else:
+            L.append("（无）")
+        L.append("")
+
+        L.append("## 二、回调股（VCP 收缩/缩量回踩，%d 只）" % len(pullbacks))
+        L.append("")
+        if pullbacks:
+            L.append("| 代码 | 名称 | 现价 | VCP | 距高点 | 量比 | 总分 | 伏击 | RS_D | 月线 | 备注 |")
+            L.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|")
+            for _s in pullbacks:
+                _d = _s["details"]
+                _nt = []
+                _nt.append("极致收缩" if _d.get("vcp_ratio", 1) < 0.6 else
+                           ("明显收缩" if _d.get("vcp_ratio", 1) < 0.8 else "量缩回踩"))
+                if _s.get("ambush_score", 0) >= 3:
+                    _nt.append("🔔伏击线")
+                if _s.get("rsd_score", 0) >= 3:
+                    _nt.append("📉RS_D背离")
+                if _d.get("has_gpoint"):
+                    _nt.append("⚡G点")
+                L.append("| %s | %s | %s | %d/20 | %.1f%% | %.2f | %d | %d/5 | %d/5 | %s | %s |" % (
+                    _s["code"], _s["name"], _mdp(_d.get("close")), _s["vcp_score"],
+                    _d.get("dist_from_high_pct", 0), _d.get("vol_ratio_5_20", 1), _s["setup_total"],
+                    _s.get("ambush_score", 0), _s.get("rsd_score", 0), _mtag(_s), " ".join(_nt)))
+        else:
+            L.append("（无）")
+        L.append("")
+
+        L.append("## 三、候选股综合评分表（%d 只）" % len(setup_results))
+        L.append("")
+        L.append("| 排名 | 代码 | 名称 | 现价 | 总分 | VCP | 均线 | 量能 | VAD | 突破 | 断层 | 强度 | 锚定 | 合计 | 分类 |")
+        L.append("|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
+        for _i, _s in enumerate(setup_results, 1):
+            _d = _s["details"]
+            _tot = _s["setup_total"] + next((c["ovs_total"] for c in ovs_results if c["code"] == _s["code"]), 0)
+            _cat = "领先" if _s in leaders else ("回调" if _s in pullbacks else "")
+            _anc = next((c.get("anchor_score", "-") for c in candidates if c["code"] == _s["code"]), "-")
+            _anc = str(int(_anc)) if isinstance(_anc, (int, float)) else "-"
+            _gk = "⍟" if _s.get("gap_score_display", 0) >= 8 else ""
+            L.append("| %d | %s | %s | %s | %d/100 | %d/20 | %d/20 | %d/15 | %d/10 | %d/15 | %d/10%s | %.0f | %s | %d | %s |" % (
+                _i, _s["code"], _s["name"], _mdp(_d.get("close")), _s["setup_total"],
+                _s["vcp_score"], _s["ma_score"], _s["volume_score"], _s["vad_score"],
+                _s["breakout_score"], _s["gap_score"], _gk, _d.get("rsva_20", 0), _anc, _tot, _cat))
+        L.append("")
+
+        _sig_rows = []
+        for _s in leaders:
+            _d = _s["details"]
+            _sig_rows.append(("🟢领先股", _s, "Setup=%d 距高点%.1f%% %s" % (
+                _s["setup_total"], _d.get("dist_from_high_pct", 0), _s.get("trade_mode", ""))))
+        for _s in pullbacks:
+            _d = _s["details"]
+            _sig_rows.append(("🔵回调股", _s, "VCP=%d 距高点%.1f%%" % (
+                _s["vcp_score"], _d.get("dist_from_high_pct", 0))))
+        for _s in gpoint_sigs:
+            _d = _s["details"]
+            _sig_rows.append(("⚡G点", _s, "PV3=%.0f OV3=%.0f" % (_d.get("pv3", 0), _d.get("ov3", 0))))
+        for _s in ambush_sigs:
+            _d = _s["details"]
+            _sig_rows.append(("🔔伏击线", _s, "评分 %d/5 UB=%.2f" % (_s.get("ambush_score", 0), _d.get("ambush_ub", 0))))
+        for _s in rsd_sigs:
+            _d = _s["details"]
+            _sig_rows.append(("📉RS_D", _s, "DR5=%.1f DR4=%.1f" % (_d.get("dr5", 0), _d.get("dr4", 0))))
+        for _s in gap_sigs:
+            _d = _s["details"]
+            _sig_rows.append(("📊断层", _s, "扣非增速 %.0f%%" % _d.get("np_growth", 0)))
+        L.append("## 四、信号清单（%d 条）" % len(_sig_rows))
+        L.append("")
+        if _sig_rows:
+            L.append("| 信号 | 代码 | 名称 | 现价 | 详情 |")
+            L.append("|---|---|---|---:|---|")
+            for _k, _s, _x in _sig_rows:
+                L.append("| %s | %s | %s | %s | %s |" % (
+                    _k, _s["code"], _s["name"], _mdp(_s["details"].get("close")), _x))
+        else:
+            L.append("（无信号）")
+        L.append("")
+        L.append("*原始逐行输出见 beast_results_%s.txt（同一批数据）。*" % _dt)
+
+        _osx.makedirs("outputs", exist_ok=True)
+        _mdp_path = _osx.path.join("outputs", "beast_results_%s.md" % _dt)
+        with open(_mdp_path, "w", encoding="utf-8") as _f:
+            _f.write("\n".join(L) + "\n")
+        print("\n📝 表格版 → %s" % _mdp_path)
+    except Exception as _e:
+        print("\n⚠️ 表格版 md 输出失败: %s" % _e)
+
 
 if __name__ == "__main__":
     main()
