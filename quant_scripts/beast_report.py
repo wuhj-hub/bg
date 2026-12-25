@@ -176,6 +176,14 @@ def main():
             pass
         return default
 
+    def _px(r):
+        """2026-12-25：现价列（payload close；md_hl 后处理会把 <15 的自动转成 🔴**x**）"""
+        try:
+            v = float(r.get("close") or 0)
+        except Exception:
+            v = 0
+        return ("%.2f" % v) if v > 0 else "—"
+
     def stars(r):
         t = "⭐⭐" if int(r.get("setup", 0)) >= 55 else "⭐"
         t += "🔶" if r.get("mao") else ""
@@ -343,15 +351,15 @@ def main():
     L.append("## 四、领先股（强势突破型）")
     L.append("")
     if bj.get("leaders"):
-        L.append("| 代码 | 名称 | 总分 | 突破 | RSVA | 超额5日 | 距高 | 周RSV50 | 周RSV144 | 行业内分位 | **行业RSR** | 月线 | 标记 |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        L.append("| 代码 | 名称 | 现价 | 总分 | 突破 | RSVA | 超额5日 | 距高 | 周RSV50 | 周RSV144 | 行业内分位 | **行业RSR** | 月线 | 标记 |")
+        L.append("|---|---|---:|---|---|---|---|---|---|---|---|---|---|---|")
         for r in bj["leaders"][:20]:
             w = snap_val(r["code"], "w_rsv", "")
             w144 = snap_val(r["code"], "w_rsv144", "")
             rii = snap_val(r["code"], "rsr_in_ind", "")
             irs = snap_val(r["code"], "ind_rsr", "")
-            L.append("| %s | %s | %d | %d/15 | %.0f | %+.0f%% | %.1f%% | %s | %s | %s | %s | %s | %s |"
-                     % (r["code"], r["name"], int(r.get("setup", 0)), int(r.get("breakout", 0)),
+            L.append("| %s | %s | %s | %d | %d/15 | %.0f | %+.0f%% | %.1f%% | %s | %s | %s | %s | %s | %s |"
+                     % (r["code"], r["name"], _px(r), int(r.get("setup", 0)), int(r.get("breakout", 0)),
                         float(r.get("rsva", 0)), float(r.get("lead5", 0)),
                         float(r.get("dist_high", 0)),
                         ("%.0f" % float(w)) if w not in ("", None) else "—",
@@ -374,12 +382,12 @@ def main():
     L.append("## 五、回调股（基底回撤末期）")
     L.append("")
     if bj.get("pullbacks"):
-        L.append("| 代码 | 名称 | 总分 | VCP | 伏击 | RS_D | 距高 | 周RSV | 月线 | 标记 |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|")
+        L.append("| 代码 | 名称 | 现价 | 总分 | VCP | 伏击 | RS_D | 距高 | 周RSV | 月线 | 标记 |")
+        L.append("|---|---|---:|---|---|---|---|---|---|---|---|")
         for r in bj["pullbacks"][:20]:
             w = snap_val(r["code"], "w_rsv", "")
-            L.append("| %s | %s | %d | %d/20 | %d/5 | %d/5 | %.1f%% | %s | %s | %s |"
-                     % (r["code"], r["name"], int(r.get("setup", 0)), int(r.get("vcp", 0)),
+            L.append("| %s | %s | %s | %d | %d/20 | %d/5 | %d/5 | %.1f%% | %s | %s | %s |"
+                     % (r["code"], r["name"], _px(r), int(r.get("setup", 0)), int(r.get("vcp", 0)),
                         int(r.get("ambush", 0)), int(r.get("rsd", 0)),
                         float(r.get("dist_high", 0)),
                         ("%.0f" % float(w)) if w not in ("", None) else "—",
