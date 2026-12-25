@@ -2117,6 +2117,14 @@ def main():
         print(f"  ⚠️ 当前无符合条件的回调股")
         print(f"  说明: 大盘处于上涨波段，多数股票振幅在扩大而非收缩")
 
+    # 2026-12-25 修：4 个信号清单原来定义在 Step5（下面 _payload 之后）→ _payload 里
+    #   len(gap_sigs) 抛 NameError（"结构化输出失败"）→ beast_latest.json 从未写成功 →
+    #   猛兽体系报告的「四、领先股 / 五、回调股」只能退化成贴 beast_results.txt 的原样文本块。
+    gap_sigs = [s for s in setup_results if s.get("gap_score_display", 0) >= 8]
+    gpoint_sigs = [s for s in setup_results if s["details"].get("has_gpoint", False)]
+    ambush_sigs = [s for s in setup_results if s.get("ambush_score", 0) >= 3]
+    rsd_sigs = [s for s in setup_results if s.get("rsd_score", 0) >= 3]
+
     # ====== 结构化 JSON（供 beast_report.py 生成报告） ======
     try:
         import os as _osx
@@ -2124,6 +2132,7 @@ def main():
         def _row(_s):
             _d = _s.get("details", {})
             return {"code": _s["code"], "name": _s["name"],
+                    "close": round(float(_d.get("close", 0) or 0), 2),
                     "setup": _s["setup_total"], "breakout": _s["breakout_score"],
                     "rsva": round(float(_d.get("rsva_20", 0) or 0), 1),
                     "lead5": round(float(_d.get("lead_over_index", 0) or 0), 1),
@@ -2194,11 +2203,6 @@ def main():
     print(f"\n{'=' * 72}")
     print("💡 Step 5: 操作建议")
     print("=" * 72)
-
-    gap_sigs = [s for s in setup_results if s.get("gap_score_display", 0) >= 8]
-    gpoint_sigs = [s for s in setup_results if s["details"].get("has_gpoint", False)]
-    ambush_sigs = [s for s in setup_results if s.get("ambush_score", 0) >= 3]
-    rsd_sigs = [s for s in setup_results if s.get("rsd_score", 0) >= 3]
 
     if leaders:
         print(f"\n  🟢 【领先股关注】突破信号清晰, 可跟踪枢轴点确认")
