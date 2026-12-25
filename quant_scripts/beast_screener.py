@@ -2219,34 +2219,34 @@ def main():
             if s["rsd_score"] >= 3: extras.append("RS_D背离")
             if d.get("has_gpoint", False): extras.append("G点")
             extra_str = f" [{', '.join(extras)}]" if extras else ""
-            print(f"     {s['name']}({s['code']}) VCP={s['vcp_score']}分 "
+            print(f"     {s['name']}({s['code']}) 现价{px_txt(d.get('close'))} VCP={s['vcp_score']}分 "
                   f"距高点{d.get('dist_from_high_pct',0):.1f}%{extra_str}")
 
     if gpoint_sigs:
         print(f"\n  ⚡ 【G点信号】堆量间隙弱转强")
         for s in gpoint_sigs:
             d = s["details"]
-            print(f"     {s['name']}({s['code']}) PV3={d.get('pv3',0):.0f} "
+            print(f"     {s['name']}({s['code']}) 现价{px_txt(d.get('close'))} PV3={d.get('pv3',0):.0f} "
                   f"OV3={d.get('ov3',0):.0f} 模式={s['trade_mode']}")
 
     if ambush_sigs:
         print(f"\n  🔔 【伏击线信号】低波动率低吸点")
         for s in ambush_sigs:
-            print(f"     {s['name']}({s['code']}) 伏击线={s['ambush_score']}分 "
+            print(f"     {s['name']}({s['code']}) 现价{px_txt(s['details'].get('close'))} 伏击线={s['ambush_score']}分 "
                   f"UB={s['details'].get('ambush_ub',0):.2f}")
 
     if rsd_sigs:
         print(f"\n  📉 【RS_D背离信号】低吸区")
         for s in rsd_sigs:
             d = s["details"]
-            print(f"     {s['name']}({s['code']}) DR5={d.get('dr5',0):.1f} "
+            print(f"     {s['name']}({s['code']}) 现价{px_txt(d.get('close'))} DR5={d.get('dr5',0):.1f} "
                   f"DR4={d.get('dr4',0):.1f}")
 
     if pullbacks:
         print(f"\n  🔵 【回调股关注】基底回撤末期, 等待放量突破确认")
         for s in pullbacks[:5]:
             d = s["details"]
-            print(f"     {s['name']}({s['code']}) VCP收缩={d.get('vcp_ratio','N/A')} "
+            print(f"     {s['name']}({s['code']}) 现价{px_txt(d.get('close'))} VCP收缩={d.get('vcp_ratio','N/A')} "
                   f"距高点{d.get('dist_from_high_pct',0):.1f}% "
                   f"Setup={s['setup_total']}分")
 
@@ -2254,7 +2254,7 @@ def main():
         print(f"\n  📊 【净利润断层信号】业绩超预期, 进一步分析基本面")
         for s in gap_sigs:
             d = s["details"]
-            print(f"     {s['name']}({s['code']}) 扣非增速:{d.get('np_growth',0)}% "
+            print(f"     {s['name']}({s['code']}) 现价{px_txt(d.get('close'))} 扣非增速:{d.get('np_growth',0)}% "
                   f"跳空:{'是' if d.get('gap_detected') else '否'}")
 
     if not leaders and not pullbacks:
