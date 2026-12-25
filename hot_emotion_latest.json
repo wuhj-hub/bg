@@ -1,36 +1,35 @@
 {
- "date": "2026-12-24",
- "total": 58,
+ "date": "2026-12-25",
+ "total": 24,
  "lianban_cnt": 8,
- "max_lb": 3,
- "shouban": 50,
+ "max_lb": 4,
+ "shouban": 16,
  "by_lb": {
-  "3": 1,
-  "2": 7,
-  "1": 50
+  "4": 1,
+  "3": 2,
+  "2": 5,
+  "1": 16
  },
  "score": {
-  "score": 34,
-  "level": "低迷",
+  "score": 58,
+  "level": "活跃",
   "parts": {
-   "涨停家数": 8,
-   "连板高度": 10,
-   "连板占比": 16
+   "涨停家数": 5,
+   "连板高度": 18,
+   "连板占比": 35
   }
  },
  "persistence": [],
- "alerts": [
-  "⚠️ 高度退潮：最高板从5板降至3板（昨2026-12-23）"
- ],
+ "alerts": [],
  "lianban_rows": [
   {
    "code": "sz002101",
    "name": "广东鸿图",
-   "price": 9.69,
-   "chg": 9.99,
-   "lianban": 3,
-   "lb_prev": 2,
-   "ji_ji_ban": "3天3板",
+   "price": 10.66,
+   "chg": 10.01,
+   "lianban": 4,
+   "lb_prev": 3,
+   "ji_ji_ban": "4天4板",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -44,13 +43,147 @@
    ]
   },
   {
-   "code": "sz002005",
-   "name": "德豪润达",
-   "price": 2.4,
-   "chg": 10.09,
+   "code": "sz002104",
+   "name": "恒宝股份",
+   "price": 13.43,
+   "chg": 9.99,
+   "lianban": 3,
+   "lb_prev": 2,
+   "ji_ji_ban": "3天3板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "通信终端及配件",
+    "基金增仓"
+   ]
+  },
+  {
+   "code": "sh603221",
+   "name": "爱丽家居",
+   "price": 18.77,
+   "chg": 10.02,
+   "lianban": 3,
+   "lb_prev": 2,
+   "ji_ji_ban": "3天3板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "瓷砖地板",
+    "基金减仓",
+    "海外业务"
+   ]
+  },
+  {
+   "code": "sz002212",
+   "name": "天融信",
+   "price": 8.47,
+   "chg": 10.0,
    "lianban": 2,
    "lb_prev": 1,
    "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "腾讯云",
+    "腾讯概念",
+    "华为鲲鹏",
+    "智算中心（AIDC）"
+   ]
+  },
+  {
+   "code": "sz000985",
+   "name": "大庆华科",
+   "price": 18.55,
+   "chg": 10.02,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": []
+  },
+  {
+   "code": "sz001326",
+   "name": "联域股份",
+   "price": 70.1,
+   "chg": 9.74,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "照明设备Ⅲ",
+    "照明设备Ⅱ",
+    "家用电器",
+    "QFII新进"
+   ]
+  },
+  {
+   "code": "sh600293",
+   "name": "三峡新材",
+   "price": 3.33,
+   "chg": 9.9,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "玻璃制造",
+    "建筑材料",
+    "连续亏损",
+    "增发预案指数"
+   ]
+  },
+  {
+   "code": "sh600579",
+   "name": "中化装备",
+   "price": 7.29,
+   "chg": 9.95,
+   "lianban": 2,
+   "lb_prev": 1,
+   "ji_ji_ban": "2天2板",
+   "reason": "",
+   "banxing": "",
+   "first_time": "",
+   "open_cnt": "",
+   "fengdan": "",
+   "sectors": [
+    "其他专用设备",
+    "机械设备",
+    "专用设备",
+    "基金减仓"
+   ]
+  }
+ ],
+ "broken": [
+  {
+   "code": "sz002005",
+   "name": "德豪润达",
+   "price": 2.46,
+   "chg": 2.5,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -64,11 +197,11 @@
   {
    "code": "sz002017",
    "name": "东信和平",
-   "price": 20.88,
-   "chg": 10.01,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 21.0,
+   "chg": 0.57,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -81,11 +214,11 @@
   {
    "code": "sz002086",
    "name": "东方海洋",
-   "price": 7.61,
-   "chg": 9.97,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 7.06,
+   "chg": -7.23,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -99,31 +232,13 @@
    ]
   },
   {
-   "code": "sz002104",
-   "name": "恒宝股份",
-   "price": 12.21,
-   "chg": 10.0,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "通信终端及配件",
-    "基金增仓"
-   ]
-  },
-  {
    "code": "sz002969",
    "name": "嘉美包装",
-   "price": 10.49,
-   "chg": 9.96,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 11.15,
+   "chg": 6.29,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -139,11 +254,11 @@
   {
    "code": "sh603122",
    "name": "合富中国",
-   "price": 12.06,
-   "chg": 10.04,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
+   "price": 12.0,
+   "chg": -0.5,
+   "lianban": 0,
+   "lb_prev": 2,
+   "ji_ji_ban": "",
    "reason": "",
    "banxing": "",
    "first_time": "",
@@ -155,146 +270,29 @@
     "医药生物",
     "外资背景"
    ]
-  },
-  {
-   "code": "sh603221",
-   "name": "爱丽家居",
-   "price": 17.06,
-   "chg": 9.99,
-   "lianban": 2,
-   "lb_prev": 1,
-   "ji_ji_ban": "2天2板",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "瓷砖地板",
-    "基金减仓",
-    "海外业务"
-   ]
-  }
- ],
- "broken": [
-  {
-   "code": "sz000795",
-   "name": "英洛华",
-   "price": 10.62,
-   "chg": 5.25,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "金属新材料",
-    "磁性材料"
-   ]
-  },
-  {
-   "code": "sz000573",
-   "name": "粤宏远Ａ",
-   "price": 7.36,
-   "chg": 9.04,
-   "lianban": 0,
-   "lb_prev": 5,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "房地产",
-    "房地产开发",
-    "住宅开发",
-    "金属铅"
-   ]
-  },
-  {
-   "code": "sz002338",
-   "name": "奥普光电",
-   "price": 46.91,
-   "chg": -4.44,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "军工电子Ⅲ",
-    "军工电子Ⅱ",
-    "基金增仓",
-    "芯片概念"
-   ]
-  },
-  {
-   "code": "sz002918",
-   "name": "蒙娜丽莎",
-   "price": 9.65,
-   "chg": -3.79,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "瓷砖地板",
-    "首发经济",
-    "QFII新进",
-    "基金增仓"
-   ]
-  },
-  {
-   "code": "sh603696",
-   "name": "安记食品",
-   "price": 14.86,
-   "chg": -1.85,
-   "lianban": 0,
-   "lb_prev": 2,
-   "ji_ji_ban": "",
-   "reason": "",
-   "banxing": "",
-   "first_time": "",
-   "open_cnt": "",
-   "fengdan": "",
-   "sectors": [
-    "调味发酵品Ⅲ",
-    "调味发酵品Ⅱ"
-   ]
   }
  ],
  "jj": [
   {
-   "from": 5,
-   "to": 6,
+   "from": 3,
+   "to": 4,
    "prev": 1,
-   "up": 0,
-   "rate": 0.0
+   "up": 1,
+   "rate": 100.0
   },
   {
    "from": 2,
    "to": 3,
-   "prev": 5,
-   "up": 1,
-   "rate": 20.0
+   "prev": 7,
+   "up": 2,
+   "rate": 28.571428571428573
   },
   {
    "from": 1,
    "to": 2,
-   "prev": 25,
-   "up": 7,
-   "rate": 28.0
+   "prev": 51,
+   "up": 5,
+   "rate": 9.803921568627452
   }
  ],
  "gaps": [],
