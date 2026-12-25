@@ -1,12 +1,38 @@
 {
-  "date": "2026-12-24",
-  "total": 297,
+  "date": "2026-12-25",
+  "total": 466,
   "results": [
+    {
+      "code": "sz000008",
+      "name": "神州高铁",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000012",
+      "name": "南  玻Ａ",
+      "entry": "2026-12-22",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
     {
       "code": "sz000020",
       "name": "深华发Ａ",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-16",
       "m60": true,
@@ -16,10 +42,23 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sz000031",
+      "name": "大悦城",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
       "code": "sz000048",
       "name": "京基智农",
       "entry": "2026-12-22",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-16",
       "m60": true,
@@ -29,9 +68,22 @@
       "note": "日线建仓2026-12-22+周线+60m"
     },
     {
+      "code": "sz000069",
+      "name": "华侨城Ａ",
+      "entry": "2026-12-23",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
       "code": "sz000090",
       "name": "天健集团",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-30",
@@ -39,7 +91,20 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz000096",
+      "name": "广聚能源",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz000402",
@@ -71,7 +136,7 @@
       "code": "sz000509",
       "name": "华塑控股",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-30",
       "m60": true,
@@ -81,9 +146,9 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sz000591",
-      "name": "太阳能",
-      "entry": "2026-12-18",
+      "code": "sz000517",
+      "name": "荣安地产",
+      "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -91,7 +156,111 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sz000520",
+      "name": "凤凰航运",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz000529",
+      "name": "广弘控股",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000536",
+      "name": "华映科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000537",
+      "name": "绿发电力",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000552",
+      "name": "甘肃能化",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000557",
+      "name": "西部创业",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz000571",
+      "name": "新大洲A",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000591",
+      "name": "太阳能",
+      "entry": "2026-12-22",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-22+周线+60m"
     },
     {
       "code": "sz000599",
@@ -109,15 +278,15 @@
     {
       "code": "sz000608",
       "name": "阳光股份",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz000620",
@@ -126,6 +295,32 @@
       "guaili": true,
       "in_now": true,
       "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz000625",
+      "name": "长安汽车",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000631",
+      "name": "顺发恒能",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
       "m60": true,
       "stars": 5,
       "reversal": null,
@@ -146,9 +341,22 @@
       "note": "日线建仓2026-12-17+周线+60m"
     },
     {
+      "code": "sz000659",
+      "name": "珠海中富",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz000665",
       "name": "湖北广电",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -156,13 +364,13 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz000691",
       "name": "亚太实业",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-09",
       "m60": true,
@@ -170,6 +378,58 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sz000701",
+      "name": "厦门信达",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz000707",
+      "name": "双环科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000718",
+      "name": "苏宁环球",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz000720",
+      "name": "新能泰山",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz000723",
@@ -198,6 +458,19 @@
       "note": "日线建仓2026-12-22+周线+60m"
     },
     {
+      "code": "sz000751",
+      "name": "锌业股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz000767",
       "name": "晋控电力",
       "entry": "2026-12-23",
@@ -209,6 +482,45 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz000785",
+      "name": "居然智家",
+      "entry": "2026-12-22",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sz000789",
+      "name": "万年青",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000797",
+      "name": "中国武夷",
+      "entry": "2026-12-22",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-22+周线+60m"
     },
     {
       "code": "sz000802",
@@ -237,6 +549,45 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sz000813",
+      "name": "德展健康",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz000822",
+      "name": "山东海化",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000863",
+      "name": "三湘印象",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
       "code": "sz000868",
       "name": "安凯客车",
       "entry": "2026-12-24",
@@ -263,9 +614,35 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sz000912",
+      "name": "泸天化",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz000919",
+      "name": "金陵药业",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz000926",
       "name": "福星股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
@@ -273,7 +650,20 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz000933",
+      "name": "神火股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz000936",
@@ -289,9 +679,9 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sz000958",
-      "name": "电投产融",
-      "entry": "2026-12-18",
+      "code": "sz000937",
+      "name": "冀中能源",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-21",
@@ -299,26 +689,78 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
-      "code": "sz000980",
-      "name": "众泰汽车",
-      "entry": "2026-12-22",
-      "guaili": true,
+      "code": "sz000958",
+      "name": "电投产融",
+      "entry": "2026-12-21",
+      "guaili": false,
       "in_now": true,
-      "week": "2026-11-30",
+      "week": "2026-12-21",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-22+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz001216",
+      "name": "华瓷股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz001267",
+      "name": "汇绿生态",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz001269",
+      "name": "欧晶科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz001288",
+      "name": "运机集团",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz001309",
       "name": "德明利",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -326,6 +768,45 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sz001389",
+      "name": "广合科技",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz001400",
+      "name": "江顺科技",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz001896",
+      "name": "豫能控股",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002007",
@@ -369,7 +850,7 @@
     {
       "code": "sz002029",
       "name": "七 匹 狼",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -377,12 +858,12 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz002036",
       "name": "联创电子",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
@@ -390,7 +871,7 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz002042",
@@ -406,10 +887,49 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sz002047",
+      "name": "宝鹰股份",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002052",
+      "name": "同洲电子",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002059",
+      "name": "云南旅游",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz002066",
       "name": "瑞泰科技",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -419,9 +939,22 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sz002072",
+      "name": "凯瑞德",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz002088",
       "name": "鲁阳节能",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-21",
@@ -429,7 +962,20 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002108",
+      "name": "沧州明珠",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002124",
@@ -447,7 +993,7 @@
     {
       "code": "sz002127",
       "name": "南极电商",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -455,12 +1001,25 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002135",
+      "name": "东南网架",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002146",
       "name": "荣盛发展",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
@@ -468,7 +1027,7 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz002160",
@@ -486,15 +1045,15 @@
     {
       "code": "sz002181",
       "name": "粤 传 媒",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz002200",
@@ -512,21 +1071,60 @@
     {
       "code": "sz002205",
       "name": "国统股份",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-23",
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz002208",
+      "name": "合肥城建",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002210",
+      "name": "飞马国际",
+      "entry": "2026-12-22",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sz002218",
+      "name": "拓日新能",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002219",
       "name": "新里程",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
       "m60": true,
@@ -538,7 +1136,7 @@
     {
       "code": "sz002221",
       "name": "东华能源",
-      "entry": "2026-12-18",
+      "entry": "2026-12-22",
       "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
@@ -546,15 +1144,54 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sz002229",
+      "name": "鸿博股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002247",
+      "name": "聚力文化",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002256",
       "name": "兆新股份",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz002263",
+      "name": "大东南",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
       "m60": true,
       "stars": 5,
       "reversal": null,
@@ -577,7 +1214,7 @@
     {
       "code": "sz002269",
       "name": "美邦服饰",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
@@ -585,7 +1222,20 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002289",
+      "name": "宇顺电子",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz002302",
@@ -616,7 +1266,7 @@
     {
       "code": "sz002309",
       "name": "中利集团",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -624,12 +1274,12 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz002310",
       "name": "东方新能",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -637,7 +1287,20 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002314",
+      "name": "南山控股",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-23",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
     },
     {
       "code": "sz002321",
@@ -653,9 +1316,22 @@
       "note": "日线建仓2026-12-22+周线+60m"
     },
     {
-      "code": "sz002356",
-      "name": "鹏飞绿能",
-      "entry": "2026-12-18",
+      "code": "sz002330",
+      "name": "得利斯",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002340",
+      "name": "格林美",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -663,7 +1339,124 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002342",
+      "name": "巨力索具",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002348",
+      "name": "高乐股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002356",
+      "name": "鹏飞绿能",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002361",
+      "name": "神剑股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002374",
+      "name": "中锐股份",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002377",
+      "name": "国创高新",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002384",
+      "name": "东山精密",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002397",
+      "name": "梦洁股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002399",
+      "name": "海普瑞",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-07",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
     },
     {
       "code": "sz002419",
@@ -679,9 +1472,35 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sz002421",
+      "name": "达实智能",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002427",
+      "name": "尤夫股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz002459",
       "name": "晶澳科技",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -689,20 +1508,137 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002463",
+      "name": "沪电股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002469",
+      "name": "三维化学",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz002470",
+      "name": "金正大",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002487",
+      "name": "大金重工",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002489",
+      "name": "浙江永强",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sz002490",
+      "name": "山东墨龙",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002492",
+      "name": "恒基达鑫",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002495",
+      "name": "佳隆股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002496",
+      "name": "辉丰股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002506",
       "name": "协鑫集成",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sz002515",
@@ -721,7 +1657,7 @@
       "code": "sz002529",
       "name": "海源复材",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
       "m60": true,
@@ -733,21 +1669,60 @@
     {
       "code": "sz002535",
       "name": "林州重机",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-23",
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz002554",
+      "name": "惠博普",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002564",
+      "name": "天沃科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002573",
+      "name": "清新环境",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
     },
     {
       "code": "sz002575",
       "name": "群兴玩具",
       "entry": "2026-12-22",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-07",
       "m60": true,
@@ -755,6 +1730,19 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sz002586",
+      "name": "围海股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002589",
@@ -796,10 +1784,62 @@
       "note": "日线建仓2026-12-22+周线+60m"
     },
     {
+      "code": "sz002613",
+      "name": "北玻股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002622",
+      "name": "皓宸医疗",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002628",
+      "name": "成都路桥",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002629",
+      "name": "仁智股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz002636",
       "name": "金安国纪",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-14",
       "m60": true,
@@ -825,7 +1865,7 @@
       "code": "sz002647",
       "name": "仁东控股",
       "entry": "2026-12-22",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-16",
       "m60": true,
@@ -837,7 +1877,7 @@
     {
       "code": "sz002652",
       "name": "扬子新材",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-21",
@@ -845,12 +1885,116 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002656",
+      "name": "摩登大道",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002663",
+      "name": "普邦股份",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002672",
+      "name": "东江环保",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-23",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002677",
+      "name": "浙江美大",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002688",
+      "name": "金河生物",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002695",
+      "name": "煌上煌",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002712",
+      "name": "思美传媒",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
     },
     {
       "code": "sz002713",
       "name": "东易日盛",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sz002730",
+      "name": "电光科技",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -858,7 +2002,7 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002737",
@@ -872,6 +2016,45 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sz002741",
+      "name": "光华科技",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sz002755",
+      "name": "奥赛康",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sz002761",
+      "name": "浙江建投",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
     },
     {
       "code": "sz002771",
@@ -890,7 +2073,7 @@
       "code": "sz002775",
       "name": "文科股份",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-16",
       "m60": true,
@@ -898,6 +2081,84 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sz002778",
+      "name": "中晟高科",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002791",
+      "name": "坚朗五金",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002792",
+      "name": "通宇通讯",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002793",
+      "name": "罗欣药业",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sz002796",
+      "name": "世嘉科技",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002837",
+      "name": "英维克",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sz002840",
@@ -913,6 +2174,32 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sz002865",
+      "name": "钧达股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002916",
+      "name": "深南电路",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sz002938",
       "name": "鹏鼎控股",
       "entry": "2026-12-24",
@@ -926,9 +2213,61 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sh600062",
-      "name": "华润双鹤",
-      "entry": "2026-12-22",
+      "code": "sz002940",
+      "name": "昂利康",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sz002980",
+      "name": "华盛昌",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz002995",
+      "name": "天地在线",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz003036",
+      "name": "泰坦股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sz003038",
+      "name": "鑫铂股份",
+      "entry": "2026-12-23",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-30",
@@ -936,13 +2275,65 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-22+周线+60m"
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600032",
+      "name": "浙江新能",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600038",
+      "name": "中直股份",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600067",
+      "name": "冠城新材",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600075",
+      "name": "新疆天业",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
     },
     {
       "code": "sh600076",
       "name": "康欣新材",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -955,7 +2346,7 @@
       "code": "sh600113",
       "name": "浙江东日",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -965,9 +2356,22 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sh600156",
-      "name": "华升股份",
-      "entry": "2026-12-18",
+      "code": "sh600129",
+      "name": "太极集团",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-23",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600151",
+      "name": "航天机电",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -975,7 +2379,33 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600156",
+      "name": "华升股份",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600157",
+      "name": "永泰能源",
+      "entry": "2026-12-23",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
     },
     {
       "code": "sh600170",
@@ -989,6 +2419,19 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600183",
+      "name": "生益科技",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600195",
@@ -1017,9 +2460,74 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh600208",
+      "name": "衢州发展",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600212",
+      "name": "绿能慧充",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600217",
+      "name": "中再资环",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600246",
+      "name": "万通发展",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600248",
+      "name": "陕建股份",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
       "code": "sh600278",
       "name": "东方创业",
-      "entry": "2026-12-18",
+      "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-21",
@@ -1027,7 +2535,33 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sh600281",
+      "name": "华阳新材",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600308",
+      "name": "华泰股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600325",
@@ -1043,6 +2577,19 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sh600326",
+      "name": "西藏天路",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh600336",
       "name": "澳柯玛",
       "entry": "2026-12-24",
@@ -1054,6 +2601,19 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600339",
+      "name": "中油工程",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600367",
@@ -1071,7 +2631,7 @@
     {
       "code": "sh600373",
       "name": "中文传媒",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -1079,11 +2639,76 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
-      "code": "sh600481",
-      "name": "双良节能",
+      "code": "sh600383",
+      "name": "金地集团",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600386",
+      "name": "北巴传媒",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600418",
+      "name": "江淮汽车",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600420",
+      "name": "国药现代",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600448",
+      "name": "华纺股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600469",
+      "name": "风神股份",
       "entry": "2026-12-23",
       "guaili": false,
       "in_now": true,
@@ -1093,6 +2718,45 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600481",
+      "name": "双良节能",
+      "entry": "2026-12-23",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600487",
+      "name": "亨通光电",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600500",
+      "name": "中化国际",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600512",
@@ -1121,6 +2785,19 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh600527",
+      "name": "江南高纤",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
       "code": "sh600533",
       "name": "栖霞建设",
       "entry": "2026-12-24",
@@ -1132,6 +2809,19 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600545",
+      "name": "卓郎智能",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600567",
@@ -1150,7 +2840,7 @@
       "code": "sh600586",
       "name": "金晶科技",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -1160,9 +2850,61 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sh600594",
+      "name": "益佰制药",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600595",
+      "name": "中孚实业",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600616",
+      "name": "金枫酒业",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600620",
+      "name": "天宸股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh600621",
       "name": "华鑫股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -1170,13 +2912,39 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600622",
+      "name": "光大嘉宝",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600667",
+      "name": "太极实业",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600671",
       "name": "天目药业",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-30",
       "m60": true,
@@ -1199,6 +2967,58 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sh600691",
+      "name": "潞化科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600698",
+      "name": "湖南天雁",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600703",
+      "name": "三安光电",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600708",
+      "name": "光明地产",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh600716",
       "name": "凤凰股份",
       "entry": "2026-12-24",
@@ -1210,6 +3030,45 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600725",
+      "name": "云维股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600733",
+      "name": "北汽蓝谷",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600748",
+      "name": "上实发展",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600758",
@@ -1225,6 +3084,19 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh600791",
+      "name": "京能置业",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh600792",
       "name": "云煤能源",
       "entry": "2026-12-24",
@@ -1238,6 +3110,19 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh600800",
+      "name": "渤海化学",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh600812",
       "name": "华北制药",
       "entry": "2026-12-23",
@@ -1249,6 +3134,19 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600815",
+      "name": "厦工股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600816",
@@ -1266,20 +3164,46 @@
     {
       "code": "sh600831",
       "name": "广电网络",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-14",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600844",
+      "name": "金煤科技",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh600851",
+      "name": "海欣股份",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
     },
     {
       "code": "sh600853",
       "name": "龙建股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -1287,13 +3211,26 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600857",
+      "name": "宁波中百",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh600869",
       "name": "远东股份",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-09",
       "m60": true,
@@ -1303,12 +3240,38 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh600876",
+      "name": "凯盛新能",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh600880",
       "name": "博瑞传播",
       "entry": "2026-12-24",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh600881",
+      "name": "亚泰集团",
+      "entry": "2026-12-24",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-30",
       "m60": true,
       "stars": 5,
       "reversal": null,
@@ -1329,9 +3292,22 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sh600936",
-      "name": "北投科技",
-      "entry": "2026-12-18",
+      "code": "sh600925",
+      "name": "苏能股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600935",
+      "name": "华塑股份",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -1339,7 +3315,33 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600936",
+      "name": "北投科技",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh600959",
+      "name": "江苏有线",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
     },
     {
       "code": "sh600962",
@@ -1355,9 +3357,22 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh600971",
+      "name": "恒源煤电",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh600981",
       "name": "苏豪汇鸿",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-16",
@@ -1365,7 +3380,7 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sh600984",
@@ -1381,9 +3396,35 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
-      "code": "sh601012",
-      "name": "隆基绿能",
-      "entry": "2026-12-18",
+      "code": "sh600996",
+      "name": "贵广网络",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh600997",
+      "name": "开滦股份",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh601011",
+      "name": "宝泰隆",
+      "entry": "2026-12-23",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-16",
@@ -1391,7 +3432,33 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh601012",
+      "name": "隆基绿能",
+      "entry": "2026-12-22",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sh601015",
+      "name": "陕西黑猫",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh601016",
@@ -1407,9 +3474,87 @@
       "note": "日线建仓2026-12-23+周线+60m"
     },
     {
+      "code": "sh601113",
+      "name": "华鼎股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh601208",
+      "name": "东材科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh601222",
+      "name": "林洋能源",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh601238",
+      "name": "广汽集团",
+      "entry": "2026-12-22",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sh601279",
+      "name": "英利汽车",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh601388",
+      "name": "怡球资源",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh601519",
       "name": "大智慧",
-      "entry": "2026-12-18",
+      "entry": "2026-12-24",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -1417,7 +3562,85 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh601588",
+      "name": "北辰实业",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh601636",
+      "name": "旗滨集团",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh601688",
+      "name": "华泰证券",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh601778",
+      "name": "晶科科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh601828",
+      "name": "美凯龙",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh601929",
+      "name": "吉视传媒",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sh601991",
@@ -1433,6 +3656,19 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh601992",
+      "name": "金隅集团",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh601996",
       "name": "丰林集团",
       "entry": "2026-12-24",
@@ -1444,6 +3680,45 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh603052",
+      "name": "可川科技",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603058",
+      "name": "永吉股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603060",
+      "name": "国检集团",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh603083",
@@ -1459,10 +3734,75 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh603110",
+      "name": "东方材料",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603115",
+      "name": "海星股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603126",
+      "name": "中材节能",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603137",
+      "name": "恒尚节能",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603139",
+      "name": "康惠股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh603226",
       "name": "菲林格尔",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -1470,12 +3810,38 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh603228",
+      "name": "景旺电子",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-12-21",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603230",
+      "name": "内蒙新华",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh603248",
       "name": "锡华科技",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -1485,9 +3851,22 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sh603363",
-      "name": "傲农生物",
-      "entry": "2026-12-18",
+      "code": "sh603256",
+      "name": "宏和科技",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603324",
+      "name": "盛剑科技",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -1495,12 +3874,64 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603353",
+      "name": "和顺石油",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
+      "code": "sh603358",
+      "name": "华达科技",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh603363",
+      "name": "傲农生物",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh603381",
+      "name": "永臻股份",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sh603392",
       "name": "万泰生物",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -1508,13 +3939,13 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
       "code": "sh603459",
       "name": "红板科技",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-07",
       "m60": true,
@@ -1524,36 +3955,101 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sh603606",
-      "name": "东方电缆",
-      "entry": "2026-12-24",
-      "guaili": true,
+      "code": "sh603567",
+      "name": "珍宝岛",
+      "entry": "2026-12-21",
+      "guaili": false,
       "in_now": true,
-      "week": "2026-12-21",
+      "week": "2026-11-16",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-24+周线+60m"
+      "note": "日线建仓2026-12-21+周线+60m"
     },
     {
-      "code": "sh603629",
-      "name": "利通电子",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "code": "sh603618",
+      "name": "杭电股份",
+      "entry": "2026-12-25",
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-09",
       "m60": true,
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603629",
+      "name": "利通电子",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21+周线+60m"
+    },
+    {
+      "code": "sh603668",
+      "name": "天马科技",
+      "entry": "2026-12-23",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线+60m"
+    },
+    {
+      "code": "sh603717",
+      "name": "天域生物",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-23",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603773",
+      "name": "沃格光电",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603800",
+      "name": "洪田股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh603815",
       "name": "交建股份",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-11-02",
       "m60": true,
@@ -1566,7 +4062,7 @@
       "code": "sh603818",
       "name": "曲美家居",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": "2026-12-21",
       "m60": true,
@@ -1589,6 +4085,19 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
+      "code": "sh603878",
+      "name": "武进不锈",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
       "code": "sh603887",
       "name": "城地香江",
       "entry": "2026-12-22",
@@ -1602,9 +4111,61 @@
       "note": "日线建仓2026-12-22+周线+60m"
     },
     {
+      "code": "sh603950",
+      "name": "长源东谷",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh603985",
+      "name": "恒润股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-02",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh605006",
+      "name": "山东玻纤",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
+    },
+    {
+      "code": "sh605100",
+      "name": "华丰股份",
+      "entry": "2026-12-24",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-30",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-24+周线+60m"
+    },
+    {
       "code": "sh605117",
       "name": "德业股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -1612,7 +4173,20 @@
       "stars": 5,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线+60m"
+      "note": "日线建仓2026-12-22+周线+60m"
+    },
+    {
+      "code": "sh605167",
+      "name": "利柏特",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-12-14",
+      "m60": true,
+      "stars": 5,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25+周线+60m"
     },
     {
       "code": "sh605255",
@@ -1641,45 +4215,6 @@
       "note": "日线建仓2026-12-24+周线+60m"
     },
     {
-      "code": "sz000012",
-      "name": "南  玻Ａ",
-      "entry": "2026-12-22",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-22+周线"
-    },
-    {
-      "code": "sz000031",
-      "name": "大悦城",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sz000069",
-      "name": "华侨城Ａ",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-09",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
       "code": "sz000401",
       "name": "金隅冀东",
       "entry": "2026-12-22",
@@ -1691,58 +4226,6 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-22+周线"
-    },
-    {
-      "code": "sz000517",
-      "name": "荣安地产",
-      "entry": "2026-12-22",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-22+周线"
-    },
-    {
-      "code": "sz000520",
-      "name": "凤凰航运",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz000557",
-      "name": "西部创业",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz000631",
-      "name": "顺发恒能",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
     },
     {
       "code": "sz000709",
@@ -1758,22 +4241,9 @@
       "note": "日线建仓2026-12-22+周线"
     },
     {
-      "code": "sz000718",
-      "name": "苏宁环球",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
       "code": "sz000761",
       "name": "本钢板材",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -1781,33 +4251,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz000785",
-      "name": "居然智家",
-      "entry": "2026-12-22",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-22+周线"
-    },
-    {
-      "code": "sz000797",
-      "name": "中国武夷",
-      "entry": "2026-12-22",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-22+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sz000807",
@@ -1823,19 +4267,6 @@
       "note": "日线建仓2026-12-24+周线"
     },
     {
-      "code": "sz000813",
-      "name": "德展健康",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
       "code": "sz000825",
       "name": "太钢不锈",
       "entry": "2026-12-23",
@@ -1849,38 +4280,25 @@
       "note": "日线建仓2026-12-23+周线"
     },
     {
-      "code": "sz000863",
-      "name": "三湘印象",
-      "entry": "2026-12-24",
+      "code": "sz000882",
+      "name": "华联股份",
+      "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
-      "week": "2026-12-14",
+      "week": "2026-12-21",
       "m60": false,
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-24+周线"
+      "note": "日线建仓2026-12-22+周线"
     },
     {
       "code": "sz000898",
       "name": "鞍钢股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz000937",
-      "name": "冀中能源",
       "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
-      "week": "2026-12-21",
+      "week": "2026-11-30",
       "m60": false,
       "stars": 4,
       "reversal": null,
@@ -1901,22 +4319,22 @@
       "note": "日线建仓2026-12-23+周线"
     },
     {
-      "code": "sz001288",
-      "name": "运机集团",
-      "entry": "2026-12-18",
+      "code": "sz000980",
+      "name": "众泰汽车",
+      "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
-      "week": "2026-12-21",
+      "week": "2026-11-30",
       "m60": false,
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-22+周线"
     },
     {
       "code": "sz001391",
       "name": "国货航",
-      "entry": "2026-12-18",
+      "entry": "2026-12-23",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-23",
@@ -1924,20 +4342,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz002047",
-      "name": "宝鹰股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-23+周线"
     },
     {
       "code": "sz002110",
@@ -1953,87 +4358,9 @@
       "note": "日线建仓2026-12-24+周线"
     },
     {
-      "code": "sz002210",
-      "name": "飞马国际",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz002263",
-      "name": "大东南",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sz002289",
-      "name": "宇顺电子",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz002314",
-      "name": "南山控股",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-23",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sz002374",
-      "name": "中锐股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz002399",
-      "name": "海普瑞",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-07",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz002469",
-      "name": "三维化学",
-      "entry": "2026-12-23",
+      "code": "sz002274",
+      "name": "华昌化工",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-09",
@@ -2041,12 +4368,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-23+周线"
+      "note": "日线建仓2026-12-25+周线"
     },
     {
-      "code": "sz002489",
-      "name": "浙江永强",
-      "entry": "2026-12-24",
+      "code": "sz002408",
+      "name": "齐翔腾达",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2054,116 +4381,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sz002573",
-      "name": "清新环境",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sz002663",
-      "name": "普邦股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sz002741",
-      "name": "光华科技",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-09",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sz002755",
-      "name": "奥赛康",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sz002761",
-      "name": "浙江建投",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sz002793",
-      "name": "罗欣药业",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sz002940",
-      "name": "昂利康",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sz003038",
-      "name": "鑫铂股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-25+周线"
     },
     {
       "code": "sh600022",
       "name": "山东钢铁",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2171,51 +4394,25 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
-      "code": "sh600038",
-      "name": "中直股份",
-      "entry": "2026-12-18",
+      "code": "sh600062",
+      "name": "华润双鹤",
+      "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
-      "week": "2026-12-14",
+      "week": "2026-11-30",
       "m60": false,
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh600075",
-      "name": "新疆天业",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sh600104",
-      "name": "上汽集团",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-22+周线"
     },
     {
       "code": "sh600117",
       "name": "西宁特钢",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2223,7 +4420,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh600155",
@@ -2239,9 +4436,9 @@
       "note": "日线建仓2026-12-23+周线"
     },
     {
-      "code": "sh600157",
-      "name": "永泰能源",
-      "entry": "2026-12-23",
+      "code": "sh600221",
+      "name": "海航控股",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2249,38 +4446,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sh600212",
-      "name": "绿能慧充",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-09",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sh600217",
-      "name": "中再资环",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
+      "note": "日线建仓2026-12-25+周线"
     },
     {
       "code": "sh600231",
       "name": "凌钢股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2288,33 +4459,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh600246",
-      "name": "万通发展",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sh600248",
-      "name": "陕建股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-09",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh600307",
@@ -2330,35 +4475,9 @@
       "note": "日线建仓2026-12-22+周线"
     },
     {
-      "code": "sh600386",
-      "name": "北巴传媒",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh600420",
-      "name": "国药现代",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sh600469",
-      "name": "风神股份",
-      "entry": "2026-12-23",
+      "code": "sh600361",
+      "name": "创新新材",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2366,7 +4485,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-23+周线"
+      "note": "日线建仓2026-12-25+周线"
     },
     {
       "code": "sh600516",
@@ -2380,19 +4499,6 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sh600527",
-      "name": "江南高纤",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
     },
     {
       "code": "sh600539",
@@ -2410,7 +4516,7 @@
     {
       "code": "sh600569",
       "name": "安阳钢铁",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-30",
@@ -2418,12 +4524,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh600606",
       "name": "绿地控股",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-16",
@@ -2431,12 +4537,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh600643",
       "name": "爱建集团",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-14",
@@ -2444,7 +4550,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh600653",
@@ -2462,23 +4568,10 @@
     {
       "code": "sh600665",
       "name": "天地源",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh600733",
-      "name": "北汽蓝谷",
       "entry": "2026-12-23",
       "guaili": false,
       "in_now": true,
-      "week": "2026-11-02",
+      "week": "2026-11-30",
       "m60": false,
       "stars": 4,
       "reversal": null,
@@ -2488,7 +4581,7 @@
     {
       "code": "sh600808",
       "name": "马钢股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2496,51 +4589,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
-      "code": "sh600844",
-      "name": "金煤科技",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sh600851",
-      "name": "海欣股份",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-21",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
-      "code": "sh600881",
-      "name": "亚泰集团",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sh600935",
-      "name": "华塑股份",
-      "entry": "2026-12-18",
+      "code": "sh600905",
+      "name": "三峡能源",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2548,12 +4602,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-25+周线"
     },
     {
       "code": "sh600958",
       "name": "东方证券",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-09",
@@ -2561,20 +4615,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh600997",
-      "name": "开滦股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh601005",
@@ -2590,22 +4631,9 @@
       "note": "日线建仓2026-12-22+周线"
     },
     {
-      "code": "sh601011",
-      "name": "宝泰隆",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
-    },
-    {
       "code": "sh601136",
       "name": "首创证券",
-      "entry": "2026-12-18",
+      "entry": "2026-12-24",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-09",
@@ -2613,12 +4641,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-24+周线"
     },
     {
       "code": "sh601211",
       "name": "国泰海通",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-12-21",
@@ -2626,38 +4654,12 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh601222",
-      "name": "林洋能源",
-      "entry": "2026-12-24",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sh601238",
-      "name": "广汽集团",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh601369",
       "name": "陕鼓动力",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": "2026-11-02",
@@ -2665,7 +4667,7 @@
       "stars": 4,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18+周线"
+      "note": "日线建仓2026-12-21+周线"
     },
     {
       "code": "sh601686",
@@ -2681,19 +4683,6 @@
       "note": "日线建仓2026-12-23+周线"
     },
     {
-      "code": "sh601828",
-      "name": "美凯龙",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
       "code": "sh603077",
       "name": "和邦生物",
       "entry": "2026-12-23",
@@ -2707,69 +4696,17 @@
       "note": "日线建仓2026-12-23+周线"
     },
     {
-      "code": "sh603353",
-      "name": "和顺石油",
+      "code": "sh603606",
+      "name": "东方电缆",
       "entry": "2026-12-24",
       "guaili": false,
       "in_now": true,
-      "week": "2026-11-16",
+      "week": "2026-12-21",
       "m60": false,
       "stars": 4,
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24+周线"
-    },
-    {
-      "code": "sh603358",
-      "name": "华达科技",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh603381",
-      "name": "永臻股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-12-14",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh603567",
-      "name": "珍宝岛",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
-      "code": "sh603668",
-      "name": "天马科技",
-      "entry": "2026-12-23",
-      "guaili": true,
-      "in_now": true,
-      "week": "2026-11-02",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线"
     },
     {
       "code": "sh605090",
@@ -2785,99 +4722,47 @@
       "note": "日线建仓2026-12-23+周线"
     },
     {
-      "code": "sh605100",
-      "name": "华丰股份",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-30",
-      "m60": false,
-      "stars": 4,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18+周线"
-    },
-    {
       "code": "sz000530",
       "name": "冰山冷热",
       "entry": "2026-12-22",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": "趋势确立",
-      "strength": "+33.5>+1.6>-3.3",
+      "strength": "+12.2>-4.0>-4.3",
       "note": "日线建仓2026-12-22"
+    },
+    {
+      "code": "sz000541",
+      "name": "佛山照明",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz000595",
+      "name": "新能股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz000607",
       "name": "华媒控股",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
-      "code": "sz000635",
-      "name": "英 力 特",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
-      "code": "sz000698",
-      "name": "沈阳化工",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
-      "code": "sz000701",
-      "name": "厦门信达",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23"
-    },
-    {
-      "code": "sz000819",
-      "name": "岳阳兴长",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
-      "code": "sz000882",
-      "name": "华联股份",
       "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
@@ -2887,6 +4772,45 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-22"
+    },
+    {
+      "code": "sz000635",
+      "name": "英 力 特",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sz000698",
+      "name": "沈阳化工",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sz000819",
+      "name": "岳阳兴长",
+      "entry": "2026-12-21",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sz000889",
@@ -2902,17 +4826,43 @@
       "note": "日线建仓2026-12-24"
     },
     {
-      "code": "sz001219",
-      "name": "青岛食品",
-      "entry": "2026-12-18",
+      "code": "sz000897",
+      "name": "津滨发展",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
-      "reversal": "趋势确立",
-      "strength": "+19.8>+4.0>-3.3",
-      "note": "日线建仓2026-12-18"
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz001219",
+      "name": "青岛食品",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": "+14.7>+1.1>-4.3",
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sz001258",
+      "name": "立新能源",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz001358",
@@ -2926,6 +4876,19 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-22"
+    },
+    {
+      "code": "sz001360",
+      "name": "南矿集团",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz002012",
@@ -2950,25 +4913,12 @@
       "m60": false,
       "stars": 3,
       "reversal": null,
-      "strength": "+4.0>+1.6>-3.3",
+      "strength": "-0.4>-4.0>-4.3",
       "note": "日线建仓2026-12-24"
     },
     {
       "code": "sz002141",
       "name": "贤丰控股",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
-      "code": "sz002148",
-      "name": "北纬科技",
       "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
@@ -2976,13 +4926,26 @@
       "m60": false,
       "stars": 3,
       "reversal": null,
-      "strength": "+4.2>+0.8>-3.3",
+      "strength": null,
+      "note": "日线建仓2026-12-22"
+    },
+    {
+      "code": "sz002148",
+      "name": "北纬科技",
+      "entry": "2026-12-22",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": "-1.3>-1.9>-4.3",
       "note": "日线建仓2026-12-22"
     },
     {
       "code": "sz002187",
       "name": "广百股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -2990,12 +4953,12 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sz002286",
       "name": "保龄宝",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3003,7 +4966,20 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sz002291",
+      "name": "遥望科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz002300",
@@ -3021,7 +4997,33 @@
     {
       "code": "sz002343",
       "name": "慈文传媒",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sz002388",
+      "name": "新亚制程",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz002418",
+      "name": "康盛股份",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3029,20 +5031,20 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz002425",
       "name": "凯撒文化",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sz002453",
@@ -3058,6 +5060,32 @@
       "note": "日线建仓2026-12-24"
     },
     {
+      "code": "sz002481",
+      "name": "双塔食品",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz002578",
+      "name": "闽发铝业",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
       "code": "sz002601",
       "name": "龙佰集团",
       "entry": "2026-12-24",
@@ -3071,9 +5099,9 @@
       "note": "日线建仓2026-12-24"
     },
     {
-      "code": "sz002712",
-      "name": "思美传媒",
-      "entry": "2026-12-24",
+      "code": "sz002639",
+      "name": "雪人集团",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3081,13 +5109,39 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-24"
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz002748",
+      "name": "世龙实业",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz002766",
+      "name": "索菱股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz002774",
       "name": "快意电梯",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
@@ -3095,6 +5149,32 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-23"
+    },
+    {
+      "code": "sz002779",
+      "name": "中坚科技",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz002795",
+      "name": "永和智控",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz002798",
@@ -3113,7 +5193,7 @@
       "code": "sz002811",
       "name": "郑中设计",
       "entry": "2026-12-22",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
@@ -3121,6 +5201,32 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-22"
+    },
+    {
+      "code": "sz002855",
+      "name": "捷荣技术",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sz002929",
+      "name": "润建股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": "+4.4>-1.9>-4.3",
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sz002936",
@@ -3149,19 +5255,6 @@
       "note": "日线建仓2026-12-22"
     },
     {
-      "code": "sh600050",
-      "name": "中国联通",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
       "code": "sh600202",
       "name": "哈空调",
       "entry": "2026-12-24",
@@ -3173,6 +5266,32 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-24"
+    },
+    {
+      "code": "sh600228",
+      "name": "返利科技",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sh600229",
+      "name": "城市传媒",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh600241",
@@ -3190,7 +5309,7 @@
     {
       "code": "sh600252",
       "name": "中恒集团",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3198,20 +5317,20 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600261",
       "name": "阳光照明",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600276",
@@ -3227,22 +5346,9 @@
       "note": "日线建仓2026-12-23"
     },
     {
-      "code": "sh600281",
-      "name": "华阳新材",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
       "code": "sh600293",
       "name": "三峡新材",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3250,25 +5356,25 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600327",
       "name": "大东方",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600368",
       "name": "五洲交通",
-      "entry": "2026-12-18",
+      "entry": "2026-12-22",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3276,7 +5382,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-22"
     },
     {
       "code": "sh600388",
@@ -3292,9 +5398,22 @@
       "note": "日线建仓2026-12-23"
     },
     {
+      "code": "sh600408",
+      "name": "安泰集团",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
       "code": "sh600518",
       "name": "康美药业",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3302,7 +5421,33 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sh600529",
+      "name": "山东药玻",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sh600558",
+      "name": "大西洋",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh600609",
@@ -3320,7 +5465,7 @@
     {
       "code": "sh600655",
       "name": "豫园股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3328,7 +5473,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600679",
@@ -3344,9 +5489,9 @@
       "note": "日线建仓2026-12-24"
     },
     {
-      "code": "sh600698",
-      "name": "湖南天雁",
-      "entry": "2026-12-24",
+      "code": "sh600713",
+      "name": "南京医药",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3354,20 +5499,20 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-24"
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh600715",
       "name": "文投控股",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600750",
@@ -3383,22 +5528,22 @@
       "note": "日线建仓2026-12-24"
     },
     {
-      "code": "sh600760",
-      "name": "中航沈飞",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
-    },
-    {
       "code": "sh600802",
       "name": "福建水泥",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sh600822",
+      "name": "上海物贸",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3406,12 +5551,12 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh600825",
       "name": "新华传媒",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3419,7 +5564,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600928",
@@ -3431,13 +5576,13 @@
       "m60": false,
       "stars": 3,
       "reversal": null,
-      "strength": "+5.2>+4.7>-3.3",
+      "strength": null,
       "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh600939",
       "name": "重庆建工",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3445,12 +5590,12 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
-      "code": "sh600959",
-      "name": "江苏有线",
-      "entry": "2026-12-24",
+      "code": "sh600975",
+      "name": "新五丰",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3458,26 +5603,13 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-24"
-    },
-    {
-      "code": "sh600977",
-      "name": "中国电影",
-      "entry": "2026-12-18",
-      "guaili": false,
-      "in_now": true,
-      "week": null,
-      "m60": false,
-      "stars": 3,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh601091",
       "name": "沈鼓集团",
       "entry": "2026-12-22",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
@@ -3489,7 +5621,7 @@
     {
       "code": "sh601188",
       "name": "龙江交通",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3497,7 +5629,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh601366",
@@ -3515,7 +5647,7 @@
     {
       "code": "sh601566",
       "name": "九牧王",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3523,25 +5655,25 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh601595",
       "name": "上海电影",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-23",
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": "趋势确立",
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-23"
     },
     {
       "code": "sh601599",
       "name": "浙文影业",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3549,12 +5681,12 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
-      "code": "sh601929",
-      "name": "吉视传媒",
-      "entry": "2026-12-18",
+      "code": "sh601811",
+      "name": "新华文轩",
+      "entry": "2026-12-25",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3562,7 +5694,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh601949",
@@ -3580,7 +5712,7 @@
     {
       "code": "sh601963",
       "name": "重庆银行",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3588,7 +5720,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh601999",
@@ -3602,6 +5734,32 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-23"
+    },
+    {
+      "code": "sh603030",
+      "name": "全筑股份",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
+      "code": "sh603065",
+      "name": "宿迁联盛",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh603183",
@@ -3630,9 +5788,22 @@
       "note": "日线建仓2026-12-24"
     },
     {
+      "code": "sh603258",
+      "name": "电魂网络",
+      "entry": "2026-12-25",
+      "guaili": true,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
+    },
+    {
       "code": "sh603330",
       "name": "天洋新材",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3640,26 +5811,26 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh603366",
       "name": "日出东方",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh603375",
       "name": "盛景微",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
@@ -3671,7 +5842,7 @@
     {
       "code": "sh603389",
       "name": "亚振家居",
-      "entry": "2026-12-18",
+      "entry": "2026-12-23",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3679,13 +5850,13 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-23"
     },
     {
       "code": "sh603517",
       "name": "绝味食品",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
@@ -3697,7 +5868,7 @@
     {
       "code": "sh603533",
       "name": "掌阅科技",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3705,7 +5876,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh603536",
@@ -3737,7 +5908,7 @@
       "code": "sh603657",
       "name": "春光科技",
       "entry": "2026-12-24",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
@@ -3749,7 +5920,7 @@
     {
       "code": "sh603706",
       "name": "东方环宇",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3757,7 +5928,7 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh603721",
@@ -3771,6 +5942,19 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-23"
+    },
+    {
+      "code": "sh603759",
+      "name": "海天股份",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh603838",
@@ -3801,7 +5985,7 @@
     {
       "code": "sh603967",
       "name": "中创物流",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3809,12 +5993,12 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     },
     {
       "code": "sh603976",
       "name": "正川股份",
-      "entry": "2026-12-18",
+      "entry": "2026-12-21",
       "guaili": false,
       "in_now": true,
       "week": null,
@@ -3822,13 +6006,26 @@
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
+    },
+    {
+      "code": "sh603999",
+      "name": "读者传媒",
+      "entry": "2026-12-25",
+      "guaili": false,
+      "in_now": true,
+      "week": null,
+      "m60": false,
+      "stars": 3,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-25"
     },
     {
       "code": "sh605058",
       "name": "澳弘电子",
       "entry": "2026-12-23",
-      "guaili": false,
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
@@ -3853,15 +6050,15 @@
     {
       "code": "sh605287",
       "name": "德才股份",
-      "entry": "2026-12-18",
-      "guaili": false,
+      "entry": "2026-12-21",
+      "guaili": true,
       "in_now": true,
       "week": null,
       "m60": false,
       "stars": 3,
       "reversal": null,
       "strength": null,
-      "note": "日线建仓2026-12-18"
+      "note": "日线建仓2026-12-21"
     }
   ]
 }
