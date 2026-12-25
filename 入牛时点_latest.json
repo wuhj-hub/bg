@@ -2,21 +2,22 @@
  "date": "2026-12-25",
  "data_month": "2026-12",
  "market_bull": false,
+ "stale_excluded_n": 22,
  "sectors_bull": [
   "小家电",
   "照明设备Ⅱ",
   "银行Ⅱ"
  ],
  "sectors_bull_n": 3,
- "sectors_total": 125,
+ "sectors_total": 124,
  "sectors_bull_l1": [
   "银行"
  ],
  "sectors_bull_l1_n": 1,
- "sectors_total_l1": 32,
- "stocks_bull_n": 171,
- "stocks_total": 3074,
- "breadth_pct": 5.56,
+ "sectors_total_l1": 31,
+ "stocks_bull_n": 170,
+ "stocks_total": 3052,
+ "breadth_pct": 5.57,
  "breadth_level": "🟢 退潮/非牛",
  "breadth_range": "<12%",
  "sector_entry": {
@@ -720,15 +721,6 @@
    "entry_close": 5.94,
    "close": 6.98,
    "ret_pct": 17.5
-  },
-  {
-   "code": "sh601989",
-   "name": "中国重工",
-   "ind": "-",
-   "entry": "2025-08",
-   "entry_close": 5.1,
-   "close": 5.1,
-   "ret_pct": 0.0
   },
   {
    "code": "sh601997",
