@@ -1,62 +1,70 @@
 {
- "date": "2026-12-24",
- "data_date": "2026-12-24",
- "style": "情绪市",
- "icon": "🔥",
- "score": 35,
+ "date": "2026-12-25",
+ "data_date": "2026-12-25",
+ "style": "均衡市",
+ "icon": "⚖️",
+ "score": 11,
  "score_detail": {
-  "size_style": 5,
-  "limitup_structure": 21,
-  "volume_structure": 0,
-  "sector_fund": 9
+  "size_style": -12,
+  "limitup_structure": 9,
+  "volume_structure": 8,
+  "sector_fund": 6
  },
  "size_style": {
-  "hs300_5d": -1.58,
+  "hs300_5d": -2.2,
   "hs300_10d": -2.18,
-  "zz1000_5d": -2.24,
-  "zz1000_10d": -2.0,
-  "rel_5d": -0.66,
-  "rel_10d": 0.18,
-  "rel_20d": 8.88,
-  "zz500_5d": -1.91
+  "zz1000_5d": -3.26,
+  "zz1000_10d": -3.35,
+  "rel_5d": -1.06,
+  "rel_10d": -1.17,
+  "rel_20d": 3.07,
+  "zz500_5d": -2.47
  },
  "limitup_structure": {
-  "limitup": 58,
-  "strong": 125,
-  "width_score": 72.5,
-  "level": "🔥 结构性强（涨停潮·涨少跌多分化）",
+  "limitup": 23,
+  "strong": 46,
+  "width_score": 46.6,
+  "level": "结构分化（涨少跌多·资金抱团）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 4.1,
-  "zhaban_rate": 40.2,
-  "lianban": 8
+  "strong_ratio": 1.5,
+  "zhaban_rate": 56.6,
+  "lianban": 7
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.807,
-  "small_big_ratio_5d": 0.742
+  "small_big_ratio_now": 0.858,
+  "small_big_ratio_5d": 0.768,
+  "vol_shift": "资金流向中小盘"
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "汽车零部件",
-    "zdf": "3.39",
-    "main_net5d": -22.3,
-    "retail_net": -30.7,
-    "tag": "游资型"
-   },
-   {
-    "name": "机器人概念",
-    "zdf": "1.98",
-    "main_net5d": -362.1,
-    "retail_net": -68.3,
+    "name": "电池",
+    "zdf": "0.04",
+    "main_net5d": -23.0,
+    "retail_net": -5.5,
     "tag": "游资型"
    },
    {
     "name": "昨日涨停",
-    "zdf": "1.68",
-    "main_net5d": -80.9,
-    "retail_net": 41.5,
+    "zdf": "-1.31",
+    "main_net5d": -119.3,
+    "retail_net": 28.3,
     "tag": "游资型"
+   },
+   {
+    "name": "半导体",
+    "zdf": "-3.78",
+    "main_net5d": -214.4,
+    "retail_net": 77.0,
+    "tag": "游资型"
+   },
+   {
+    "name": "软件开发",
+    "zdf": "-0.25",
+    "main_net5d": 14.4,
+    "retail_net": -9.1,
+    "tag": "机构型"
    }
   ]
  },
@@ -72,8 +80,8 @@
    "堆量模式": 1
   },
   "gpoints": {},
-  "verdict": "✅ 强共振（风格轴与猛兽双模式一致）",
+  "verdict": "ℹ️ 均衡市（风格轴中性，以猛兽信号为准）",
   "total_scored": 15
  },
- "advice": "游资主导·中小盘题材场子：主扫猛兽堆量模式/武威G1低吸，快进快出；警惕A字杀跌（文章：游资票暴涨暴跌、退潮即A杀），连板退潮日减仓"
+ "advice": "多空风格混杂：三阶漏斗正常执行，大小盘均衡配置，单日脉冲后确认再追"
 }
