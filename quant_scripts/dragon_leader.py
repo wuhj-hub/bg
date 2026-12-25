@@ -34,10 +34,22 @@ import numpy as np
 # ============================================================
 
 try:
-    from md_hl import hl_prices_in_md as _hlmd
+    from md_hl import hl_prices_in_md as _hlmd, hl_price as _hlprice
 except Exception:  # 独立运行时降级（不影响报告）
     def _hlmd(s, *a, **k):
         return s
+
+    def _hlprice(v, *a, **k):
+        return str(v)
+
+
+def _px(r):
+    """现价单元格（2026-12-25）：<15 元直接标红 🔴**x**（与 md_hl 同口径）"""
+    try:
+        v = float(r.get("close") or 0)
+    except Exception:
+        v = 0.0
+    return _hlprice("%.2f" % v) if v > 0 else "—"
 
 
 def _is_mainboard(code) -> bool:
@@ -739,6 +751,11 @@ class DragonLeaderScorer:
 
         # 获取必要数据
         hist = self.fetcher.get_stock_hist(code)
+        try:
+            result['close'] = (round(float(hist['收盘'].iloc[-1]), 2)
+                               if (hist is not None and not hist.empty and '收盘' in hist.columns) else None)
+        except Exception:
+            result['close'] = None
         lhb_df = self.fetcher.get_lhb_stock(code)
         fund_flow = self.fetcher.get_fund_flow(code)
         stock_info = self.fetcher.get_stock_info(code)
@@ -1306,9 +1323,10 @@ def main():
     # 报告（Markdown）
     md = [f"# 🐲 龙头战法池 · {target_date}\n",
           f"> 扫描涨停池 {len(results)} 只 ｜ 入池 **{len(picked)}** 只（≥{args.threshold}分·仅主板·非ST）\n",
-          "| 排名 | 代码 | 名称 | 总分 | 评级 | 仓位建议 |", "|---|---|---|---|---|---|"]
+          "> ⚠️ 现价标红：🔴 = 现价 < 15 元\n",
+          "| 排名 | 代码 | 名称 | 现价 | 总分 | 评级 | 仓位建议 |", "|---|---|---|---|---|---|---|"]
     for i, r in enumerate(picked, 1):
-        md.append(f"| #{i} | {r['code']} | {r['name']} | **{r['total']}** | {r['level']} | {r['position_advice']} |")
+        md.append(f"| #{i} | {r['code']} | {r['name']} | {_px(r)} | **{r['total']}** | {r['level']} | {r['position_advice']} |")
     if not picked:
         md.append("\n📭 今日无标的达到入池门槛。")
     md_path = out_dir / f"龙头战法池_{target_date}.md"
