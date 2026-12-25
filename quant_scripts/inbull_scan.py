@@ -238,6 +238,15 @@ def main():
     if not months:
         print("[ERR] 无月线数据"); return
     cur = months[-1]
+    # 2026-12-25：剔除退市 / 长期停牌（如 601989 中国重工 已被中国船舶吸收合并）
+    #   判据：个股最后一个月线 < 数据月 cur（缺当月 ⇒ 无新鲜价格，不进样本、不进名单、不进占比分母）
+    _last = df.groupby("code")["ym"].max()
+    _stale = sorted(_last[_last < cur].index)
+    if _stale:
+        df = df[df["code"].isin(set(_last[_last >= cur].index))]
+        _nm = [f"{c[2:]}{names.get(c[2:], '')}" for c in _stale[:15]]
+        print(f"[入牛时点] 剔除退市/停牌 {len(_stale)} 只（末月 < {cur}）: "
+              f"{'、'.join(_nm)}{' 等' if len(_stale) > 15 else ''}", flush=True)
     print(f"[入牛时点] 数据月={cur}, 有效标的={df['code'].nunique()}", flush=True)
 
     # 个股
@@ -289,6 +298,7 @@ def main():
     breadth = round(len(stocks_bull) / total * 100, 2) if total else 0.0
     blevel, brange = breadth_level(breadth)
     res = {"date": date_str, "data_month": cur, "market_bull": mkt_bull,
+           "stale_excluded_n": len(_stale),
            "sectors_bull": sectors_bull, "sectors_bull_n": len(sectors_bull),
            "sectors_total": len(ind_bull),
            "sectors_bull_l1": sectors_bull_l1, "sectors_bull_l1_n": len(sectors_bull_l1),
@@ -300,6 +310,7 @@ def main():
            "stocks_bull": stocks_bull}
     json.dump(res, open(os.path.join(OUT, "入牛时点_latest.json"), "w"), ensure_ascii=False, indent=1)
 
+    _stale_note = [f"- 样本剔除: 退市/停牌 {len(_stale)} 只（最后月线 < {cur}）"] if _stale else []
     L = [f"# 板块-个股「入牛时点」扫描 · {date_str}", "",
          f"- 数据月: **{cur}**",
          f"- 大盘（全市场等权）5根月线全向上: **{'是' if mkt_bull else '否'}**",
@@ -308,7 +319,8 @@ def main():
          f"- 入牛行业(细分): **{len(sectors_bull)}/{len(ind_bull)}**",
          f"- 入牛行业(32大类): **{len(sectors_bull_l1)}/{len(l1_bull)}** → {'、'.join(sectors_bull_l1) or '无'}",
          f"- 口径: 月线 MA5/10/20/30 均向上 + 月线DIF向上（前复权）",
-         f"- 广度阈值: ≥20% 牛市确认 / ≥15% 广度扩散 / <12% 退潮（2026-10 复核）", ""]
+         f"- 广度阈值: ≥20% 牛市确认 / ≥15% 广度扩散 / <12% 退潮（2026-10 复核）",
+         *_stale_note, ""]
     if sectors_bull_l1:
         L.append("## 入牛行业（32 大类·申万一级）")
         L.append("")
