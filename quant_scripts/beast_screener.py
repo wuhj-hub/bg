@@ -19,6 +19,23 @@ import numpy as np
 # ============================================================
 #              工具函数
 # ============================================================
+# ── 2026-12-25：猛兽原始报告（beast_results.txt）价格列 & 低价标红 ──
+#   用户要求：报告里价格 < 15 元的标红。txt 报告不支持真彩色，沿用全体系约定用 🔴 前缀
+#   （Markdown 侧统一是 🔴**x**，与盘前报告 hl_price / md_hl.py 同口径）。
+LOW_PRICE_TH = 15.0
+
+
+def px_txt(v):
+    """价格显示：<15 元加 🔴 前缀标红；无效值显示 -。"""
+    try:
+        v = float(v)
+    except Exception:
+        return "-"
+    if v <= 0:
+        return "-"
+    return ("🔴%.2f" % v) if v < LOW_PRICE_TH else ("%.2f" % v)
+
+
 def cli(cmd: str) -> str:
     full_cmd = f"npx -y westock-data-skillhub@1.0.3 {cmd}"
     try:
@@ -2011,7 +2028,7 @@ def main():
         print("  ⚠️ 环境冰点(HTR40<13)：以下领先股降级为观察，不建议入主池")
     print("=" * 72)
     if leaders:
-        print(f"  {'代码':<11} {'名称':<7} {'总分':>4} {'突破':>4} {'RSVA':>5} {'超额5日':>8} {'近高点':>6}  模式  {'月线'}  {'评级'}")
+        print(f"  {'代码':<11} {'名称':<7} {'现价':>7} {'总分':>4} {'突破':>4} {'RSVA':>5} {'超额5日':>8} {'近高点':>6}  模式  {'月线'}  {'评级'}")
         print("  " + "-" * 78)
         for s in leaders:
             d = s["details"]
@@ -2032,6 +2049,7 @@ def main():
             else:
                 m_tag = "—"
             print(f"  {s['code']:<11} {s['name']:<7} "
+                  f"{px_txt(d.get('close')):>8} "
                   f"{s['setup_total']:>3}/{100:<2} "
                   f"{s['breakout_score']:>2}/{15:<2} "
                   f"{d.get('rsva_20',0):>4.0f}  "
@@ -2057,7 +2075,7 @@ def main():
     print("=" * 72)
     if pullbacks:
         pullbacks.sort(key=lambda x: x["vcp_score"], reverse=True)
-        print(f"  {'代码':<11} {'名称':<7} {'VCP':>4} {'距高点':>6} {'量比':>6} {'总分':>4} {'伏击':>4} {'RS_D':>4} {'月线':>6} 备注")
+        print(f"  {'代码':<11} {'名称':<7} {'现价':>7} {'VCP':>4} {'距高点':>6} {'量比':>6} {'总分':>4} {'伏击':>4} {'RS_D':>4} {'月线':>6} 备注")
         print("  " + "-" * 72)
         for s in pullbacks:
             d = s["details"]
@@ -2086,6 +2104,7 @@ def main():
             else:
                 m_tag = "—"
             print(f"  {s['code']:<11} {s['name']:<7} "
+                  f"{px_txt(d.get('close')):>8} "
                   f"{s['vcp_score']:>2}/{20:<2} "
                   f"{d.get('dist_from_high_pct',0):>5.1f}% "
                   f"{d.get('vol_ratio_5_20',1):>4.2f}  "
@@ -2138,7 +2157,8 @@ def main():
     print(f"\n{'=' * 90}")
     print("📋 四、候选股综合评分表")
     print("=" * 90)
-    print(f"  {'排名':>3} {'代码':<11} {'名称':<7} "
+    print("  ⚠️ 低价标红：🔴 = 现价 < 15 元")
+    print(f"  {'排名':>3} {'代码':<11} {'名称':<7} {'现价':>7} "
           f"{'总分':>4} {'VCP':>3} {'均线':>3} {'量能':>3} {'VAD':>3} {'突破':>3} {'断层':>3} {'强度':>4} {'锚定':>4} {'合计':>4}")
     print("  " + "-" * 86)
 
@@ -2158,6 +2178,7 @@ def main():
         anchor_score = next((c.get("anchor_score", "-") for c in candidates if c["code"] == s["code"]), "-")
         anchor_str = f"{int(anchor_score)}" if isinstance(anchor_score, (int, float)) else "-"
         print(f"  {i:>2}  {s['code']:<11} {s['name']:<7} "
+              f"{px_txt(d.get('close')):>8} "
               f"{s['setup_total']:>3}/{100:<2} "
               f"{s['vcp_score']:>2}/{20:<2} "
               f"{s['ma_score']:>2}/{20:<2} "
@@ -2186,7 +2207,7 @@ def main():
             gap_info = f" [断层{s['gap_score_display']}分]" if s["gap_score_display"] >= 8 else ""
             gpoint_info = f" [⚡G点]" if d.get("has_gpoint", False) else ""
             mode_info = f" ({s['trade_mode']})" if s.get("trade_mode") else ""
-            print(f"     {s['name']}({s['code']}) Setup={s['setup_total']}分 "
+            print(f"     {s['name']}({s['code']}) 现价{px_txt(d.get('close'))} Setup={s['setup_total']}分 "
                   f"距高点{d.get('dist_from_high_pct',0):.1f}%{gap_info}{gpoint_info}{mode_info}")
 
     if pullbacks:
