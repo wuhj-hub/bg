@@ -1031,7 +1031,7 @@
   "degraded": false
  },
  "2026-12-25": {
-  "temp": 25.8,
+  "temp": 25.6,
   "level": "冰点",
   "position_cap": 20,
   "subs": {
@@ -1040,12 +1040,12 @@
    "width": 41.6,
    "breadth": 23.8,
    "structure": 10.1,
-   "inbull": 20.1
+   "inbull": 18.5
   },
   "divergence": {
    "index_vs_emotion": -57.4,
    "breadth_vs_width": -17.8,
-   "structure_vs_inbull": -10.0
+   "structure_vs_inbull": -8.4
   },
   "degraded": false
  }
