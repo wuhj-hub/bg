@@ -31,10 +31,22 @@ KLIMIT = 6
 WORKERS = 4
 
 try:
-    from md_hl import hl_prices_in_md as _hlmd
+    from md_hl import hl_prices_in_md as _hlmd, hl_price as _hlprice
 except Exception:  # 独立运行时降级（不影响报告）
     def _hlmd(s, *a, **k):
         return s
+
+    def _hlprice(v, *a, **k):
+        return str(v)
+
+
+def _px(s):
+    """现价单元格（2026-12-25）：<15 元直接标红 🔴**x**（md_hl 同口径）"""
+    try:
+        v = float(s.get("close") or 0)
+    except Exception:
+        v = 0.0
+    return _hlprice("%.2f" % v) if v > 0 else "—"
 
 
 # ============================================================
@@ -393,8 +405,8 @@ def main():
     # 总龙头
     L.append(f"\n## 👑 总龙头（{len(zong)}只）\n")
     if zong:
-        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 类型 | 五维分 |")
-        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|:---|:---:|")
+        L.append("| 代码 | 名称 | 现价 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 类型 | 五维分 |")
+        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|:---:|")
         for s in zong[:5]:
             _m = cls_meta.get((s['code'] or '')[-6:], {})
             _seal = _m.get('seal') or '—'
@@ -407,23 +419,23 @@ def main():
                 _typ = '🐺独狼型'
             else:
                 _typ = '·'
-            L.append(f"| {s['code']} | {s['name']} | **{s['boards']}板** | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {_typ} | {s['score5']} |")
+            L.append(f"| {s['code']} | {s['name']} | {_px(s)} | **{s['boards']}板** | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {_typ} | {s['score5']} |")
     # 高连板梯队（2板+）
     gaolb = sorted([s for s in zt_stocks.values() if s["boards"] >= 2], key=lambda s: (-s["boards"], -s["amount"]))
     L.append(f"\n## 🏆 高连板梯队（2板以上 {len(gaolb)}只）\n")
     if gaolb:
-        L.append("| 代码 | 名称 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 板块 | 机构 | 五维分 |")
-        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|------|:---:|:---:|")
+        L.append("| 代码 | 名称 | 现价 | 连板 | 涨幅% | 成交亿 | 量比 | 封板 | 领涨次数 | 板块 | 机构 | 五维分 |")
+        L.append("|------|------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|------|:---:|:---:|")
         for s in gaolb[:20]:
             _m = cls_meta.get((s['code'] or '')[-6:], {})
             _seal = _m.get('seal') or '—'
             _hn = _m.get('head_num')
-            L.append(f"| {s['code']} | {s['name']} | {s['boards']}板 | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {s.get('sector','')} | {s.get('inst_tag','')} | {s['score5']} |")
+            L.append(f"| {s['code']} | {s['name']} | {_px(s)} | {s['boards']}板 | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {_seal} | {_hn if _hn is not None else '—'} | {s.get('sector','')} | {s.get('inst_tag','')} | {s['score5']} |")
     # 板块龙头表
     L.append(f"\n## 🗂️ 板块龙头（{len(sector_boss)}个板块）\n")
     if sector_boss:
-        L.append("| 板块 | 龙头 | 代码 | 连板 | 封板 | 领涨次数 | 板块热度排名 | 判定 |")
-        L.append("|------|------|------|:---:|:---:|:---:|:---:|:---|")
+        L.append("| 板块 | 龙头 | 代码 | 现价 | 连板 | 封板 | 领涨次数 | 板块热度排名 | 判定 |")
+        L.append("|------|------|------|:---:|:---:|:---:|:---:|:---:|:---|")
         for sec, st in sorted(sector_boss.items(), key=lambda x: x[1].get("sector_rank", 99))[:12]:
             _m = cls_meta.get((st['code'] or '')[-6:], {})
             _seal = _m.get('seal') or '—'
@@ -436,18 +448,18 @@ def main():
                     _tag = '·待确认'
                 else:
                     _tag = '—'
-            L.append(f"| {sec} | {st['name']} | {st['code']} | {st['boards']}板 | {_seal} | {_hn if _hn is not None else '—'} | {st.get('sector_rank','-')} | {_tag} |")
+            L.append(f"| {sec} | {st['name']} | {st['code']} | {_px(st)} | {st['boards']}板 | {_seal} | {_hn if _hn is not None else '—'} | {st.get('sector_rank','-')} | {_tag} |")
     # 中军
     L.append(f"\n## 🏛️ 中军候选（成交额TOP30非涨停·趋势核心）\n")
-    L.append("| 代码 | 名称 | 涨幅% | 成交亿 | 量比 | 五维分 |")
-    L.append("|------|------|:---:|:---:|:---:|:---:|")
+    L.append("| 代码 | 名称 | 现价 | 涨幅% | 成交亿 | 量比 | 五维分 |")
+    L.append("|------|------|:---:|:---:|:---:|:---:|:---:|")
     for s in jun_cand[:15]:
-        L.append(f"| {s['code']} | {s['name']} | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {s['score5']} |")
+        L.append(f"| {s['code']} | {s['name']} | {_px(s)} | {s['chg']:+.1f} | {s['amount']} | {s['vol_ratio']} | {s['score5']} |")
     # 跟风
     L.append(f"\n## 🌬️ 跟风首板（{len(gen)}只，仅列成交额前15）\n")
     gen.sort(key=lambda s: -s["amount"])
     for s in gen[:15]:
-        L.append(f"- {s['code']} {s['name']} 首板 {s['chg']:+.1f}% 成交{s['amount']}亿")
+        L.append(f"- {s['code']} {s['name']} 现价{_px(s)} 首板 {s['chg']:+.1f}% 成交{s['amount']}亿")
     # 见顶预警（含量价背离）
     L.append(f"\n## ⚠️ 见顶五维预警\n")
     warns = []
