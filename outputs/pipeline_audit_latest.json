@@ -1,15 +1,15 @@
 {
- "date": "2026-12-25 07:02",
+ "date": "2026-12-28 07:02",
  "runs": {
-  "total": 100,
+  "total": 99,
   "bad": [
    {
     "name": "领先结构融合扫描",
     "conclusion": "cancelled",
-    "created": "2026-12-24T15:52",
-    "id": 51618986675,
+    "created": "2026-12-25T15:56",
+    "id": 51810591064,
     "event": "schedule",
-    "reason": "⏱️ 撞超时被杀（最长 job 75.3min ≥ 75min×95%）",
+    "reason": "⏱️ 撞超时被杀（最长 job 75.2min ≥ 75min×95%）",
     "timeout": true
    }
   ],
@@ -17,63 +17,77 @@
  },
  "heavy_steps": [
   {
-   "workflow": "板块美女度·日线扫描（每交易日）",
-   "step": "全市场日线扫描（一统天下波段买点→日线底分型→板块美女度→批数）",
-   "minutes": 30.2
+   "workflow": "周线RSV144（周更）",
+   "step": "生成周线RSV144（同花顺全历史，约10~20分钟）",
+   "minutes": 31.4
+  },
+  {
+   "workflow": "板块美女度·周线扫描（每周一次）",
+   "step": "全市场周线扫描（一统天下波段买点→周线底分型→板块美女度→批数）",
+   "minutes": 42.9
   },
   {
    "workflow": "领先结构融合扫描",
    "step": "融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股）",
-   "minutes": 74.8
+   "minutes": 74.9
   },
   {
    "workflow": "入牛三周期（月周日·主板低价15）",
    "step": "入牛三周期扫描 + 上传 + 推送 + 提交",
-   "minutes": 53.6
+   "minutes": 58.7
   },
   {
    "workflow": "全盘量化扫描",
    "step": "市场宽度扫描（全主板涨跌家数分布）",
-   "minutes": 29.4
-  },
-  {
-   "workflow": "全盘量化扫描",
-   "step": "四维共振评分（政策/资金/筹码/关联方四维证据链）",
-   "minutes": 27.6
+   "minutes": 26.9
   }
  ],
  "slow_steps": [
   {
    "workflow": "领先结构融合扫描",
    "step": "融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股）",
-   "minutes": 74.8,
-   "p90": 12.9,
-   "factor": 5.8
+   "minutes": 74.9,
+   "p90": 16.7,
+   "factor": 4.5
   },
   {
    "workflow": "入牛三周期（月周日·主板低价15）",
    "step": "入牛三周期扫描 + 上传 + 推送 + 提交",
-   "minutes": 53.6,
-   "p90": 23.7,
-   "factor": 2.3
+   "minutes": 58.7,
+   "p90": 26.3,
+   "factor": 2.2
+  },
+  {
+   "workflow": "盘后报告生成",
+   "step": "一统天下建仓区股池扫描+跟踪（多周期共振）",
+   "minutes": 10.8,
+   "p90": 7.1,
+   "factor": 1.5
+  },
+  {
+   "workflow": "全盘量化扫描",
+   "step": "一统天下多周期扫描（建仓区+月线反转+RSV50三线强度）",
+   "minutes": 4.5,
+   "p90": 2.8,
+   "factor": 1.6
   }
  ],
  "timeouts": [
   {
    "name": "领先结构融合扫描",
    "conclusion": "cancelled",
-   "created": "2026-12-24T15:52",
-   "id": 51618986675,
+   "created": "2026-12-25T15:56",
+   "id": 51810591064,
    "event": "schedule",
-   "reason": "⏱️ 撞超时被杀（最长 job 75.3min ≥ 75min×95%）",
+   "reason": "⏱️ 撞超时被杀（最长 job 75.2min ≥ 75min×95%）",
    "timeout": true
   }
  ],
  "stale_products": [
   {
    "path": "outputs/paper_portfolio.json",
-   "status": "停更5个交易日(自然6天)",
-   "age": 5,
+   "status": "停更6个交易日(自然9天)",
+   "age": 6,
    "max": 2
   }
  ],
@@ -83,84 +97,84 @@
   {
    "workflow": "quant_scan.yml",
    "label": "全盘量化扫描",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "quant_report.yml",
    "label": "盘后报告生成",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "premarket_report.yml",
    "label": "盘前市场报告",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "intraday_monitor.yml",
    "label": "盘中监控",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-27",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "wangzhe_track.yml",
    "label": "涨停型王者跟踪",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "beast_pool.yml",
    "label": "猛兽突破池扫描",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "yao_gu_pool.yml",
    "label": "妖股池扫描",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "jingjia_track.yml",
    "label": "竞价统计·逐日跟踪",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "selfcheck_daily.yml",
    "label": "体系自检",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "artifact_audit.yml",
    "label": "产物入库审计",
-   "last_success": "2026-12-25",
+   "last_success": "2026-12-28",
    "age": 0,
    "tol": 1
   },
   {
    "workflow": "guard_selfcheck.yml",
    "label": "guard备份自检",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "duowei_fish.yml",
    "label": "多维度·鱼身报告更新",
-   "last_success": "2026-12-24",
+   "last_success": "2026-12-25",
    "age": 1,
    "tol": 1
   },
@@ -168,51 +182,51 @@
    "workflow": "pool_winrate_biweekly.yml",
    "label": "股池胜率总览（双周）",
    "last_success": "2026-12-21",
-   "age": 4,
+   "age": 5,
    "tol": 11
   },
   {
    "workflow": "weight_learn.yml",
    "label": "仲裁权重自学习（月度）",
    "last_success": "2026-12-01",
-   "age": 18,
+   "age": 19,
    "tol": 25
   },
   {
    "workflow": "emotion_backtest_monthly.yml",
    "label": "情绪温度计回测（月度）",
    "last_success": "2026-12-02",
-   "age": 17,
+   "age": 18,
    "tol": 25
   },
   {
    "workflow": "bt_cycle.yml",
    "label": "回测周期（月度）",
    "last_success": "2026-12-01",
-   "age": 18,
+   "age": 19,
    "tol": 25
   },
   {
    "workflow": "evidence_review.yml",
    "label": "evidence月度复核提醒",
    "last_success": "2026-12-01",
-   "age": 18,
+   "age": 19,
    "tol": 25
   },
   {
    "workflow": "inbull_threshold_monitor.yml",
    "label": "入牛阈值漂移监控（季度）",
    "last_success": "2026-10-11",
-   "age": 55,
+   "age": 56,
    "tol": 70
   }
  ],
  "issues": [
   "❌ run 异常 1 个（领先结构融合扫描:cancelled）",
-  "⏱️ 撞超时被杀（已计入 run 异常）：领先结构融合扫描 2026-12-24T15:52 ⏱️ 撞超时被杀（最长 job 75.3min ≥ 75min×95%）",
-  "🐢 较自身基线变慢：领先结构融合扫描/融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） 74.8min(基线P90 12.9min)、入牛三周期（月周日·主板低价15）/入牛三周期扫描 + 上传 + 推送 + 提交 53.6min(基线P90 23.7min)",
-  "⚠️ 重步骤：板块美女度·日线扫描（每交易日）/全市场日线扫描（一统天下波段买点→日线底分型→板块美女度→批数） 30.2min、领先结构融合扫描/融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） 74.8min、入牛三周期（月周日·主板低价15）/入牛三周期扫描 + 上传 + 推送 + 提交 53.6min、全盘量化扫描/市场宽度扫描（全主板涨跌家数分布） 29.4min、全盘量化扫描/四维共振评分（政策/资金/筹码/关联方四维证据链） 27.6min",
-  "⚠️ 产物停更：outputs/paper_portfolio.json(停更5个交易日(自然6天))"
+  "⏱️ 撞超时被杀（已计入 run 异常）：领先结构融合扫描 2026-12-25T15:56 ⏱️ 撞超时被杀（最长 job 75.2min ≥ 75min×95%）",
+  "🐢 较自身基线变慢：领先结构融合扫描/融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） 74.9min(基线P90 16.7min)、入牛三周期（月周日·主板低价15）/入牛三周期扫描 + 上传 + 推送 + 提交 58.7min(基线P90 26.3min)、盘后报告生成/一统天下建仓区股池扫描+跟踪（多周期共振） 10.8min(基线P90 7.1min)、全盘量化扫描/一统天下多周期扫描（建仓区+月线反转+RSV50三线强度） 4.5min(基线P90 2.8min)",
+  "⚠️ 重步骤：周线RSV144（周更）/生成周线RSV144（同花顺全历史，约10~20分钟） 31.4min、板块美女度·周线扫描（每周一次）/全市场周线扫描（一统天下波段买点→周线底分型→板块美女度→批数） 42.9min、领先结构融合扫描/融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） 74.9min、入牛三周期（月周日·主板低价15）/入牛三周期扫描 + 上传 + 推送 + 提交 58.7min、全盘量化扫描/市场宽度扫描（全主板涨跌家数分布） 26.9min",
+  "⚠️ 产物停更：outputs/paper_portfolio.json(停更6个交易日(自然9天))"
  ],
  "status": "FAIL"
 }
