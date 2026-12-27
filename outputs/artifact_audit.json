@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-28",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -231,10 +231,13 @@
    ".github/workflows/quant_scan.yml",
    "quant_scripts/monthly_macd_monitor.py"
   ],
-  "竞价形态_{var}.md": [
+  "jingjia_shape.csv": [
    "quant_scripts/jingjia_path.py"
   ],
-  "jingjia_shape.csv": [
+  "竞价形态跟踪_{var}.md": [
+   "quant_scripts/jingjia_path.py"
+  ],
+  "竞价形态_{var}.md": [
    "quant_scripts/jingjia_path.py"
   ],
   "ww_period_{var}_v21.csv": [
@@ -640,6 +643,9 @@
   "竞价形态_{var}.md": [
    "jingjia_path.yml"
   ],
+  "竞价形态跟踪_{var}.md": [
+   "jingjia_path.yml"
+  ],
   "入牛时点_latest.json": [
    "inbull_scan.yml",
    "quant_report.yml"
@@ -1041,6 +1047,9 @@
   "beast_results.txt": [
    "quant_scan.yml"
   ],
+  "beast_results_{var}.md": [
+   "quant_scan.yml"
+  ],
   "beast_pool_latest.json": [
    "beast_pool.yml",
    "quant_scan.yml"
@@ -1387,6 +1396,7 @@
   "涨停概念排行_latest.json",
   "王者突破_{var}.md",
   "竞价形态_{var}.md",
+  "竞价形态跟踪_{var}.md",
   "竞价快报_{var}.md",
   "竞价统计_{var}.md",
   "组合风控_latest.json",
@@ -1399,6 +1409,7 @@
   "artifact_audit_{var}.md",
   "beast_pool_latest.json",
   "beast_results.txt",
+  "beast_results_{var}.md",
   "breadth_long_history.json",
   "breadth_long_latest.json",
   "caige_articles",
@@ -1455,8 +1466,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-24",
-   "outputs": "2026-12-24",
+   "root": "2026-12-25",
+   "outputs": "2026-12-25",
    "status": "同步"
   },
   {
