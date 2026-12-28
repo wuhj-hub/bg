@@ -64,7 +64,9 @@ CORE_HINTS = ["data_guard", "self_check", "market_width", "run_shuangxian", "bea
 #   ⚠️ 有意**不**豁免「上传/推送」与「提交产物」类业务步骤——那类被吞＝数据静默丢失。
 #   ⚠️ 豁免不再静默 continue，而是单列「🟢信息·设计性豁免」，保证降噪可审计（不被用来掩盖）。
 SAFE_WORKFLOWS = {"probe_em.yml", "probe_kpl.yml", "probe_search.yml", "probe_em_params.yml"}
-SAFE_STEP_HINTS = ["判断是否交易日", "产物契约自检",
+# 2026-12-28：quant_scan「猛兽体系报告」步已把 upload/set_access/commit 三个返回码捕获并打 ::warning::
+#   （12-25 修复），并非静默；但静态扫描仍因同含 2>/dev/null + continue-on-error 判高危 → 加豁免。
+SAFE_STEP_HINTS = ["猛兽体系报告（结构化", "判断是否交易日", "产物契约自检",
                    "数据源交叉验证", "静默失败元审计", "流水线自愈巡检", "参数契约审计",
                    "归因分析", "⑥ 知识库上传健康检查", "提交自检产物", "上传自检报告",
                    "IMA 凭证预检"]
