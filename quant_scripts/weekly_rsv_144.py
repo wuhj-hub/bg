@@ -166,6 +166,20 @@ def main():
         return
 
     out = pd.DataFrame(rows).merge(pd.DataFrame(pool, columns=["code", "name"]), on="code", how="left")
+
+    # 2026-12-28：补「现价」列（腾讯快照，不复权真实价；同花顺是后复权价不可用）供低价标红
+    px = {}
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from fetch import quote as _fq
+        _q = _fq(sorted(out["code"].astype(str).tolist()))
+        px = {str(k)[-6:]: v.get("price") for k, v in _q.items() if v.get("price")}
+        print("现价快照 %d / %d" % (len(px), len(out)), flush=True)
+    except Exception as e:
+        print("现价获取失败（不影响 RSV 结果）：%s" % e, flush=True)
+    out["close"] = out["code"].astype(str).map(lambda c: px.get(c))
+
     os.makedirs(args.out, exist_ok=True)
     p_csv = os.path.join(args.out, "weekly_rsv_144.csv")
     out.to_csv(p_csv, index=False, encoding="utf-8-sig")
@@ -181,11 +195,21 @@ def main():
     L.append("")
     L.append("**周线最强 15 只**：")
     L.append("")
-    L.append("| 代码 | 名称 | 周RSV144 | 周数 |")
-    L.append("|---|---|---|---|")
+    L.append("⚠️ 现价标红：🔴 = 现价 < 15 元")
+    L.append("")
+    L.append("| 代码 | 名称 | 现价 | 周RSV144 | 周数 |")
+    L.append("|---|---|---|---|---|")
     for r in out.nlargest(15, "w_rsv144").itertuples():
-        L.append("| %s | %s | %.1f | %d |" % (r.code, r.name, r.w_rsv144, r.weeks))
-    open(os.path.join(args.out, "weekly_rsv_144.md"), "w", encoding="utf-8").write("\n".join(L))
+        p = getattr(r, "close", None)
+        pt = ("%.2f" % p) if isinstance(p, float) and p == p else "—"
+        L.append("| %s | %s | %s | %.1f | %d |" % (r.code, r.name, pt, r.w_rsv144, r.weeks))
+    md = "\n".join(L)
+    try:
+        from md_hl import hl_prices_in_md
+        md = hl_prices_in_md(md)
+    except Exception as e:
+        print("md_hl 跳过：%s" % e, flush=True)
+    open(os.path.join(args.out, "weekly_rsv_144.md"), "w", encoding="utf-8").write(md)
     print("周线RSV144 → %s（中位 %.1f）" % (p_csv, s.median()))
 
 
