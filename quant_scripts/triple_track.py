@@ -558,8 +558,23 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
                 cur[c] = v
         if len(cur) < 3:
             continue
-        eq = [statistics.mean([v[i] for v in cur.values()]) for i in range(len(ds))]
-        ex = [a - b + 100 for a, b in zip(eq, sz)]
+        # 2026-12-29：成分里若有"窗口期内才上市"的票，series_on 前段是 None → statistics.mean 会 TypeError
+        #   → 改为跳过 None（与下方阶段序列 eq_l 同口径），并把 eq 前值填充后再算超额
+        eq = []
+        for i in range(len(ds)):
+            _vals = [v[i] for v in cur.values() if v[i] is not None]
+            eq.append(statistics.mean(_vals) if _vals else None)
+        _lastv = None
+        for i in range(len(eq)):
+            if eq[i] is None:
+                eq[i] = _lastv
+            else:
+                _lastv = eq[i]
+        if eq[-1] is None:
+            continue
+        ex = [a - b + 100 if (a is not None and b is not None) else None for a, b in zip(eq, sz)]
+        if ex[-1] is None or ex[-4] is None or ex[-6] is None:
+            continue
         rank = sorted(cur, key=lambda c: -cur[c][-1])
         win = sum(1 for c in cur if cur[c][-1] > eq[-1])
         theme_stat = dict(
