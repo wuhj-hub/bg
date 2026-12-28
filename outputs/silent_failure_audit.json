@@ -1,10 +1,10 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "workflows": 35,
- "high_risk": 1,
- "risk_total": 122,
- "info_controlled": 119,
- "info_exempt_design": 55,
+ "high_risk": 0,
+ "risk_total": 121,
+ "info_controlled": 120,
+ "info_exempt_design": 56,
  "issues": {
   "🟢信息·设计性豁免": [
    "artifact_audit.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
@@ -44,6 +44,7 @@
    "quant_report.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L965) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "quant_scan.yml :: 判断是否交易日 (L35) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
+   "quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L450) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "quant_scan.yml :: 🧪 产物契约自检（当日·quant_scan） (L539) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "selfcheck_daily.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送",
    "selfcheck_daily.yml :: ① 数据源交叉验证（westock × 东财 × 腾讯） (L66) — 命中 continue-on-error: true, set +e；自检类步骤，rc 由「异常告警到微信」汇总推送",
@@ -255,9 +256,6 @@
    "weight_learn.yml :: 预热 westock 数据包 (L57) — 命中 continue-on-error: true, || echo（吞错误）；前置步骤失败会在下游取数/扫描步显性暴露",
    "yao_gu_pool.yml :: 安装依赖 (L63) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露",
    "yao_gu_pool.yml :: 预热 westock (L69) — 命中 || true；前置步骤失败会在下游取数/扫描步显性暴露"
-  ],
-  "🔴高危·静默失败": [
-   "quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L450) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿"
   ]
  },
  "per_workflow": {
@@ -1196,9 +1194,9 @@
     "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    },
    {
-    "level": "🔴高危·静默失败",
+    "level": "🟢信息·设计性豁免",
     "step": "猛兽体系报告（结构化·生成/上传/设为不可查看） (L450)",
-    "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿"
+    "detail": "命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；自检类步骤，rc 由「异常告警到微信」汇总推送"
    },
    {
     "level": "🟢信息·受控捕获",
