@@ -106,8 +106,6 @@ def over_budget():
 def fetch_one_tx(code):
     """兜底：腾讯 fqkline 800 根日线（≈3.2 年 ≥144 周），前复权。"""
     with _FB_LOCK:
-        if STAT["fb"] >= FALLBACK_MAX:
-            return None
         STAT["fb"] += 1
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -125,8 +123,13 @@ def fetch_one_tx(code):
 
 
 def fetch_one(code):
+    """主源=腾讯 qfq 800 日线（≈171 周 ≥144 周）；同花顺作兜底。
+    2026-12-28：同花顺 all.js 对 GitHub runner IP 返回 403（12-26/12-28 全市场 0 有效），故主副调换。"""
     if over_budget():                       # 超时预算 → 快速跳过，保住已有结果（不拖死 job）
         return code, None
+    rows = fetch_one_tx(code)
+    if rows:
+        return code, rows
     for k in range(2):
         try:
             s = http_get(THS.format(code), headers=THS_HEADERS)
@@ -136,9 +139,6 @@ def fetch_one(code):
                 return code, rows
         except Exception:
             time.sleep(0.5 + k)
-    rows = fetch_one_tx(code)
-    if rows:
-        return code, rows
     return code, None
 
 
@@ -205,7 +205,7 @@ def main():
                 print("  %d/%d 成功 %d 失败 %d %.0fs" % (i, len(pool), len(rows), fail, time.time() - t0), flush=True)
 
     print("完成：%d 只有效 / %d 只，失败 %d，%.0fs" % (len(rows), len(pool), fail, time.time() - t0), flush=True)
-    if len(rows) < 30:
+    if len(rows) < 30 or (len(pool) > 200 and len(rows) < len(pool) * 0.4):
         print("::error:: 有效样本过少（有效 %d / 池 %d / 失败 %d），放弃写入并保留旧报告" % (len(rows), len(pool), fail))
         sys.exit(1)
 
@@ -230,7 +230,7 @@ def main():
 
     s = out["w_rsv144"]
     L = ["# 周线 RSV（144 周）· %s" % out["last_day"].max(), "",
-         "- 样本：%d 只（失败 %d）｜口径：周收盘在最近 144 周的区间位置（后复权）" % (len(out), fail),
+         "- 样本：%d 只（失败 %d）｜口径：周收盘在最近 144 周的区间位置（前复权·腾讯 800 日线）" % (len(out), fail),
          "- 分档：≥85 强（3 年高位）/ 65~85 偏强 / 35~65 中枢 / <35 弱", "",
          "| 区间 | 只数 | 占比 |", "|---|---|---|"]
     for lab, m in [("≥85 三年高位", s >= 85), ("65~85", (s >= 65) & (s < 85)),
