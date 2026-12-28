@@ -16,7 +16,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +26,7 @@ jobs:
         run: pip install pandas numpy
 
       - name: 生成周线RSV144（同花顺全历史，约10~20分钟）
-        run: python3 quant_scripts/weekly_rsv_144.py --universe all --out outputs
+        run: python3 quant_scripts/weekly_rsv_144.py --universe all --out outputs --workers 20 --budget 2700
 
       - name: 提交产物
         env:
