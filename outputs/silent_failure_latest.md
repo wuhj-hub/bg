@@ -1,14 +1,10 @@
-# 🔍 体系自检元审计 · 2026-12-28
+# 🔍 体系自检元审计 · 2026-12-29
 
-> 扫描 35 个 workflow ｜ 待审风险项 **122** ｜ 🔴高危 **1** ｜ 🟢受控捕获 **50** ｜ 🟢设计性豁免 **55**（以上 🟢 不计入风险项）
+> 扫描 35 个 workflow ｜ 待审风险项 **121** ｜ 🔴高危 **0** ｜ 🟢受控捕获 **50** ｜ 🟢设计性豁免 **56**（以上 🟢 不计入风险项）
 
 > 口径：本审计扫的是**写法层面**「失败会被吞且无法被人看到」的风险面，不是运行日志。
 > 是否真的发生过静默失败，由 `artifact_audit`（产物三方对账）/ `pipeline_audit`（run 状态）
 > / `kb_health_check`（KB 反查）+ 各 workflow 产物契约自检四道**事后**校验兜底。
-
-## 🔴高危·静默失败（1）
-
-- quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L450) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；且包裹核心脚本 → 失败会被吞掉，workflow 仍绿
 
 ## 🟡中危·吞错误（107）
 
@@ -137,7 +133,7 @@
 - weight_learn.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 - yao_gu_pool.yml :: on: 段 — 原生 cron 已停用，仅靠外部 cron-job.org dispatch → 外部配置丢失即静默停摆
 
-## 🟢信息·设计性豁免（55）
+## 🟢信息·设计性豁免（56）
 
 - artifact_audit.yml :: 判断是否交易日 (L34) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - artifact_audit.yml :: 🧪 产物契约自检（当日·artifact_audit） (L101) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -176,6 +172,7 @@
 - quant_report.yml :: 判断是否交易日 (L32) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_report.yml :: 🧪 产物契约自检（当日·quant_report） (L965) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_scan.yml :: 判断是否交易日 (L35) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
+- quant_scan.yml :: 猛兽体系报告（结构化·生成/上传/设为不可查看） (L450) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - quant_scan.yml :: 🧪 产物契约自检（当日·quant_scan） (L539) — 命中 continue-on-error: true, || true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: 判断是否交易日 (L37) — 命中 continue-on-error: true；自检类步骤，rc 由「异常告警到微信」汇总推送
 - selfcheck_daily.yml :: ① 数据源交叉验证（westock × 东财 × 腾讯） (L66) — 命中 continue-on-error: true, set +e；自检类步骤，rc 由「异常告警到微信」汇总推送
@@ -269,7 +266,6 @@
 
 | workflow | 待审风险 | 高危 | 🟢信息 |
 |---|---|---|---|
-| quant_scan.yml | 26 | 1 | 16 |
 | artifact_audit.yml | 2 | — | 3 |
 | beast_pool.yml | 2 | — | 4 |
 | breadth_long.yml | 1 | — | 1 |
@@ -295,6 +291,7 @@
 | probe_kpl.yml | 0 | — | — |
 | probe_search.yml | 0 | — | — |
 | quant_report.yml | 24 | — | 17 |
+| quant_scan.yml | 25 | — | 17 |
 | reversal_rescan.yml | 2 | — | 2 |
 | selfcheck_daily.yml | 1 | — | 12 |
 | triple_track.yml | 4 | — | 1 |
