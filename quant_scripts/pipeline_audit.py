@@ -25,7 +25,8 @@ TOK = os.environ.get("GITHUB_TOKEN", "")
 # 关键产物：路径 → 允许的最大停更天数
 FRESH = {
     "quant_results_latest.json": 1,
-    "outputs/paper_portfolio.json": 2,
+    # 2026-12-28：paper_tracker --update 已于 12-22 从 quant_report 删除（长期 KeyError('entry_date')，
+    #   纸面组合停在 2026-08-05）→ 产物已下线，移出清单，否则每天误报「停更 N 个交易日」。
     "outputs/pool_entries.csv": 2,
     "outputs/market_width_latest.json": 1,   # 2026-10-22：10-15「消灭双副本」后 canonical=outputs/，旧根路径已删除→每日误报「停更」
     "hot_emotion_latest.json": 1,
