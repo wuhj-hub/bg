@@ -26,7 +26,7 @@ jobs:
         run: pip install pandas numpy
 
       - name: 生成周线RSV144（同花顺全历史，约10~20分钟）
-        run: python3 quant_scripts/weekly_rsv_144.py --universe all --out outputs --workers 20 --budget 2700
+        run: python3 quant_scripts/weekly_rsv_144.py --universe all --out outputs --workers 10 --budget 2700
 
       - name: 提交产物
         env:
