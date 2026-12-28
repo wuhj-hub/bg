@@ -5,18 +5,18 @@
   "min_bscore": 80.0,
   "obs_bscore": 75.0
  },
- "updated": "2026-12-24",
- "scan_date": "2026-12-24",
- "scan_fp": "782d8652898d",
+ "updated": "2026-12-28",
+ "scan_date": "2026-12-28",
+ "scan_fp": "895c919ef110",
  "positions": {
   "sh600719": {
    "name": "大连热电",
-   "state": "S3",
-   "held": 3,
+   "state": "S4",
+   "held": 2,
    "batches0": 3,
    "entry_date": "2026-12-24",
    "entry_price": 7.12,
-   "last_price": 7.12,
+   "last_price": 6.42,
    "week_signal": "2026-11-20",
    "weeks_ago": 5,
    "fractal": "2026-12-04",
@@ -24,20 +24,20 @@
    "bscore": 90.0,
    "board": "电力",
    "target": null,
-   "ma5_30": 7.02,
+   "ma5_30": 6.44,
    "trig_day": "2026-12-24 15:00:00",
    "sig_type": "启动",
    "gaochu_handled": false,
-   "last_30m_bar": "2026-12-24 15:00:00"
+   "last_30m_bar": "2026-12-28 15:00:00"
   },
   "sz002617": {
    "name": "露笑科技",
-   "state": "S3",
-   "held": 3,
+   "state": "S4",
+   "held": 2,
    "batches0": 3,
    "entry_date": "2026-12-24",
    "entry_price": 5.62,
-   "last_price": 5.62,
+   "last_price": 5.28,
    "week_signal": "2026-11-13",
    "weeks_ago": 6,
    "fractal": "2026-12-04",
@@ -49,7 +49,7 @@
    "trig_day": "2026-12-24 15:00:00",
    "sig_type": "波段买点",
    "gaochu_handled": false,
-   "last_30m_bar": "2026-12-24 15:00:00"
+   "last_30m_bar": "2026-12-28 15:00:00"
   }
  },
  "closed": [
@@ -104,5 +104,5 @@
    "trigger": null
   }
  },
- "week_file": "全市场一统扫描_周线_2026-12-18.json"
+ "week_file": "全市场一统扫描_周线_latest.json"
 }
