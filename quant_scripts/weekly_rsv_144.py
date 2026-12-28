@@ -25,16 +25,20 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import numpy as np
 import pandas as pd
 
+import sys
+
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 THS = "https://d.10jqka.com.cn/v6/line/hs_{}/02/all.js"
+# 2026-12-28：同花顺 all.js 已要求 Referer，不带直接 403（12-26/12-28 两次全市场 0 有效）
+THS_HEADERS = {"User-Agent": UA, "Referer": "https://stockpage.10jqka.com.cn/"}
 SINA_LIST = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
              "Market_Center.getHQNodeData?page={}&num=100&sort=symbol&asc=1&node=hs_a")
 SINA_COUNT = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
               "Market_Center.getHQNodeStockCount?node=hs_a")
 
 
-def http_get(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+def http_get(url, timeout=25, headers=None):
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
 
@@ -89,16 +93,36 @@ def sina_pool():
     return out
 
 
+def fetch_one_tx(code):
+    """兜底：腾讯 fqkline 800 根日线（≈3.2 年 ≥144 周），前复权。"""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from fetch import ext_fqkline
+        d = ext_fqkline([code], period="day", count=800, fq="qfq", workers=1)
+        bars = None
+        for v in (d or {}).values():
+            bars = v
+            break
+        if bars and len(bars) >= 500:
+            return [(b["date"], b["close"]) for b in bars if b.get("close")]
+    except Exception:
+        pass
+    return None
+
+
 def fetch_one(code):
     for k in range(2):
         try:
-            s = http_get(THS.format(code))
+            s = http_get(THS.format(code), headers=THS_HEADERS)
             i, j = s.find("("), s.rfind(")")
             rows = parse_ths(json.loads(s[i + 1:j]))
             if len(rows) >= 120:
                 return code, rows
         except Exception:
             time.sleep(0.5 + k)
+    rows = fetch_one_tx(code)
+    if rows:
+        return code, rows
     return code, None
 
 
@@ -152,7 +176,8 @@ def main():
                                          "w_rsv144": round((float(w.iloc[-1]) - lo) / (hi - lo) * 100, 1),
                                          "w_pos144": round(len(seg) / float(args.weeks) * 100, 1),
                                          "weeks": int(len(w)),
-                                         "last_week": str(w.index[-1].date())})
+                                         "last_week": str(w.index[-1].date()),
+                                         "last_day": str(df["date"].max().date())})
                         else:
                             fail += 1
                 except Exception:
@@ -162,8 +187,8 @@ def main():
 
     print("完成：%d 只有效 / %d 只，失败 %d，%.0fs" % (len(rows), len(pool), fail, time.time() - t0), flush=True)
     if len(rows) < 30:
-        print("有效样本过少，放弃")
-        return
+        print("::error:: 有效样本过少（有效 %d / 池 %d / 失败 %d），放弃写入并保留旧报告" % (len(rows), len(pool), fail))
+        sys.exit(1)
 
     out = pd.DataFrame(rows).merge(pd.DataFrame(pool, columns=["code", "name"]), on="code", how="left")
 
@@ -185,7 +210,7 @@ def main():
     out.to_csv(p_csv, index=False, encoding="utf-8-sig")
 
     s = out["w_rsv144"]
-    L = ["# 周线 RSV（144 周）· %s" % out["last_week"].max(), "",
+    L = ["# 周线 RSV（144 周）· %s" % out["last_day"].max(), "",
          "- 样本：%d 只（失败 %d）｜口径：周收盘在最近 144 周的区间位置（后复权）" % (len(out), fail),
          "- 分档：≥85 强（3 年高位）/ 65~85 偏强 / 35~65 中枢 / <35 弱", "",
          "| 区间 | 只数 | 占比 |", "|---|---|---|"]
