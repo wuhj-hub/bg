@@ -93,8 +93,22 @@ def sina_pool():
     return out
 
 
+import threading
+STAT = {"t0": time.time(), "budget": 2400, "fb": 0}
+_FB_LOCK = threading.Lock()
+FALLBACK_MAX = 400          # 腾讯兜底最多尝试只数（避免退市股拖死整个 job）
+
+
+def over_budget():
+    return STAT["budget"] > 0 and (time.time() - STAT["t0"]) > STAT["budget"]
+
+
 def fetch_one_tx(code):
     """兜底：腾讯 fqkline 800 根日线（≈3.2 年 ≥144 周），前复权。"""
+    with _FB_LOCK:
+        if STAT["fb"] >= FALLBACK_MAX:
+            return None
+        STAT["fb"] += 1
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from fetch import ext_fqkline
@@ -111,6 +125,8 @@ def fetch_one_tx(code):
 
 
 def fetch_one(code):
+    if over_budget():                       # 超时预算 → 快速跳过，保住已有结果（不拖死 job）
+        return code, None
     for k in range(2):
         try:
             s = http_get(THS.format(code), headers=THS_HEADERS)
@@ -133,7 +149,10 @@ def main():
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--weeks", type=int, default=144)
     ap.add_argument("--out", default="outputs")
+    ap.add_argument("--budget", type=int, default=2400, help="扫描软预算(秒)，超时后跳过剩余股票，用已有结果出报告")
     args = ap.parse_args()
+    STAT["budget"] = args.budget
+    STAT["t0"] = time.time()
 
     if args.universe == "all":
         pool = sina_pool()
