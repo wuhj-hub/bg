@@ -22,13 +22,22 @@ except Exception:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+# 2026-12-28：同花顺 all.js 已要求 Referer（否则 403）；且对 GitHub runner IP 封禁 → 需腾讯/新浪兜底
+THS_HEADERS = ["Referer: https://stockpage.10jqka.com.cn/"]
+STAT = {"t0": time.time(), "budget": 2400}
 
 
-def curl(url, timeout=45):
+def over_budget():
+    return STAT["budget"] > 0 and (time.time() - STAT["t0"]) > STAT["budget"]
+
+
+def curl(url, timeout=45, headers=None):
     for i in range(4):
         try:
-            r = subprocess.run(["curl", "-s", "--max-time", str(timeout), "-A", UA, url],
-                               capture_output=True, text=True)
+            cmd = ["curl", "-s", "--max-time", str(timeout), "-A", UA]
+            for h in (headers or []):
+                cmd += ["-H", h]
+            r = subprocess.run(cmd + [url], capture_output=True, text=True)
             if r.stdout and "quotebridge" in r.stdout:
                 return r.stdout.strip()
         except Exception:
@@ -63,15 +72,41 @@ def parse_ths(txt):
     return out
 
 
+def fetch_one_sina(code, datalen=1500):
+    """兜底：新浪日线（1500 根 ≈ 6 年 / 74 个月 ≥ 本脚本 60 个月下限），不复权。"""
+    sym = ("sh" if code[0] in "69" else "sz") + code
+    url = ("https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData"
+           "?symbol=%s&scale=240&ma=no&datalen=%d" % (sym, datalen))
+    for i in range(2):
+        try:
+            r = subprocess.run(["curl", "-s", "--max-time", "30", "-A", UA,
+                                "-H", "Referer: https://finance.sina.com.cn", url],
+                               capture_output=True, text=True)
+            t = (r.stdout or "").strip()
+            if t.startswith("["):
+                arr = json.loads(t)
+                if arr:
+                    STAT["sina"] = STAT.get("sina", 0) + 1
+                    return [(x["day"], float(x["close"])) for x in arr if x.get("close")]
+        except Exception:
+            pass
+        time.sleep(0.5 + i)
+    return None
+
+
 def fetch_one(code):
-    txt = curl(f"http://d.10jqka.com.cn/v6/line/hs_{code}/02/all.js")
-    if not txt:
+    if over_budget():
         return code, None
-    try:
-        v = parse_ths(txt)
-        return code, v or None
-    except Exception:
-        return code, None
+    txt = curl(f"https://d.10jqka.com.cn/v6/line/hs_{code}/02/all.js", headers=THS_HEADERS)
+    if txt:
+        try:
+            v = parse_ths(txt)
+            if v:
+                return code, v
+        except Exception:
+            pass
+    v = fetch_one_sina(code, 1500) or fetch_one_sina(code, 1023)
+    return code, v
 
 
 def do_fetch(codes, cache):
@@ -92,12 +127,15 @@ def do_fetch(codes, cache):
             if done % 400 == 0:
                 print(f"  {done}/{len(codes)} ok={len(res)} {time.time()-t0:.0f}s", flush=True)
                 pickle.dump(res, open(os.path.join(cache, "pkl_tmp.pkl"), "wb"))
-    if fail:
+    if fail and not over_budget():
         with ThreadPoolExecutor(max_workers=4) as ex:
             for fu in as_completed([ex.submit(fetch_one, c) for c in fail]):
                 c, v = fu.result()
                 if v:
                     res[c] = v
+    if len(codes) >= 100 and len(res) < len(codes) * 0.4:
+        print(f"::error:: 领先结构取数有效样本过少 {len(res)}/{len(codes)}（源被封/限流），放弃写入", flush=True)
+        raise SystemExit(1)
     tmp = os.path.join(cache, "daily_close.tmp")
     pickle.dump(res, open(tmp, "wb"))
     os.replace(tmp, os.path.join(cache, "daily_close.pkl"))
@@ -153,7 +191,7 @@ def hl(v):
         return "—"
     t = f"{v:.2f}" if v >= 1 else f"{v:.3f}"
     if v < 15:
-        return f'<span style="color:#e60012"><b>{t}</b></span>'
+        return f"🔴**{t}**"          # 2026-12-28：统一 md_hl 样式（KB 不渲染 <span>）
     return t
 
 
@@ -167,7 +205,10 @@ def main():
     ap.add_argument("--outdir", default=os.path.join(ROOT, "outputs"))
     ap.add_argument("--mode", default="daily", choices=["daily", "monthend"], help="monthend=只用已收完的月（月末正式版）")
     ap.add_argument("--push", action="store_true")
+    ap.add_argument("--budget", type=int, default=2400, help="取数软预算(秒)，超时跳过剩余，用已取到的出报告")
     a = ap.parse_args()
+    STAT["budget"] = a.budget
+    STAT["t0"] = time.time()
     os.makedirs(a.cache, exist_ok=True)
     os.makedirs(a.outdir, exist_ok=True)
 
@@ -297,7 +338,11 @@ def main():
          "- 行业口径：表一 = 32 大类（申万一级），表二 = 128 细分（东财）；成分等权合成指数",
          "- 入牛 = 月线 MA5/10/20/30 向上 + DIF(EMA10−EMA22) 向上；「领先个股」= 当前已入牛的成分股",
          "- 分型：扩散型（≥3 只且入牛前3市值占行业<50%）/ 混合型 / 单极型（前3≥60%，多为大票独立行情）",
-         "- 括号内为「本轮入牛月 · 总市值 · 现价」，**现价 <15 元标红加粗**\n",
+         "- 括号内为「本轮入牛月 · 总市值 · 现价」，**现价 <15 元标红加粗**\n"]
+    if STAT.get("sina", 0) > 0.3 * max(1, len(stocks)):
+        L.insert(5, "- ⚠️ 数据源降级：%d/%d 只走新浪兜底（**不复权**，约 75 个月历史），入牛月可能比全历史口径偏晚\n"
+                 % (STAT["sina"], len(stocks)))
+    L += [
          "## 表一 · 32 大类行业 × 领先个股\n",
          "| 行业 | 行业状态 | 行业入牛月 | 成分 | 已入牛 | 占比 | 分型 | 领先个股（入牛月·市值·现价） | 近1月% | 近3月% |",
          "|---|---|---|---|---|---|---|---|---|---|"]
