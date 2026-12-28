@@ -1177,6 +1177,25 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
         _rsd = ''
         if b.get('rsr_date') and b.get('rsr_date') != b['last_day']:
             _rsd = '（RSR %s）' % b['rsr_date'][5:]
+        # 2026-12-29：右轴加「相对窗口首日 %」刻度 —— 第 2/3 名是"首日归一 K 线"，涨跌幅可直接读；
+        #   与左轴龙头价位严格一一对应（同一 ylim 换算），并在 0% 处画一条横虚线（=龙头首日收盘价）。
+        try:
+            _base_px = seg[0]['c']
+            _yl0, _yl1 = ax.get_ylim()
+            axr = ax.twinx()
+            axr.set_ylim((_yl0 / _base_px - 1) * 100, (_yl1 / _base_px - 1) * 100)
+            _tks = ax.get_yticks()
+            axr.set_yticks([(t / _base_px - 1) * 100 for t in _tks])
+            axr.set_yticklabels(['%+.1f%%' % ((t / _base_px - 1) * 100) for t in _tks], fontsize=8.5)
+            axr.set_ylabel('相对首日 %s 收盘的涨幅' % seg[0]['d'][5:], fontsize=9, color='#7f8c8d')
+            axr.tick_params(colors='#7f8c8d', labelsize=8.5)
+            for _sp in ('top', 'left'):
+                axr.spines[_sp].set_visible(False)
+            axr.grid(False)
+            axr.axhline(0, color='#95a5a6', ls='--', lw=.8, zorder=1)
+        except Exception as _e:
+            print('右轴百分比刻度跳过：%s' % _e)
+
         ax.set_title('%s · %s ｜ %s（超额 %+.1fpp，扩散 %d/%d）\n当前阶段 %s（%s 起）%s｜ 主图 %s + 叠加（%s）｜ %s' % (
             v['kind'], name, v['stage'], v['ex'], v['diff'][0], v['diff'][1],
             v['stage'], _since, ('｜ ' + _irt + _rsd) if _irt else '',
