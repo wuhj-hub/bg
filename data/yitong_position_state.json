@@ -5,9 +5,9 @@
   "min_bscore": 80.0,
   "obs_bscore": 75.0
  },
- "updated": "2026-12-28",
- "scan_date": "2026-12-28",
- "scan_fp": "895c919ef110",
+ "updated": "2026-12-29",
+ "scan_date": "2026-12-29",
+ "scan_fp": "ee1bc4216f83",
  "positions": {
   "sh600719": {
    "name": "大连热电",
@@ -16,7 +16,7 @@
    "batches0": 3,
    "entry_date": "2026-12-24",
    "entry_price": 7.12,
-   "last_price": 6.42,
+   "last_price": 6.18,
    "week_signal": "2026-11-20",
    "weeks_ago": 5,
    "fractal": "2026-12-04",
@@ -24,20 +24,20 @@
    "bscore": 90.0,
    "board": "电力",
    "target": null,
-   "ma5_30": 6.44,
+   "ma5_30": 6.17,
    "trig_day": "2026-12-24 15:00:00",
    "sig_type": "启动",
    "gaochu_handled": false,
-   "last_30m_bar": "2026-12-28 15:00:00"
+   "last_30m_bar": "2026-12-29 15:00:00"
   },
   "sz002617": {
    "name": "露笑科技",
    "state": "S4",
-   "held": 2,
+   "held": 1,
    "batches0": 3,
    "entry_date": "2026-12-24",
    "entry_price": 5.62,
-   "last_price": 5.28,
+   "last_price": 5.15,
    "week_signal": "2026-11-13",
    "weeks_ago": 6,
    "fractal": "2026-12-04",
@@ -49,7 +49,7 @@
    "trig_day": "2026-12-24 15:00:00",
    "sig_type": "波段买点",
    "gaochu_handled": false,
-   "last_30m_bar": "2026-12-28 15:00:00"
+   "last_30m_bar": "2026-12-29 15:00:00"
   }
  },
  "closed": [
