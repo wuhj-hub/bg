@@ -1381,19 +1381,6 @@
       "note": "日线建仓2026-12-28+周线+60m"
     },
     {
-      "code": "sz002671",
-      "name": "龙泉股份",
-      "entry": "2026-12-29",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-09",
-      "m60": true,
-      "stars": 5,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-29+周线+60m"
-    },
-    {
       "code": "sz002672",
       "name": "东江环保",
       "entry": "2026-12-25",
@@ -1873,19 +1860,6 @@
       "reversal": null,
       "strength": null,
       "note": "日线建仓2026-12-28+周线+60m"
-    },
-    {
-      "code": "sh600246",
-      "name": "万通发展",
-      "entry": "2026-12-23",
-      "guaili": false,
-      "in_now": true,
-      "week": "2026-11-16",
-      "m60": true,
-      "stars": 5,
-      "reversal": null,
-      "strength": null,
-      "note": "日线建仓2026-12-23+周线+60m"
     },
     {
       "code": "sh600248",
@@ -4956,6 +4930,19 @@
       "note": "日线建仓2026-12-24+周线"
     },
     {
+      "code": "sz002671",
+      "name": "龙泉股份",
+      "entry": "2026-12-29",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-09",
+      "m60": false,
+      "stars": 4,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-29+周线"
+    },
+    {
       "code": "sz002677",
       "name": "浙江美大",
       "entry": "2026-12-25",
@@ -5482,6 +5469,19 @@
       "guaili": false,
       "in_now": true,
       "week": "2026-11-09",
+      "m60": false,
+      "stars": 4,
+      "reversal": null,
+      "strength": null,
+      "note": "日线建仓2026-12-23+周线"
+    },
+    {
+      "code": "sh600246",
+      "name": "万通发展",
+      "entry": "2026-12-23",
+      "guaili": false,
+      "in_now": true,
+      "week": "2026-11-16",
       "m60": false,
       "stars": 4,
       "reversal": null,
