@@ -1199,9 +1199,19 @@ def render_decision(b, klines, outdir, window=90, dpi=155):
             _yl0, _yl1 = ax.get_ylim()
             axr = ax.twinx()
             axr.set_ylim((_yl0 / _base_px - 1) * 100, (_yl1 / _base_px - 1) * 100)
-            _tks = ax.get_yticks()
-            axr.set_yticks([(t / _base_px - 1) * 100 for t in _tks])
-            axr.set_yticklabels(['%+.1f%%' % ((t / _base_px - 1) * 100) for t in _tks], fontsize=8.5)
+            # 右轴用"整百分比"刻度（左轴价位刻度换算成 % 常常不是整数%；且下方留白区会换算成
+            #   −100% 以下的怪刻度 → 只保留 ≥ −60% 的整数档）
+            _p0 = max((_yl0 / _base_px - 1) * 100, -60.0)
+            _p1 = (_yl1 / _base_px - 1) * 100
+            _st = next((x for x in (2, 5, 10, 20, 25, 50) if _p1 - _p0 <= x * 8), 100)
+            import math as _m
+            _t = _m.ceil(_p0 / _st) * _st
+            _tk = []
+            while _t <= _p1 + 1e-9:
+                _tk.append(_t)
+                _t += _st
+            axr.set_yticks(_tk)
+            axr.set_yticklabels(['%+.0f%%' % v if abs(v) >= 1 else '0%' for v in _tk], fontsize=8.5)
             axr.set_ylabel('相对首日 %s 收盘的涨幅' % seg[0]['d'][5:], fontsize=9, color='#7f8c8d')
             axr.tick_params(colors='#7f8c8d', labelsize=8.5)
             for _sp in ('top', 'left'):
