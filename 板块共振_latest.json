@@ -1,12 +1,45 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "source": "local(westock独立口径·无外部依赖)",
- "pool_size": 49,
+ "pool_size": 44,
  "resonance_boards": [
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "zdf": 0.73,
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "zdf": 2.51,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "软件开发",
+   "code": "pt01801104",
+   "zdf": 2.39,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "金属新材料",
+   "code": "pt01801051",
+   "zdf": 1.7,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "白酒Ⅱ",
+   "code": "pt01801125",
+   "zdf": 0.42,
    "strength": 5,
    "factors": [
     "进场",
@@ -14,19 +47,65 @@
    ]
   }
  ],
- "grab_top": [],
+ "grab_top": [
+  {
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "value": 7
+  },
+  {
+   "name": "软件开发",
+   "code": "pt01801104",
+   "value": 7
+  },
+  {
+   "name": "金属新材料",
+   "code": "pt01801051",
+   "value": 7
+  }
+ ],
  "entry_top": [
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 4.7
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "value": 12.1
+  },
+  {
+   "name": "软件开发",
+   "code": "pt01801104",
+   "value": 8.6
+  },
+  {
+   "name": "白酒Ⅱ",
+   "code": "pt01801125",
+   "value": 7.6
+  },
+  {
+   "name": "金属新材料",
+   "code": "pt01801051",
+   "value": 0.1
   }
  ],
  "absorption_top": [
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 0.22
+   "name": "白酒Ⅱ",
+   "code": "pt01801125",
+   "value": 1.19
+  },
+  {
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "value": 0.73
+  },
+  {
+   "name": "软件开发",
+   "code": "pt01801104",
+   "value": 0.28
+  },
+  {
+   "name": "金属新材料",
+   "code": "pt01801051",
+   "value": 0.02
   }
  ],
  "control_top": [],
