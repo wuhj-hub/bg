@@ -1,48 +1,48 @@
 {
- "data_date": "2026-12-28",
- "run_date": "2026-12-28",
- "temp": 26.0,
- "level": "冰点",
- "position_cap": 20,
+ "data_date": "2026-12-29",
+ "run_date": "2026-12-29",
+ "temp": 33.8,
+ "level": "偏冷",
+ "position_cap": 30,
  "subs": {
   "index_trend": {
-   "raw": 2.4,
-   "score": 2.4,
+   "raw": 11.7,
+   "score": 11.7,
    "w": 0.28,
    "src": "beast_safety",
-   "date": "2026-12-28"
+   "date": "2026-12-29"
   },
   "emotion": {
-   "raw": 34.0,
-   "score": 34.0,
+   "raw": 42.0,
+   "score": 42.0,
    "w": 0.2,
    "src": "hot_emotion",
-   "date": "2026-12-28"
+   "date": "2026-12-29"
   },
   "width": {
-   "raw": 68.3,
-   "score": 67.7,
+   "raw": 86.2,
+   "score": 86.2,
    "w": 0.18,
    "src": "market_width",
-   "date": "2026-12-28"
+   "date": "2026-12-29"
   },
   "breadth": {
-   "raw": 5.72,
-   "score": 23.6,
+   "raw": 5.98,
+   "score": 24.9,
    "w": 0.16,
    "src": "xihu_breadth",
-   "date": "2026-12-28"
+   "date": "2026-12-29"
   },
   "structure": {
-   "raw": 13.0,
-   "score": 9.8,
+   "raw": 13.7,
+   "score": 10.3,
    "w": 0.09,
    "src": "yearline_breadth",
-   "date": "2026-12-28"
+   "date": "2026-12-29"
   },
   "inbull": {
-   "raw": 5.62,
-   "score": 18.7,
+   "raw": 5.64,
+   "score": 18.8,
    "w": 0.09,
    "src": "inbull_scan",
    "date": "2026-12-28"
@@ -55,13 +55,13 @@
  },
  "phase": {
   "label": "中性",
-  "limitup": 41,
-  "date": "2026-12-28"
+  "limitup": 53,
+  "date": "2026-12-29"
  },
  "divergence": {
-  "index_vs_emotion": -31.6,
-  "breadth_vs_width": -44.1,
-  "structure_vs_inbull": -8.9
+  "index_vs_emotion": -30.3,
+  "breadth_vs_width": -61.3,
+  "structure_vs_inbull": -8.5
  },
  "degraded": false,
  "missing": [],
@@ -76,14 +76,14 @@
  "method": "linear+anchors(stage1)",
  "gate_applied": true,
  "mid_signal": {
-  "state": "转弱",
-  "icon": "⚠️",
-  "date": "2026-12-28",
+  "state": "关",
+  "icon": "🔴",
+  "date": "2026-12-29",
   "new4_n": 1,
   "above10_n": 1,
   "n": 16,
   "red_n": 1,
-  "newlow_n": 14,
+  "newlow_n": 4,
   "weekly_ok": false,
   "daily_ok": false,
   "div_n": 3,
