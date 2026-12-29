@@ -94,7 +94,7 @@
   "name": "东方证券",
   "nmc": 580.3788185328,
   "signal": "2026-12-15",
-  "weeks_ago": 9,
+  "weeks_ago": 10,
   "fractal": "2026-12-17",
   "kind": "标准",
   "close": 7.77
@@ -272,12 +272,12 @@
  {
   "code": "603389",
   "name": "亚振家居",
-  "nmc": 114.03436799999999,
+  "nmc": 115.61088000000001,
   "signal": "2026-12-15",
-  "weeks_ago": 9,
-  "fractal": null,
-  "kind": "",
-  "close": 43.4
+  "weeks_ago": 10,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 44.0
  },
  {
   "code": "603533",
@@ -692,12 +692,12 @@
  {
   "code": "301301",
   "name": "川宁生物",
-  "nmc": 149.123445,
+  "nmc": 152.02121,
   "signal": "2026-12-15",
-  "weeks_ago": 9,
+  "weeks_ago": 10,
   "fractal": null,
   "kind": "",
-  "close": 6.69
+  "close": 6.82
  },
  {
   "code": "301314",
@@ -752,72 +752,72 @@
  {
   "code": "605117",
   "name": "德业股份",
-  "nmc": 786.6336640816,
+  "nmc": 777.338704956,
   "signal": "2026-12-16",
-  "weeks_ago": 8,
+  "weeks_ago": 9,
   "fractal": "2026-12-28",
   "kind": "标准",
-  "close": 61.78
+  "close": 61.05
  },
  {
   "code": "688213",
   "name": "思特威",
-  "nmc": 233.2348886945,
+  "nmc": 227.26051469729998,
   "signal": "2026-12-16",
-  "weeks_ago": 8,
+  "weeks_ago": 9,
   "fractal": "2026-12-21",
   "kind": "标准",
-  "close": 71.65
+  "close": 69.93
  },
  {
   "code": "300266",
   "name": "兴源环境",
-  "nmc": 16.6171948448,
+  "nmc": 14.753584208,
   "signal": "2026-12-16",
-  "weeks_ago": 8,
+  "weeks_ago": 9,
   "fractal": "2026-12-21",
   "kind": "标准",
-  "close": 1.07
+  "close": 0.95
  },
  {
   "code": "600156",
   "name": "华升股份",
-  "nmc": 19.9446908192,
+  "nmc": 20.1859572404,
   "signal": "2026-12-17",
-  "weeks_ago": 7,
+  "weeks_ago": 8,
   "fractal": null,
   "kind": "",
-  "close": 4.96
+  "close": 5.02
  },
  {
   "code": "000819",
   "name": "岳阳兴长",
-  "nmc": 38.5053151512,
+  "nmc": 38.066091024,
   "signal": "2026-12-17",
-  "weeks_ago": 7,
+  "weeks_ago": 8,
   "fractal": "2026-12-22",
   "kind": "标准",
-  "close": 10.52
+  "close": 10.4
  },
  {
   "code": "001358",
   "name": "兴欣新材",
-  "nmc": 11.520645608,
+  "nmc": 11.6175005932,
   "signal": "2026-12-17",
-  "weeks_ago": 7,
+  "weeks_ago": 8,
   "fractal": null,
   "kind": "",
-  "close": 22.6
+  "close": 22.79
  },
  {
   "code": "002036",
   "name": "联创电子",
-  "nmc": 38.3134802325,
+  "nmc": 39.052307675,
   "signal": "2026-12-17",
-  "weeks_ago": 7,
-  "fractal": null,
-  "kind": "",
-  "close": 3.63
+  "weeks_ago": 8,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 3.7
  },
  {
   "code": "600050",
@@ -832,749 +832,749 @@
  {
   "code": "600368",
   "name": "五洲交通",
-  "nmc": 62.4545696904,
+  "nmc": 61.97167353300001,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
+  "weeks_ago": 7,
   "fractal": "2026-12-25",
-  "kind": "标准",
-  "close": 3.88
- },
- {
-  "code": "600655",
-  "name": "豫园股份",
-  "nmc": 149.7590815105,
-  "signal": "2026-12-18",
-  "weeks_ago": 6,
-  "fractal": "2026-12-22",
   "kind": "标准",
   "close": 3.85
  },
  {
+  "code": "600655",
+  "name": "豫园股份",
+  "nmc": 144.70228135559998,
+  "signal": "2026-12-18",
+  "weeks_ago": 7,
+  "fractal": "2026-12-22",
+  "kind": "标准",
+  "close": 3.72
+ },
+ {
   "code": "603363",
   "name": "傲农生物",
-  "nmc": 45.3249176593,
+  "nmc": 46.184157804499996,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
+  "weeks_ago": 7,
   "fractal": null,
   "kind": "",
-  "close": 2.11
+  "close": 2.15
  },
  {
   "code": "688111",
   "name": "金山办公",
-  "nmc": 986.9565762450001,
+  "nmc": 969.9736845240001,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
+  "weeks_ago": 7,
   "fractal": "2026-12-24",
   "kind": "标准",
-  "close": 212.7
+  "close": 209.04
  },
  {
   "code": "002047",
   "name": "宝鹰股份",
   "nmc": 28.807262528,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
-  "fractal": null,
-  "kind": "",
+  "weeks_ago": 7,
+  "fractal": "2026-12-29",
+  "kind": "标准",
   "close": 1.9
  },
  {
   "code": "002127",
   "name": "南极电商",
-  "nmc": 47.0756987292,
+  "nmc": 46.876225429499996,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
+  "weeks_ago": 7,
   "fractal": "2026-12-22",
   "kind": "标准",
-  "close": 2.36
+  "close": 2.35
  },
  {
   "code": "002148",
   "name": "北纬科技",
-  "nmc": 28.1440605264,
+  "nmc": 28.549984476299997,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
-  "fractal": null,
-  "kind": "",
-  "close": 6.24
+  "weeks_ago": 7,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 6.33
  },
  {
   "code": "002286",
   "name": "保龄宝",
-  "nmc": 27.9485313408,
+  "nmc": 28.835786304000003,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
+  "weeks_ago": 7,
   "fractal": "2026-12-22",
   "kind": "标准",
-  "close": 7.56
+  "close": 7.8
  },
  {
   "code": "002535",
   "name": "林州重机",
-  "nmc": 12.7623718485,
+  "nmc": 13.2101743695,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
-  "fractal": null,
-  "kind": "",
-  "close": 1.71
+  "weeks_ago": 7,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 1.77
  },
  {
   "code": "300940",
   "name": "南极光",
-  "nmc": 15.4489520232,
+  "nmc": 15.590685527999998,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
-  "fractal": null,
-  "kind": "",
-  "close": 9.81
+  "weeks_ago": 7,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 9.9
  },
  {
   "code": "301010",
   "name": "晶雪节能",
-  "nmc": 16.416,
+  "nmc": 16.7184,
   "signal": "2026-12-18",
-  "weeks_ago": 6,
+  "weeks_ago": 7,
   "fractal": null,
   "kind": "",
-  "close": 15.2
+  "close": 15.48
  },
  {
   "code": "600518",
   "name": "康美药业",
-  "nmc": 157.5748149432,
+  "nmc": 142.3702275364,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 1.14
+  "close": 1.03
  },
  {
   "code": "600936",
   "name": "北投科技",
-  "nmc": 49.2952740505,
+  "nmc": 48.6268635549,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 2.95
+  "close": 2.91
  },
  {
   "code": "600939",
   "name": "重庆建工",
-  "nmc": 45.659398656,
+  "nmc": 45.278903667200005,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 2.4
+  "close": 2.38
  },
  {
   "code": "603967",
   "name": "中创物流",
-  "nmc": 41.530671858,
+  "nmc": 41.669338542,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
-  "fractal": null,
-  "kind": "",
-  "close": 11.98
+  "weeks_ago": 6,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 12.02
  },
  {
   "code": "000001",
   "name": "平安银行",
-  "nmc": 2344.2067469128,
+  "nmc": 2355.8501579074,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
-  "fractal": null,
-  "kind": "",
-  "close": 12.08
+  "weeks_ago": 6,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 12.14
  },
  {
   "code": "000090",
   "name": "天健集团",
-  "nmc": 39.0508126206,
+  "nmc": 38.490274640399996,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 2.09
+  "close": 2.06
  },
  {
   "code": "000898",
   "name": "鞍钢股份",
-  "nmc": 128.9116297296,
+  "nmc": 124.1371249248,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 1.62
+  "close": 1.56
  },
  {
   "code": "000958",
   "name": "电投产融",
-  "nmc": 279.01253029860004,
+  "nmc": 269.5223081796,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": "2026-12-28",
   "kind": "标准",
-  "close": 4.41
+  "close": 4.26
  },
  {
   "code": "002289",
   "name": "宇顺电子",
-  "nmc": 58.2068645193,
+  "nmc": 55.956528408699995,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 21.21
+  "close": 20.39
  },
  {
   "code": "300561",
   "name": "汇金科技",
-  "nmc": 32.422243703,
+  "nmc": 33.2900509694,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 13.45
+  "close": 13.81
  },
  {
   "code": "301256",
   "name": "华融化学",
-  "nmc": 38.976,
+  "nmc": 39.216,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": "2026-12-23",
   "kind": "标准",
-  "close": 8.12
+  "close": 8.17
  },
  {
   "code": "301322",
   "name": "绿通科技",
-  "nmc": 33.336111195,
+  "nmc": 33.6921279165,
   "signal": "2026-12-21",
-  "weeks_ago": 5,
+  "weeks_ago": 6,
   "fractal": null,
   "kind": "",
-  "close": 30.9
+  "close": 31.23
  },
  {
   "code": "600981",
   "name": "苏豪汇鸿",
-  "nmc": 39.018337540800005,
+  "nmc": 38.121364264,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 1.74
+  "close": 1.7
  },
  {
   "code": "603629",
   "name": "利通电子",
-  "nmc": 164.9344547,
+  "nmc": 167.25186526,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 45.55
+  "close": 46.19
  },
  {
   "code": "603887",
   "name": "城地香江",
-  "nmc": 41.2390153385,
+  "nmc": 41.9012477016,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
-  "fractal": null,
-  "kind": "",
-  "close": 6.85
+  "weeks_ago": 5,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 6.96
  },
  {
   "code": "603928",
   "name": "兴业股份",
-  "nmc": 35.7057792,
+  "nmc": 35.773920000000004,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 10.48
+  "close": 10.5
  },
  {
   "code": "688047",
   "name": "龙芯中科",
-  "nmc": 333.1508,
+  "nmc": 336.038,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": "2026-12-25",
   "kind": "标准",
-  "close": 83.08
+  "close": 83.8
  },
  {
   "code": "688538",
   "name": "和辉光电",
-  "nmc": 94.9118894625,
+  "nmc": 89.1596537375,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 1.65
+  "close": 1.55
  },
  {
   "code": "000530",
   "name": "冰山冷热",
-  "nmc": 50.16975821,
+  "nmc": 50.769874935,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 8.36
+  "close": 8.46
  },
  {
   "code": "000889",
   "name": "中嘉博创",
-  "nmc": 26.5288832555,
+  "nmc": 27.137742871200004,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
-  "fractal": null,
-  "kind": "",
-  "close": 3.05
+  "weeks_ago": 5,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 3.12
  },
  {
   "code": "002122",
   "name": "汇洲智能",
-  "nmc": 54.438910141200004,
+  "nmc": 55.2336387564,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 2.74
+  "close": 2.78
  },
  {
   "code": "002141",
   "name": "贤丰控股",
-  "nmc": 39.1482667442,
+  "nmc": 39.3548539038,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 3.79
+  "close": 3.81
  },
  {
   "code": "002146",
   "name": "荣盛发展",
-  "nmc": 14.4695209987,
+  "nmc": 12.9052484583,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 0.37
+  "close": 0.33
  },
  {
   "code": "002269",
   "name": "美邦服饰",
-  "nmc": 11.718645375,
+  "nmc": 10.5467808375,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 0.5
+  "close": 0.45
  },
  {
   "code": "002713",
   "name": "东易日盛",
-  "nmc": 27.0443886444,
+  "nmc": 26.8347422208,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 5.16
+  "close": 5.12
  },
  {
   "code": "002771",
   "name": "真视通",
-  "nmc": 19.792922108,
+  "nmc": 20.22634376,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
-  "fractal": null,
-  "kind": "",
-  "close": 10.96
+  "weeks_ago": 5,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 11.2
  },
  {
   "code": "002774",
   "name": "快意电梯",
-  "nmc": 29.755116336,
+  "nmc": 29.022509305000003,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 10.56
+  "close": 10.3
  },
  {
   "code": "002983",
   "name": "芯瑞达",
-  "nmc": 26.306786188799997,
+  "nmc": 26.216251526399997,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
+  "weeks_ago": 5,
   "fractal": null,
   "kind": "",
-  "close": 20.34
+  "close": 20.27
  },
  {
   "code": "301288",
   "name": "清研环境",
-  "nmc": 13.731671371800001,
+  "nmc": 16.481130031,
   "signal": "2026-12-22",
-  "weeks_ago": 4,
-  "fractal": null,
-  "kind": "",
-  "close": 17.58
+  "weeks_ago": 5,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 21.1
  },
  {
   "code": "600606",
   "name": "绿地控股",
-  "nmc": 104.0012155236,
+  "nmc": 94.1632627038,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": null,
   "kind": "",
-  "close": 0.74
+  "close": 0.67
  },
  {
   "code": "600750",
   "name": "华润江中",
-  "nmc": 143.2464008342,
+  "nmc": 142.86910566080002,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": "2026-12-25",
   "kind": "标准",
-  "close": 22.78
+  "close": 22.72
  },
  {
   "code": "601628",
   "name": "中国人寿",
-  "nmc": 7134.141378,
+  "nmc": 7161.211967,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": "2026-12-25",
   "kind": "标准",
-  "close": 34.26
+  "close": 34.39
  },
  {
   "code": "603324",
   "name": "盛剑科技",
-  "nmc": 31.816083402,
+  "nmc": 31.889022612,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": null,
   "kind": "",
-  "close": 21.81
+  "close": 21.86
  },
  {
   "code": "000937",
   "name": "冀中能源",
-  "nmc": 142.38285242220002,
+  "nmc": 139.739138982,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": "2026-12-28",
   "kind": "标准",
-  "close": 3.77
+  "close": 3.7
  },
  {
   "code": "002042",
   "name": "华孚时尚",
-  "nmc": 56.122484715000006,
+  "nmc": 56.63268912149999,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
-  "fractal": null,
-  "kind": "",
-  "close": 3.3
+  "weeks_ago": 4,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 3.33
  },
  {
   "code": "300530",
   "name": "领湃科技",
-  "nmc": 31.8625858962,
+  "nmc": 30.418194522599997,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": "2026-12-28",
   "kind": "标准",
-  "close": 18.53
+  "close": 17.69
  },
  {
   "code": "300949",
   "name": "奥雅股份",
-  "nmc": 15.5625639918,
+  "nmc": 15.7615101598,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": null,
   "kind": "",
-  "close": 31.29
+  "close": 31.69
  },
  {
   "code": "301259",
   "name": "艾布鲁",
-  "nmc": 10.400758764899999,
+  "nmc": 10.7634072574,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
-  "fractal": null,
-  "kind": "",
-  "close": 7.17
+  "weeks_ago": 4,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 7.42
  },
  {
   "code": "301618",
   "name": "长联科技",
-  "nmc": 13.6412947363,
+  "nmc": 13.636479595199999,
   "signal": "2026-12-23",
-  "weeks_ago": 3,
+  "weeks_ago": 4,
   "fractal": null,
   "kind": "",
-  "close": 28.33
+  "close": 28.32
  },
  {
   "code": "600276",
   "name": "恒瑞医药",
-  "nmc": 2742.3330775926,
+  "nmc": 2742.97097782,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 42.99
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 43.0
  },
  {
   "code": "600527",
   "name": "江南高纤",
-  "nmc": 28.7472309732,
+  "nmc": 28.574054883,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 1.66
- },
- {
-  "code": "600567",
-  "name": "山鹰国际",
-  "nmc": 29.1656530982,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 0.47
- },
- {
-  "code": "600643",
-  "name": "爱建集团",
-  "nmc": 55.5032748884,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 3.49
- },
- {
-  "code": "600935",
-  "name": "华塑股份",
-  "nmc": 58.22287007920001,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 1.66
- },
- {
-  "code": "603004",
-  "name": "鼎龙科技",
-  "nmc": 42.134528,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 17.89
- },
- {
-  "code": "603183",
-  "name": "建研院",
-  "nmc": 17.6489404105,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 3.55
- },
- {
-  "code": "603375",
-  "name": "盛景微",
-  "nmc": 20.454543930299998,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 32.07
- },
- {
-  "code": "603580",
-  "name": "艾艾精工",
-  "nmc": 53.4453388,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 40.9
- },
- {
-  "code": "603960",
-  "name": "克来机电",
-  "nmc": 36.65526642,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 13.98
- },
- {
-  "code": "688228",
-  "name": "开普云",
-  "nmc": 40.384322209400004,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 60.23
- },
- {
-  "code": "688301",
-  "name": "奕瑞科技",
-  "nmc": 189.487320217,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 60.46
- },
- {
-  "code": "688316",
-  "name": "青云科技",
-  "nmc": 18.842938264,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 39.32
- },
- {
-  "code": "688781",
-  "name": "视涯科技",
-  "nmc": 22.9014605456,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 31.01
- },
- {
-  "code": "688981",
-  "name": "中芯国际",
-  "nmc": 2191.6506273095,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 109.55
- },
- {
-  "code": "000048",
-  "name": "京基智农",
-  "nmc": 48.801713549999995,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 9.22
- },
- {
-  "code": "000727",
-  "name": "冠捷科技",
-  "nmc": 71.11420158600001,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 1.57
- },
- {
-  "code": "002015",
-  "name": "协鑫能科",
-  "nmc": 148.2095372582,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 9.13
- },
- {
-  "code": "002124",
-  "name": "天邦食品",
-  "nmc": 35.6999992288,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 1.81
- },
- {
-  "code": "002356",
-  "name": "鹏飞绿能",
-  "nmc": 21.6355758465,
-  "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
   "close": 1.65
  },
  {
-  "code": "002548",
-  "name": "金新农",
-  "nmc": 26.6280063852,
+  "code": "600567",
+  "name": "山鹰国际",
+  "nmc": 26.0629240452,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
-  "close": 3.31
+  "close": 0.42
+ },
+ {
+  "code": "600643",
+  "name": "爱建集团",
+  "nmc": 55.8213452316,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 3.51
+ },
+ {
+  "code": "600935",
+  "name": "华塑股份",
+  "nmc": 55.41694862959999,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 1.58
+ },
+ {
+  "code": "603004",
+  "name": "鼎龙科技",
+  "nmc": 39.378944,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 16.72
+ },
+ {
+  "code": "603183",
+  "name": "建研院",
+  "nmc": 17.7483710607,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 3.57
+ },
+ {
+  "code": "603375",
+  "name": "盛景微",
+  "nmc": 20.537459138,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 32.2
+ },
+ {
+  "code": "603580",
+  "name": "艾艾精工",
+  "nmc": 52.87037672,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 40.46
+ },
+ {
+  "code": "603960",
+  "name": "克来机电",
+  "nmc": 37.04856327,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 14.13
+ },
+ {
+  "code": "688228",
+  "name": "开普云",
+  "nmc": 40.90060858,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 61.0
+ },
+ {
+  "code": "688301",
+  "name": "奕瑞科技",
+  "nmc": 189.4559792775,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 60.45
+ },
+ {
+  "code": "688316",
+  "name": "青云科技",
+  "nmc": 19.403625898,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 40.49
+ },
+ {
+  "code": "688781",
+  "name": "视涯科技",
+  "nmc": 22.4731197808,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 30.43
+ },
+ {
+  "code": "688981",
+  "name": "中芯国际",
+  "nmc": 2166.2430846652,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 108.28
+ },
+ {
+  "code": "000048",
+  "name": "京基智农",
+  "nmc": 48.642922725,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 9.19
+ },
+ {
+  "code": "000727",
+  "name": "冠捷科技",
+  "nmc": 69.302374794,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 1.53
+ },
+ {
+  "code": "002015",
+  "name": "协鑫能科",
+  "nmc": 148.3718697196,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 9.14
+ },
+ {
+  "code": "002124",
+  "name": "天邦食品",
+  "nmc": 35.502761664000005,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 1.8
+ },
+ {
+  "code": "002356",
+  "name": "鹏飞绿能",
+  "nmc": 21.5044511444,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 1.64
+ },
+ {
+  "code": "002548",
+  "name": "金新农",
+  "nmc": 27.1911364296,
+  "signal": "2026-12-24",
+  "weeks_ago": 3,
+  "fractal": null,
+  "kind": "",
+  "close": 3.38
  },
  {
   "code": "002685",
   "name": "华东重机",
-  "nmc": 56.632214024199996,
+  "nmc": 56.7329830883,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
-  "close": 5.62
+  "close": 5.63
  },
  {
   "code": "002737",
   "name": "葵花药业",
-  "nmc": 60.50143652,
+  "nmc": 60.209441170000005,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
-  "close": 10.36
+  "close": 10.31
  },
  {
   "code": "002840",
   "name": "华统股份",
-  "nmc": 49.4744602253,
+  "nmc": 50.0357588016,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 6.17
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 6.24
  },
  {
   "code": "002936",
   "name": "郑州银行",
   "nmc": 119.82847937700001,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": "2026-12-28",
   "kind": "标准",
   "close": 1.7
@@ -1582,99 +1582,99 @@
  {
   "code": "300197",
   "name": "节能铁汉",
-  "nmc": 49.222703128,
+  "nmc": 50.40879236,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 1.66
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 1.7
  },
  {
   "code": "300274",
   "name": "阳光电源",
-  "nmc": 1019.125028004,
+  "nmc": 990.0752024394,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
-  "close": 64.2
+  "close": 62.37
  },
  {
   "code": "300467",
   "name": "迅游科技",
-  "nmc": 45.09357237,
+  "nmc": 43.6542219792,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
-  "close": 24.75
+  "close": 23.96
  },
  {
   "code": "300478",
   "name": "杭州高新",
-  "nmc": 31.478240500000002,
+  "nmc": 31.7442538,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
-  "close": 24.85
+  "close": 25.06
  },
  {
   "code": "300721",
   "name": "怡达股份",
-  "nmc": 22.4616454812,
+  "nmc": 22.793795506800002,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
-  "fractal": null,
-  "kind": "",
-  "close": 16.23
+  "weeks_ago": 3,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 16.47
  },
  {
   "code": "600113",
   "name": "浙江东日",
-  "nmc": 76.073621484,
+  "nmc": 76.978770036,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 18.49
+  "close": 18.71
  },
  {
   "code": "600183",
   "name": "生益科技",
-  "nmc": 1338.520615635,
+  "nmc": 1351.7852343485,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 55.5
+  "close": 56.05
  },
  {
   "code": "600186",
   "name": "莲花控股",
-  "nmc": 149.03438293119999,
+  "nmc": 150.2882779799,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 8.32
+  "close": 8.39
  },
  {
   "code": "600227",
   "name": "赤天化",
-  "nmc": 36.1560744249,
+  "nmc": 35.9005544643,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.83
+  "close": 2.81
  },
  {
   "code": "600229",
   "name": "城市传媒",
   "nmc": 30.3264872856,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
   "close": 4.59
@@ -1682,249 +1682,249 @@
  {
   "code": "600246",
   "name": "万通发展",
-  "nmc": 137.6220282528,
+  "nmc": 140.0795644716,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 7.28
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 7.41
  },
  {
   "code": "600325",
   "name": "华发股份",
-  "nmc": 33.025825392,
+  "nmc": 30.273673275999997,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.2
+  "close": 1.1
  },
  {
   "code": "600367",
   "name": "红星发展",
-  "nmc": 67.714484047,
+  "nmc": 68.055614949,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 19.85
+  "close": 19.95
  },
  {
   "code": "600388",
   "name": "紫金龙净",
-  "nmc": 195.0791106048,
+  "nmc": 198.7622448545,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 15.36
+  "close": 15.65
  },
  {
   "code": "600408",
   "name": "安泰集团",
-  "nmc": 27.1836,
+  "nmc": 27.28428,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.7
+  "close": 2.71
  },
  {
   "code": "600500",
   "name": "中化国际",
-  "nmc": 131.69084132010002,
+  "nmc": 128.8201962777,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 3.67
+  "close": 3.59
  },
  {
   "code": "600512",
   "name": "腾达建设",
-  "nmc": 22.5411533146,
+  "nmc": 21.1124886679,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.42
+  "close": 1.33
  },
  {
   "code": "600610",
   "name": "中毅达",
-  "nmc": 41.8857482655,
+  "nmc": 41.602257583500005,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 5.91
+  "close": 5.87
  },
  {
   "code": "600675",
   "name": "中华企业",
-  "nmc": 97.9473923622,
+  "nmc": 96.1335517629,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 1.62
+  "close": 1.59
  },
  {
   "code": "600679",
   "name": "上海凤凰",
-  "nmc": 30.898113704300002,
+  "nmc": 31.0355914071,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 8.99
+  "close": 9.03
  },
  {
   "code": "600691",
   "name": "潞化科技",
-  "nmc": 45.3736916832,
+  "nmc": 45.136133088,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.91
+  "close": 1.9
  },
  {
   "code": "600748",
   "name": "上实发展",
-  "nmc": 49.803198083999995,
+  "nmc": 49.9876543732,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.7
+  "close": 2.71
  },
  {
   "code": "600758",
   "name": "辽宁能源",
-  "nmc": 32.7544361712,
+  "nmc": 32.358213153,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.48
+  "close": 2.45
  },
  {
   "code": "600812",
   "name": "华北制药",
-  "nmc": 68.6292148,
+  "nmc": 67.94292265200001,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.0
+  "close": 3.96
  },
  {
   "code": "600814",
   "name": "杭州解百",
-  "nmc": 48.221156028799996,
+  "nmc": 49.1032503464,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 6.56
+  "close": 6.68
  },
  {
   "code": "600816",
   "name": "建元信托",
-  "nmc": 120.321034218,
+  "nmc": 119.22720663419999,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.2
+  "close": 2.18
  },
  {
   "code": "600844",
   "name": "金煤科技",
-  "nmc": 18.6759853918,
+  "nmc": 18.346893138200002,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.27
+  "close": 2.23
  },
  {
   "code": "600962",
   "name": "国投电子",
-  "nmc": 46.096517999999996,
+  "nmc": 46.148959999999995,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 17.58
+  "close": 17.6
  },
  {
   "code": "600975",
   "name": "新五丰",
-  "nmc": 53.235590124000005,
+  "nmc": 53.48552247200001,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.26
+  "close": 4.28
  },
  {
   "code": "600984",
   "name": "建设机械",
-  "nmc": 33.0602552275,
+  "nmc": 32.180324479999996,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 2.63
+  "close": 2.56
  },
  {
   "code": "601011",
   "name": "宝泰隆",
-  "nmc": 36.0144933332,
+  "nmc": 35.0566610637,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 1.88
+  "close": 1.83
  },
  {
   "code": "601012",
   "name": "隆基绿能",
-  "nmc": 757.8062286999999,
+  "nmc": 729.0095920094,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 10.0
+  "close": 9.62
  },
  {
   "code": "601136",
   "name": "首创证券",
-  "nmc": 326.6333891,
+  "nmc": 324.17338868,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 11.95
+  "close": 11.86
  },
  {
   "code": "601366",
   "name": "利群股份",
-  "nmc": 26.7767770527,
+  "nmc": 26.5848288301,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.79
+  "close": 2.77
  },
  {
   "code": "601688",
   "name": "华泰证券",
   "nmc": 1217.3059004596,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
   "close": 16.66
@@ -1934,547 +1934,547 @@
   "name": "大唐发电",
   "nmc": 505.76043552479996,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
   "close": 4.08
  },
  {
   "code": "601996",
   "name": "丰林集团",
-  "nmc": 17.5983563312,
+  "nmc": 18.0467220976,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 1.57
+  "close": 1.61
  },
  {
   "code": "601999",
   "name": "出版传媒",
-  "nmc": 31.07158908,
+  "nmc": 31.402137900000003,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 5.64
+  "close": 5.7
  },
  {
   "code": "603030",
   "name": "全筑股份",
-  "nmc": 21.466016376,
+  "nmc": 21.597709727999998,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.63
+  "close": 1.64
  },
  {
   "code": "603083",
   "name": "剑桥科技",
-  "nmc": 225.65175981239997,
+  "nmc": 238.80936599519998,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 81.88
+  "close": 84.37
  },
  {
   "code": "603137",
   "name": "恒尚节能",
-  "nmc": 21.95200008,
+  "nmc": 22.1898134142,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 12.0
+  "close": 12.13
  },
  {
   "code": "603206",
   "name": "嘉环科技",
-  "nmc": 38.5467584844,
+  "nmc": 39.3097584544,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 12.63
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 12.88
  },
  {
   "code": "603223",
   "name": "恒通股份",
-  "nmc": 55.667865399300005,
+  "nmc": 56.015355195800005,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 8.01
+  "close": 8.06
  },
  {
   "code": "603226",
   "name": "菲林格尔",
-  "nmc": 59.687068183,
+  "nmc": 60.895740200999995,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 16.79
+  "close": 17.13
  },
  {
   "code": "603228",
   "name": "景旺电子",
-  "nmc": 474.2586865533,
+  "nmc": 481.13342419229997,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 48.29
+  "close": 48.99
  },
  {
   "code": "603256",
   "name": "宏和科技",
-  "nmc": 593.046873342,
+  "nmc": 575.0456030864999,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 65.56
+  "close": 63.57
  },
  {
   "code": "603459",
   "name": "红板科技",
-  "nmc": 37.9283042187,
+  "nmc": 37.8709983414,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 46.33
+  "close": 46.26
  },
  {
   "code": "603466",
   "name": "风语筑",
-  "nmc": 71.974667644,
+  "nmc": 72.569499608,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 12.1
+  "close": 12.2
  },
  {
   "code": "603657",
   "name": "春光科技",
-  "nmc": 29.511987915,
+  "nmc": 30.49887528,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 21.83
+  "close": 22.56
  },
  {
   "code": "603838",
   "name": "四通股份",
-  "nmc": 31.809590399999998,
+  "nmc": 31.3935696,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 9.94
+  "close": 9.81
  },
  {
   "code": "603983",
   "name": "丸美生物",
-  "nmc": 101.2525,
+  "nmc": 102.7362,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 25.25
+  "close": 25.62
  },
  {
   "code": "605255",
   "name": "天普股份",
-  "nmc": 33.037312,
+  "nmc": 36.335679999999996,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 24.64
+  "close": 27.1
  },
  {
   "code": "688078",
   "name": "龙软科技",
-  "nmc": 15.1252975,
+  "nmc": 15.679284299999999,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 20.75
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 21.51
  },
  {
   "code": "688106",
   "name": "金宏气体",
-  "nmc": 86.00294799320001,
+  "nmc": 86.26822543920001,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 16.21
+  "close": 16.26
  },
  {
   "code": "688146",
   "name": "中船特气",
-  "nmc": 610.0941179859999,
+  "nmc": 617.823529755,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 115.24
+  "close": 116.7
  },
  {
   "code": "688178",
   "name": "万德斯",
-  "nmc": 17.2375627632,
+  "nmc": 17.4755567264,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 20.28
+  "close": 20.56
  },
  {
   "code": "688183",
   "name": "生益电子",
-  "nmc": 560.1810172992,
+  "nmc": 566.7979880478,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 66.88
+  "close": 67.67
  },
  {
   "code": "688186",
   "name": "广大特材",
-  "nmc": 23.953791002400003,
+  "nmc": 23.6733016464,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 8.54
+  "close": 8.44
  },
  {
   "code": "688205",
   "name": "德科立",
-  "nmc": 110.033104208,
+  "nmc": 110.9566816384,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 69.1
+  "close": 69.68
  },
  {
   "code": "688256",
   "name": "寒武纪",
-  "nmc": 5282.2478963983995,
+  "nmc": 5291.6178211176,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 839.98
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 841.47
  },
  {
   "code": "688300",
   "name": "联瑞新材",
-  "nmc": 206.180186432,
+  "nmc": 205.583745576,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 65.68
+  "close": 65.49
  },
  {
   "code": "688347",
   "name": "华虹宏力",
-  "nmc": 662.59375,
+  "nmc": 670.74875,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 162.5
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 164.5
  },
  {
   "code": "688511",
   "name": "天微电子",
-  "nmc": 11.910699553499999,
+  "nmc": 12.3384687855,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 8.91
+  "close": 9.23
  },
  {
   "code": "688661",
   "name": "和林微纳",
-  "nmc": 59.524839009400004,
+  "nmc": 60.3298444872,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 39.19
+  "close": 39.72
  },
  {
   "code": "688670",
   "name": "金迪克",
-  "nmc": 10.9648,
+  "nmc": 11.19888,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 8.9
+  "close": 9.09
  },
  {
   "code": "688766",
   "name": "普冉股份",
-  "nmc": 243.7399937223,
+  "nmc": 245.2567699629,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 163.91
+  "close": 164.93
  },
  {
   "code": "688813",
   "name": "泰金新能",
-  "nmc": 19.232,
+  "nmc": 19.2576,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 60.1
+  "close": 60.18
  },
  {
   "code": "000410",
   "name": "沈阳机床",
-  "nmc": 137.3409731328,
+  "nmc": 139.4575292256,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 5.84
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 5.93
  },
  {
   "code": "000517",
   "name": "荣安地产",
-  "nmc": 34.1402138992,
+  "nmc": 32.395823408000005,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.37
+  "close": 1.3
  },
  {
   "code": "000536",
   "name": "华映科技",
-  "nmc": 75.43569674550001,
+  "nmc": 75.712017979,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.73
+  "close": 2.74
  },
  {
   "code": "000557",
   "name": "西部创业",
-  "nmc": 44.7580272786,
+  "nmc": 44.0290691796,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 3.07
+  "close": 3.02
  },
  {
   "code": "000591",
   "name": "太阳能",
-  "nmc": 156.13120271999998,
+  "nmc": 153.7892346792,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 4.0
+  "close": 3.94
  },
  {
   "code": "000607",
   "name": "华媒控股",
-  "nmc": 26.1978401728,
+  "nmc": 26.374852606399998,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 2.96
+  "close": 2.98
  },
  {
   "code": "000620",
   "name": "盈新发展",
-  "nmc": 82.68953719049999,
+  "nmc": 83.156709717,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 1.77
+  "close": 1.78
  },
  {
   "code": "000711",
   "name": "京蓝科技",
-  "nmc": 88.38805725,
+  "nmc": 92.866385484,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 3.75
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 3.94
  },
  {
   "code": "000725",
   "name": "京东方Ａ",
-  "nmc": 1442.228321197,
+  "nmc": 1466.8517315589,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 4.1
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 4.17
  },
  {
   "code": "000797",
   "name": "中国武夷",
-  "nmc": 24.8150696582,
+  "nmc": 24.5009548524,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.58
+  "close": 1.56
  },
  {
   "code": "000823",
   "name": "超声电子",
-  "nmc": 105.4219799924,
+  "nmc": 105.5409664258,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 17.72
+  "close": 17.74
  },
  {
   "code": "000863",
   "name": "三湘印象",
-  "nmc": 33.663126565199995,
+  "nmc": 33.8960893788,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.89
+  "close": 2.91
  },
  {
   "code": "000868",
   "name": "安凯客车",
-  "nmc": 24.7092178055,
+  "nmc": 24.615266407,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 2.63
+  "close": 2.62
  },
  {
   "code": "000890",
   "name": "法尔胜",
-  "nmc": 15.8567615388,
+  "nmc": 15.5631178066,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 3.78
+  "close": 3.71
  },
  {
   "code": "001216",
   "name": "华瓷股份",
-  "nmc": 38.5603411648,
+  "nmc": 38.50329924,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 13.52
+  "close": 13.5
  },
  {
   "code": "001309",
   "name": "德明利",
-  "nmc": 339.17838238499996,
+  "nmc": 338.2879659062,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 144.75
+  "close": 144.37
  },
  {
   "code": "001360",
   "name": "南矿集团",
-  "nmc": 18.3332641194,
+  "nmc": 18.195231330000002,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 14.61
+  "close": 14.5
  },
  {
   "code": "001389",
   "name": "广合科技",
-  "nmc": 113.5039549158,
+  "nmc": 114.50067972929999,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 74.02
+  "close": 74.67
  },
  {
   "code": "001400",
   "name": "江顺科技",
-  "nmc": 19.1318946,
+  "nmc": 19.437927600000002,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 59.39
+  "close": 60.34
  },
  {
   "code": "001896",
   "name": "豫能控股",
-  "nmc": 109.398521361,
+  "nmc": 108.940786962,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 7.17
+  "close": 7.14
  },
  {
   "code": "002025",
   "name": "航天电器",
-  "nmc": 220.1729671449,
+  "nmc": 224.43935735550002,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 48.51
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 49.45
  },
  {
   "code": "002059",
   "name": "云南旅游",
-  "nmc": 32.4848984688,
+  "nmc": 33.2772130656,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 3.28
+  "close": 3.36
  },
  {
   "code": "002165",
   "name": "红 宝 丽",
   "nmc": 40.8276387156,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
   "close": 5.61
@@ -2482,79 +2482,79 @@
  {
   "code": "002194",
   "name": "武汉凡谷",
-  "nmc": 42.046672155,
+  "nmc": 42.81864288,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 8.17
+  "close": 8.32
  },
  {
   "code": "002199",
   "name": "东晶电子",
-  "nmc": 20.2270233468,
+  "nmc": 20.4810156491,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 8.76
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 8.87
  },
  {
   "code": "002200",
   "name": "交投生态",
-  "nmc": 10.2251349,
+  "nmc": 10.134244812,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.5
+  "close": 4.46
  },
  {
   "code": "002219",
   "name": "新里程",
-  "nmc": 51.695511556,
+  "nmc": 49.405204082,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.58
+  "close": 1.51
  },
  {
   "code": "002256",
   "name": "兆新股份",
-  "nmc": 41.1722310684,
+  "nmc": 42.6120074831,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.04
+  "close": 2.11
  },
  {
   "code": "002264",
   "name": "新 华 都",
-  "nmc": 32.089758089600004,
+  "nmc": 32.154848876799996,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.93
+  "close": 4.94
  },
  {
   "code": "002274",
   "name": "华昌化工",
-  "nmc": 39.577233286,
+  "nmc": 39.764803112,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.22
+  "close": 4.24
  },
  {
   "code": "002309",
   "name": "中利集团",
   "nmc": 47.8820329292,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
   "close": 1.99
@@ -2562,59 +2562,59 @@
  {
   "code": "002321",
   "name": "华英农业",
-  "nmc": 29.753500126,
+  "nmc": 29.115925123300002,
   "signal": "2026-12-24",
-  "weeks_ago": 2,
+  "weeks_ago": 3,
   "fractal": null,
   "kind": "",
-  "close": 1.4
+  "close": 1.37
  },
  {
   "code": "002348",
   "name": "高乐股份",
-  "nmc": 56.7418723372,
+  "nmc": 57.1032855368,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 6.28
+  "close": 6.32
  },
  {
   "code": "002384",
   "name": "东山精密",
-  "nmc": 892.3752930950999,
+  "nmc": 930.0832439607,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 64.37
+  "close": 67.09
  },
  {
   "code": "002399",
   "name": "海普瑞",
-  "nmc": 100.5244573424,
+  "nmc": 100.15029683120001,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 8.06
+  "close": 8.03
  },
  {
   "code": "002418",
   "name": "康盛股份",
-  "nmc": 34.88748,
+  "nmc": 35.11476,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 3.07
+  "close": 3.09
  },
  {
   "code": "002445",
   "name": "中南文化",
   "nmc": 70.98762669,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
   "close": 3.0
@@ -2622,79 +2622,79 @@
  {
   "code": "002453",
   "name": "华软科技",
-  "nmc": 23.0230329124,
+  "nmc": 23.151653208,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 3.58
+  "close": 3.6
  },
  {
   "code": "002463",
   "name": "沪电股份",
-  "nmc": 1305.463818162,
+  "nmc": 1325.3694840792,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 67.55
+  "close": 68.58
  },
  {
   "code": "002470",
   "name": "金正大",
-  "nmc": 47.3147376048,
+  "nmc": 45.6718647713,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.44
+  "close": 1.39
  },
  {
   "code": "002496",
   "name": "辉丰股份",
-  "nmc": 16.3019328792,
+  "nmc": 15.711283137199999,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 1.38
+  "close": 1.33
  },
  {
   "code": "002515",
   "name": "金字火腿",
-  "nmc": 44.9555584992,
+  "nmc": 45.506484461199996,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.08
+  "close": 4.13
  },
  {
   "code": "002575",
   "name": "群兴玩具",
-  "nmc": 20.9398965,
+  "nmc": 21.70887575,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 3.54
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 3.67
  },
  {
   "code": "002579",
   "name": "中京电子",
-  "nmc": 81.33129302580001,
+  "nmc": 81.2729492001,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 13.94
+  "close": 13.93
  },
  {
   "code": "002596",
   "name": "海南瑞泽",
   "nmc": 23.2753821447,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
   "close": 2.03
@@ -2702,571 +2702,2441 @@
  {
   "code": "002636",
   "name": "金安国纪",
-  "nmc": 307.8622205685,
+  "nmc": 310.9807306944,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 42.45
+  "close": 42.88
  },
  {
   "code": "002647",
   "name": "仁东控股",
-  "nmc": 52.084462004100004,
+  "nmc": 52.5921078326,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 5.13
+  "close": 5.18
  },
  {
   "code": "002651",
   "name": "利君股份",
-  "nmc": 38.0557030393,
+  "nmc": 38.3949812239,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 6.73
+  "close": 6.79
  },
  {
   "code": "002741",
   "name": "光华科技",
-  "nmc": 67.686186053,
+  "nmc": 67.04114616049999,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 15.74
+  "close": 15.59
  },
  {
   "code": "002916",
   "name": "深南电路",
-  "nmc": 1166.927440056,
+  "nmc": 1176.102234195,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 175.52
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 176.9
  },
  {
   "code": "002938",
   "name": "鹏鼎控股",
-  "nmc": 925.3757403999999,
+  "nmc": 954.7564201577001,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 40.0
+  "close": 41.27
  },
  {
   "code": "002980",
   "name": "华盛昌",
-  "nmc": 56.5281736839,
+  "nmc": 57.0143504151,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 55.81
+  "close": 56.29
  },
  {
   "code": "300032",
   "name": "金龙机电",
-  "nmc": 22.9706507888,
+  "nmc": 22.890333828,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.86
+  "close": 2.85
  },
  {
   "code": "300067",
   "name": "安诺其",
-  "nmc": 39.0930694977,
+  "nmc": 39.1868178658,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.17
+  "close": 4.18
  },
  {
   "code": "300071",
   "name": "福石控股",
-  "nmc": 31.5767204194,
+  "nmc": 31.7658025776,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 3.34
+  "close": 3.36
  },
  {
   "code": "300094",
   "name": "国联水产",
-  "nmc": 28.522245694200002,
+  "nmc": 28.8538997139,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 2.58
+  "close": 2.61
  },
  {
   "code": "300192",
   "name": "科德教育",
-  "nmc": 58.197459204000005,
+  "nmc": 57.286700844,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 12.78
+  "close": 12.58
  },
  {
   "code": "300225",
   "name": "金力泰",
-  "nmc": 26.722891374,
+  "nmc": 27.761590331999997,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 5.66
+  "close": 5.88
  },
  {
   "code": "300243",
   "name": "瑞丰高材",
-  "nmc": 28.073099015999997,
+  "nmc": 28.1178370224,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 12.55
+  "close": 12.57
  },
  {
   "code": "300264",
   "name": "佳创视讯",
-  "nmc": 16.7069607639,
+  "nmc": 16.9662705762,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 4.51
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 4.58
  },
  {
   "code": "300308",
   "name": "中际旭创",
-  "nmc": 4075.0285953879998,
+  "nmc": 4221.898359408,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 369.02
+  "close": 382.32
  },
  {
   "code": "300366",
   "name": "创意信息",
-  "nmc": 24.1472411024,
+  "nmc": 25.258620399999998,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.78
+  "close": 5.0
  },
  {
   "code": "300408",
   "name": "三环集团",
-  "nmc": 1113.0877681376,
+  "nmc": 1138.1429942304,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
+  "weeks_ago": 2,
   "fractal": null,
   "kind": "",
-  "close": 59.53
+  "close": 60.87
  },
  {
   "code": "300427",
   "name": "红相股份",
-  "nmc": 17.2027671696,
+  "nmc": 18.5105798784,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 3.42
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 3.68
  },
  {
   "code": "300489",
   "name": "光智科技",
-  "nmc": 169.51513263,
+  "nmc": 174.8486575347,
   "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 123.0
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 126.87
  },
  {
   "code": "300502",
   "name": "新易盛",
-  "nmc": 1979.7031295944003,
+  "nmc": 2020.1052342799999,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 157.78
+  "close": 161.0
  },
  {
   "code": "300536",
   "name": "农尚环境",
-  "nmc": 13.6955628757,
+  "nmc": 14.282096617699999,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 4.67
+  "close": 4.87
  },
  {
   "code": "300556",
   "name": "丝路视觉",
-  "nmc": 18.250811802,
+  "nmc": 18.706539564,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 16.82
+  "close": 17.24
  },
  {
   "code": "300593",
   "name": "新雷能",
-  "nmc": 78.0319211483,
+  "nmc": 78.1219752985,
   "signal": "2026-12-28",
-  "weeks_ago": 0,
+  "weeks_ago": 1,
   "fractal": null,
   "kind": "",
-  "close": 17.33
+  "close": 17.35
  },
  {
   "code": "300600",
   "name": "国瑞科技",
-  "nmc": 20.449296359999998,
+  "nmc": 20.566990152000002,
   "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 6.99
+ },
+ {
+  "code": "300637",
+  "name": "扬帆新材",
+  "nmc": 18.645522085499998,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 7.95
+ },
+ {
+  "code": "300649",
+  "name": "杭州园林",
+  "nmc": 17.2138206172,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 16.91
+ },
+ {
+  "code": "300703",
+  "name": "创源股份",
+  "nmc": 19.2056911956,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 11.32
+ },
+ {
+  "code": "300739",
+  "name": "明阳电路",
+  "nmc": 54.370686728699994,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 17.91
+ },
+ {
+  "code": "300757",
+  "name": "罗博特科",
+  "nmc": 320.1590500118,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 196.94
+ },
+ {
+  "code": "300779",
+  "name": "惠城环保",
+  "nmc": 65.2222615667,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 26.99
+ },
+ {
+  "code": "300806",
+  "name": "斯迪克",
+  "nmc": 141.322764762,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 31.14
+ },
+ {
+  "code": "300812",
+  "name": "易天股份",
+  "nmc": 26.281690145200002,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 14.77
+ },
+ {
+  "code": "300852",
+  "name": "四会富仕",
+  "nmc": 71.7757632552,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 46.32
+ },
+ {
+  "code": "300862",
+  "name": "蓝盾光电",
+  "nmc": 33.0583375232,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 21.76
+ },
+ {
+  "code": "300905",
+  "name": "宝丽迪",
+  "nmc": 37.6838097353,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 26.87
+ },
+ {
+  "code": "300998",
+  "name": "宁波方正",
+  "nmc": 24.357347196,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 22.62
+ },
+ {
+  "code": "301031",
+  "name": "中熔电气",
+  "nmc": 79.33758066050001,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 69.05
+ },
+ {
+  "code": "301052",
+  "name": "果麦文化",
+  "nmc": 25.255583348400002,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 31.49
+ },
+ {
+  "code": "301095",
+  "name": "广立微",
+  "nmc": 96.535673652,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 55.32
+ },
+ {
+  "code": "301123",
+  "name": "奕东电子",
+  "nmc": 53.923704336,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 32.6
+ },
+ {
+  "code": "301128",
+  "name": "强瑞技术",
+  "nmc": 67.0832490878,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 52.66
+ },
+ {
+  "code": "301132",
+  "name": "满坤科技",
+  "nmc": 42.6617561226,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 45.03
+ },
+ {
+  "code": "301168",
+  "name": "通灵股份",
+  "nmc": 30.309640847999997,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 31.8
+ },
+ {
+  "code": "301176",
+  "name": "逸豪新材",
+  "nmc": 49.6262167225,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 30.25
+ },
+ {
+  "code": "301205",
+  "name": "联特科技",
+  "nmc": 86.65349686200001,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 103.47
+ },
+ {
+  "code": "301217",
+  "name": "铜冠铜箔",
+  "nmc": 445.67875645439995,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 53.76
+ },
+ {
+  "code": "301285",
+  "name": "鸿日达",
+  "nmc": 93.3609830752,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 71.14
+ },
+ {
+  "code": "301308",
+  "name": "江波龙",
+  "nmc": 477.2034383452,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 169.31
+ },
+ {
+  "code": "301357",
+  "name": "北方长龙",
+  "nmc": 41.733538,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 67.12
+ },
+ {
+  "code": "301373",
+  "name": "凌玮科技",
+  "nmc": 36.680542592200005,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 52.66
+ },
+ {
+  "code": "301377",
+  "name": "鼎泰高科",
+  "nmc": 152.2990925786,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": null,
+  "kind": "",
+  "close": 153.49
+ },
+ {
+  "code": "301396",
+  "name": "宏景科技",
+  "nmc": 123.11091165,
+  "signal": "2026-12-25",
+  "weeks_ago": 2,
+  "fractal": "2026-12-29",
+  "kind": "标准",
+  "close": 87.0
+ },
+ {
+  "code": "301486",
+  "name": "致尚科技",
+  "nmc": 77.366892423,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 106.1
+ },
+ {
+  "code": "301526",
+  "name": "国际复材",
+  "nmc": 589.0088080976,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 15.62
+ },
+ {
+  "code": "301630",
+  "name": "同宇新材",
+  "nmc": 21.080132206000002,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 128.74
+ },
+ {
+  "code": "301658",
+  "name": "首航新能",
+  "nmc": 16.180910714099998,
+  "signal": "2026-12-28",
+  "weeks_ago": 1,
+  "fractal": null,
+  "kind": "",
+  "close": 16.61
+ },
+ {
+  "code": "600021",
+  "name": "上海电力",
+  "nmc": 288.96008243200004,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.24
+ },
+ {
+  "code": "600117",
+  "name": "西宁特钢",
+  "nmc": 47.5246769122,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.46
+ },
+ {
+  "code": "600170",
+  "name": "上海建工",
+  "nmc": 170.6100430848,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.92
+ },
+ {
+  "code": "600176",
+  "name": "中国巨石",
+  "nmc": 1016.726279168,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 25.6
+ },
+ {
+  "code": "600202",
+  "name": "哈空调",
+  "nmc": 16.29197856,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.25
+ },
+ {
+  "code": "600206",
+  "name": "有研新材",
+  "nmc": 310.0078301784,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 36.62
+ },
+ {
+  "code": "600212",
+  "name": "绿能慧充",
+  "nmc": 23.6214673485,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.45
+ },
+ {
+  "code": "600217",
+  "name": "中再资环",
+  "nmc": 39.1206266828,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.36
+ },
+ {
+  "code": "600336",
+  "name": "澳柯玛",
+  "nmc": 36.6288778971,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.59
+ },
+ {
+  "code": "600383",
+  "name": "金地集团",
+  "nmc": 67.71875358,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.5
+ },
+ {
+  "code": "600400",
+  "name": "红豆股份",
+  "nmc": 71.4908017824,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.12
+ },
+ {
+  "code": "600410",
+  "name": "华胜天成",
+  "nmc": 186.40409610999998,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 17.0
+ },
+ {
+  "code": "600418",
+  "name": "江淮汽车",
+  "nmc": 339.70465398650003,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 15.07
+ },
+ {
+  "code": "600488",
+  "name": "津药药业",
+  "nmc": 44.439787876,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.07
+ },
+ {
+  "code": "600533",
+  "name": "栖霞建设",
+  "nmc": 10.605,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.01
+ },
+ {
+  "code": "600545",
+  "name": "卓郎智能",
+  "nmc": 42.1947284392,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.36
+ },
+ {
+  "code": "600589",
+  "name": "大位科技",
+  "nmc": 76.584740302,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 5.18
+ },
+ {
+  "code": "600593",
+  "name": "大连圣亚",
+  "nmc": 37.7384,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 29.3
+ },
+ {
+  "code": "600616",
+  "name": "金枫酒业",
+  "nmc": 22.946869785,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.43
+ },
+ {
+  "code": "600621",
+  "name": "华鑫股份",
+  "nmc": 116.5928321908,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.99
+ },
+ {
+  "code": "600628",
+  "name": "新世界",
+  "nmc": 37.001271964800004,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 5.72
+ },
+ {
+  "code": "600666",
+  "name": "奥瑞德",
+  "nmc": 60.69555802439999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.36
+ },
+ {
+  "code": "600667",
+  "name": "太极实业",
+  "nmc": 218.566157601,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.45
+ },
+ {
+  "code": "600671",
+  "name": "天目药业",
+  "nmc": 13.9670801351,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 11.47
+ },
+ {
+  "code": "600698",
+  "name": "湖南天雁",
+  "nmc": 44.7613488399,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 5.39
+ },
+ {
+  "code": "600722",
+  "name": "金牛化工",
+  "nmc": 79.12117831879999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 11.63
+ },
+ {
+  "code": "600726",
+  "name": "华电能源",
+  "nmc": 260.8892336592,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.49
+ },
+ {
+  "code": "600800",
+  "name": "渤海化学",
+  "nmc": 25.6347679896,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.31
+ },
+ {
+  "code": "600815",
+  "name": "厦工股份",
+  "nmc": 40.449354144,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.28
+ },
+ {
+  "code": "600824",
+  "name": "益民集团",
+  "nmc": 32.3586311411,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.07
+ },
+ {
+  "code": "600828",
+  "name": "茂业商业",
+  "nmc": 54.884117737699995,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.17
+ },
+ {
+  "code": "600839",
+  "name": "四川长虹",
+  "nmc": 266.2831130087,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 5.77
+ },
+ {
+  "code": "600846",
+  "name": "同济科技",
+  "nmc": 51.917681979600005,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 8.31
+ },
+ {
+  "code": "600857",
+  "name": "宁波中百",
+  "nmc": 24.002231333,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.7
+ },
+ {
+  "code": "600869",
+  "name": "远东股份",
+  "nmc": 233.6978441538,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.53
+ },
+ {
+  "code": "600881",
+  "name": "亚泰集团",
+  "nmc": 38.139381658400005,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.18
+ },
+ {
+  "code": "600959",
+  "name": "江苏有线",
+  "nmc": 141.0202387452,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.82
+ },
+ {
+  "code": "601016",
+  "name": "节能风电",
+  "nmc": 161.22170161260001,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.67
+ },
+ {
+  "code": "601015",
+  "name": "陕西黑猫",
+  "nmc": 55.964435308599995,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.74
+ },
+ {
+  "code": "601138",
+  "name": "工业富联",
+  "nmc": 7012.9022131656,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 35.34
+ },
+ {
+  "code": "601208",
+  "name": "东材科技",
+  "nmc": 253.555918693,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 25.1
+ },
+ {
+  "code": "601828",
+  "name": "美凯龙",
+  "nmc": 55.6309944806,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.54
+ },
+ {
+  "code": "601933",
+  "name": "永辉超市",
+  "nmc": 244.546018321,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.74
+ },
+ {
+  "code": "603151",
+  "name": "邦基科技",
+  "nmc": 26.108620695,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 15.15
+ },
+ {
+  "code": "603175",
+  "name": "超颖电子",
+  "nmc": 53.3885957176,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 87.88
+ },
+ {
+  "code": "603230",
+  "name": "内蒙新华",
+  "nmc": 29.4484659,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 8.33
+ },
+ {
+  "code": "603353",
+  "name": "和顺石油",
+  "nmc": 35.106108,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 20.6
+ },
+ {
+  "code": "603386",
+  "name": "骏亚科技",
+  "nmc": 44.901984256,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 13.76
+ },
+ {
+  "code": "603517",
+  "name": "绝味食品",
+  "nmc": 52.0555663024,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 8.59
+ },
+ {
+  "code": "603618",
+  "name": "杭电股份",
+  "nmc": 133.781181696,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 19.35
+ },
+ {
+  "code": "603668",
+  "name": "天马科技",
+  "nmc": 19.1696961428,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.79
+ },
+ {
+  "code": "603708",
+  "name": "家家悦",
+  "nmc": 56.462689180800005,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 9.12
+ },
+ {
+  "code": "603721",
+  "name": "中广天择",
+  "nmc": 19.058,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 14.66
+ },
+ {
+  "code": "603773",
+  "name": "沃格光电",
+  "nmc": 94.34255799670001,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 41.99
+ },
+ {
+  "code": "603800",
+  "name": "洪田股份",
+  "nmc": 57.512,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 27.65
+ },
+ {
+  "code": "603815",
+  "name": "交建股份",
+  "nmc": 20.053145214,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.24
+ },
+ {
+  "code": "603929",
+  "name": "亚翔集成",
+  "nmc": 159.017208,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 74.53
+ },
+ {
+  "code": "603936",
+  "name": "博敏电子",
+  "nmc": 69.658979442,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 11.05
+ },
+ {
+  "code": "603985",
+  "name": "恒润股份",
+  "nmc": 52.3739307564,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 11.88
+ },
+ {
+  "code": "605167",
+  "name": "利柏特",
+  "nmc": 54.9170478738,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.77
+ },
+ {
+  "code": "605376",
+  "name": "博迁新材",
+  "nmc": 157.2216,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 60.1
+ },
+ {
+  "code": "605577",
+  "name": "龙版传媒",
+  "nmc": 67.733333418,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 15.24
+ },
+ {
+  "code": "688016",
+  "name": "心脉医疗",
+  "nmc": 89.95669298659999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 72.98
+ },
+ {
+  "code": "688020",
+  "name": "方邦股份",
+  "nmc": 45.854696399999995,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 55.63
+ },
+ {
+  "code": "688109",
+  "name": "品茗科技",
+  "nmc": 35.025466470000005,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 44.79
+ },
+ {
+  "code": "688110",
+  "name": "东芯股份",
+  "nmc": 265.873816828,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 40.4
+ },
+ {
+  "code": "688141",
+  "name": "杰华特",
+  "nmc": 236.1222155096,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 51.91
+ },
+ {
+  "code": "688249",
+  "name": "晶合集成",
+  "nmc": 491.42032470199996,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 24.46
+ },
+ {
+  "code": "688260",
+  "name": "昀冢科技",
+  "nmc": 52.86,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 44.05
+ },
+ {
+  "code": "688323",
+  "name": "瑞华泰",
+  "nmc": 26.292255254399997,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 13.12
+ },
+ {
+  "code": "688411",
+  "name": "海博思创",
+  "nmc": 166.4204886628,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 125.53
+ },
+ {
+  "code": "688507",
+  "name": "索辰科技",
+  "nmc": 130.5354576816,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 146.49
+ },
+ {
+  "code": "688536",
+  "name": "思瑞浦",
+  "nmc": 264.4748143563,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 194.97
+ },
+ {
+  "code": "688655",
+  "name": "迅捷兴",
+  "nmc": 43.004936,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 32.24
+ },
+ {
+  "code": "688662",
+  "name": "富信科技",
+  "nmc": 56.815221964799996,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 49.92
+ },
+ {
+  "code": "688691",
+  "name": "灿芯股份",
+  "nmc": 35.592331877999996,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 48.78
+ },
+ {
+  "code": "688757",
+  "name": "胜科纳米",
+  "nmc": 45.1601104724,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 24.92
+ },
+ {
+  "code": "688807",
+  "name": "优迅股份",
+  "nmc": 82.550740864,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 131.2
+ },
+ {
+  "code": "000008",
+  "name": "神州高铁",
+  "nmc": 53.5110499544,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.97
+ },
+ {
+  "code": "000012",
+  "name": "南 玻Ａ",
+  "nmc": 54.07713810479999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.76
+ },
+ {
+  "code": "000050",
+  "name": "深天马Ａ",
+  "nmc": 117.40334154680001,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.82
+ },
+ {
+  "code": "000069",
+  "name": "华侨城Ａ",
+  "nmc": 69.67587798810001,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.01
+ },
+ {
+  "code": "000100",
+  "name": "TCL科技",
+  "nmc": 915.2316007379999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.55
+ },
+ {
+  "code": "000401",
+  "name": "金隅冀东",
+  "nmc": 65.2578458496,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.48
+ },
+ {
+  "code": "000509",
+  "name": "华塑控股",
+  "nmc": 23.8233707376,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.22
+ },
+ {
+  "code": "000518",
+  "name": "四环生物",
+  "nmc": 25.2236244785,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.45
+ },
+ {
+  "code": "000571",
+  "name": "新大洲A",
+  "nmc": 26.291946445000004,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.23
+ },
+ {
+  "code": "000636",
+  "name": "风华高科",
+  "nmc": 307.0683157044,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 26.76
+ },
+ {
+  "code": "000659",
+  "name": "珠海中富",
+  "nmc": 22.242653596,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.73
+ },
+ {
+  "code": "000712",
+  "name": "锦龙股份",
+  "nmc": 60.6412002625,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 6.77
+ },
+ {
+  "code": "000720",
+  "name": "新能泰山",
+  "nmc": 33.2980866315,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.65
+ },
+ {
+  "code": "000735",
+  "name": "罗 牛 山",
+  "nmc": 49.833862486099996,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.33
+ },
+ {
+  "code": "000767",
+  "name": "晋控电力",
+  "nmc": 72.51493625639999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.49
+ },
+ {
+  "code": "000798",
+  "name": "中水渔业",
+  "nmc": 27.1816305516,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 7.43
+ },
+ {
+  "code": "000815",
+  "name": "美利云",
+  "nmc": 89.8975104255,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 12.93
+ },
+ {
+  "code": "000876",
+  "name": "新 希 望",
+  "nmc": 286.1948268396,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 6.36
+ },
+ {
+  "code": "000936",
+  "name": "华西股份",
+  "nmc": 36.2327920833,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.09
+ },
+ {
+  "code": "000988",
+  "name": "华工科技",
+  "nmc": 595.9108021176,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 59.58
+ },
+ {
+  "code": "001255",
+  "name": "博菲电气",
+  "nmc": 15.1956726912,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 19.68
+ },
+ {
+  "code": "001267",
+  "name": "汇绿生态",
+  "nmc": 104.6157301644,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 17.18
+ },
+ {
+  "code": "002052",
+  "name": "同洲电子",
+  "nmc": 36.3996417312,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 5.28
+ },
+ {
+  "code": "002080",
+  "name": "中材科技",
+  "nmc": 488.6695876608,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 29.12
+ },
+ {
+  "code": "002081",
+  "name": "金 螳 螂",
+  "nmc": 106.63253299440001,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.02
+ },
+ {
+  "code": "002138",
+  "name": "顺络电子",
+  "nmc": 261.0170347928,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 34.06
+ },
+ {
+  "code": "002144",
+  "name": "宏达高科",
+  "nmc": 11.7973935257,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 8.57
+ },
+ {
+  "code": "002157",
+  "name": "正邦科技",
+  "nmc": 218.06577035599997,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.8
+ },
+ {
+  "code": "002208",
+  "name": "合肥城建",
+  "nmc": 49.788399772,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 6.2
+ },
+ {
+  "code": "002226",
+  "name": "江南化工",
+  "nmc": 139.06820497500001,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 5.25
+ },
+ {
+  "code": "002229",
+  "name": "鸿博股份",
+  "nmc": 36.8886897148,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 7.48
+ },
+ {
+  "code": "002251",
+  "name": "步步高",
+  "nmc": 59.7845000011,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.69
+ },
+ {
+  "code": "002263",
+  "name": "大东南",
+  "nmc": 45.26811691,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.41
+ },
+ {
+  "code": "002275",
+  "name": "桂林三金",
+  "nmc": 70.9892390385,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 12.57
+ },
+ {
+  "code": "002291",
+  "name": "遥望科技",
+  "nmc": 38.762987042,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.46
+ },
+ {
+  "code": "002302",
+  "name": "西部建设",
+  "nmc": 44.4348715008,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.52
+ },
+ {
+  "code": "002314",
+  "name": "南山控股",
+  "nmc": 17.9336677476,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 1.34
+ },
+ {
+  "code": "002330",
+  "name": "得利斯",
+  "nmc": 19.940706276,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.14
+ },
+ {
+  "code": "002344",
+  "name": "海宁皮城",
+  "nmc": 42.5441430544,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.32
+ },
+ {
+  "code": "002361",
+  "name": "神剑股份",
+  "nmc": 58.694347388,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
   "close": 6.95
  },
  {
-  "code": "300637",
-  "name": "扬帆新材",
-  "nmc": 18.3640802427,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 7.83
- },
- {
-  "code": "300649",
-  "name": "杭州园林",
-  "nmc": 17.234179955600002,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 16.93
- },
- {
-  "code": "300703",
-  "name": "创源股份",
-  "nmc": 18.9681649794,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 11.18
- },
- {
-  "code": "300739",
-  "name": "明阳电路",
-  "nmc": 53.67245903760001,
-  "signal": "2026-12-28",
+  "code": "002377",
+  "name": "国创高新",
+  "nmc": 15.791307370099998,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 17.68
+  "close": 1.81
  },
  {
-  "code": "300757",
-  "name": "罗博特科",
-  "nmc": 321.557124466,
-  "signal": "2026-12-28",
+  "code": "002387",
+  "name": "维信诺",
+  "nmc": 81.18878716260001,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 197.8
+  "close": 5.82
  },
  {
-  "code": "300779",
-  "name": "惠城环保",
-  "nmc": 54.347683233999994,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 22.49
- },
- {
-  "code": "300806",
-  "name": "斯迪克",
-  "nmc": 141.186615663,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 31.11
- },
- {
-  "code": "300812",
-  "name": "易天股份",
-  "nmc": 25.890222857999998,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 14.55
- },
- {
-  "code": "300852",
-  "name": "四会富仕",
-  "nmc": 70.5671040294,
-  "signal": "2026-12-28",
+  "code": "002388",
+  "name": "新亚制程",
+  "nmc": 22.0207220325,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 45.54
+  "close": 4.35
  },
  {
-  "code": "300862",
-  "name": "蓝盾光电",
-  "nmc": 32.4202629938,
-  "signal": "2026-12-28",
+  "code": "002421",
+  "name": "达实智能",
+  "nmc": 48.4615397938,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 21.34
+  "close": 2.38
  },
  {
-  "code": "300905",
-  "name": "宝丽迪",
-  "nmc": 37.964299573299996,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 27.07
- },
- {
-  "code": "300998",
-  "name": "宁波方正",
-  "nmc": 24.734229226,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 22.97
- },
- {
-  "code": "301031",
-  "name": "中熔电气",
-  "nmc": 79.6822768835,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 69.35
- },
- {
-  "code": "301052",
-  "name": "果麦文化",
-  "nmc": 25.183401624,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 31.4
- },
- {
-  "code": "301095",
-  "name": "广立微",
-  "nmc": 95.89000844499999,
-  "signal": "2026-12-28",
+  "code": "002426",
+  "name": "胜利精密",
+  "nmc": 50.150459132,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 54.95
+  "close": 1.57
  },
  {
-  "code": "301123",
-  "name": "奕东电子",
-  "nmc": 53.8079172408,
-  "signal": "2026-12-28",
+  "code": "002469",
+  "name": "三维化学",
+  "nmc": 28.681711941599996,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 32.53
+  "close": 4.56
  },
  {
-  "code": "301128",
-  "name": "强瑞技术",
-  "nmc": 66.3953464196,
-  "signal": "2026-12-28",
+  "code": "002484",
+  "name": "江海股份",
+  "nmc": 230.223886209,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 52.12
+  "close": 28.06
  },
  {
-  "code": "301132",
-  "name": "满坤科技",
-  "nmc": 42.349111674,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 44.7
- },
- {
-  "code": "301168",
-  "name": "通灵股份",
-  "nmc": 31.548714216,
-  "signal": "2026-12-28",
+  "code": "002489",
+  "name": "浙江永强",
+  "nmc": 36.5391204023,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 33.1
+  "close": 1.91
  },
  {
-  "code": "301176",
-  "name": "逸豪新材",
-  "nmc": 49.3637309481,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 30.09
- },
- {
-  "code": "301205",
-  "name": "联特科技",
-  "nmc": 85.640152596,
-  "signal": "2026-12-28",
+  "code": "002492",
+  "name": "恒基达鑫",
+  "nmc": 15.4757708025,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 102.26
+  "close": 3.89
  },
  {
-  "code": "301217",
-  "name": "铜冠铜箔",
-  "nmc": 446.3419688896,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 53.84
- },
- {
-  "code": "301285",
-  "name": "鸿日达",
-  "nmc": 93.20350039360001,
-  "signal": "2026-12-28",
+  "code": "002495",
+  "name": "佳隆股份",
+  "nmc": 11.9353931604,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 71.02
+  "close": 1.72
  },
  {
-  "code": "301308",
-  "name": "江波龙",
-  "nmc": 477.598030994,
-  "signal": "2026-12-28",
+  "code": "002552",
+  "name": "宝鼎科技",
+  "nmc": 99.9380919768,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 169.45
+  "close": 27.12
  },
  {
-  "code": "301357",
-  "name": "北方长龙",
-  "nmc": 40.88170625,
-  "signal": "2026-12-28",
+  "code": "002573",
+  "name": "清新环境",
+  "nmc": 32.9156972244,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 65.75
+  "close": 2.33
  },
  {
-  "code": "301373",
-  "name": "凌玮科技",
-  "nmc": 36.4715763412,
-  "signal": "2026-12-28",
+  "code": "002578",
+  "name": "闽发铝业",
+  "nmc": 27.1266206715,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 52.36
+  "close": 3.15
  },
  {
-  "code": "301377",
-  "name": "鼎泰高科",
-  "nmc": 152.1701012304,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 153.36
- },
- {
-  "code": "301396",
-  "name": "宏景科技",
-  "nmc": 121.49773418699999,
-  "signal": "2026-12-25",
-  "weeks_ago": 1,
-  "fractal": null,
-  "kind": "",
-  "close": 85.86
- },
- {
-  "code": "301486",
-  "name": "致尚科技",
-  "nmc": 74.814732918,
-  "signal": "2026-12-28",
+  "code": "002589",
+  "name": "瑞康医药",
+  "nmc": 30.725809830000003,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 102.6
+  "close": 2.25
  },
  {
-  "code": "301526",
-  "name": "国际复材",
-  "nmc": 587.8775491832,
-  "signal": "2026-12-28",
+  "code": "002640",
+  "name": "跨境通",
+  "nmc": 37.313108898,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 15.59
+  "close": 2.41
  },
  {
-  "code": "301630",
-  "name": "同宇新材",
-  "nmc": 21.17182767,
-  "signal": "2026-12-28",
+  "code": "002639",
+  "name": "雪人集团",
+  "nmc": 73.6041262695,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
-  "close": 129.3
+  "close": 11.15
  },
  {
-  "code": "301658",
-  "name": "首航新能",
-  "nmc": 16.2296190546,
-  "signal": "2026-12-28",
+  "code": "002655",
+  "name": "共达电声",
+  "nmc": 76.23115787159999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 20.81
+ },
+ {
+  "code": "002678",
+  "name": "珠江钢琴",
+  "nmc": 45.478744008,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.35
+ },
+ {
+  "code": "002688",
+  "name": "金河生物",
+  "nmc": 29.845928694899996,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.97
+ },
+ {
+  "code": "002742",
+  "name": "冀衡医药",
+  "nmc": 16.353712567000002,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.9
+ },
+ {
+  "code": "002755",
+  "name": "奥赛康",
+  "nmc": 93.0007879152,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.02
+ },
+ {
+  "code": "002766",
+  "name": "索菱股份",
+  "nmc": 28.5773876397,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.33
+ },
+ {
+  "code": "002796",
+  "name": "世嘉科技",
+  "nmc": 32.7347521929,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 14.23
+ },
+ {
+  "code": "002855",
+  "name": "捷荣技术",
+  "nmc": 22.283564496,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 9.05
+ },
+ {
+  "code": "002864",
+  "name": "盘龙药业",
+  "nmc": 18.122078606400002,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 18.38
+ },
+ {
+  "code": "002945",
+  "name": "华林证券",
+  "nmc": 361.8,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 13.4
+ },
+ {
+  "code": "003018",
+  "name": "金富科技",
+  "nmc": 70.47351167810001,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 24.77
+ },
+ {
+  "code": "300110",
+  "name": "华仁药业",
+  "nmc": 24.6917847363,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.09
+ },
+ {
+  "code": "300148",
+  "name": "天舟文化",
+  "nmc": 24.9034558374,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.94
+ },
+ {
+  "code": "300182",
+  "name": "捷成股份",
+  "nmc": 106.7255053306,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.42
+ },
+ {
+  "code": "300209",
+  "name": "行云科技",
+  "nmc": 128.5975307631,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 17.31
+ },
+ {
+  "code": "300223",
+  "name": "君正股份",
+  "nmc": 331.0748391468,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 78.51
+ },
+ {
+  "code": "300256",
+  "name": "星星科技",
+  "nmc": 45.092207058599996,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.01
+ },
+ {
+  "code": "300267",
+  "name": "尔康制药",
+  "nmc": 32.9991717112,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 2.32
+ },
+ {
+  "code": "300287",
+  "name": "飞利信",
+  "nmc": 46.6973871068,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 3.53
+ },
+ {
+  "code": "300291",
+  "name": "百纳千成",
+  "nmc": 41.6314895174,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.46
+ },
+ {
+  "code": "300324",
+  "name": "旋极信息",
+  "nmc": 71.81930061599999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 4.2
+ },
+ {
+  "code": "300364",
+  "name": "中文在线",
+  "nmc": 135.98532087910002,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 20.57
+ },
+ {
+  "code": "300373",
+  "name": "扬杰科技",
+  "nmc": 319.58857166720003,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 58.96
+ },
+ {
+  "code": "300374",
+  "name": "中铁装配",
+  "nmc": 18.6133769379,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 7.57
+ },
+ {
+  "code": "300455",
+  "name": "航天智装",
+  "nmc": 98.7987226092,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 13.98
+ },
+ {
+  "code": "300476",
+  "name": "胜宏科技",
+  "nmc": 935.448044724,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 108.12
+ },
+ {
+  "code": "300537",
+  "name": "广信材料",
+  "nmc": 25.2915828186,
+  "signal": "2026-12-29",
   "weeks_ago": 0,
   "fractal": null,
   "kind": "",
   "close": 16.66
+ },
+ {
+  "code": "300540",
+  "name": "蜀道装备",
+  "nmc": 33.4691346514,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 16.19
+ },
+ {
+  "code": "300548",
+  "name": "长芯博创",
+  "nmc": 293.66309134399995,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 99.68
+ },
+ {
+  "code": "300684",
+  "name": "中石科技",
+  "nmc": 95.7820978714,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 46.82
+ },
+ {
+  "code": "300755",
+  "name": "华致酒行",
+  "nmc": 41.783064270000004,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 10.03
+ },
+ {
+  "code": "300782",
+  "name": "卓胜微",
+  "nmc": 218.82087742,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 44.6
+ },
+ {
+  "code": "300788",
+  "name": "中信出版",
+  "nmc": 54.117121169,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 28.46
+ },
+ {
+  "code": "300824",
+  "name": "北鼎股份",
+  "nmc": 24.6243412572,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 7.72
+ },
+ {
+  "code": "300842",
+  "name": "帝科股份",
+  "nmc": 44.235680280000004,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 34.0
+ },
+ {
+  "code": "300857",
+  "name": "协创数据",
+  "nmc": 520.773651432,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 107.4
+ },
+ {
+  "code": "300870",
+  "name": "欧陆通",
+  "nmc": 113.63396041349999,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 74.45
+ },
+ {
+  "code": "300903",
+  "name": "科翔股份",
+  "nmc": 190.447821248,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 54.2
+ },
+ {
+  "code": "300927",
+  "name": "江天化学",
+  "nmc": 27.219741275999997,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 19.32
+ },
+ {
+  "code": "300945",
+  "name": "曼卡龙",
+  "nmc": 21.4117305909,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 8.97
+ },
+ {
+  "code": "300990",
+  "name": "同飞股份",
+  "nmc": 52.7210139008,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 62.72
+ },
+ {
+  "code": "301021",
+  "name": "英诺激光",
+  "nmc": 61.2734126874,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 40.13
+ },
+ {
+  "code": "301025",
+  "name": "读客文化",
+  "nmc": 23.335410288,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 8.42
+ },
+ {
+  "code": "301112",
+  "name": "信邦智能",
+  "nmc": 25.24002474,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 22.89
+ },
+ {
+  "code": "301182",
+  "name": "凯旺科技",
+  "nmc": 28.8804781,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 33.05
+ },
+ {
+  "code": "301183",
+  "name": "东田微",
+  "nmc": 65.4969891324,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 111.58
+ },
+ {
+  "code": "301219",
+  "name": "腾远钴业",
+  "nmc": 82.9283840075,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 30.35
+ },
+ {
+  "code": "301313",
+  "name": "凡拓数创",
+  "nmc": 45.9692269645,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 58.43
+ },
+ {
+  "code": "301348",
+  "name": "蓝箭电子",
+  "nmc": 35.2517974582,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 18.22
+ },
+ {
+  "code": "301488",
+  "name": "豪恩汽电",
+  "nmc": 36.2427625496,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 70.64
+ },
+ {
+  "code": "301489",
+  "name": "思泉新材",
+  "nmc": 46.798167114,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 55.8
+ },
+ {
+  "code": "301505",
+  "name": "苏州规划",
+  "nmc": 11.5238124128,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 12.64
+ },
+ {
+  "code": "301591",
+  "name": "肯特股份",
+  "nmc": 14.1242647,
+  "signal": "2026-12-29",
+  "weeks_ago": 0,
+  "fractal": null,
+  "kind": "",
+  "close": 29.75
  }
 ]
