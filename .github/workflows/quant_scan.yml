@@ -595,6 +595,7 @@ jobs:
               outputs/limitup_history.json limitup_history.json \
               outputs/htr_latest.json outputs/htr_report.md \
               outputs/strength_snapshot.csv \
+              outputs/strength_rsr_low.csv \
               outputs/price_base.csv data/price_base_history.csv quant_scripts/bench_880003.json \
               outputs/industry_strength.csv \
               outputs/beast_results.txt outputs/beast_results_$(date +%Y-%m-%d).md outputs/beast_pool_latest.json outputs/snapshot_meta.json \
