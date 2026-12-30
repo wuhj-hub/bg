@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "writes": {
   "market_width_latest.json": [
    "market_width.py",
@@ -90,6 +90,12 @@
    ".github/workflows/quant_scan.yml",
    "quant_scripts/liangxue_minute_check.py"
   ],
+  "保命四法_持仓体检_{var}.md": [
+   "quant_scripts/baoming_rules.py"
+  ],
+  "保命四法_latest.json": [
+   "quant_scripts/baoming_rules.py"
+  ],
   "xunmao_em.csv": [
    "quant_scripts/xunmao_em.py"
   ],
@@ -140,6 +146,9 @@
   ],
   "wangzhe_stats.json": [
    "quant_scripts/wangzhe_track.py"
+  ],
+  "snap0935_.csv": [
+   "quant_scripts/bt_snap0935.py"
   ],
   "premarket_judgment_latest.json": [
    "quant_scripts/gen_premarket_report.py"
@@ -252,6 +261,18 @@
   "三轨明细_yyyy-mm-dd.md": [
    "quant_scripts/triple_track.py"
   ],
+  "一统天下中线扫描_latest.json": [
+   "quant_scripts/yitong_midline_confirm.py",
+   "quant_scripts/yitong_midline_scan.py",
+   "quant_scripts/yitong_position_track.py",
+   "quant_scripts/yitong_short_confirm.py"
+  ],
+  "一统天下_中线5分钟确认_{var}.md": [
+   "quant_scripts/yitong_midline_confirm.py"
+  ],
+  "一统天下_中线5分钟确认_latest.json": [
+   "quant_scripts/yitong_midline_confirm.py"
+  ],
   "industry_map_l3.json": [
    "quant_scripts/ladder_rsr.py",
    "quant_scripts/sector_leaders.py",
@@ -300,6 +321,9 @@
    "quant_scripts/erp_monitor.py",
    "quant_scripts/xihu_breadth.py"
   ],
+  "snap0935_{var}.csv": [
+   "quant_scripts/snap0935.py"
+  ],
   "yitong_pool.txt": [
    "quant_scripts/yitong_screener.py"
   ],
@@ -334,10 +358,6 @@
   ],
   "一统天下中线扫描_{var}.md": [
    "quant_scripts/yitong_midline_scan.py"
-  ],
-  "一统天下中线扫描_latest.json": [
-   "quant_scripts/yitong_midline_scan.py",
-   "quant_scripts/yitong_position_track.py"
   ],
   "yao_pool.txt": [
    "quant_scripts/yao_gu_pool.py"
@@ -396,6 +416,15 @@
   "snapshot_meta.json": [
    "quant_scripts/beast_report.py",
    "quant_scripts/beast_snapshot_ci.py"
+  ],
+  "strength_rsr_low.csv": [
+   "quant_scripts/beast_snapshot_ci.py"
+  ],
+  "一统天下_短线确认_{var}.md": [
+   "quant_scripts/yitong_short_confirm.py"
+  ],
+  "一统天下_短线确认_latest.json": [
+   "quant_scripts/yitong_short_confirm.py"
   ],
   "market_regime_latest.json": [
    "quant_scripts/market_regime.py"
@@ -739,6 +768,15 @@
   "仲裁信号日志.csv": [
    "quant_report.yml"
   ],
+  "保命四法_持仓体检_{var}.md": [
+   "quant_report.yml"
+  ],
+  "保命四法_latest.json": [
+   "quant_report.yml"
+  ],
+  "baoming_state.json": [
+   "quant_report.yml"
+  ],
   "data_guard_audit_{var}.md": [
    "quant_report.yml",
    "quant_scan.yml"
@@ -1032,6 +1070,9 @@
   "strength_snapshot.csv": [
    "quant_scan.yml"
   ],
+  "strength_rsr_low.csv": [
+   "quant_scan.yml"
+  ],
   "price_base.csv": [
    "quant_scan.yml"
   ],
@@ -1182,6 +1223,9 @@
   "乖离低买_latest.json": [
    "gen_premarket_report.py"
   ],
+  "保命四法_latest.json": [
+   "gen_premarket_report.py"
+  ],
   "xihu_turns_latest.json": [
    "gen_review_report.py"
   ],
@@ -1251,13 +1295,19 @@
   "kline_{var}_{var}_{var}.json",
   "ladder_diff.csv",
   "ladder_diff.md",
+  "snap0935_.csv",
+  "snap0935_{var}.csv",
   "strength_report.md",
   "sw_l1_industry.json",
   "ww_period_{var}_auto.csv",
   "ww_period_{var}_full.csv",
   "ww_period_{var}_v21.csv",
   "ww_period_{var}_v21.md",
+  "一统天下_中线5分钟确认_latest.json",
+  "一统天下_中线5分钟确认_{var}.md",
   "一统天下_仓位状态_{var}.md",
+  "一统天下_短线确认_latest.json",
+  "一统天下_短线确认_{var}.md",
   "一统天下_触发记录.csv",
   "一统天下中线扫描_latest.json",
   "一统天下中线扫描_{var}.md",
@@ -1345,6 +1395,7 @@
   "sector_rsline.csv",
   "sector_rsline.md",
   "snapshot_meta.json",
+  "strength_rsr_low.csv",
   "strength_snapshot.csv",
   "system_temp_history.json",
   "top_signal_latest.json",
@@ -1373,6 +1424,8 @@
   "中期信号_{var}.md",
   "乖离低买_latest.json",
   "仲裁信号日志.csv",
+  "保命四法_latest.json",
+  "保命四法_持仓体检_{var}.md",
   "信号仲裁_latest.json",
   "入牛三重滤网_{var}.csv",
   "入牛三重滤网_{var}.md",
@@ -1407,6 +1460,7 @@
   "artifact_audit.json",
   "artifact_audit_latest.md",
   "artifact_audit_{var}.md",
+  "baoming_state.json",
   "beast_pool_latest.json",
   "beast_results.txt",
   "beast_results_{var}.md",
@@ -1466,8 +1520,8 @@
   },
   {
    "name": "sector_component_em.json",
-   "root": "2026-12-29",
-   "outputs": "2026-12-29",
+   "root": "2026-12-30",
+   "outputs": "2026-12-30",
    "status": "同步"
   },
   {
