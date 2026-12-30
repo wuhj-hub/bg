@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-30",
+ "rows": [
+  {
+   "code": "sz000725",
+   "name": "京东方A",
+   "verdict": "✅ 持有",
+   "level": "ok",
+   "date": "2026-12-30",
+   "close": 4.07,
+   "chg": -2.4,
+   "cost": 4.17,
+   "cost_src": "first_seen",
+   "ret": -2.4,
+   "peak": 4.17,
+   "peak_date": "2026-12-29",
+   "peak_gain": 0.0,
+   "dd": -2.4,
+   "first_seen": "2026-12-29",
+   "reasons": [
+    "（成本=首见收盘 2026-12-29 近似，无 entry_price）",
+    "R3 观察·收盘 4.07 < MA20 4.30"
+   ]
+  },
+  {
+   "code": "sz002303",
+   "name": "美盈森",
+   "verdict": "✅ 持有",
+   "level": "ok",
+   "date": "2026-12-30",
+   "close": 3.69,
+   "chg": -1.34,
+   "cost": 3.74,
+   "cost_src": "first_seen",
+   "ret": -1.34,
+   "peak": 3.74,
+   "peak_date": "2026-12-29",
+   "peak_gain": 0.0,
+   "dd": -1.34,
+   "first_seen": "2026-12-29",
+   "reasons": [
+    "（成本=首见收盘 2026-12-29 近似，无 entry_price）",
+    "R3 观察·收盘 3.69 < MA20 3.99"
+   ]
+  },
+  {
+   "code": "sz000839",
+   "name": "国安股份",
+   "verdict": "✅ 持有",
+   "level": "ok",
+   "date": "2026-12-30",
+   "close": 2.6,
+   "chg": 10.17,
+   "cost": 2.36,
+   "cost_src": "first_seen",
+   "ret": 10.17,
+   "peak": 2.6,
+   "peak_date": "2026-12-30",
+   "peak_gain": 10.17,
+   "dd": 0.0,
+   "first_seen": "2026-12-29",
+   "reasons": [
+    "（成本=首见收盘 2026-12-29 近似，无 entry_price）"
+   ]
+  }
+ ],
+ "warns": [
+  "一统天下仓位状态里没有 holdings.txt 的标的（仓位状态可能滞后于 holdings）"
+ ],
+ "rule": "保命四法 v1（2026-12-30）"
+}
