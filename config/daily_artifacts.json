@@ -190,6 +190,12 @@
       "optional": true
     },
     {
+      "path": "outputs/strength_rsr_low.csv",
+      "min_bytes": 100,
+      "producer": "beast_snapshot_ci.py",
+      "optional": true
+    },
+    {
       "path": "outputs/htr_latest.json",
       "min_bytes": 50,
       "producer": "htr_sentiment.py",
