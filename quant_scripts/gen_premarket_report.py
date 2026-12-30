@@ -965,6 +965,14 @@ def gen_report(today_str):
     except Exception as e:
         lines.append(f"- 🃏 执行卡：读取失败({e})")
     
+    # ④.2 🛡️ 保命四法 · 持仓纪律体检（羊哥公开课第 5 节 · 2026-12-30 落地）
+    try:
+        _bm = render_baoming()
+        if _bm:
+            lines.append(_bm)
+    except Exception as e:
+        lines.append(f"- 🛡️ 保命四法体检：读取失败({e})")
+
     lines.append("\n## ⑤ 策略要点\n")
     lines.append(f"- 操作基调：{j['operation']}")
     lines.append(f"- 关注板块：{j['sectors']}")
@@ -1973,6 +1981,39 @@ def render_execution_cards():
         L.append(f"**延续候选（{len(oldc)}只）**")
         for c in oldc:
             L.extend(line(c))
+    L.append("")
+    return "\n".join(L)
+
+
+def read_baoming():
+    """读保命四法体检结果（quant_scripts/baoming_rules.py 产出，outputs/保命四法_latest.json）"""
+    try:
+        return _ri_load(("outputs/保命四法_latest.json", "保命四法_latest.json"))
+    except Exception:
+        return None
+
+
+def render_baoming():
+    """④.2 🛡️ 保命四法 · 持仓纪律（R1 跌停清/距成本−10% · R2 移动止盈 · R3 观察 · R4 情绪）"""
+    d = read_baoming()
+    if not d or not d.get("rows"):
+        return ""
+    rows = d["rows"]
+    L = ["\n### ④.2 🛡️ 保命四法 · 持仓纪律（跌停清 / 移动止盈 / 成本线铁律）\n",
+         f"> 数据日 {d.get('date', '')} · **R1** 跌停无条件清（实测跌停后5日超额 −4.21%, t=−11.5）· "
+         "**R2** 曾涨 20/50/70% 后回撤 10/20/30% 即止盈（实测卖出后20日中位 −3.65%）· "
+         "**R3** 观察（破MA20/MACD死叉，只提示不硬止损）\n"]
+    for r in rows:
+        px = r.get("close")
+        body = f"- {r.get('verdict', '')} **{r.get('name', '')}({r['code']})**：收盘 " \
+               f"{hl_price(px) if px is not None else '—'}"
+        if r.get("ret") is not None:
+            body += f"｜距成本 {r['ret']:+.1f}%｜回撤 {r['dd']:+.1f}%"
+        L.append(body)
+        for x in (r.get("reasons") or [])[:3]:
+            L.append(f"  ↳ {x}")
+    for w in (d.get("warns") or [])[:2]:
+        L.append(f"- ⚠️ {w}")
     L.append("")
     return "\n".join(L)
 
