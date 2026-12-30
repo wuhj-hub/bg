@@ -583,6 +583,35 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
             stage=stage_of(ex[-1] - 100, ex[-1] - ex[-4], ex[-1] - ex[-6], win, len(cur)),
             top=rank[:5], codes=rank, eq_series=ex, dates=ds)
 
+        # 锚个股（主题第一名）当日状态 + 主题今日跌停家数（2026-12-30 · 羊哥第 6 节：锚跌停/一字=板块退潮硬条件）
+        try:
+            _ac = rank[0]
+            _ar = klines.get(_ac) or []
+            _anc = None
+            if len(_ar) >= 2 and _ar[-1][0] == last_day:
+                _o, _c, _h, _l = (float(_ar[-1][1]), float(_ar[-1][2]), float(_ar[-1][3]), float(_ar[-1][4]))
+                _pc = float(_ar[-2][2])
+                _ch = (_c / _pc - 1) * 100 if _pc else 0.0
+                _lp = _limit_pct(_ac) * 100
+                _flat = (_h - _l) < 0.005
+                if _ch <= -(_lp - 0.6) and _flat:
+                    _fl = '一字跌停'
+                elif _ch <= -(_lp - 0.6):
+                    _fl = '跌停'
+                elif _ch >= _lp - 0.6 and _flat:
+                    _fl = '一字涨停'
+                elif _ch >= _lp - 0.6:
+                    _fl = '涨停'
+                else:
+                    _fl = '—'
+                _anc = dict(code=_ac, name=names.get(_ac, ''), chg=round(_ch, 2), flag=_fl)
+            theme_stat['anchor'] = _anc
+            _dts = {str(x.get('c') or '').zfill(6) for x in ((dt or {}).get(last_day.replace('-', '')) or [])}
+            theme_stat['dt_n'] = sum(1 for c_ in codes if c_[2:] in _dts) if _dts else None
+        except Exception:
+            theme_stat['anchor'] = None
+            theme_stat['dt_n'] = None
+
         # 阶段序列：用更长窗口回算每日阶段（供阶段带 / 时间线）
         ds_l = mk[-min(len(mk), max(lookback, 130)):]
         sz_l = series_on(ds_l, to_close(idxs['sz399001']))
@@ -739,8 +768,44 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
                 pool_zt[r_[0]] = pool_zt.get(r_[0], 0) + 1
             pv_ = cc_
 
+    # 指数 vs 平均股价（中位数）背离（2026-12-30 · 羊哥第 6 节「上证三连阳 vs 平均股价放量阴线」；只作阅读提示，不作择时）
+    _iv = None
+    try:
+        if len(mk) >= 2:
+            _idx_chg = (ic[mk[-1]] / ic[mk[-2]] - 1) * 100
+            _med = None
+            _upp = None
+            _src = ''
+            for _p in ('outputs/market_width_latest.json', 'market_width_latest.json'):
+                if os.path.exists(_p):
+                    try:
+                        _mw = json.load(open(_p, encoding='utf-8'))
+                        if str(_mw.get('bar_date') or _mw.get('date') or '') == last_day:
+                            _med = _mw.get('median_chg')
+                            _upp = _mw.get('up_pct')
+                            _src = 'market_width'
+                    except Exception:
+                        pass
+                    break
+            if _med is None:
+                _vv = sorted(x for x in ((chg_map.get(c_) or {}).get(last_day) for c_ in chg_map) if x is not None)
+                if _vv:
+                    _med = round(_vv[len(_vv) // 2] * 100, 2)
+                    _src = '池内中位'
+            if _med is not None:
+                _med = round(float(_med), 2)
+                if _idx_chg > 0.2 and _med < -0.3:
+                    _fl2 = '指数失真（涨指数不赚钱）'
+                elif _idx_chg < -0.2 and _med > 0.3:
+                    _fl2 = '指数弱个股强（跌指数不亏钱）'
+                else:
+                    _fl2 = '同步'
+                _iv = dict(idx_chg=round(_idx_chg, 2), median=_med, up_pct=_upp, flag=_fl2, src=_src)
+    except Exception:
+        _iv = None
+
     return dict(last_day=last_day, dates=ds, themes=out_themes, stat=stat, emo=emo,
-                names=names, pool_zt=pool_zt,
+                names=names, pool_zt=pool_zt, idx_vs_avg=_iv,
                 rsr_date=(rsr_data or {}).get('date') or '',
                 rsr_n=(rsr_data or {}).get('n') or 0,
                 rsr_ind_src=(rsr_data or {}).get('ind_src') or '')
@@ -793,8 +858,10 @@ def render(b, outdir, dpi=150):
     _est = ''
     if emo and emo[-1].get('score') is not None:
         _est = ' · 情绪分 %d/%d' % (emo[-1]['score'], emo[-1]['score_max'])
-    ax.set_title('① 情绪周期（涨停家数 / 最高板 / 晋级率）· 当前：%s%s'
-                 % (emo[-1]['state'] if emo else '—', _est), fontsize=12)
+    _ivg = b.get('idx_vs_avg')
+    _ivl = ('\n指数 vs 平均股价：上证 %+.2f%% ｜ 中位 %+.2f%% → %s' % (_ivg['idx_chg'], _ivg['median'], _ivg['flag'])) if _ivg else ''
+    ax.set_title('① 情绪周期（涨停家数 / 最高板 / 晋级率）· 当前：%s%s%s'
+                 % (emo[-1]['state'] if emo else '—', _est, _ivl), fontsize=(10.5 if _ivl else 12))
     ax.tick_params(axis='x', labelrotation=45, labelsize=8)
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d'))
     ax.grid(alpha=.2)
@@ -912,9 +979,15 @@ def render_md(b, path):
                         _sc2, _e['state']))
         L.append('')
         L.append('> 情绪分＝张穗鸿「每日大盘 8 项打分」：最高板↑ / 涨停家数↑ / 连板家数↑ / 量能↑ / 跌停家数↓（大面）/ 池内上涨占比↑ / 昨日涨停今日红盘率↑（次日打板）/ 炸板率↓ —— 逐项与前交易日比较，变好记 1 分，满分 8（8=超强，≤2=冰点）。池内上涨为候选池（%d 只）口径，非全市场。' % len(b.get('stat') or {}))
+    _iv = b.get('idx_vs_avg')
+    if _iv:
+        L.append('- 指数 vs 平均股价：上证 %+.2f%% ｜ 中位 %+.2f%% ｜ 上涨占比 %s → **%s**（口径：%s；只作阅读提示，不作择时——近亲假设 #31 已否决）'
+                 % (_iv['idx_chg'], _iv['median'],
+                    ('%.1f%%' % _iv['up_pct']) if _iv.get('up_pct') is not None else '—',
+                    _iv['flag'], _iv.get('src', '')))
     L.append('\n## 主题三轨')
-    L.append('| 主题 | 类型 | 阶段 | 超额 | 近3日 | 扩散 | 板块RSR | 前三名 |')
-    L.append('|---|---|---|---|---|---|---|---|')
+    L.append('| 主题 | 类型 | 阶段 | 超额 | 近3日 | 扩散 | 板块RSR | 锚个股 | 锚今日 | 主题跌停 | 前三名 |')
+    L.append('|---|---|---|---|---|---|---|---|---|---|---|')
     for name, v in sorted(th.items(), key=lambda kv: -kv[1]['ex']):
         _ir = v.get('ind_rsr') or {}
         _irstr = '—'
@@ -924,9 +997,17 @@ def render_md(b, path):
                 _irstr += ' (%d/%d)' % (_ir['rank'], _ir['total'])
             elif _ir.get('src') == 'median':
                 _irstr += ' (中位)'
-        L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s | %s |'
+        _anc = v.get('anchor') or {}
+        _ancstr = ('%s(%s)' % (_anc.get('name') or _anc.get('code', ''), _anc.get('code', ''))) if _anc else '—'
+        _ancchg = ('%+.1f%% %s' % (_anc.get('chg', 0), _anc.get('flag', ''))) if _anc else '—'
+        _dtn = ('%d' % v['dt_n']) if v.get('dt_n') is not None else '—'
+        L.append('| %s | %s | %s | %+.1fpp | %+.1f | %d/%d | %s | %s | %s | %s | %s |'
                  % (name, v['kind'], v['stage'], v['ex'], v['mom3'], v['diff'][0], v['diff'][1],
-                    _irstr, '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
+                    _irstr, _ancstr, _ancchg, _dtn,
+                    '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
+    L.append('\n> 锚个股 = 该主题第一名（按窗口内等权归一化涨幅排序）；「锚今日」= 当日涨跌 + 状态（跌停 / 一字跌停 / 涨停 / 一字涨停）。'
+             '羊哥第 6 节：**锚出现带动的跌停潮 = 退潮开始；锚没跌停 = 分歧不是退潮**（2026-12-30 网安→天融信/电科网安未跌停即判分歧）。'
+             '「主题跌停」= 该主题成分今日在跌停池（东财 getTopicDTPool）的家数。仅展示，不作择时开关。')
     L.append('\n## 主题前三对比（RSVA20 = 20日相对强度 (RSV1+RSV2)/2，基准上证；RSR = 猛兽全A横截面 0~100；行业RSR/行排 = 该股三级行业 RSR 及其在行业表中的排名）')
     L.append('| 主题 | 前三名 | RSR | 行业RSR | 行排 | RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 |')
     L.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
