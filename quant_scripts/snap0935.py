@@ -51,7 +51,7 @@ def main():
         if hhmm > WIN_END:
             print("[snap0935] 已过采集窗口（%s，窗口 09:28~09:50）→ 跳过" % now.strftime("%H:%M"))
             return 0
-    degraded = 1 if (hhmm > WIN_SOFT and not a.force) else 0
+    degraded = 1 if (hhmm > WIN_SOFT) else 0    # 非 09:35 时点（含 --force 补采）一律标 degraded
 
     import jingjia_path as jp
     pool = jp.load_pool(a.universe)
