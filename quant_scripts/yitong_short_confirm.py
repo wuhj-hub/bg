@@ -72,7 +72,7 @@ def render(date_str, rows, ledger, total_capital=1000000.0):
     L.append("")
     if not rows:
         L.append("**今日 30 分钟无「授权」信号（近 16 根内买入信号且未出高出）→ 无需 1 分钟确认。**")
-        return "\n".join(L + [ledger_section(ledger, "短线 1 分钟已触发")])
+        return "\n".join(L + [ledger_section(ledger, "短线 1 分钟已触发", "30分钟信号")])
     L.append("| 代码 | 名称 | 现价 | 30分钟信号 | 信号时间 | 距今(30m根) | 1分钟状态 | 触发时间 | 触发价 | 止损(1分低/MA5) |")
     L.append("|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
@@ -101,7 +101,7 @@ def render(date_str, rows, ledger, total_capital=1000000.0):
     if tot:
         L.append("")
         L.append(f"**今日已触发额度合计：{tot/10000:.0f} 万**（每只最多 {BATCH_AMT*BATCHES/10000:.0f} 万）")
-    L.append(ledger_section(ledger, "短线 1 分钟已触发"))
+    L.append(ledger_section(ledger, "短线 1 分钟已触发", "30分钟信号"))
     L.append("")
     L.append("---")
     L.append("⚠️ 本表为机械规则提示（公开数据自动生成），不构成投资建议。")
