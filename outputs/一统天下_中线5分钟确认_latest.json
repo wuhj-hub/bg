@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-30",
+ "cap": {
+  "single_max": 300000,
+  "level_pos": 0.3,
+  "per_batch": 30000.0,
+  "batches": 3
+ },
+ "rows": [
+  {
+   "code": "sz002989",
+   "name": "中天精装",
+   "stage": "信号",
+   "jipin": "2026-12-28",
+   "fractal": "2026-12-29",
+   "sig": "2026-12-29",
+   "ago": 1,
+   "close": 16.53,
+   "ma5": 16.28,
+   "above_ma5": true,
+   "box_top": 19.29,
+   "box_amp": 26.1,
+   "flags": [],
+   "room": 16.7,
+   "dijin5": false,
+   "xiadan5": true,
+   "c5": {
+    "status": "5分钟已触发",
+    "day": "2026-12-30 13:05:00",
+    "close": 16.66,
+    "stop": 16.54,
+    "sig_type": "波段买点",
+    "sig_day": "2026-12-30 10:55:00",
+    "fr_day": "2026-12-30 11:30:00",
+    "ref_high": 16.64,
+    "fr_low": 16.51,
+    "ma5_now": 16.55
+   }
+  },
+  {
+   "code": "sh600881",
+   "name": "亚泰集团",
+   "stage": "信号",
+   "jipin": "2026-12-29",
+   "fractal": "2026-12-30",
+   "sig": "2026-12-30",
+   "ago": 0,
+   "close": 1.3,
+   "ma5": 1.28,
+   "above_ma5": true,
+   "box_top": 1.53,
+   "box_amp": 37.8,
+   "flags": [],
+   "room": 17.7,
+   "dijin5": false,
+   "xiadan5": true,
+   "c5": {
+    "status": "5分钟无买入信号"
+   }
+  },
+  {
+   "code": "sh603759",
+   "name": "海天股份",
+   "stage": "信号",
+   "jipin": "2026-12-28",
+   "fractal": "2026-12-30",
+   "sig": "2026-12-30",
+   "ago": 0,
+   "close": 6.15,
+   "ma5": 6.09,
+   "above_ma5": true,
+   "box_top": 7.06,
+   "box_amp": 19.7,
+   "flags": [],
+   "room": 14.8,
+   "dijin5": true,
+   "xiadan5": true,
+   "c5": {
+    "status": "5分钟无买入信号"
+   }
+  }
+ ]
+}
