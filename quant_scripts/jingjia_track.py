@@ -533,7 +533,15 @@ def snapshot_summary(rows, note=""):
     dn3 = sum(1 for x in rows if x["gap"] <= -0.03)
     md = [f"- 覆盖 {n} 只；**高开 {hi} 只（{hi / n:.0%}）**，其中高开≥3% {up3} 只；低开≤−3% {dn3} 只",
           f"- 竞价金额合计 {sum(x['amt'] for x in rows) / 1e8:.1f} 亿；"
-          f"平均高开 {np.mean([x['gap'] for x in rows]) * 100:+.2f}%", ""]
+          f"平均高开 {np.mean([x['gap'] for x in rows]) * 100:+.2f}%"]
+    # 竞价强度分档（羊哥公开课「竞价金额」阈值 · 2026-12-30 融合）：≥1.2亿 / 4000万-1.2亿 / 2000-4000万
+    # 快测（205,902 股票-日）：竞价额≥1.2亿 当日涨停率 ~24%、1-1.2亿 ~20%、<2000万 ~1.5% → 只作热度刻度
+    _b12 = sum(1 for x in rows if x["amt"] >= 1.2e8)
+    _b40 = sum(1 for x in rows if 4e7 <= x["amt"] < 1.2e8)
+    _b20 = sum(1 for x in rows if 2e7 <= x["amt"] < 4e7)
+    md.append(f"- 🛒 竞价强度分档（羊哥阈值）：**≥1.2亿 {_b12} 只**｜4000万–1.2亿 {_b40} 只｜2000–4000万 {_b20} 只"
+              f"（快测：≥1.2亿档当日涨停率≈24%、<2000万档≈1.5%；⚠️ 仅作热度刻度，买在开盘价期望为负）")
+    md.append("")
     top = sorted(rows, key=lambda x: -x["amt"])[:10]
     md += ["| 代码 | 名称 | 竞价金额(亿) | 高开% | 竞价开盘 |", "|---|---|---|---|---|"]
     for x in top:
