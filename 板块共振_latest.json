@@ -1,12 +1,12 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "source": "local(westock独立口径·无外部依赖)",
- "pool_size": 44,
+ "pool_size": 46,
  "resonance_boards": [
   {
-   "name": "计算机设备",
-   "code": "pt01801101",
-   "zdf": 2.51,
+   "name": "乘用车",
+   "code": "pt01801095",
+   "zdf": 3.47,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -15,20 +15,9 @@
    ]
   },
   {
-   "name": "软件开发",
-   "code": "pt01801104",
-   "zdf": 2.39,
-   "strength": 7,
-   "factors": [
-    "抢筹",
-    "进场",
-    "吸筹"
-   ]
-  },
-  {
-   "name": "金属新材料",
-   "code": "pt01801051",
-   "zdf": 1.7,
+   "name": "电池",
+   "code": "pt01801737",
+   "zdf": 3.15,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -39,9 +28,32 @@
   {
    "name": "白酒Ⅱ",
    "code": "pt01801125",
-   "zdf": 0.42,
-   "strength": 5,
+   "zdf": 2.15,
+   "strength": 7,
    "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "小金属",
+   "code": "pt01801054",
+   "zdf": 2.05,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "保险Ⅱ",
+   "code": "pt01801194",
+   "zdf": 1.65,
+   "strength": 7,
+   "factors": [
+    "抢筹",
     "进场",
     "吸筹"
    ]
@@ -49,65 +61,102 @@
  ],
  "grab_top": [
   {
-   "name": "计算机设备",
-   "code": "pt01801101",
+   "name": "乘用车",
+   "code": "pt01801095",
    "value": 7
   },
   {
-   "name": "软件开发",
-   "code": "pt01801104",
+   "name": "电池",
+   "code": "pt01801737",
    "value": 7
   },
   {
-   "name": "金属新材料",
-   "code": "pt01801051",
+   "name": "白酒Ⅱ",
+   "code": "pt01801125",
+   "value": 7
+  },
+  {
+   "name": "小金属",
+   "code": "pt01801054",
+   "value": 7
+  },
+  {
+   "name": "保险Ⅱ",
+   "code": "pt01801194",
    "value": 7
   }
  ],
  "entry_top": [
   {
-   "name": "计算机设备",
-   "code": "pt01801101",
-   "value": 12.1
+   "name": "电池",
+   "code": "pt01801737",
+   "value": 33.1
   },
   {
-   "name": "软件开发",
-   "code": "pt01801104",
-   "value": 8.6
+   "name": "小金属",
+   "code": "pt01801054",
+   "value": 10.1
   },
   {
    "name": "白酒Ⅱ",
    "code": "pt01801125",
-   "value": 7.6
+   "value": 1.5
   },
   {
-   "name": "金属新材料",
-   "code": "pt01801051",
-   "value": 0.1
+   "name": "保险Ⅱ",
+   "code": "pt01801194",
+   "value": 0.7
+  },
+  {
+   "name": "乘用车",
+   "code": "pt01801095",
+   "value": 0.6
   }
  ],
  "absorption_top": [
   {
+   "name": "电池",
+   "code": "pt01801737",
+   "value": 1.35
+  },
+  {
+   "name": "小金属",
+   "code": "pt01801054",
+   "value": 0.92
+  },
+  {
+   "name": "乘用车",
+   "code": "pt01801095",
+   "value": 0.27
+  },
+  {
    "name": "白酒Ⅱ",
    "code": "pt01801125",
-   "value": 1.19
+   "value": 0.24
   },
   {
-   "name": "计算机设备",
-   "code": "pt01801101",
-   "value": 0.73
-  },
-  {
-   "name": "软件开发",
-   "code": "pt01801104",
-   "value": 0.28
-  },
-  {
-   "name": "金属新材料",
-   "code": "pt01801051",
-   "value": 0.02
+   "name": "保险Ⅱ",
+   "code": "pt01801194",
+   "value": 0.23
   }
  ],
  "control_top": [],
- "zhongjun_candidates": []
+ "zhongjun_candidates": [
+  {
+   "board": "白酒Ⅱ",
+   "stock": "今世缘",
+   "code": "sh603369",
+   "zdf": "3.58",
+   "main1": 0.21,
+   "main5": 0.25
+  },
+  {
+   "board": "乘用车",
+   "stock": "比亚迪",
+   "code": "sz002594",
+   "zdf": "5.30",
+   "main1": 7.41,
+   "main5": -1.95
+  }
+ ]
 }
