@@ -1,69 +1,69 @@
 {
- "date": "2026-12-29",
- "data_date": "2026-12-29",
+ "date": "2026-12-30",
+ "data_date": "2026-12-30",
  "style": "均衡市",
  "icon": "⚖️",
- "score": 19,
+ "score": -2,
  "score_detail": {
   "size_style": -20,
-  "limitup_structure": 29,
+  "limitup_structure": 12,
   "volume_structure": 0,
-  "sector_fund": 10
+  "sector_fund": 6
  },
  "size_style": {
-  "hs300_5d": -1.13,
-  "hs300_10d": -1.99,
-  "zz1000_5d": -3.24,
-  "zz1000_10d": -4.23,
-  "rel_5d": -2.12,
-  "rel_10d": -2.24,
-  "rel_20d": -0.05,
-  "zz500_5d": -2.61
+  "hs300_5d": 0.54,
+  "hs300_10d": -1.12,
+  "zz1000_5d": -1.92,
+  "zz1000_10d": -5.06,
+  "rel_5d": -2.45,
+  "rel_10d": -3.94,
+  "rel_20d": -3.32,
+  "zz500_5d": -1.02
  },
  "limitup_structure": {
-  "limitup": 53,
-  "strong": 113,
-  "width_score": 86.2,
-  "level": "🔥 结构性偏强（涨多跌少·赚钱效应强）",
+  "limitup": 38,
+  "strong": 69,
+  "width_score": 63.7,
+  "level": "结构性偏强（涨停潮·涨少跌多分化）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 3.7,
-  "zhaban_rate": 37.6,
+  "strong_ratio": 2.3,
+  "zhaban_rate": 41.5,
   "lianban": 7
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.756,
-  "small_big_ratio_5d": 0.774
+  "small_big_ratio_now": 0.747,
+  "small_big_ratio_5d": 0.778
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "网络安全",
-    "zdf": "4.82",
-    "main_net5d": -97.8,
-    "retail_net": -65.4,
+    "name": "电池",
+    "zdf": "3.15",
+    "main_net5d": -4.5,
+    "retail_net": -35.0,
+    "tag": "游资型"
+   },
+   {
+    "name": "乘用车",
+    "zdf": "3.47",
+    "main_net5d": -7.3,
+    "retail_net": -6.0,
     "tag": "游资型"
    },
    {
     "name": "银行",
-    "zdf": "0.93",
-    "main_net5d": -21.7,
-    "retail_net": 0.3,
+    "zdf": "1.41",
+    "main_net5d": -30.3,
+    "retail_net": -6.2,
     "tag": "游资型"
    },
    {
-    "name": "软件开发",
-    "zdf": "2.39",
-    "main_net5d": -22.8,
-    "retail_net": -18.0,
-    "tag": "游资型"
-   },
-   {
-    "name": "旅游及景区",
-    "zdf": "3.23",
-    "main_net5d": -8.5,
-    "retail_net": -1.8,
-    "tag": "游资型"
+    "name": "白酒Ⅱ",
+    "zdf": "2.15",
+    "main_net5d": 1.5,
+    "retail_net": -4.1,
+    "tag": "机构型"
    }
   ]
  },
