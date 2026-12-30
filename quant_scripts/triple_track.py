@@ -385,6 +385,34 @@ def load_rsr_data(snapshot_path=None, ind_path=None):
         except Exception as e:
             print('[warn] 读强度快照失败 %s：%s' % (snap, e), file=sys.stderr)
     out['n'] = len(out['stocks'])
+    # 2026-12-30：低 RSR 补全表（主快照只留 RSR≥40；<40 的在这张表里，避免一律显示 —）
+    _lowf = _find_output_file(['strength_rsr_low.csv'])
+    _nlow = 0
+    if _lowf:
+        try:
+            with open(_lowf, encoding='utf-8-sig') as f:
+                for r in _csv.DictReader(f):
+                    c = (r.get('code') or '').strip()[:6]
+                    v = _num(r.get('rsr'))
+                    if not c or v is None or c in out['stocks']:
+                        continue
+                    out['stocks'][c] = {'rsr': round(v, 1), 'rsva': None, 'in_ind': None,
+                                        'ind': '', 'l3': '', 'ind_rsr': None, 'low': True}
+                    _nlow += 1
+        except Exception as e:
+            print('[warn] 读低 RSR 补全表失败 %s：%s' % (_lowf, e), file=sys.stderr)
+    out['n_low'] = _nlow
+
+    # 2026-12-30：快照元信息（n_total / n_kept / n_universe）→ 用于标示覆盖度（快照只保留 RSR≥40，且可能取数缺失）
+    _mf = _find_output_file(['snapshot_meta.json'])
+    if _mf:
+        try:
+            _m = json.load(open(_mf, encoding='utf-8'))
+            out['meta'] = {k: _m.get(k) for k in ('date', 'n_total', 'n_kept', 'n_universe')}
+        except Exception:
+            out['meta'] = {}
+    else:
+        out['meta'] = {}
     for _p, _k, _ks in ((ipath, 'inds', 'ind_src'), (ipath2, 'inds_alt', 'ind_src_alt')):
         if not _p:
             continue
@@ -409,7 +437,7 @@ def load_rsr_data(snapshot_path=None, ind_path=None):
     return out
 
 
-def theme_ind_rsr(name, v, rsr_data):
+def theme_ind_rsr(name, v, rsr_data, hint=None):
     """主题 → 板块 RSR：行业表按名匹配（归一后精确 → 前缀互含取最长）→ 兜底用主题股票 ind_rsr 中位"""
     if not rsr_data:
         return None
@@ -430,6 +458,14 @@ def theme_ind_rsr(name, v, rsr_data):
                         best = (ov, {'name': nm, 'rsr': val, 'rank': i, 'total': len(inds), 'src': tag})
             if best:
                 return best[1]
+    # 2.5) 概念型主题没有同名行业 → 用「该主题涨停成分的东财涨停行业(hint)」再匹配一次（2026-12-30）
+    if hint:
+        hk = _norm_ind_name(hint)
+        for inds, tag in srcs:
+            for i, (nm, val) in enumerate(inds, 1):
+                nk = _norm_ind_name(nm)
+                if nk == hk or (len(nk) >= 3 and len(hk) >= 2 and (nk.startswith(hk) or hk.startswith(nk))):
+                    return {'name': nm, 'rsr': val, 'rank': i, 'total': len(inds), 'src': tag + '+hint'}
     st = rsr_data.get('stocks') or {}
     vals = []
     for c in (v.get('codes') or [])[:80]:
@@ -501,6 +537,14 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
             if not names.get(c) and _IND_NAME.get(c):
                 names[c] = _IND_NAME[c]
 
+    # 涨停行业表（code6 → hybk，取最近一次出现）：概念型主题无同名行业时用于反查板块 RSR（2026-12-30）
+    _hybk_of = {}
+    for _d, _ps in zt.items():
+        for _r in _ps:
+            _hb = (_r.get('hybk') or '').strip()
+            if _hb:
+                _hybk_of[str(_r.get('c') or '').zfill(6)] = _hb
+
     # --- 个股指标 ---
     stat = {}
     for name, th in themes.items():
@@ -537,6 +581,7 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
             q = _rs.get(c[2:] if len(c) > 6 else c)
             if q:
                 s_['rsr'] = q.get('rsr')
+                s_['rsr_low'] = bool(q.get('low'))
                 s_['rsr_in_ind'] = q.get('in_ind')
                 s_['ind_rsr'] = q.get('ind_rsr')
                 s_['rsr_l3'] = q.get('l3')
@@ -667,7 +712,19 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
             if stg_l and stg_l[-1]:
                 theme_stat['stage'] = stg_l[-1]
         if rsr_data:
-            theme_stat['ind_rsr'] = theme_ind_rsr(name, theme_stat, rsr_data)
+            _hint = None
+            try:
+                _cnt = {}
+                for _c in codes:
+                    _hb = _hybk_of.get(_c[2:])
+                    if _hb:
+                        _cnt[_hb] = _cnt.get(_hb, 0) + 1
+                if _cnt:
+                    _hint = max(_cnt, key=lambda k: _cnt[k])
+                theme_stat['ind_hint'] = _hint
+            except Exception:
+                _hint = None
+            theme_stat['ind_rsr'] = theme_ind_rsr(name, theme_stat, rsr_data, hint=_hint)
         out_themes[name] = theme_stat
 
     # --- 情绪层（含张穗鸿「每日大盘 8 项打分」，2026-12-23） ---
@@ -808,6 +865,8 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
                 names=names, pool_zt=pool_zt, idx_vs_avg=_iv,
                 rsr_date=(rsr_data or {}).get('date') or '',
                 rsr_n=(rsr_data or {}).get('n') or 0,
+                rsr_meta=(rsr_data or {}).get('meta') or {},
+                rsr_n_low=(rsr_data or {}).get('n_low') or 0,
                 rsr_ind_src=(rsr_data or {}).get('ind_src') or '')
 
 
@@ -997,6 +1056,8 @@ def render_md(b, path):
                 _irstr += ' (%d/%d)' % (_ir['rank'], _ir['total'])
             elif _ir.get('src') == 'median':
                 _irstr += ' (中位)'
+            if str(_ir.get('src') or '').endswith('+hint'):
+                _irstr += '·hint(%s)' % (_ir.get('name') or '')
         _anc = v.get('anchor') or {}
         _ancstr = ('%s(%s)' % (_anc.get('name') or _anc.get('code', ''), _anc.get('code', ''))) if _anc else '—'
         _ancchg = ('%+.1f%% %s' % (_anc.get('chg', 0), _anc.get('flag', ''))) if _anc else '—'
@@ -1007,7 +1068,8 @@ def render_md(b, path):
                     '、'.join(b['names'].get(x, x) for x in v['top'][:3])))
     L.append('\n> 锚个股 = 该主题第一名（按窗口内等权归一化涨幅排序）；「锚今日」= 当日涨跌 + 状态（跌停 / 一字跌停 / 涨停 / 一字涨停）。'
              '羊哥第 6 节：**锚出现带动的跌停潮 = 退潮开始；锚没跌停 = 分歧不是退潮**（2026-12-30 网安→天融信/电科网安未跌停即判分歧）。'
-             '「主题跌停」= 该主题成分今日在跌停池（东财 getTopicDTPool）的家数。仅展示，不作择时开关。')
+             '「主题跌停」= 该主题成分今日在跌停池（东财 getTopicDTPool）的家数。仅展示，不作择时开关。'
+             '板块RSR 匹配顺序：行业名精确 → 前缀互含 → 主题涨停成分的涨停行业(hint，标 +hint) → 主题成分 ind_rsr 中位（标「中位」）→ 无则「—」。')
     L.append('\n## 主题前三对比（RSVA20 = 20日相对强度 (RSV1+RSV2)/2，基准上证；RSR = 猛兽全A横截面 0~100；行业RSR/行排 = 该股三级行业 RSR 及其在行业表中的排名）')
     L.append('| 主题 | 前三名 | RSR | 行业RSR | 行排 | RSVA20 | 30日 | 距MA20 | 涨日量能 | 量比 | 日均额 | 连板 |')
     L.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
@@ -1019,11 +1081,18 @@ def render_md(b, path):
             _rk = s_.get('rsr_ind_rank')
             L.append('| %s | %s | %s | %s | %s | %s | %+.1f%% | %+.1f%% | %.2f | %.2f | %.1f亿 | %d |'
                      % (name, b['names'].get(c, c),
-                        ('%.1f' % s_['rsr']) if s_.get('rsr') is not None else '—',
+                        (('%.1f' % s_['rsr']) + ('↓' if s_.get('rsr_low') else '')) if s_.get('rsr') is not None else '—',
                         ('%.1f' % s_['ind_rsr']) if s_.get('ind_rsr') is not None else '—',
                         ('%d/%d' % (_rk[0], _rk[1])) if _rk else '—',
                         ('%.1f' % s_['rsva20']) if s_.get('rsva20') is not None else '—',
                         s_['r30'], s_['dev'], s_['ratio'], s_['vr'], s_['amt'], s_['lb']))
+    _rm = b.get('rsr_meta') or {}
+    if _rm:
+        _nt = _rm.get('n_total') or 0
+        _nk = _rm.get('n_kept') or 0
+        _warn = ('  ⚠️ **今日强度快照有效样本仅 %d 只（<4000，取数失败偏多）→ RSR 列空缺偏多，勿当「都弱」解读**' % _nt) if (_nt and _nt < 4000) else ''
+        L.append('\n> RSR 口径：快照日 %s ｜ 入表 %d 只（主快照只保留 RSR≥40）＋低值补全 %d 只（**带 ↓ = RSR<40，取自 strength_rsr_low.csv**）｜ 全市场有效样本 %d 只；仍为「—」= 当日未覆盖（快照取数缺失）%s'
+                 % (_rm.get('date') or b.get('rsr_date') or '—', _nk, b.get('rsr_n_low') or 0, _nt, _warn))
     L.append('\n## 阶段时间线（主题阶段切换）')
     L.append('| 主题 | 当前阶段 | 切换记录（起始日 → 结束日：阶段） |')
     L.append('|---|---|---|')
