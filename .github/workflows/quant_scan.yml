@@ -461,8 +461,15 @@ jobs:
           if [ -z "$F" ]; then echo "no beast report"; exit 0; fi
           N=$(basename "$F")
           set +e
-          IMA_FOLDER_ID=folder_7485264708529742 python3 upload_ima.py --file "$F" --name "$N"; URC=$?
-          python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --folder folder_7485264708529742 --name "$N" --status 1; SRC=$?
+          UPLOG=$(mktemp)
+          IMA_FOLDER_ID=folder_7485264708529742 python3 upload_ima.py --file "$F" --name "$N" 2>&1 | tee "$UPLOG"; URC=${PIPESTATUS[0]}
+          MID=$(grep -o 'create_media -> [A-Za-z0-9_]*' "$UPLOG" | head -1 | sed 's/.*-> //')
+          if [ -n "$MID" ]; then
+            # 2026-12-31：直接用 upload_ima 输出的 media_id 设权限，不再靠事后查找（搜索索引延迟导致 12-11 起每天失败）
+            python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --media-id "$MID" --name "$N" --status 1; SRC=$?
+          else
+            python3 quant_scripts/set_kb_access.py --kb "$IMA_KB_ID" --kb-name "报告" --folder folder_7485264708529742 --name "$N" --status 1 --tries 10 --wait 8; SRC=$?
+          fi
           python3 git_api_commit.py --msg "chore: beast report" "$F"; GRC=$?
           set -e
           if [ "$URC" != "0" ] || [ "$SRC" != "0" ] || [ "$GRC" != "0" ]; then
