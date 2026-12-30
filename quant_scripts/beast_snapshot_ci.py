@@ -240,18 +240,41 @@ def main():
 
     def grab(plist, tag):
         out = {}
+
+        def _fetch(chunk, bs):
+            """分小块取数（返回 {norm(code): df}）"""
+            got = {}
+            for j in range(0, len(chunk), bs):
+                sub = chunk[j:j + bs]
+                txt = run_ws(["kline", ",".join(norm(c) for c, _ in sub),
+                              "--period", "day", "--limit", str(args.days)])
+                got.update(parse_md(txt))
+                time.sleep(0.3)
+            return got
+
         for i in range(0, len(plist), args.batch):
             chunk = plist[i:i + args.batch]
-            txt = run_ws(["kline", ",".join(norm(c) for c, _ in chunk),
-                          "--period", "day", "--limit", str(args.days)])
-            got = parse_md(txt)
+            got = _fetch(chunk, args.batch)
             for c, name in chunk:
                 df = got.get(norm(c))
                 if df is not None and len(df) >= 30:
                     out[c] = (name, df)
             print("  %s %d/%d 累计 %d  %.0fs" % (tag, min(i + args.batch, len(plist)),
                                                 len(plist), len(out), time.time() - t0), flush=True)
-            time.sleep(0.3)
+        # 2026-12-30：补抓 —— 当日曾出现取数失败率 52.4%（2925/5584 只），快照只剩 2387 只。
+        # 缺的代码用小批（25）+ 退避再抓两轮；仍缺才算真失败。
+        for rnd in range(2):
+            miss = [(c, n) for c, n in plist if c not in out]
+            if not miss:
+                break
+            time.sleep(4 + 3 * rnd)
+            got = _fetch(miss, 25)
+            for c, name in miss:
+                df = got.get(norm(c))
+                if df is not None and len(df) >= 30:
+                    out[c] = (name, df)
+            print("  %s 补抓第 %d 轮：缺 %d → 仍缺 %d  %.0fs"
+                  % (tag, rnd + 1, len(miss), len(plist) - len(out), time.time() - t0), flush=True)
         return out
 
     data = grab(shsz, "沪深")
@@ -478,6 +501,7 @@ def main():
     before = len(snap)
     _meta = {"date": str(snap["date"].iloc[0]) if "date" in snap.columns else "",
              "n_total": int(before), "avg_price": round(float(idx["close"].iloc[-1]), 2),
+             "n_universe": int(len(shsz) + len(bjp)),
              "ind_covered": int((snap["ind"] != "未分类").sum())}
     try:
         os.makedirs(args.out, exist_ok=True)
@@ -485,6 +509,14 @@ def main():
                               encoding="utf-8"), ensure_ascii=False)
     except Exception:
         pass
+    # 2026-12-30：主快照只留 RSR≥40（体积控制）→ 另写一份「低 RSR 补全表」(code,name,rsr)，
+    # 供 三轨看板 等消费方区分「RSR<40」与「无数据」（避免一律显示 —）
+    try:
+        _low = snap[snap["rsr"].astype(float) < 40][["code", "name", "rsr"]].copy()
+        _low.to_csv(os.path.join(args.out, "strength_rsr_low.csv"), index=False, encoding="utf-8-sig")
+        print("低 RSR 补全表：%d 只 → %s" % (len(_low), os.path.join(args.out, "strength_rsr_low.csv")), flush=True)
+    except Exception as _e:
+        print("[warn] 写 strength_rsr_low.csv 失败：%s" % _e, flush=True)
     snap = snap[snap["rsr"].astype(float) >= 40].copy()
     print("快照体积控制：%d → %d 只（保留 RSR≥40）" % (before, len(snap)), flush=True)
 
