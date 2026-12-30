@@ -2,7 +2,7 @@
  "date": "2026-12-30",
  "data_month": "2026-12",
  "market_bull": false,
- "stale_excluded_n": 14,
+ "stale_excluded_n": 22,
  "sectors_bull": [
   "小家电",
   "银行Ⅱ"
@@ -13,10 +13,10 @@
   "银行"
  ],
  "sectors_bull_l1_n": 1,
- "sectors_total_l1": 32,
+ "sectors_total_l1": 31,
  "stocks_bull_n": 181,
- "stocks_total": 3061,
- "breadth_pct": 5.91,
+ "stocks_total": 3052,
+ "breadth_pct": 5.93,
  "breadth_level": "🟢 退潮/非牛",
  "breadth_range": "<12%",
  "sector_entry": {
