@@ -70,6 +70,13 @@ jobs:
         run: |
           python3 quant_scripts/yitong_position_track.py --outdir outputs --state data/yitong_position_state.json || echo "仓位状态机失败(非致命)"
 
+      - name: 中线 5 分钟确认（极品底 → 5分钟 扣扳机 · 每批3万/3批9万）
+        id: mid5
+        if: always() && steps.scan.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python3 quant_scripts/yitong_midline_confirm.py --outdir outputs || echo "中线5分钟确认失败(非致命)"
+
       - name: 上传知识库（报告·全盘量化）
         if: always() && steps.scan.outcome == 'success'
         continue-on-error: true
@@ -89,13 +96,17 @@ jobs:
           if [ -n "$P" ]; then
             python3 upload_ima.py --file "$P" --name "$(basename "$P")" || echo "仓位状态上传失败(非致命)"
           fi
+          M5=$(ls -t outputs/一统天下_中线5分钟确认_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md 2>/dev/null | head -1)
+          if [ -n "$M5" ]; then
+            python3 upload_ima.py --file "$M5" --name "$(basename "$M5")" || echo "中线5分钟确认上传失败(非致命)"
+          fi
 
       - name: 提交产物（md + latest json）
         if: always() && steps.scan.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          FILES=$(ls -1 outputs/一统天下中线扫描_*.md outputs/一统天下中线扫描_latest.json outputs/一统天下_仓位状态_*.md outputs/一统天下_触发记录.csv data/yitong_position_state.json 2>/dev/null | tr '\n' ' ')
+          FILES=$(ls -1 outputs/一统天下中线扫描_*.md outputs/一统天下中线扫描_latest.json outputs/一统天下_仓位状态_*.md outputs/一统天下_触发记录.csv data/yitong_position_state.json outputs/一统天下_中线5分钟确认_*.md outputs/一统天下_中线5分钟确认_latest.json 2>/dev/null | tr '\n' ' ')
           if [ -n "$FILES" ]; then
             python3 git_api_commit.py --msg "chore: 一统天下中线扫描 $(date +%Y-%m-%d)" $FILES || echo "产物提交失败(非致命)"
           fi
