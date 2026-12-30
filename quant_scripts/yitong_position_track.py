@@ -261,6 +261,46 @@ def main():
             p["held"] = held
             p["state"] = p.get("state") or ("S4" if held < 3 else "S3")
 
+        # (b0) 保命四法 R2 · 移动止盈（2026-12-30 融合 · 羊哥公开课第5节）
+        #   曾涨≥20% 后回撤 10% / ≥50% 回撤 20% / ≥70% 回撤 30% → 全清
+        #   铁律：曾涨≥20% 后回落至成本线 → 全清
+        #   快测（3016只×430日）：该卖出后 20 日 中位 −3.65%、胜率 38.4%、超额 −1.82%(t=−3.7)
+        try:
+            _ep = float(p.get("entry_price") or 0)
+            if px and _ep > 0:
+                if p.get("peak_close") is None:
+                    _bars = ym.fetch_sina(code, 240, 120, threading.local()) or []
+                    _ed = p.get("entry_date") or ""
+                    _cl = [float(x["close"]) for x in _bars if (not _ed or x["day"] >= _ed)]
+                    p["peak_close"] = round(max(_cl + [px]), 3) if _cl else px
+                    p["peak_date"] = date
+                if px > float(p.get("peak_close") or 0):
+                    p["peak_close"] = round(px, 3)
+                    p["peak_date"] = date
+                _pk = float(p.get("peak_close") or px)
+                _pg = (_pk / _ep - 1) * 100
+                _dd = (px / _pk - 1) * 100
+                _gate = max([g for g in (20, 50, 70) if _pg >= g], default=None)
+                _allow = {70: 30, 50: 20, 20: 10}.get(_gate)
+                _r2 = None
+                if _pg >= 20 and px <= _ep:
+                    _r2 = "保命四法R2 铁律：曾涨 %.1f%% 后回落成本线(%.2f) → 全清" % (_pg, _ep)
+                elif _allow is not None and _dd <= -_allow:
+                    _r2 = ("保命四法R2 移动止盈：曾涨 %.1f%%(≥%d%%档) 后回撤 %.1f%%(≤−%d%%) → 全清"
+                           % (_pg, _gate, _dd, _allow))
+                if _r2:
+                    log(code, name, "SELL_ALL", held, px, 0, "S6", _r2)
+                    closed.append(dict(code=code, name=name, entry_date=p.get("entry_date"),
+                                       entry_price=p.get("entry_price"), exit_date=date, held=held,
+                                       reason=_r2, week_signal=p.get("week_signal"),
+                                       bscore=p.get("bscore"), last_price=px))
+                    recent[code] = {"date": date, "trigger": None}
+                    pos.pop(code, None)
+                    continue
+        except Exception as _e:
+            log(code, name, "HOLD", 0, px, held, p.get("state", "S4"),
+                "保命四法R2 计算异常(%s)，保持不动" % _e)
+
         # (b) 30 分钟卖信号 → 减 1 批（周线仍在 / 周线已高出但未减完）
         s30 = {}
         if not a.no_30m:
