@@ -558,5 +558,13 @@
       "producer": "breadth_long.py",
       "optional": true
     }
+  ],
+  "snap0935": [
+    {
+      "path": "data/snap0935/snap0935_{date}.csv",
+      "min_bytes": 50,
+      "producer": "snap0935.py",
+      "optional": true
+    }
   ]
 }
