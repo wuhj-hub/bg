@@ -566,5 +566,65 @@
       "producer": "snap0935.py",
       "optional": true
     }
+  ],
+  "yitong_midline": [
+    {
+      "path": "outputs/一统天下中线扫描_{date}.md",
+      "min_bytes": 2000,
+      "producer": "yitong_midline_scan.py"
+    },
+    {
+      "path": "outputs/一统天下中线扫描_latest.json",
+      "min_bytes": 5000,
+      "producer": "yitong_midline_scan.py"
+    },
+    {
+      "path": "outputs/一统天下_仓位状态_{date}.md",
+      "min_bytes": 300,
+      "producer": "yitong_position_track.py",
+      "optional": true
+    },
+    {
+      "path": "data/yitong_position_state.json",
+      "min_bytes": 100,
+      "producer": "yitong_position_track.py",
+      "optional": true
+    },
+    {
+      "path": "outputs/一统天下_中线5分钟确认_{date}.md",
+      "min_bytes": 400,
+      "producer": "yitong_midline_confirm.py",
+      "optional": true
+    },
+    {
+      "path": "outputs/一统天下_中线5分钟确认_latest.json",
+      "min_bytes": 200,
+      "producer": "yitong_midline_confirm.py",
+      "optional": true
+    },
+    {
+      "path": "data/yitong_midline_triggers.csv",
+      "min_bytes": 80,
+      "producer": "yitong_midline_confirm.py",
+      "optional": true
+    },
+    {
+      "path": "outputs/一统天下_短线确认_{date}.md",
+      "min_bytes": 300,
+      "producer": "yitong_short_confirm.py",
+      "optional": true
+    },
+    {
+      "path": "outputs/一统天下_短线确认_latest.json",
+      "min_bytes": 200,
+      "producer": "yitong_short_confirm.py",
+      "optional": true
+    },
+    {
+      "path": "data/yitong_short_triggers.csv",
+      "min_bytes": 80,
+      "producer": "yitong_short_confirm.py",
+      "optional": true
+    }
   ]
 }
