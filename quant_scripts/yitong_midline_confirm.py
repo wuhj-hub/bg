@@ -171,7 +171,7 @@ def _stat(led, key):
             "med": round(sorted(v)[len(v) // 2], 2)}
 
 
-def ledger_section(led, title="中线 5 分钟已触发"):
+def ledger_section(led, title="中线 5 分钟已触发", sig_label="日线买点"):
     L = ["", "## 历史触发台账（%s · 累计 %d 条）" % (title, len(led)), ""]
     if not led:
         L.append("**暂无历史触发记录**（台账自 2026-12-30 起累积，后续每次运行自动回填 T+5/T+10/T+20）")
@@ -187,7 +187,7 @@ def ledger_section(led, title="中线 5 分钟已触发"):
     if s2 and s3:
         L.append(f"- 20 日最大浮盈均值 {s2['mean']:+.2f}%（中位 {s2['med']:+.2f}%）｜最大浮亏均值 {s3['mean']:+.2f}%（中位 {s3['med']:+.2f}%）")
     L.append("")
-    L.append("| 触发日 | 代码 | 名称 | 日线买点 | 触发价 | 止损 | 箱顶 | T+5 | T+10 | T+20 | 20日最大浮盈 | 20日最大浮亏 |")
+    L.append("| 触发日 | 代码 | 名称 | %s | 触发价 | 止损 | 箱顶 | T+5 | T+10 | T+20 | 20日最大浮盈 | 20日最大浮亏 |" % sig_label)
     L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in led:
         def pc(k):
