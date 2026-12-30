@@ -55,7 +55,8 @@ def main():
     snaps = []
     for f in files:
         with open(f, newline="", encoding="utf-8") as fh:
-            snaps += [r for r in csv.DictReader(fh) if r.get("code")]
+            snaps += [r for r in csv.DictReader(fh)
+                      if r.get("code") and str(r.get("degraded", "0")) not in ("1", "True", "true")]
     days = len({r["date"] for r in snaps})
     print("[bt0935] 快照 %d 天 / %d 行" % (days, len(snaps)))
     if days < a.min_days:
