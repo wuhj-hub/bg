@@ -399,6 +399,23 @@ jobs:
           python3 quant_scripts/execution_card.py --holdings --merge-holdings --pool --total 1000000 --out outputs
           echo "执行卡: $(python3 -c "import json;d=json.load(open('outputs/execution_cards_latest.json'));print(str(len(d['cards']))+'张 | '+','.join(('NEW:' if c.get('is_new') else '')+c['code']+':'+c['verdict'] for c in d['cards']))" 2>/dev/null || echo '无输出')"
 
+      # ─── 第五.4.7a步：保命四法·持仓纪律体检（羊哥公开课第5节落地 · 2026-12-30）───
+      # 口径：R1 当日跌停无条件清 / 距成本−10%；R2 移动止盈（曾涨20/50/70%→回撤10/20/30%，回成本线必走）；
+      #      R3 观察（破MA20/MACD死叉，只提示）；R4 情绪（炸板/跌停打开）。快测：跌停后5日超额−4.21%(t=−11.5)。
+      - name: 🛡️ 保命四法 · 持仓纪律体检
+        continue-on-error: true
+        env:
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+          IMA_KB_ID: ${{ secrets.IMA_KB_ID }}
+          IMA_FOLDER_ID: folder_7485264708529742
+        run: |
+          python3 quant_scripts/baoming_rules.py --outdir outputs --state data/baoming_state.json || echo "保命四法体检失败(非致命)"
+          F="outputs/保命四法_持仓体检_$(date +%Y-%m-%d).md"
+          if [ -f "$F" ]; then
+            python3 upload_ima.py --file "$F" --name "$(basename $F)" || echo "保命四法上传失败(非致命)"
+          fi
+
       # ─── 第五.4.8步：一统天下·乖离低买 扫描（20年长样本唯一 6/6 环境全显著正）───
       - name: 乖离低买扫描（一统天下·跌破MA5>7%）
         continue-on-error: true
@@ -558,6 +575,8 @@ jobs:
             quant_scripts/dragon_pool.txt \
             outputs/四态胜率_$(date +%Y-%m-%d).md \
             outputs/仲裁信号日志.csv \
+            outputs/保命四法_持仓体检_$(date +%Y-%m-%d).md \
+            outputs/保命四法_latest.json data/baoming_state.json \
             outputs/data_guard_audit_$(date +%Y-%m-%d).md \
             outputs/复盘报告_$(date +%Y-%m-%d).md \
             outputs/glm_brief_review_$(date +%Y-%m-%d).md \
