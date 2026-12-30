@@ -72,9 +72,14 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--status", default="1", choices=["1", "2", "3"])
     ap.add_argument("--folder", default="")
+    ap.add_argument("--media-id", default="", help="已知 media_id（upload_ima 输出的 create_media id）→ 跳过查找，直接设权限（2026-12-31）")
+    ap.add_argument("--tries", type=int, default=8)
+    ap.add_argument("--wait", type=int, default=8)
     a = ap.parse_args()
 
-    mid = find_media_retry(a.kb, a.name, a.folder)
+    mid = a.media_id.strip()
+    if not mid:
+        mid = find_media_retry(a.kb, a.name, a.folder, tries=a.tries, wait=a.wait)
     if not mid:
         print("::error::set_kb_access 未找到同名文件：%s" % a.name, flush=True)
         sys.exit(1)
