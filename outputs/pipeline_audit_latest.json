@@ -1,64 +1,36 @@
 {
- "date": "2026-12-30 07:02",
+ "date": "2026-12-31 07:02",
  "runs": {
   "total": 100,
-  "bad": [
-   {
-    "name": "三轨看板（盘后）",
-    "conclusion": "failure",
-    "created": "2026-12-28T23:52",
-    "id": 52412057364,
-    "event": "workflow_dispatch"
-   },
-   {
-    "name": "竞价形态·路径采样（09:15~09:25）",
-    "conclusion": "failure",
-    "created": "2026-12-28T17:43",
-    "id": 52350328787,
-    "event": "schedule"
-   },
-   {
-    "name": "周线RSV144（周更）",
-    "conclusion": "failure",
-    "created": "2026-12-28T12:21",
-    "id": 52293881936,
-    "event": "workflow_dispatch"
-   }
-  ],
-  "noise": [
-   {
-    "name": "周线RSV144（周更）",
-    "conclusion": "cancelled",
-    "created": "2026-12-28T10:49",
-    "id": 52279316390,
-    "event": "workflow_dispatch",
-    "reason": "并发/重复触发取消"
-   }
-  ]
+  "bad": [],
+  "noise": []
  },
  "heavy_steps": [
   {
+   "workflow": "板块美女度·日线扫描（每交易日）",
+   "step": "全市场日线扫描（一统天下波段买点→日线底分型→板块美女度→批数）",
+   "minutes": 26.4
+  },
+  {
    "workflow": "领先结构融合扫描",
    "step": "融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股）",
-   "minutes": 40.9
+   "minutes": 42.3
   },
   {
    "workflow": "入牛三周期（月周日·主板低价15）",
    "step": "入牛三周期扫描 + 上传 + 推送 + 提交",
-   "minutes": 56.1
-  },
-  {
-   "workflow": "全盘量化扫描",
-   "step": "市场宽度扫描（全主板涨跌家数分布）",
-   "minutes": 25.2
-  },
-  {
-   "workflow": "周线RSV144（周更）",
-   "step": "生成周线RSV144（同花顺全历史，约10~20分钟）",
-   "minutes": 45.6
+   "minutes": 59.4
   }
  ],
- "slow_steps": [],
+ "slow_steps": [
+  {
+   "workflow": "全盘量化扫描",
+   "step": "一统天下多周期扫描（建仓区+月线反转+RSV50三线强度）",
+   "minutes": 9.3,
+   "p90": 5.0,
+   "factor": 1.9
+  }
+ ],
  "timeouts": [],
  "stale_products": [],
  "freshness_skipped": false,
@@ -67,49 +39,49 @@
   {
    "workflow": "quant_scan.yml",
    "label": "全盘量化扫描",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "quant_report.yml",
    "label": "盘后报告生成",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "premarket_report.yml",
    "label": "盘前市场报告",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "intraday_monitor.yml",
    "label": "盘中监控",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "wangzhe_track.yml",
    "label": "涨停型王者跟踪",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "beast_pool.yml",
    "label": "猛兽突破池扫描",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "yao_gu_pool.yml",
    "label": "妖股池扫描",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
@@ -117,27 +89,27 @@
    "workflow": "jingjia_track.yml",
    "label": "竞价统计·逐日跟踪",
    "last_success": "2026-12-30",
-   "age": 0,
+   "age": 1,
    "tol": 1
   },
   {
    "workflow": "selfcheck_daily.yml",
    "label": "体系自检",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
   {
    "workflow": "artifact_audit.yml",
    "label": "产物入库审计",
-   "last_success": "2026-12-30",
+   "last_success": "2026-12-31",
    "age": 0,
    "tol": 1
   },
   {
    "workflow": "guard_selfcheck.yml",
    "label": "guard备份自检",
-   "last_success": "2026-12-29",
+   "last_success": "2026-12-30",
    "age": 1,
    "tol": 1
   },
@@ -145,56 +117,55 @@
    "workflow": "duowei_fish.yml",
    "label": "多维度·鱼身报告更新",
    "last_success": "2026-12-30",
-   "age": 0,
+   "age": 1,
    "tol": 1
   },
   {
    "workflow": "pool_winrate_biweekly.yml",
    "label": "股池胜率总览（双周）",
    "last_success": "2026-12-28",
-   "age": 2,
+   "age": 3,
    "tol": 11
   },
   {
    "workflow": "weight_learn.yml",
    "label": "仲裁权重自学习（月度）",
    "last_success": "2026-12-01",
-   "age": 21,
+   "age": 22,
    "tol": 25
   },
   {
    "workflow": "emotion_backtest_monthly.yml",
    "label": "情绪温度计回测（月度）",
    "last_success": "2026-12-02",
-   "age": 20,
+   "age": 21,
    "tol": 25
   },
   {
    "workflow": "bt_cycle.yml",
    "label": "回测周期（月度）",
    "last_success": "2026-12-01",
-   "age": 21,
+   "age": 22,
    "tol": 25
   },
   {
    "workflow": "evidence_review.yml",
    "label": "evidence月度复核提醒",
    "last_success": "2026-12-01",
-   "age": 21,
+   "age": 22,
    "tol": 25
   },
   {
    "workflow": "inbull_threshold_monitor.yml",
    "label": "入牛阈值漂移监控（季度）",
    "last_success": "2026-10-11",
-   "age": 58,
+   "age": 59,
    "tol": 70
   }
  ],
  "issues": [
-  "❌ run 异常 3 个（三轨看板（盘后）:failure、竞价形态·路径采样（09:15~09:25）:failure、周线RSV144（周更）:failure）",
-  "⏹️ 并发/重复触发取消 1 个（已忽略，不计入异常）",
-  "⚠️ 重步骤：领先结构融合扫描/融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） 40.9min、入牛三周期（月周日·主板低价15）/入牛三周期扫描 + 上传 + 推送 + 提交 56.1min、全盘量化扫描/市场宽度扫描（全主板涨跌家数分布） 25.2min、周线RSV144（周更）/生成周线RSV144（同花顺全历史，约10~20分钟） 45.6min"
+  "🐢 较自身基线变慢：全盘量化扫描/一统天下多周期扫描（建仓区+月线反转+RSV50三线强度） 9.3min(基线P90 5.0min)",
+  "⚠️ 重步骤：板块美女度·日线扫描（每交易日）/全市场日线扫描（一统天下波段买点→日线底分型→板块美女度→批数） 26.4min、领先结构融合扫描/融合扫描·日频（32大类×领先个股 / 细分候选 / 入牛个股） 42.3min、入牛三周期（月周日·主板低价15）/入牛三周期扫描 + 上传 + 推送 + 提交 59.4min"
  ],
- "status": "FAIL"
+ "status": "PASS"
 }
