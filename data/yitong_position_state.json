@@ -5,18 +5,18 @@
   "min_bscore": 80.0,
   "obs_bscore": 75.0
  },
- "updated": "2026-12-29",
- "scan_date": "2026-12-29",
- "scan_fp": "ee1bc4216f83",
+ "updated": "2026-12-30",
+ "scan_date": "2026-12-30",
+ "scan_fp": "0bc771775d56",
  "positions": {
   "sh600719": {
    "name": "大连热电",
    "state": "S4",
-   "held": 2,
+   "held": 1,
    "batches0": 3,
    "entry_date": "2026-12-24",
    "entry_price": 7.12,
-   "last_price": 6.18,
+   "last_price": 5.79,
    "week_signal": "2026-11-20",
    "weeks_ago": 5,
    "fractal": "2026-12-04",
@@ -28,28 +28,9 @@
    "trig_day": "2026-12-24 15:00:00",
    "sig_type": "启动",
    "gaochu_handled": false,
-   "last_30m_bar": "2026-12-29 15:00:00"
-  },
-  "sz002617": {
-   "name": "露笑科技",
-   "state": "S4",
-   "held": 1,
-   "batches0": 3,
-   "entry_date": "2026-12-24",
-   "entry_price": 5.62,
-   "last_price": 5.15,
-   "week_signal": "2026-11-13",
-   "weeks_ago": 6,
-   "fractal": "2026-12-04",
-   "kind": "标准",
-   "bscore": 90.0,
-   "board": "电力",
-   "target": null,
-   "ma5_30": 5.6,
-   "trig_day": "2026-12-24 15:00:00",
-   "sig_type": "波段买点",
-   "gaochu_handled": false,
-   "last_30m_bar": "2026-12-29 15:00:00"
+   "last_30m_bar": "2026-12-30 15:00:00",
+   "peak_close": 7.12,
+   "peak_date": "2026-12-30"
   }
  },
  "closed": [
@@ -88,6 +69,18 @@
    "week_signal": "2026-11-06",
    "bscore": 90.0,
    "last_price": 8.5
+  },
+  {
+   "code": "sz002617",
+   "name": "露笑科技",
+   "entry_date": "2026-12-24",
+   "entry_price": 5.62,
+   "exit_date": "2026-12-30",
+   "held": 0,
+   "reason": "30分收盘破MA5(4.94)(减完)",
+   "week_signal": "2026-11-13",
+   "bscore": 90.0,
+   "last_price": 4.91
   }
  ],
  "recent_exit": {
@@ -101,6 +94,10 @@
   },
   "sh600396": {
    "date": "2026-12-23",
+   "trigger": null
+  },
+  "sz002617": {
+   "date": "2026-12-30",
    "trigger": null
   }
  },
