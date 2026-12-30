@@ -482,6 +482,69 @@ def limitup_section(store, daily, date):
     return md
 
 
+# ---------------- 前日跌停 × 今日竞价额（2026-12-30 新增 · 羊哥第 6 节） ----------------
+def limitdown_section(store, daily, date):
+    """前日跌停 → 今日竞价额分档（跌停次日承接）。只作竞价强度刻度，不是买点。
+    快测（n=1,502 / 76 交易日，yangge_bt/t6.py）：<2000万 当日超额 +0.88%(t=3.66) ｜
+    1~2 亿 +2.96% ｜ ≥2 亿 +4.58%（仅 8 条）。羊哥：2000 万不够、别急着出手；2 亿=可直接建仓。"""
+    md = ["", "## 四.2 前日跌停 × 今日竞价额（跌停次日承接）", ""]
+    au = store.get(date) or {}
+    dates = sorted({r["date"] for d in daily.values() for r in d})
+    if date not in dates:
+        return md + ["（今日日线缺失，跳过）", ""]
+    k = dates.index(date)
+    if k == 0:
+        return md + ["（无上一交易日）", ""]
+    prev = dates[k - 1]
+    recs = []
+    n_nodata = 0
+    for code, bars in daily.items():
+        idx = {r["date"]: i for i, r in enumerate(bars)}
+        i = idx.get(prev)
+        j = idx.get(date)
+        if i is None or i == 0 or j is None or j == 0:
+            continue
+        pc0 = bars[i - 1]["close"]
+        if pc0 <= 0 or (bars[i]["close"] / pc0 - 1) * 100 > -9.5:
+            continue
+        c6 = code[-6:]
+        v = au.get(c6)
+        if not v or not (v.get("o") or 0):
+            n_nodata += 1
+            continue
+        pc = bars[j - 1]["close"]
+        o = v["o"]
+        cl = bars[j]["close"]
+        recs.append(dict(code=c6, amt=(v.get("amt") or 0), gap=(o / pc - 1) * 100 if pc else None,
+                         chg=(cl / o - 1) * 100 if o else None,
+                         again=(pc > 0 and (cl / pc - 1) * 100 <= -9.5)))
+    if not recs:
+        return md + ["（前日无跌停 或 今日竞价数据缺失）", ""]
+    bins = [(0, 2e7, "<2000万"), (2e7, 5e7, "2000万~5000万"), (5e7, 1e8, "5000万~1亿"),
+            (1e8, 2e8, "1亿~2亿"), (2e8, 1e18, "≥2亿")]
+    md.append("| 今日竞价额 | 家数 | 平均高开 | 当日(收/开−1) | 再封跌停 |")
+    md.append("|---|---|---|---|---|")
+    for lo, hi, lab in bins:
+        g = [r for r in recs if lo <= r["amt"] < hi]
+        if not g:
+            md.append("| %s | 0 | — | — | — |" % lab)
+            continue
+        gap = [r["gap"] for r in g if r["gap"] is not None]
+        chg = [r["chg"] for r in g if r["chg"] is not None]
+        ag = sum(1 for r in g if r["again"])
+        md.append("| %s | %d | %+.2f%% | %+.2f%% | %d |"
+                  % (lab, len(g), (sum(gap) / len(gap) if gap else 0),
+                     (sum(chg) / len(chg) if chg else 0), ag))
+    md.append("")
+    md.append("> 口径：前日 = 上一交易日收盘跌幅 ≤ −9.5% 的沪深主板股；竞价额取 `data/jingjia_auction.csv` 当日竞价金额；"
+              "「当日」= 竞价开盘价买入口径（收盘/开盘−1）；「再封跌停」= 今日收盘跌幅 ≤ −9.5%。"
+              + ("（今日无竞价数据 %d 只已剔除）" % n_nodata if n_nodata else ""))
+    md.append("> 快测（n=1,502 / 76 交易日）：<2000万 当日超额 +0.88%(t=3.66) ｜ 1~2亿 +2.96% ｜ ≥2亿 +4.58%(仅8条) → "
+              "**只作竞价强度刻度，不是买点**（羊哥第 6 节：2000 万不够、别急着出手，2 亿=可直接建仓）。")
+    md.append("")
+    return md
+
+
 def special_section(by_strat):
     """紫霞牛 / 一进二 明细（信号稀少，单列便于跟踪）。返回 markdown 行列表。"""
     md = ["", "## 六、紫霞牛 / 一进二 明细", "",
@@ -877,6 +940,7 @@ def main():
                 md.append("")
         md += review_section(sig, store, daily, args.date, name_of)
         md += limitup_section(store, daily, args.date)
+        md += limitdown_section(store, daily, args.date)
         # 全部信号清单
         md += ["", "## 五、信号全清单", "", "| 日期 | 代码 | 名称 | 策略 | 当天 | 次日 |", "|---|---|---|---|---|---|"]
         for key in sorted(sig.keys(), reverse=True)[:120]:
