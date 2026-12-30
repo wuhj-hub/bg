@@ -1,0 +1,72 @@
+name: 09:35 开盘表态快照（全市场）
+
+# 2026-12-30 新建：验证羊哥公开课第 3 节「开盘后资金表态向上」这一条。
+#   背景：那一条用日线数据无法验证（用收盘近似 = 前视偏差），只能前瞻采集。
+#   做法：每交易日 09:35 抓一次腾讯全市场快照 → data/snap0935/snap0935_{date}.csv
+#         columns: prev/open/price/chg_pct/gap_pct(红盘开)/post_pct(9:35 相对开盘)/amt_wan(9:35 累计额)
+#   ⚠️ 时刻敏感：原生 schedule 常延迟；建议在 cron-job.org 加一条 09:34:30 的
+#      repository_dispatch（event_type=snap0935-run）准点触发。脚本自带时间窗：
+#      09:28 前秒退、09:50 后打 degraded=1、10:30 后直接放弃。
+#   后续回测：quant_scripts/bt_snap0935.py（红盘开 + 竞价强度 + 9:35 表态 → 买入=9:35价）
+
+on:
+  schedule:
+    - cron: '35 1 * * 1-5'      # 09:35 北京（UTC 01:35）
+  repository_dispatch:
+    types: [snap0935-run]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snap0935
+  cancel-in-progress: false
+
+jobs:
+  trade_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.g.outputs.is_trade_day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 判断是否交易日
+        id: g
+        continue-on-error: true
+        run: python3 quant_scripts/trade_day_check.py --github-output
+
+  snap:
+    needs: trade_gate
+    if: needs.trade_gate.outputs.ok == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 采集 09:35 全市场快照
+        continue-on-error: true
+        run: |
+          python3 quant_scripts/snap0935.py --universe all_mainboard.csv --out-dir data/snap0935
+
+      - name: 提交快照
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          D=$(date +%Y-%m-%d)
+          F="data/snap0935/snap0935_${D}.csv"
+          if [ -s "$F" ]; then
+            python3 git_api_commit.py --msg "chore: 0935 snap ${D}" "$F" || echo "快照提交失败(非致命)"
+          else
+            echo "::warning::未生成 $F（可能已过时间窗或非交易日）"
+          fi
