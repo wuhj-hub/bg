@@ -15,6 +15,10 @@ on:
   repository_dispatch:
     types: [snap0935-run]
   workflow_dispatch:
+    inputs:
+      force:
+        description: '忽略时间窗直接采一次（测试用；会标 degraded=1）'
+        default: 'false'
 
 permissions:
   contents: write
@@ -55,8 +59,12 @@ jobs:
 
       - name: 采集 09:35 全市场快照
         continue-on-error: true
+        env:
+          FORCE: ${{ github.event.inputs.force }}
         run: |
-          python3 quant_scripts/snap0935.py --universe all_mainboard.csv --out-dir data/snap0935
+          EXTRA=""
+          if [ "$FORCE" = "true" ]; then EXTRA="--force"; fi
+          python3 quant_scripts/snap0935.py --universe all_mainboard.csv --out-dir data/snap0935 $EXTRA
 
       - name: 提交快照
         if: always()
