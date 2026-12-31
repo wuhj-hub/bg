@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "workflows": 36,
  "high_risk": 0,
  "risk_total": 126,
@@ -110,8 +110,8 @@
    "quant_scan.yml :: 扫描产物可信度审计 (L511) — 命中 continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_scan.yml :: 环境唯一化引擎（env 温度 → 仓位总闸） (L527) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || echo（吞错误）, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "quant_scan.yml :: 提交扫描产物到仓库（供盘前引用/报告workflow读取） (L555) — 命中 2>/dev/null（屏蔽 stderr）, continue-on-error: true, set +e, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L627) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
-   "quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L654) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "quant_scan.yml :: 关键扫描产物检查（缺失即告警） (L628) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
+   "quant_scan.yml :: 扫描链路失败告警（job 级兜底） (L655) — 命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "reversal_rescan.yml :: 产物校验 (L61) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
    "selfcheck_daily.yml :: 异常告警到微信 (L169) — 命中 2>/dev/null（屏蔽 stderr）, || echo（吞错误）；但步骤内已有告警通道（pushplus/--alert），失败对人可见",
    "wuwei_monthly.yml :: 产物校验 (L145) — 命中 continue-on-error: true；但步骤内已有告警通道（::error::），失败对人可见",
@@ -1237,12 +1237,12 @@
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "关键扫描产物检查（缺失即告警） (L627)",
+    "step": "关键扫描产物检查（缺失即告警） (L628)",
     "detail": "命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    },
    {
     "level": "🟢信息·受控捕获",
-    "step": "扫描链路失败告警（job 级兜底） (L654)",
+    "step": "扫描链路失败告警（job 级兜底） (L655)",
     "detail": "命中 continue-on-error: true, || true；但步骤内已有告警通道（pushplus/--alert），失败对人可见"
    }
   ],
