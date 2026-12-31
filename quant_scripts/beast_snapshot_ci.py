@@ -150,6 +150,45 @@ def run_ws(args, timeout=300):
         return ""
 
 
+
+def tencent_kline(code, n=260):
+    """腾讯 fqkline 兜底（westock 批量缺失时用）→ df(date,open,close,high,low,volume,amount)。
+    2026-12-31 新增：12-31 快照缺 199 只沪深（批取空 + 补抓 2 轮仍缺），腾讯逐只全取得到。"""
+    sym = norm(code)
+    _hosts = ("https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get",
+              "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+              "https://ifzq.gtimg.cn/appstock/app/fqkline/get")
+    _hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Referer": "https://gu.qq.com/"}
+    for k in range(2):
+        for host in _hosts:
+            try:
+                u = "%s?param=%s,day,,,%d,qfq" % (host, sym, n)
+                req = urllib.request.Request(u, headers=_hdr)
+                t = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore"))
+                d = (t.get("data") or {}).get(sym) or {}
+                rows = d.get("qfqday") or d.get("day") or []
+                if len(rows) < 30:
+                    continue
+                rec = []
+                for r in rows:
+                    try:
+                        rec.append((str(r[0]), float(r[1]), float(r[2]), float(r[3]),
+                                    float(r[4]), float(r[5])))
+                    except (ValueError, IndexError, TypeError):
+                        continue
+                if len(rec) < 30:
+                    continue
+                df = pd.DataFrame(rec, columns=["date", "open", "close", "high", "low", "volume"])
+                df = df.sort_values("date").drop_duplicates("date").reset_index(drop=True)
+                df["amount"] = df["close"] * df["volume"]   # 与同花顺口径一致（close*volume 近似）
+                return df
+            except Exception:
+                continue
+        time.sleep(1.5 + 1.5 * k)
+    return None
+
+
 def parse_md(text):
     """解析 westock markdown 表格 → {sym: DataFrame}"""
     rows = {}
@@ -274,7 +313,27 @@ def main():
                 if df is not None and len(df) >= 30:
                     out[c] = (name, df)
             print("  %s 补抓第 %d 轮：缺 %d → 仍缺 %d  %.0fs"
-                  % (tag, rnd + 1, len(miss), len(plist) - len(out), time.time() - t0), flush=True)
+                  % (tag, rnd + 1, len(miss), len(plist) - len(out), time.time() - t0))
+        # 2026-12-31：仍缺的走腾讯 fqkline 兜底（逐只、8 线程）→ 沪深覆盖 ~100%
+        miss = [(c, n) for c, n in plist if c not in out]
+        if miss:
+            try:
+                from concurrent.futures import ThreadPoolExecutor
+                _got = {}
+
+                def _tq(item):
+                    c_, name_ = item
+                    return c_, name_, tencent_kline(c_, max(260, args.days))
+
+                with ThreadPoolExecutor(6) as _ex:
+                    for c_, name_, df_ in _ex.map(_tq, miss):
+                        if df_ is not None and len(df_) >= 30:
+                            _got[c_] = (name_, df_)
+                out.update(_got)
+                print("  %s 腾讯兜底：缺 %d → 补回 %d → 仍缺 %d"
+                      % (tag, len(miss), len(_got), len(plist) - len(out)), flush=True)
+            except Exception as _te:
+                print("  %s 腾讯兜底失败：%s" % (tag, _te), flush=True)
         return out
 
     data = grab(shsz, "沪深")
@@ -502,6 +561,8 @@ def main():
     _meta = {"date": str(snap["date"].iloc[0]) if "date" in snap.columns else "",
              "n_total": int(before), "avg_price": round(float(idx["close"].iloc[-1]), 2),
              "n_universe": int(len(shsz) + len(bjp)),
+             "n_universe_hs": int(len(shsz)),
+             "n_universe_bj": int(len(bjp)),
              "ind_covered": int((snap["ind"] != "未分类").sum())}
     try:
         os.makedirs(args.out, exist_ok=True)
@@ -509,10 +570,12 @@ def main():
                               encoding="utf-8"), ensure_ascii=False)
     except Exception:
         pass
-    # 2026-12-30：主快照只留 RSR≥40（体积控制）→ 另写一份「低 RSR 补全表」(code,name,rsr)，
+    # 2026-12-30：主快照只留 RSR≥40（体积控制）→ 另写一份「低 RSR 补全表」(code,name,rsr[,ind,ind_l3,ind_rsr])；
     # 供 三轨看板 等消费方区分「RSR<40」与「无数据」（避免一律显示 —）
     try:
-        _low = snap[snap["rsr"].astype(float) < 40][["code", "name", "rsr"]].copy()
+        _lcols = [c for c in ("code", "name", "rsr", "ind", "ind_l3", "ind_rsr")
+                  if c in snap.columns]
+        _low = snap[snap["rsr"].astype(float) < 40][_lcols].copy()
         _low.to_csv(os.path.join(args.out, "strength_rsr_low.csv"), index=False, encoding="utf-8-sig")
         print("低 RSR 补全表：%d 只 → %s" % (len(_low), os.path.join(args.out, "strength_rsr_low.csv")), flush=True)
     except Exception as _e:
