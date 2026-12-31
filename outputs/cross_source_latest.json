@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "threshold": 0.5,
  "total": 9,
  "ok": 9,
@@ -10,24 +10,24 @@
    "code": "sh000001",
    "name": "上证指数",
    "westock": {
-    "date": "2026-12-30",
-    "close": 3583.57,
-    "pct": 0.59
+    "date": "2026-12-31",
+    "close": 3610.97,
+    "pct": 0.76
    },
    "sina": {
     "name": "上证指数",
-    "close": 3583.568,
-    "pct": 0.59
+    "close": 3610.972,
+    "pct": 0.76
    },
    "tx": {
     "name": "上证指数",
-    "close": 3583.57,
-    "pct": 0.59
+    "close": 3610.97,
+    "pct": 0.76
    },
    "em": {
     "name": "上证指数",
-    "close": 3583.57,
-    "pct": 0.59
+    "close": 3610.97,
+    "pct": 0.76
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -36,24 +36,24 @@
    "code": "sz399001",
    "name": "深证成指",
    "westock": {
-    "date": "2026-12-30",
-    "close": 10324.18,
-    "pct": 0.06
+    "date": "2026-12-31",
+    "close": 10497.77,
+    "pct": 1.68
    },
    "sina": {
     "name": "深证成指",
-    "close": 10324.182,
-    "pct": 0.06
+    "close": 10497.769,
+    "pct": 1.68
    },
    "tx": {
     "name": "深证成指",
-    "close": 10324.18,
-    "pct": 0.06
+    "close": 10497.77,
+    "pct": 1.68
    },
    "em": {
     "name": "深证成指",
-    "close": 10324.18,
-    "pct": 0.06
+    "close": 10497.77,
+    "pct": 1.68
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -62,24 +62,24 @@
    "code": "sz399006",
    "name": "创业板指",
    "westock": {
-    "date": "2026-12-30",
-    "close": 2195.34,
-    "pct": -0.19
+    "date": "2026-12-31",
+    "close": 2227.2,
+    "pct": 1.45
    },
    "sina": {
     "name": "创业板指",
-    "close": 2195.336,
-    "pct": -0.19
+    "close": 2227.2,
+    "pct": 1.45
    },
    "tx": {
     "name": "创业板指",
-    "close": 2195.34,
-    "pct": -0.19
+    "close": 2227.2,
+    "pct": 1.45
    },
    "em": {
     "name": "创业板指",
-    "close": 2195.34,
-    "pct": -0.19
+    "close": 2227.2,
+    "pct": 1.45
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -88,24 +88,24 @@
    "code": "sh600519",
    "name": "贵州茅台",
    "westock": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "close": 1568.0,
-    "pct": 2.35
+    "pct": 0.0
    },
    "sina": {
     "name": "贵州茅台",
     "close": 1568.0,
-    "pct": 2.35
+    "pct": 0.0
    },
    "tx": {
     "name": "贵州茅台",
     "close": 1568.0,
-    "pct": 2.35
+    "pct": 0.0
    },
    "em": {
     "name": "贵州茅台",
     "close": 1568.0,
-    "pct": 2.35
+    "pct": 0.0
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -114,24 +114,24 @@
    "code": "sz000001",
    "name": "平安银行",
    "westock": {
-    "date": "2026-12-30",
-    "close": 12.32,
-    "pct": 1.48
+    "date": "2026-12-31",
+    "close": 12.14,
+    "pct": -1.46
    },
    "sina": {
     "name": "平安银行",
-    "close": 12.32,
-    "pct": 1.48
+    "close": 12.14,
+    "pct": -1.46
    },
    "tx": {
     "name": "平安银行",
-    "close": 12.32,
-    "pct": 1.48
+    "close": 12.14,
+    "pct": -1.46
    },
    "em": {
     "name": "平安银行",
-    "close": 12.32,
-    "pct": 1.48
+    "close": 12.14,
+    "pct": -1.46
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -140,24 +140,24 @@
    "code": "sh601318",
    "name": "中国平安",
    "westock": {
-    "date": "2026-12-30",
-    "close": 56.22,
-    "pct": 1.61
+    "date": "2026-12-31",
+    "close": 56.66,
+    "pct": 0.78
    },
    "sina": {
     "name": "中国平安",
-    "close": 56.22,
-    "pct": 1.61
+    "close": 56.66,
+    "pct": 0.78
    },
    "tx": {
     "name": "中国平安",
-    "close": 56.22,
-    "pct": 1.61
+    "close": 56.66,
+    "pct": 0.78
    },
    "em": {
     "name": "中国平安",
-    "close": 56.22,
-    "pct": 1.61
+    "close": 56.66,
+    "pct": 0.78
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -166,24 +166,24 @@
    "code": "sh600797",
    "name": "浙大网新",
    "westock": {
-    "date": "2026-12-30",
-    "close": 6.62,
-    "pct": -7.28
+    "date": "2026-12-31",
+    "close": 6.98,
+    "pct": 5.44
    },
    "sina": {
     "name": "浙大网新",
-    "close": 6.62,
-    "pct": -7.28
+    "close": 6.98,
+    "pct": 5.44
    },
    "tx": {
     "name": "浙大网新",
-    "close": 6.62,
-    "pct": -7.28
+    "close": 6.98,
+    "pct": 5.44
    },
    "em": {
     "name": "浙大网新",
-    "close": 6.62,
-    "pct": -7.28
+    "close": 6.98,
+    "pct": 5.44
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -192,24 +192,24 @@
    "code": "sz000839",
    "name": "国安股份",
    "westock": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "close": 2.6,
-    "pct": 10.17
+    "pct": 0.0
    },
    "sina": {
     "name": "国安股份",
     "close": 2.6,
-    "pct": 10.17
+    "pct": 0.0
    },
    "tx": {
     "name": "国安股份",
     "close": 2.6,
-    "pct": 10.17
+    "pct": 0.0
    },
    "em": {
     "name": "国安股份",
     "close": 2.6,
-    "pct": 10.17
+    "pct": 0.0
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
@@ -218,24 +218,24 @@
    "code": "sh600863",
    "name": "华能蒙电",
    "westock": {
-    "date": "2026-12-30",
-    "close": 5.27,
-    "pct": 2.33
+    "date": "2026-12-31",
+    "close": 5.35,
+    "pct": 1.52
    },
    "sina": {
     "name": "华能蒙电",
-    "close": 5.27,
-    "pct": 2.33
+    "close": 5.35,
+    "pct": 1.52
    },
    "tx": {
     "name": "华能蒙电",
-    "close": 5.27,
-    "pct": 2.33
+    "close": 5.35,
+    "pct": 1.52
    },
    "em": {
     "name": "华能蒙电",
-    "close": 5.27,
-    "pct": 2.33
+    "close": 5.35,
+    "pct": 1.52
    },
    "price_diff_pct": 0.0,
    "pct_diff": 0.0
