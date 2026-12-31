@@ -445,6 +445,12 @@
       "min_bytes": 200,
       "producer": "jingjia_track.py",
       "optional": true
+    },
+    {
+      "path": "data/jingjia_gxs_prev.json",
+      "min_bytes": 1000,
+      "producer": "jingjia_track.py",
+      "optional": true
     }
   ],
   "yao_gu_pool": [
