@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "data_month": "2026-12",
  "market_bull": false,
- "stale_excluded_n": 14,
+ "stale_excluded_n": 22,
  "sectors_bull": [
   "小家电",
   "银行Ⅱ"
@@ -13,10 +13,10 @@
   "银行"
  ],
  "sectors_bull_l1_n": 1,
- "sectors_total_l1": 32,
+ "sectors_total_l1": 31,
  "stocks_bull_n": 192,
- "stocks_total": 3061,
- "breadth_pct": 6.27,
+ "stocks_total": 3052,
+ "breadth_pct": 6.29,
  "breadth_level": "🟢 退潮/非牛",
  "breadth_range": "<12%",
  "sector_entry": {
@@ -129,7 +129,7 @@
   {
    "code": "sh600267",
    "name": "海正药业",
-   "ind": "医药生物",
+   "ind": "化学制药",
    "entry": "2026-07",
    "entry_close": 11.58,
    "close": 12.51,
@@ -174,7 +174,7 @@
   {
    "code": "sh600356",
    "name": "恒丰纸业",
-   "ind": "轻工制造",
+   "ind": "造纸",
    "entry": "2026-12",
    "entry_close": 10.98,
    "close": 10.98,
@@ -282,7 +282,7 @@
   {
    "code": "sh600642",
    "name": "申能股份",
-   "ind": "公用事业",
+   "ind": "电力",
    "entry": "2026-11",
    "entry_close": 9.43,
    "close": 9.93,
@@ -435,7 +435,7 @@
   {
    "code": "sh600968",
    "name": "海油发展",
-   "ind": "石油石化",
+   "ind": "油服工程",
    "entry": "2026-12",
    "entry_close": 4.57,
    "close": 4.57,
@@ -1470,7 +1470,7 @@
   {
    "code": "sz002212",
    "name": "天融信",
-   "ind": "计算机",
+   "ind": "软件开发",
    "entry": "2026-12",
    "entry_close": 11.47,
    "close": 11.47,
@@ -1659,7 +1659,7 @@
   {
    "code": "sz002867",
    "name": "周大生",
-   "ind": "纺织服饰",
+   "ind": "饰品",
    "entry": "2026-12",
    "entry_close": 12.86,
    "close": 12.86,
