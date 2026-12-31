@@ -617,23 +617,87 @@ def gxs_rank(au_day, prev_stats, shares_map):
         gxs5 = gxs4 / ma5 * 240 if ma5 > 0 else 0.0
         gxs6 = kp * gxs4 / gxs3 * 10000 / 100
         recs.append({"code": c6, "kp": kp, "amt": amt / 1e8, "hs": (amt / o) / sh * 100,
-                     "gxs5": gxs5, "score": gxs1 + gxs6, "lb": lb})
+                     "gxs5": gxs5, "score": gxs1 + gxs6, "lb": lb, "o": o, "pc": pc})
     recs.sort(key=lambda r: -r["score"])
     return recs
 
 
-def gxs_section(recs, names=None, top=20, heading="## 四.3 竞价排序（通达信 GXS · 超级排序 = GXS_1+GXS_6 ≈ 2×今开涨幅%×竞价换手%）"):
+def gxs_close(daily, code6, date):
+    """竞价排序补「当日收盘结果」→ (close, chg, hchg, flag)。
+    chg = 收/昨收−1；hchg = 最高/昨收−1；flag = 涨停 / 炸板 / ''（20cm 用 19.5%，其余 9.5%）。
+    2026-12-31 新增。
+    """
+    bars = (daily or {}).get(wcode(code6)) or []
+    for i, b in enumerate(bars):
+        if b.get("date") == date:
+            c = b.get("close")
+            h = b.get("high")
+            if not c or i == 0:
+                return None, None, None, ""
+            pc = bars[i - 1].get("close") or 0
+            if pc <= 0:
+                return None, None, None, ""
+            chg = c / pc - 1
+            hchg = (h / pc - 1) if h else None
+            lim = 0.195 if code6[:2] in ("30", "68") else 0.095
+            if chg >= lim:
+                flag = "涨停"
+            elif hchg is not None and hchg >= lim:
+                flag = "炸板"
+            else:
+                flag = ""
+            return c, chg, hchg, flag
+    return None, None, None, ""
+
+
+def gxs_section(recs, names=None, top=20, heading="## 四.3 竞价排序（通达信 GXS · 超级排序 = GXS_1+GXS_6 ≈ 2×今开涨幅%×竞价换手%）",
+                daily=None, date=None):
+    """竞价排序表。传 daily+date 时（15:05 统计）自动补「当日收盘结果」4+1 列 + 一行命中统计；
+    09:27 快报无收盘数据 → 不出这些列（并注明）。2026-12-31 加收盘结果。"""
     md = ["", heading, ""]
     if not recs:
         return md + ["（数据不足：需 昨日 MA5 / 连板 + 流通股本，缺一不出）", ""]
-    md.append("| # | 代码 | 名称 | 今开% | 竞价额(亿) | 竞价换手% | 竞价量比GXS_5 | 超级排序 | 昨日涨停板数 |")
-    md.append("|---|---|---|---|---|---|---|---|---|")
+    has_close = bool(daily and date)
+    cols = ["#", "代码", "名称", "今开%", "竞价额(亿)", "竞价换手%", "竞价量比GXS_5", "超级排序", "昨日涨停板数"]
+    if has_close:
+        cols += ["收盘", "收/开%", "当日%", "最高%", "状态"]
+    md.append("| " + " | ".join(cols) + " |")
+    md.append("|" + "---|" * len(cols))
+    n_close = n_lim = n_zha = 0
+    so_sum = chg_sum = 0.0
     for i, r in enumerate(recs[:top], 1):
         nm = (names or {}).get(r["code"]) or ""
         tag = "（涨停开）" if r["kp"] >= 9.7 else ""
-        md.append("| %d | %s | %s%s | %+.2f%% | %.2f | %.2f | %.1f | %.1f | %d |" % (
-            i, r["code"], nm, tag, r["kp"], r["amt"], r["hs"], r["gxs5"], r["score"], r["lb"]))
+        cells = [str(i), r["code"], nm + tag, "%+.2f%%" % r["kp"], "%.2f" % r["amt"], "%.2f" % r["hs"],
+                 "%.1f" % r["gxs5"], "%.1f" % r["score"], "%d" % r["lb"]]
+        if has_close:
+            cl, chg, hchg, flag = gxs_close(daily, r["code"], date)
+            if cl:
+                n_close += 1
+                n_lim += 1 if flag == "涨停" else 0
+                n_zha += 1 if flag == "炸板" else 0
+                so = (cl / r["o"] - 1) if r.get("o") else None
+                if so is not None:
+                    so_sum += so
+                chg_sum += chg or 0.0
+                cells += ["%.2f" % cl,
+                          ("%+.2f%%" % (so * 100)) if so is not None else "-",
+                          ("%+.2f%%" % (chg * 100)) if chg is not None else "-",
+                          ("%+.2f%%" % (hchg * 100)) if hchg is not None else "-",
+                          flag or "—"]
+            else:
+                cells += ["-", "-", "-", "-", "-"]
+        md.append("| " + " | ".join(cells) + " |")
     md.append("")
+    if has_close:
+        if n_close:
+            md.append("> 📊 **当日收盘结果**：Top%d 中有收盘数据 %d 只 → **收盘涨停 %d 只、炸板 %d 只**；"
+                      "平均 收/开 %+.2f%%、平均 当日 %+.2f%%（收/开%% = 收盘÷今开−1，即 9:25 竞价买入的当日盈亏）。"
+                      % (min(top, len(recs)), n_close, n_lim, n_zha, 100.0 * so_sum / n_close, 100.0 * chg_sum / n_close))
+        else:
+            md.append("> 📊 当日收盘结果：暂未取到当日日线（收盘后重跑即出）。")
+    else:
+        md.append("> 📊 当日收盘结果见 15:05《竞价统计》同名节（本表为 09:25 盘前刻度，无收盘数据）。")
     md.append("> 口径：GXS_1 = 竞价金额/今开/流通股本 × 今开涨幅 × 10000 = 今开涨幅% × 竞价换手%；GXS_6 同值（CAPITAL<10万手按 10 万手）；"
               "GXS_5 = 竞价量/前5日均量×240；「（涨停开）」= 今开 ≥ +9.7%（开盘即涨停，买不到）。"
               "**只作 9:25 刻度、不是买点**（快测：红盘开+竞价占比≥10% 当日超额 −0.93%，涨停率 42% 照样亏）。")
@@ -1075,7 +1139,8 @@ def main():
                     _pr = _cp.get("price") or 0
                     if _fmv and _pr:
                         _sh[_c] = _fmv * 1e8 / _pr
-                md += gxs_section(gxs_rank(store.get(args.date) or {}, _gprev, _sh), name_of)
+                md += gxs_section(gxs_rank(store.get(args.date) or {}, _gprev, _sh), name_of,
+                                     daily=daily, date=args.date)
         except Exception as _e:
             print(f"[gxs] 竞价排序失败（不影响报告）：{_e}", file=sys.stderr)
         # 全部信号清单
