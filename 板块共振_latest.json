@@ -1,12 +1,12 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "source": "local(westock独立口径·无外部依赖)",
  "pool_size": 46,
  "resonance_boards": [
   {
-   "name": "乘用车",
-   "code": "pt01801095",
-   "zdf": 3.47,
+   "name": "软件开发",
+   "code": "pt01801104",
+   "zdf": 7.06,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -15,9 +15,9 @@
    ]
   },
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "zdf": 3.15,
+   "name": "IT服务Ⅱ",
+   "code": "pt01801103",
+   "zdf": 6.94,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -26,9 +26,31 @@
    ]
   },
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "zdf": 2.15,
+   "name": "工业金属",
+   "code": "pt01801055",
+   "zdf": 6.31,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "zdf": 3.95,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "网络安全",
+   "code": "pt02003655",
+   "zdf": 6.98,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -39,7 +61,7 @@
   {
    "name": "小金属",
    "code": "pt01801054",
-   "zdf": 2.05,
+   "zdf": 2.26,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -48,9 +70,20 @@
    ]
   },
   {
-   "name": "保险Ⅱ",
-   "code": "pt01801194",
-   "zdf": 1.65,
+   "name": "计算机",
+   "code": "pt01801750",
+   "zdf": 6.16,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "乘用车",
+   "code": "pt01801095",
+   "zdf": 1.19,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -61,18 +94,28 @@
  ],
  "grab_top": [
   {
-   "name": "乘用车",
-   "code": "pt01801095",
+   "name": "软件开发",
+   "code": "pt01801104",
    "value": 7
   },
   {
-   "name": "电池",
-   "code": "pt01801737",
+   "name": "IT服务Ⅱ",
+   "code": "pt01801103",
    "value": 7
   },
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
+   "name": "工业金属",
+   "code": "pt01801055",
+   "value": 7
+  },
+  {
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "value": 7
+  },
+  {
+   "name": "网络安全",
+   "code": "pt02003655",
    "value": 7
   },
   {
@@ -81,31 +124,51 @@
    "value": 7
   },
   {
-   "name": "保险Ⅱ",
-   "code": "pt01801194",
+   "name": "计算机",
+   "code": "pt01801750",
+   "value": 7
+  },
+  {
+   "name": "乘用车",
+   "code": "pt01801095",
    "value": 7
   }
  ],
  "entry_top": [
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 33.1
+   "name": "软件开发",
+   "code": "pt01801104",
+   "value": 60.7
+  },
+  {
+   "name": "网络安全",
+   "code": "pt02003655",
+   "value": 54.4
+  },
+  {
+   "name": "IT服务Ⅱ",
+   "code": "pt01801103",
+   "value": 29.0
+  },
+  {
+   "name": "工业金属",
+   "code": "pt01801055",
+   "value": 20.6
+  },
+  {
+   "name": "计算机",
+   "code": "pt01801750",
+   "value": 16.4
+  },
+  {
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "value": 16.0
   },
   {
    "name": "小金属",
    "code": "pt01801054",
    "value": 10.1
-  },
-  {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "value": 1.5
-  },
-  {
-   "name": "保险Ⅱ",
-   "code": "pt01801194",
-   "value": 0.7
   },
   {
    "name": "乘用车",
@@ -115,48 +178,55 @@
  ],
  "absorption_top": [
   {
-   "name": "电池",
-   "code": "pt01801737",
-   "value": 1.35
+   "name": "软件开发",
+   "code": "pt01801104",
+   "value": 1.74
+  },
+  {
+   "name": "工业金属",
+   "code": "pt01801055",
+   "value": 1.65
+  },
+  {
+   "name": "IT服务Ⅱ",
+   "code": "pt01801103",
+   "value": 0.93
+  },
+  {
+   "name": "计算机设备",
+   "code": "pt01801101",
+   "value": 0.91
   },
   {
    "name": "小金属",
    "code": "pt01801054",
-   "value": 0.92
+   "value": 0.9
+  },
+  {
+   "name": "网络安全",
+   "code": "pt02003655",
+   "value": 0.74
   },
   {
    "name": "乘用车",
    "code": "pt01801095",
-   "value": 0.27
+   "value": 0.26
   },
   {
-   "name": "白酒Ⅱ",
-   "code": "pt01801125",
-   "value": 0.24
-  },
-  {
-   "name": "保险Ⅱ",
-   "code": "pt01801194",
-   "value": 0.23
+   "name": "计算机",
+   "code": "pt01801750",
+   "value": 0.2
   }
  ],
  "control_top": [],
  "zhongjun_candidates": [
   {
-   "board": "白酒Ⅱ",
-   "stock": "今世缘",
-   "code": "sh603369",
-   "zdf": "3.58",
-   "main1": 0.21,
-   "main5": 0.25
-  },
-  {
-   "board": "乘用车",
-   "stock": "比亚迪",
-   "code": "sz002594",
-   "zdf": "5.30",
-   "main1": 7.41,
-   "main5": -1.95
+   "board": "工业金属",
+   "stock": "洛阳钼业",
+   "code": "sh603993",
+   "zdf": "10.03",
+   "main1": 14.59,
+   "main5": -4.6
   }
  ]
 }
