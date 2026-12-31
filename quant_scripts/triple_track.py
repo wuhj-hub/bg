@@ -397,7 +397,9 @@ def load_rsr_data(snapshot_path=None, ind_path=None):
                     if not c or v is None or c in out['stocks']:
                         continue
                     out['stocks'][c] = {'rsr': round(v, 1), 'rsva': None, 'in_ind': None,
-                                        'ind': '', 'l3': '', 'ind_rsr': None, 'low': True}
+                                        'ind': (r.get('ind') or '').strip(),
+                                        'l3': (r.get('ind_l3') or '').strip(),
+                                        'ind_rsr': _num(r.get('ind_rsr')), 'low': True}
                     _nlow += 1
         except Exception as e:
             print('[warn] 读低 RSR 补全表失败 %s：%s' % (_lowf, e), file=sys.stderr)
@@ -408,7 +410,8 @@ def load_rsr_data(snapshot_path=None, ind_path=None):
     if _mf:
         try:
             _m = json.load(open(_mf, encoding='utf-8'))
-            out['meta'] = {k: _m.get(k) for k in ('date', 'n_total', 'n_kept', 'n_universe')}
+            out['meta'] = {k: _m.get(k) for k in ('date', 'n_total', 'n_kept', 'n_universe',
+                                                     'n_universe_hs', 'n_universe_bj')}
         except Exception:
             out['meta'] = {}
     else:
@@ -1090,9 +1093,11 @@ def render_md(b, path):
     if _rm:
         _nt = _rm.get('n_total') or 0
         _nk = _rm.get('n_kept') or 0
+        _uhs = _rm.get('n_universe_hs') or _rm.get('n_universe') or 0
+        _uall = _rm.get('n_universe') or 0
         _warn = ('  ⚠️ **今日强度快照有效样本仅 %d 只（<4000，取数失败偏多）→ RSR 列空缺偏多，勿当「都弱」解读**' % _nt) if (_nt and _nt < 4000) else ''
-        L.append('\n> RSR 口径：快照日 %s ｜ 入表 %d 只（主快照只保留 RSR≥40）＋低值补全 %d 只（**带 ↓ = RSR<40，取自 strength_rsr_low.csv**）｜ 全市场有效样本 %d 只；仍为「—」= 当日未覆盖（快照取数缺失）%s'
-                 % (_rm.get('date') or b.get('rsr_date') or '—', _nk, b.get('rsr_n_low') or 0, _nt, _warn))
+        L.append('\n> RSR 口径：快照日 %s ｜ 入表 %d 只（主快照只保留 RSR≥40）＋低值补全 %d 只（**带 ↓ = RSR<40，取自 strength_rsr_low.csv**）｜ 有效样本 %d 只 / 沪深 %d 只（全 A 含北交所 %d 只）｜ 「—」三类：**RSR 整格空 = 快照未覆盖（取数缺失；ST/新股/北交所按设计不入快照）**；**RSR 有 · 行业RSR 空 = 行业未分类**；**行排空 = 该三级行业无自建行业指数**%s'
+                 % (_rm.get('date') or b.get('rsr_date') or '—', _nk, b.get('rsr_n_low') or 0, _nt, _uhs, _uall, _warn))
     L.append('\n## 阶段时间线（主题阶段切换）')
     L.append('| 主题 | 当前阶段 | 切换记录（起始日 → 结束日：阶段） |')
     L.append('|---|---|---|')
