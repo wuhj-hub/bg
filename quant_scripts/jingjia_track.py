@@ -545,6 +545,102 @@ def limitdown_section(store, daily, date):
     return md
 
 
+# ---------------- 竞价排序：通达信 GXS 公式（2026-12-31 接入） ----------------
+# 公式（通达信排序/副图）：
+#   GXS_1:=DYNAINFO(15)/DYNAINFO(4)/FINANCE(46)*(DYNAINFO(4)-REF(CLOSE,1))/REF(CLOSE,1)*10000;
+#   GXS_2:=(DYNAINFO(4)/DYNAINFO(3)-1)*100;  GXS_3:=IF(CAPITAL<100000,100000,CAPITAL);
+#   GXS_4:=DYNAINFO(15)/OPEN/100;  GXS_5:=GXS_4/REF(MA(VOL,5),1)*240;
+#   GXS_6:=GXS_2*GXS_4/GXS_3*10000/100;
+#   GXS_7:=CLOSE>=ZTPRICE(REF(CLOSE,1),0.1); GXS_8:=BARSLASTCOUNT(GXS_7);
+#   昨日涨停板数:REF(GXS_8,1); 超级排序:GXS_1+GXS_6;
+# 化简：GXS_1 = GXS_6 = 今开涨幅% × 竞价换手% → 超级排序 ≈ 2 × 今开涨幅% × 竞价换手%
+GXS_PREV_FILE = os.path.join(DATA_DIR, "jingjia_gxs_prev.json")
+
+
+def gxs_stats(daily, cutoff):
+    """日线 → {code6: [前5日均量(手), 昨日连板数, 收盘]}（截至 cutoff 含）——供次日 9:25 竞价排序"""
+    out = {}
+    for w, bars in (daily or {}).items():
+        rs = [b for b in (bars or []) if b["date"] <= cutoff]
+        if len(rs) < 6:
+            continue
+        pc = rs[-1]["close"]
+        ma5 = sum((b.get("volume") or 0) for b in rs[-5:]) / 5.0 / 100.0
+        lb = 0
+        for k in range(len(rs) - 1, 0, -1):
+            if rs[k]["close"] / rs[k - 1]["close"] - 1 >= 0.095:
+                lb += 1
+            else:
+                break
+        out[w[-6:]] = [round(ma5, 1), lb, pc]
+    return out
+
+
+def save_gxs_prev(stats, date):
+    try:
+        with open(GXS_PREV_FILE, "w", encoding="utf-8") as f:
+            json.dump({"date": date, "stats": stats}, f, ensure_ascii=False)
+        print("[gxs] 写 %s（%d 只，asof %s）" % (GXS_PREV_FILE, len(stats), date), file=sys.stderr)
+    except Exception as e:
+        print("[gxs] 写 prev 失败：%s" % e, file=sys.stderr)
+
+
+def load_gxs_prev(today):
+    try:
+        with open(GXS_PREV_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+        if (d.get("date") or "") < today:
+            return d.get("stats") or {}
+    except Exception:
+        pass
+    return {}
+
+
+def gxs_rank(au_day, prev_stats, shares_map):
+    """竞价排序 → [{code,kp,amt,hs,gxs5,score,lb}]；au_day={code6:{o,amt}}；shares_map={code6:流通股本(股)}"""
+    recs = []
+    for c6, a in (au_day or {}).items():
+        p = (prev_stats or {}).get(c6)
+        sh = (shares_map or {}).get(c6) or 0
+        if not p or sh <= 0:
+            continue
+        ma5, lb, pc = p[0], p[1], p[2]
+        o = a.get("o") or 0
+        amt = a.get("amt") or 0
+        if o <= 0 or pc <= 0 or amt <= 0:
+            continue
+        cap_shou = sh / 100.0
+        gxs1 = amt / o / sh * (o - pc) / pc * 10000
+        kp = (o / pc - 1) * 100
+        gxs3 = cap_shou if cap_shou >= 100000 else 100000
+        gxs4 = amt / o / 100.0
+        gxs5 = gxs4 / ma5 * 240 if ma5 > 0 else 0.0
+        gxs6 = kp * gxs4 / gxs3 * 10000 / 100
+        recs.append({"code": c6, "kp": kp, "amt": amt / 1e8, "hs": (amt / o) / sh * 100,
+                     "gxs5": gxs5, "score": gxs1 + gxs6, "lb": lb})
+    recs.sort(key=lambda r: -r["score"])
+    return recs
+
+
+def gxs_section(recs, names=None, top=20, heading="## 四.3 竞价排序（通达信 GXS · 超级排序 = GXS_1+GXS_6 ≈ 2×今开涨幅%×竞价换手%）"):
+    md = ["", heading, ""]
+    if not recs:
+        return md + ["（数据不足：需 昨日 MA5 / 连板 + 流通股本，缺一不出）", ""]
+    md.append("| # | 代码 | 名称 | 今开% | 竞价额(亿) | 竞价换手% | 竞价量比GXS_5 | 超级排序 | 昨日涨停板数 |")
+    md.append("|---|---|---|---|---|---|---|---|---|")
+    for i, r in enumerate(recs[:top], 1):
+        nm = (names or {}).get(r["code"]) or ""
+        tag = "（涨停开）" if r["kp"] >= 9.7 else ""
+        md.append("| %d | %s | %s%s | %+.2f%% | %.2f | %.2f | %.1f | %.1f | %d |" % (
+            i, r["code"], nm, tag, r["kp"], r["amt"], r["hs"], r["gxs5"], r["score"], r["lb"]))
+    md.append("")
+    md.append("> 口径：GXS_1 = 竞价金额/今开/流通股本 × 今开涨幅 × 10000 = 今开涨幅% × 竞价换手%；GXS_6 同值（CAPITAL<10万手按 10 万手）；"
+              "GXS_5 = 竞价量/前5日均量×240；「（涨停开）」= 今开 ≥ +9.7%（开盘即涨停，买不到）。"
+              "**只作 9:25 刻度、不是买点**（快测：红盘开+竞价占比≥10% 当日超额 −0.93%，涨停率 42% 照样亏）。")
+    md.append("")
+    return md
+
+
 def special_section(by_strat):
     """紫霞牛 / 一进二 明细（信号稀少，单列便于跟踪）。返回 markdown 行列表。"""
     md = ["", "## 六、紫霞牛 / 一进二 明细", "",
@@ -803,6 +899,26 @@ def brief_report(uni, args):
         md += ["> 说明：与收盘后统计「四、涨停梯队 × 次日竞价」同函数；盘前版无「当日晋级率」"
                "（需收盘价），其余列同口径。", ""]
 
+    # 七、竞价排序（通达信 GXS 公式 · 2026-12-31 接）
+    try:
+        _prev = load_gxs_prev(today)
+        _shares = {}
+        for x in rows:
+            _r = recs.get(x["w"]) or {}
+            _mc, _pr = _r.get("mktcap_circ"), _r.get("price")
+            if _mc and _pr:
+                _shares[x["code"]] = _mc * 1e8 / _pr
+        try:
+            _au = (load_auction().get(today) or {})
+        except Exception:
+            _au = {}
+        if len(_au) < 500:      # 竞价库没写入（快照窗口外）→ 用本次快照的 open/amt 兜底
+            _au = {x["code"]: {"o": x["open"], "amt": x["amt"]} for x in rows}
+        md += gxs_section(gxs_rank(_au, _prev, _shares), {x["code"]: x["name"] for x in rows},
+                          heading="## 七、竞价排序（通达信 GXS · 超级排序 = GXS_1+GXS_6 ≈ 2×今开涨幅%×竞价换手%）")
+    except Exception as e:
+        print(f"[brief] 竞价排序失败（不影响快报）：{e}", file=sys.stderr)
+
     out = os.path.join(OUT_DIR, f"竞价快报_{today}.md")
     with open(out, "w", encoding="utf-8") as f:
         f.write(_hlmd("\n".join(md)) + "\n")
@@ -835,6 +951,12 @@ def main():
     daily = J.fetch_daily(wcodes, args.dlimit, tag=os.path.basename(args.universe))
     caps = J.fetch_caps(wcodes)
     all_dates = sorted({r["date"] for d in daily.values() for r in d})
+    # 保存「截至今日」的 MA5/连板 → 供次日 09:25 竞价快报的竞价排序（2026-12-31 接）
+    try:
+        if all_dates and max(all_dates) >= args.date:
+            save_gxs_prev(gxs_stats(daily, args.date), args.date)
+    except Exception as _e:
+        print(f"[gxs] save prev 失败：{_e}", file=sys.stderr)
 
     store = load_auction()
     n_before = sum(len(v) for v in store.values())
@@ -941,6 +1063,21 @@ def main():
         md += review_section(sig, store, daily, args.date, name_of)
         md += limitup_section(store, daily, args.date)
         md += limitdown_section(store, daily, args.date)
+        # 四.3 竞价排序（GXS）—— 2026-12-31 接
+        try:
+            _prevday = next((d for d in reversed(all_dates) if d < args.date), None)
+            if _prevday:
+                _gprev = gxs_stats(daily, _prevday)
+                _sh = {}
+                for _c, _n, _w in uni:
+                    _cp = caps.get(_w) or {}
+                    _fmv = _cp.get("float_mv") or 0
+                    _pr = _cp.get("price") or 0
+                    if _fmv and _pr:
+                        _sh[_c] = _fmv * 1e8 / _pr
+                md += gxs_section(gxs_rank(store.get(args.date) or {}, _gprev, _sh), name_of)
+        except Exception as _e:
+            print(f"[gxs] 竞价排序失败（不影响报告）：{_e}", file=sys.stderr)
         # 全部信号清单
         md += ["", "## 五、信号全清单", "", "| 日期 | 代码 | 名称 | 策略 | 当天 | 次日 |", "|---|---|---|---|---|---|"]
         for key in sorted(sig.keys(), reverse=True)[:120]:
