@@ -758,6 +758,17 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
             except Exception:
                 pass
 
+    # 2027-01-01：大幅回撤家数（回头波 = 最高价→收盘 的回撤 ≥10%，羊哥第2节口径；池内候选池口径）
+    huitou = {}
+    for c_, rr_ in (klines or {}).items():
+        for r_ in rr_:
+            try:
+                _hi, _cl = float(r_[3]), float(r_[2])
+            except Exception:
+                continue
+            if _hi > 0 and _cl > 0 and (_hi / _cl - 1) * 100 >= 10:
+                huitou[r_[0]] = huitou.get(r_[0], 0) + 1
+
     emo = []
     prev = None
     for d in zt_days:
@@ -785,10 +796,12 @@ def build(zt, hot, members, klines, idxs, lookback=30, ind_map=None, rsr_data=No
                     if vv > 0:
                         hit += 1
             daban = round(100.0 * hit / tot, 1) if tot else None
+        _ddk = d if '-' in d else '%s-%s-%s' % (d[:4], d[4:6], d[6:8])
         emo.append(dict(date=d, n=n, h=h, blow=round(blow, 1),
                         promo=None if promo is None else round(promo, 1),
                         state=emotion_state(n, h, promo, blow),
                         lb=lb_n, dt=dt_n, up=up_pct, daban=daban,
+                        ht=huitou.get(_ddk, 0),
                         vol=round(v_ / 1e8, 1) if v_ else None))
         prev = ps
 
@@ -1019,8 +1032,8 @@ def render_md(b, path):
                     e['blow'], e['state'], _sc))
         # 逐日情绪表（日期 / 涨停 / 最高板 / 连板 / 晋级率 / 炸板率 / 跌停 / 量能环比 / 池内上涨 / 打板红盘 / 情绪分 / 阶段）
         L.append('')
-        L.append('| 日期 | 涨停 | 最高板 | 连板 | 晋级率 | 炸板率 | 跌停 | 量能环比 | 池内上涨 | 打板红盘 | 情绪分 | 阶段 |')
-        L.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
+        L.append('| 日期 | 涨停 | 最高板 | 连板 | 晋级率 | 炸板率 | 跌停 | 大幅回撤 | 量能环比 | 池内上涨 | 打板红盘 | 情绪分 | 阶段 |')
+        L.append('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
         _em = b['emo']
         for _i, _e in enumerate(_em):
             _vc = '—'
@@ -1029,18 +1042,19 @@ def render_md(b, path):
             _sc2 = ('%d/%d' % (_e['score'], _e['score_max'])) if _e.get('score') is not None else '—'
             _dd = str(_e['date'])
             _dd = ('%s-%s' % (_dd[4:6], _dd[6:8])) if (len(_dd) == 8 and '-' not in _dd) else _dd[5:]
-            L.append('| %s | %d | %d | %s | %s | %.0f%% | %s | %s | %s | %s | %s | %s |'
+            L.append('| %s | %d | %d | %s | %s | %.0f%% | %s | %s | %s | %s | %s | %s | %s |'
                      % (_dd, _e['n'], _e['h'],
                         ('—' if _e.get('lb') is None else str(_e['lb'])),
                         ('—' if _e.get('promo') is None else '%.0f%%' % _e['promo']),
                         _e['blow'],
                         ('—' if _e.get('dt') is None else str(_e['dt'])),
+                        ('—' if _e.get('ht') is None else str(_e['ht'])),
                         _vc,
                         ('—' if _e.get('up') is None else '%.0f%%' % _e['up']),
                         ('—' if _e.get('daban') is None else '%.0f%%' % _e['daban']),
                         _sc2, _e['state']))
         L.append('')
-        L.append('> 情绪分＝张穗鸿「每日大盘 8 项打分」：最高板↑ / 涨停家数↑ / 连板家数↑ / 量能↑ / 跌停家数↓（大面）/ 池内上涨占比↑ / 昨日涨停今日红盘率↑（次日打板）/ 炸板率↓ —— 逐项与前交易日比较，变好记 1 分，满分 8（8=超强，≤2=冰点）。池内上涨为候选池（%d 只）口径，非全市场。' % len(b.get('stat') or {}))
+        L.append('> 情绪分＝张穗鸿「每日大盘 8 项打分」：最高板↑ / 涨停家数↑ / 连板家数↑ / 量能↑ / 跌停家数↓（大面）/ 池内上涨占比↑ / 昨日涨停今日红盘率↑（次日打板）/ 炸板率↓ —— 逐项与前交易日比较，变好记 1 分，满分 8（8=超强，≤2=冰点）。池内上涨为候选池（%d 只）口径，非全市场。 大幅回撤 = 池内「回头波」（最高价→收盘 回撤 ≥10%）家数，亦为池内口径（羊哥第2节：≥1%% 时次日 +0.317%/胜率66%%，仅 35 日样本、只作刻度）' % len(b.get('stat') or {}))
     _iv = b.get('idx_vs_avg')
     if _iv:
         L.append('- 指数 vs 平均股价：上证 %+.2f%% ｜ 中位 %+.2f%% ｜ 上涨占比 %s → **%s**（口径：%s；只作阅读提示，不作择时——近亲假设 #31 已否决）'
