@@ -1,69 +1,69 @@
 {
- "date": "2026-12-30",
- "data_date": "2026-12-30",
+ "date": "2026-12-31",
+ "data_date": "2026-12-31",
  "style": "均衡市",
  "icon": "⚖️",
- "score": -2,
+ "score": 5,
  "score_detail": {
   "size_style": -20,
-  "limitup_structure": 12,
+  "limitup_structure": 25,
   "volume_structure": 0,
-  "sector_fund": 6
+  "sector_fund": 0
  },
  "size_style": {
-  "hs300_5d": 0.54,
-  "hs300_10d": -1.12,
-  "zz1000_5d": -1.92,
-  "zz1000_10d": -5.06,
-  "rel_5d": -2.45,
-  "rel_10d": -3.94,
-  "rel_20d": -3.32,
-  "zz500_5d": -1.02
+  "hs300_5d": 1.43,
+  "hs300_10d": -0.17,
+  "zz1000_5d": -0.93,
+  "zz1000_10d": -3.15,
+  "rel_5d": -2.37,
+  "rel_10d": -2.98,
+  "rel_20d": -3.05,
+  "zz500_5d": 0.51
  },
  "limitup_structure": {
-  "limitup": 38,
-  "strong": 69,
-  "width_score": 63.7,
-  "level": "结构性偏强（涨停潮·涨少跌多分化）",
+  "limitup": 61,
+  "strong": 195,
+  "width_score": 100,
+  "level": "🔥 强势（普涨格局）",
   "zhongjun_cnt": 0,
   "zhongjun": [],
-  "strong_ratio": 2.3,
-  "zhaban_rate": 41.5,
+  "strong_ratio": 6.4,
+  "zhaban_rate": 42.5,
   "lianban": 7
  },
  "volume_structure": {
-  "small_big_ratio_now": 0.747,
-  "small_big_ratio_5d": 0.778
+  "small_big_ratio_now": 0.74,
+  "small_big_ratio_5d": 0.786
  },
  "sector_fund": {
   "sectors": [
    {
-    "name": "电池",
-    "zdf": "3.15",
-    "main_net5d": -4.5,
-    "retail_net": -35.0,
-    "tag": "游资型"
-   },
-   {
-    "name": "乘用车",
-    "zdf": "3.47",
-    "main_net5d": -7.3,
-    "retail_net": -6.0,
-    "tag": "游资型"
-   },
-   {
-    "name": "银行",
-    "zdf": "1.41",
-    "main_net5d": -30.3,
-    "retail_net": -6.2,
-    "tag": "游资型"
-   },
-   {
-    "name": "白酒Ⅱ",
-    "zdf": "2.15",
-    "main_net5d": 1.5,
-    "retail_net": -4.1,
+    "name": "软件开发",
+    "zdf": "7.06",
+    "main_net5d": 26.8,
+    "retail_net": -49.5,
     "tag": "机构型"
+   },
+   {
+    "name": "网络安全",
+    "zdf": "6.98",
+    "main_net5d": 54.4,
+    "retail_net": -116.7,
+    "tag": "机构型"
+   },
+   {
+    "name": "IT服务Ⅱ",
+    "zdf": "6.94",
+    "main_net5d": -26.4,
+    "retail_net": -56.7,
+    "tag": "游资型"
+   },
+   {
+    "name": "工业金属",
+    "zdf": "6.31",
+    "main_net5d": -23.7,
+    "retail_net": -46.2,
+    "tag": "游资型"
    }
   ]
  },
