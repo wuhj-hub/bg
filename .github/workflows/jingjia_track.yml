@@ -113,7 +113,7 @@ jobs:
         run: |
           D=$(TZ=Asia/Shanghai date +%Y-%m-%d)
           python3 git_api_commit.py --msg "chore: 竞价统计逐日更新 ${D}" \
-            data/jingjia_auction.csv data/jingjia_signals.csv \
+            data/jingjia_auction.csv data/jingjia_signals.csv data/jingjia_gxs_prev.json \
             "outputs/竞价统计_${D}.md" "outputs/竞价快报_${D}.md"
 
       # 2026-12-02 新增：修「跑绿但无产物」的盲区。
