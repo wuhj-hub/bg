@@ -194,7 +194,8 @@ def fetch_ztpool(d8):
         d[c] = {"fbt": p.get("fbt") or 0, "fund": p.get("fund") or 0,
                 "ltsz": p.get("ltsz") or 0, "zbc": p.get("zbc") or 0,
                 "amount": p.get("amount") or 0, "hybk": p.get("hybk") or "",
-                "name": p.get("n") or "", "lbc": p.get("lbc") or 1, "zdp": p.get("zdp") or 0}
+                "name": p.get("n") or "", "lbc": p.get("lbc") or 1, "zdp": p.get("zdp") or 0,
+                "zttj": p.get("zttj") or {}}   # 2027-01-01：涨停统计 {days, ct} → N天M板 / 反包
     return (str(qdate) if qdate else None), d
 
 
@@ -428,6 +429,7 @@ def fast_prepare(a):
                     "fdratio": (fund / ltsz) if ltsz else None,
                     # 2026-12-22：封成比 = 封单额/成交额（杨哥公开课口径：按封成比排序找当日最强焦点）
                     "amount": p.get("amount") or 0,
+                    "ztjj": (p.get("zttj") or {}),
                     "fcb": round(fund / p.get("amount"), 2) if (p.get("amount") or 0) > 0 else None})
     prev_zt_codes = {p.get("c") for p in prev_pool if main_filter(p.get("c"))}
     prev_first_codes = {p.get("c") for p in prev_pool if main_filter(p.get("c")) and (p.get("lbc") or 1) == 1}
@@ -877,6 +879,104 @@ def _load_limitup_hist():
     return {}
 
 
+ZB_HIST_NAME = "limitup_zhaban_history.json"
+
+
+def _load_zb_hist():
+    """炸板（破板）名单历史 {YYYY-MM-DD: [c6,...]}；多路径合并读（同 limitup_history 教训）"""
+    out = {}
+    for p_ in (os.path.join(BASE, "outputs", ZB_HIST_NAME), os.path.join(BASE, ZB_HIST_NAME)):
+        if not os.path.exists(p_):
+            continue
+        try:
+            d_ = json.load(open(p_, encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(d_, dict):
+            for k_, v_ in d_.items():
+                out.setdefault(k_, v_)
+    return out
+
+
+def _save_zb_hist(today, codes):
+    """把当日炸板名单并入历史（双写 outputs/ 与仓库根；保留 120 交易日）"""
+    h = _load_zb_hist()
+    if codes:
+        h[today] = sorted(set(codes))
+    if len(h) > 120:
+        for k in sorted(h)[:-120]:
+            h.pop(k, None)
+    for p_ in (os.path.join(BASE, "outputs", ZB_HIST_NAME), os.path.join(BASE, ZB_HIST_NAME)):
+        try:
+            os.makedirs(os.path.dirname(p_) or ".", exist_ok=True)
+            json.dump(h, open(p_, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True)
+        except Exception as e:
+            print(f"[WARN] 炸板历史写入失败 {p_}: {e}", file=sys.stderr)
+    return h
+
+
+def _cls_zb_today():
+    """当日炸板池（财联社 up_open_pool，复用 limitup_detail.fetch_pool）→ [c6,...]；失败 []"""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import limitup_detail as _LD
+        rows = _LD.fetch_pool("up_open_pool") or []
+        return sorted({str(r.get("secu_code") or "")[-6:] for r in rows
+                       if re.match(r"^\d{6}$", str(r.get("secu_code") or "")[-6:])})
+    except Exception as e:
+        print(f"[WARN] 炸板池取数失败: {e}", file=sys.stderr)
+        return []
+
+
+def _today_perf(codes6, today):
+    """给定 c6 列表 → (今日涨跌幅均值%, 有效只数)；用日线最后两根 close，要求最后一根日期==today。
+    2027-01-01 新增：用于「昨日涨停/连板/破板 今表现」。"""
+    codes6 = [c for c in (codes6 or []) if re.match(r"^\d{6}$", str(c))]
+    if not codes6:
+        return None
+    syms = [(("sh" if c[0] == "6" else "sz") + c) for c in codes6]
+    try:
+        kl = fetch_kline_tuples(syms, "day", 3, fq="qfq")
+    except Exception:
+        return None
+    t8 = str(today).replace("-", "")[:8]
+    vals = []
+    for w, rows in (kl or {}).items():
+        if not rows or len(rows) < 2:
+            continue
+        d1 = str(rows[-1][0]).replace("-", "")[:8]
+        if d1 != t8:
+            continue
+        c1, c0 = rows[-1][2], rows[-2][2]
+        if c0 and c0 > 0:
+            vals.append((c1 / c0 - 1) * 100)
+    if not vals:
+        return None
+    return (sum(vals) / len(vals), len(vals))
+
+
+def _ztjj_txt(u):
+    """N天M板 文本（来自东财 zttj={days,ct}）；无则 ''"""
+    j = u.get("ztjj") or {}
+    try:
+        d, c = int(j.get("days") or 0), int(j.get("ct") or 0)
+    except Exception:
+        return ""
+    if d > 0 and c > 0:
+        return "%d天%d板" % (d, c)
+    return ""
+
+
+def _is_fanbao(u):
+    """反包 = 今日首板（lianban==1）但近 N 日内有断板（zttj.days > zttj.ct）"""
+    j = u.get("ztjj") or {}
+    try:
+        d, c = int(j.get("days") or 0), int(j.get("ct") or 0)
+    except Exception:
+        return False
+    return int(u.get("lianban") or 1) == 1 and d > c >= 1
+
+
 def _tier(lb):
     try:
         lb = int(lb or 1)
@@ -936,6 +1036,13 @@ def build_review(ups, code_sector, today, mkt_lb_jj=None, mkt_first_jj=None, moo
     promote_rate = round(promote / len(prev_c6) * 100, 1) if prev_c6 else None
     explode = sum(1 for u in ups if (u.get("zbc") or 0) > 0)
     explode_rate = round(explode / len(ups) * 100, 1) if ups else None
+    # 2027-01-01：昨日涨停/连板/破板 今日平均涨跌幅 + 反包家数（对标开盘啦「昨日X今表现」）
+    _prev_lb = {(x.get("c6") or "").strip() for x in prev_list if int(x.get("lianban") or 1) >= 2}
+    _prev_zb = set(_load_zb_hist().get(prev or "") or [])
+    perf_zt = _today_perf(sorted(prev_c6), today)
+    perf_lb = _today_perf(sorted(_prev_lb), today)
+    perf_zb = _today_perf(sorted(_prev_zb), today)
+    fanbao = [u for u in ups if _is_fanbao(u)]
 
     L = [f"# 涨停复盘 · {today}", "",
          "> 口径：涨停池来自东财（含 20% 涨跌幅板块）；「原因」只写**板块+概念**标签，不做猜测性归因；"
@@ -950,6 +1057,12 @@ def build_review(ups, code_sector, today, mkt_lb_jj=None, mkt_first_jj=None, moo
     if prev_c6:
         L.append(f"- 昨日涨停 {len(prev_c6)} 只 → 今日晋级 **{promote}** 只（{promote_rate}%）")
     L.append(f"- 盘中开板 {explode} 只（开板率 {explode_rate}%，zbc>0 即盘中炸过板）")
+    _pz = lambda x: ("**%+.2f%%**（%d 只）" % (x[0], x[1])) if x else "—"
+    L.append(f"- 昨日涨停今表现 {_pz(perf_zt)}｜昨日连板今表现 {_pz(perf_lb)}｜昨日破板今表现 {_pz(perf_zb)}"
+             f"（= 当日涨跌幅均值，收盘/昨收−1；破板名单来自 limitup_zhaban_history）")
+    if fanbao:
+        L.append("- 反包（断板后重新涨停）**%d 只**：%s"
+                 % (len(fanbao), "、".join("%s(%s)" % (u.get("name"), _ztjj_txt(u) or "首板") for u in fanbao[:10])))
     L.append("- 梯队分布：" + "｜".join(f"{k} {len(v)}" for k, v in tiers.items()))
     L.append("")
 
@@ -967,20 +1080,24 @@ def build_review(ups, code_sector, today, mkt_lb_jj=None, mkt_first_jj=None, moo
                             "top_sectors": [{"name": n, "n": c} for n, c in top]})
     L.append("")
 
-    L += ["## 三、板块排行", "", "| 板块 | 涨停 | 最高板 | 占涨停比 |", "|---|---|---|---|"]
+    L += ["## 三、板块排行", "", "| 板块 | 涨停 | 最高板 | 占涨停比 | 日内龙头（首封最早） |", "|---|---|---|---|---|"]
     for name, v in sec_rank[:12]:
         mx = max((int(u.get("lianban") or 1) for u in v), default=1)
-        L.append(f"| {name} | {len(v)} | {mx} | {len(v) / len(ups) * 100:.1f}% |")
+        _lf = [u for u in v if u.get("fbt")]
+        _lead = min(_lf, key=lambda x: x.get("fbt") or 999999) if _lf else None
+        _ld = ("%s(%s)" % (_lead.get("name"), fmt_t(_lead.get("fbt")))) if _lead else "—"
+        L.append(f"| {name} | {len(v)} | {mx} | {len(v) / len(ups) * 100:.1f}% | {_ld} |")
     L.append("")
 
     L += ["## 四、逐票清单（含原因）", "",
-          "| 代码 | 名称 | 板 | 板块 | 原因 | 封单(万) | 首封 |",
-          "|---|---|---|---|---|---|---|"]
+          "| 代码 | 名称 | 板 | 涨停统计 | 板块 | 原因 | 封单(万) | 首封 |",
+          "|---|---|---|---|---|---|---|---|"]
     reasons_json = []
     for u in sorted(ups, key=lambda x: (-int(x.get("lianban") or 1), -float(x.get("fund") or 0))):
         rs = _reason(u, cmap, code_sector)
         fd = f"{u['fund'] / 1e4:.0f}" if u.get("fund") else "—"
-        L.append(f"| {u.get('code')} | {u.get('name')} | {_tier(u.get('lianban'))} | "
+        _zj = _ztjj_txt(u) + ("·反包" if _is_fanbao(u) else "")
+        L.append(f"| {u.get('code')} | {u.get('name')} | {_tier(u.get('lianban'))} | {_zj or '—'} | "
                  f"{u.get('hybk') or '未分类'} | {rs} | {fd} | {fmt_t(u.get('fbt'))} |")
         reasons_json.append({"code": u.get("code"), "name": u.get("name"),
                              "lianban": int(u.get("lianban") or 1),
@@ -1007,6 +1124,10 @@ def build_review(ups, code_sector, today, mkt_lb_jj=None, mkt_first_jj=None, moo
           "money_effect": {"prev_zt": len(prev_c6), "promote": promote,
                            "promote_rate": promote_rate, "explode": explode,
                            "explode_rate": explode_rate,
+                           "prev_zt_perf": round(perf_zt[0], 2) if perf_zt else None,
+                           "prev_lb_perf": round(perf_lb[0], 2) if perf_lb else None,
+                           "prev_zb_perf": round(perf_zb[0], 2) if perf_zb else None,
+                           "fanbao_n": len(fanbao),
                            "tier_dist": {k: len(v) for k, v in tiers.items()}},
           "reasons": reasons_json}
     return L, rv
@@ -1111,6 +1232,7 @@ def main():
                             "fbt": z.get("fbt"), "fund": fund, "ltsz": ltsz, "zbc": z.get("zbc"),
                             "fdratio": (fund / ltsz) if ltsz else None,
                             "amount": z.get("amount") or 0,
+                            "ztjj": (z.get("zttj") or {}),
                             "fcb": round(fund / z.get("amount"), 2) if (z.get("amount") or 0) > 0 else None})
             prev_zt_codes = {c6 for c6 in prev_pool if main_filter(c6)}
             prev_first_codes = {c6 for c6, z in prev_pool.items() if main_filter(c6) and (z.get("lbc") or 1) == 1}
@@ -1476,6 +1598,14 @@ def main():
         print(f"[OK] 涨停名单历史 {len(hh)} 个交易日 → limitup_history.json")
     except Exception as _e:  # noqa: BLE001
         print(f"[WARN] 涨停名单历史 append 失败: {_e}")
+
+    # ── 每日 append 炸板（破板）名单（2027-01-01）：供次日「昨日破板今表现」 ──
+    try:
+        _zb = _cls_zb_today()
+        _zh = _save_zb_hist(today, _zb)
+        print(f"[OK] 炸板名单历史 {len(_zh)} 个交易日（今日 {len(_zb)} 只）→ outputs/{ZB_HIST_NAME}")
+    except Exception as _e:  # noqa: BLE001
+        print(f"[WARN] 炸板名单历史保存失败: {_e}")
 
     # 跨月跟踪：把当日情绪指标并入 情绪指标跟踪.json（按日期累积去重）
     # 跨月跟踪：把当日情绪指标并入 情绪指标跟踪.json（按日期累积去重）
