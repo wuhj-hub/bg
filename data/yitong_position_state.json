@@ -5,18 +5,18 @@
   "min_bscore": 80.0,
   "obs_bscore": 75.0
  },
- "updated": "2026-12-30",
- "scan_date": "2026-12-30",
- "scan_fp": "0bc771775d56",
+ "updated": "2026-12-31",
+ "scan_date": "2026-12-31",
+ "scan_fp": "1559efbfad22",
  "positions": {
   "sh600719": {
    "name": "大连热电",
-   "state": "S4",
-   "held": 1,
+   "state": "S3",
+   "held": 3,
    "batches0": 3,
    "entry_date": "2026-12-24",
    "entry_price": 7.12,
-   "last_price": 5.79,
+   "last_price": 5.77,
    "week_signal": "2026-11-20",
    "weeks_ago": 5,
    "fractal": "2026-12-04",
@@ -24,11 +24,11 @@
    "bscore": 90.0,
    "board": "电力",
    "target": null,
-   "ma5_30": 6.17,
+   "ma5_30": 5.73,
    "trig_day": "2026-12-24 15:00:00",
    "sig_type": "启动",
    "gaochu_handled": false,
-   "last_30m_bar": "2026-12-30 15:00:00",
+   "last_30m_bar": "2026-12-31 15:00:00",
    "peak_close": 7.12,
    "peak_date": "2026-12-30"
   }
