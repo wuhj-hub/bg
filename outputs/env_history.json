@@ -1124,5 +1124,24 @@
    "structure_vs_inbull": -10.2
   },
   "degraded": false
+ },
+ "2027-01-01": {
+  "temp": 43.9,
+  "level": "偏冷",
+  "position_cap": 30,
+  "subs": {
+   "index_trend": 40.7,
+   "emotion": 38.0,
+   "width": 100.0,
+   "breadth": 25.3,
+   "structure": 10.8,
+   "inbull": 21.0
+  },
+  "divergence": {
+   "index_vs_emotion": 2.7,
+   "breadth_vs_width": -74.7,
+   "structure_vs_inbull": -10.2
+  },
+  "degraded": false
  }
 }
