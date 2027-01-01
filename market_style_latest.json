@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "data_date": "2026-12-31",
  "style": "均衡市",
  "icon": "⚖️",
@@ -38,17 +38,17 @@
  "sector_fund": {
   "sectors": [
    {
-    "name": "软件开发",
-    "zdf": "7.06",
-    "main_net5d": 26.8,
-    "retail_net": -49.5,
-    "tag": "机构型"
-   },
-   {
     "name": "网络安全",
     "zdf": "6.98",
     "main_net5d": 54.4,
     "retail_net": -116.7,
+    "tag": "机构型"
+   },
+   {
+    "name": "软件开发",
+    "zdf": "7.06",
+    "main_net5d": 26.8,
+    "retail_net": -49.5,
     "tag": "机构型"
    },
    {
@@ -59,10 +59,10 @@
     "tag": "游资型"
    },
    {
-    "name": "工业金属",
-    "zdf": "6.31",
-    "main_net5d": -23.7,
-    "retail_net": -46.2,
+    "name": "机器人概念",
+    "zdf": "2.56",
+    "main_net5d": -182.5,
+    "retail_net": -112.6,
     "tag": "游资型"
    }
   ]
