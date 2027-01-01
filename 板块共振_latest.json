@@ -1,7 +1,7 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "source": "local(westock独立口径·无外部依赖)",
- "pool_size": 46,
+ "pool_size": 47,
  "resonance_boards": [
   {
    "name": "软件开发",
@@ -70,9 +70,9 @@
    ]
   },
   {
-   "name": "计算机",
-   "code": "pt01801750",
-   "zdf": 6.16,
+   "name": "军工电子Ⅱ",
+   "code": "pt01801745",
+   "zdf": 2.99,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -84,6 +84,28 @@
    "name": "乘用车",
    "code": "pt01801095",
    "zdf": 1.19,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "计算机",
+   "code": "pt01801750",
+   "zdf": 6.16,
+   "strength": 7,
+   "factors": [
+    "抢筹",
+    "进场",
+    "吸筹"
+   ]
+  },
+  {
+   "name": "固态电池",
+   "code": "pt02081407",
+   "zdf": 1.56,
    "strength": 7,
    "factors": [
     "抢筹",
@@ -124,13 +146,23 @@
    "value": 7
   },
   {
-   "name": "计算机",
-   "code": "pt01801750",
+   "name": "军工电子Ⅱ",
+   "code": "pt01801745",
    "value": 7
   },
   {
    "name": "乘用车",
    "code": "pt01801095",
+   "value": 7
+  },
+  {
+   "name": "计算机",
+   "code": "pt01801750",
+   "value": 7
+  },
+  {
+   "name": "固态电池",
+   "code": "pt02081407",
    "value": 7
   }
  ],
@@ -166,6 +198,11 @@
    "value": 16.0
   },
   {
+   "name": "固态电池",
+   "code": "pt02081407",
+   "value": 14.8
+  },
+  {
    "name": "小金属",
    "code": "pt01801054",
    "value": 10.1
@@ -174,6 +211,11 @@
    "name": "乘用车",
    "code": "pt01801095",
    "value": 0.6
+  },
+  {
+   "name": "军工电子Ⅱ",
+   "code": "pt01801745",
+   "value": 0.5
   }
  ],
  "absorption_top": [
@@ -208,6 +250,11 @@
    "value": 0.74
   },
   {
+   "name": "固态电池",
+   "code": "pt02081407",
+   "value": 0.27
+  },
+  {
    "name": "乘用车",
    "code": "pt01801095",
    "value": 0.26
@@ -216,6 +263,11 @@
    "name": "计算机",
    "code": "pt01801750",
    "value": 0.2
+  },
+  {
+   "name": "军工电子Ⅱ",
+   "code": "pt01801745",
+   "value": 0.07
   }
  ],
  "control_top": [],
