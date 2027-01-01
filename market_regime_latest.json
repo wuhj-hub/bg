@@ -1,5 +1,5 @@
 {
- "date": "20261231",
+ "date": "20270101",
  "verdict": "震荡市",
  "score": 0.394,
  "long": {
@@ -15,14 +15,14 @@
   "state": "纠缠"
  },
  "width": {
-  "above250": 0.145,
+  "above250": 0.144,
   "above60": 0.26,
   "above20": 0.32,
   "up_ratio": 0.817
  },
  "emotion": {
   "limit_up": 61,
-  "limit_down": 15
+  "limit_down": 16
  },
  "indices": [
   {
@@ -134,5 +134,5 @@
    "短分": 0.6
   }
  ],
- "n_stocks": 3028
+ "n_stocks": 3030
 }
